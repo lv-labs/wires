@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
-import { GripVerticalIcon, PencilIcon, XIcon } from "lucide-react"
+import { ChartLineIcon, GripVerticalIcon, PencilIcon, XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
@@ -43,6 +43,7 @@ export function SliderList({
   onReorder,
   onEdit,
   onRemove,
+  onPlot,
 }: {
   items: SliderItem[]
   adjustment: SliderAdjustment | null
@@ -51,6 +52,7 @@ export function SliderList({
   onReorder: (id: string, index: number) => void
   onEdit: (config: PropertySlider) => void
   onRemove: (id: string) => void
+  onPlot: (item: SliderItem) => void
 }) {
   const list = useRef<HTMLOListElement>(null)
   const drag = useRef<RowDrag | null>(null)
@@ -265,6 +267,16 @@ export function SliderList({
                 <output className="shrink-0 tabular-nums">
                   {displayValue(value)}
                 </output>
+                <Button
+                  type="button"
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label={`Plot response for ${label}`}
+                  title="Plot response…"
+                  onClick={() => onPlot(item)}
+                >
+                  <ChartLineIcon aria-hidden="true" />
+                </Button>
                 {config && (
                   <>
                     <Button

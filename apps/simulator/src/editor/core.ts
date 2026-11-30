@@ -35,6 +35,7 @@ export type Hit = (Entity & { anchor?: boolean }) | Target
 export type Component = {
   id: string
   kind: string
+  reference?: string
   parameters: Record<string, unknown>
 }
 export type ScopePaneLayout = {
@@ -171,6 +172,7 @@ export type Command =
 export type Frame = {
   time: number
   timeStep: number
+  stopRequested?: boolean
   pinVoltages: Record<string, Record<string, number>>
   pinCurrents?: Record<string, Record<string, number>>
   componentCurrents?: Record<string, number>
@@ -196,7 +198,7 @@ export type Run = {
   getState(): RunState
   run(): unknown
   pause(): Promise<unknown>
-  step(count?: number): Promise<unknown>
+  step(count: number): Promise<Frame | null>
   reset(): Promise<unknown>
   setRunPacing(steps: number, intervalMs: number): void
   requestPreview(preview: (() => void) | null): void
@@ -205,6 +207,19 @@ export type Run = {
     id: string
   ): Promise<{ timeStep: number; startTime: number; values: number[] }>
   dispose(): void
+}
+type WorkerIdentity = {
+  documentId: string
+  circuitRevision: number
+  runEpoch: number
+}
+export type SimulationWorkerFactory = (options: { sessionId: string }) => {
+  ready: Promise<unknown>
+  request(operation: string, options: {
+    target?: WorkerIdentity
+    payload: Record<string, unknown>
+  }): Promise<unknown>
+  terminate(): void
 }
 export type Session = {
   document: CircuitDocument
@@ -463,7 +478,8 @@ export const core = implementation as {
   simulation: {
     create(options: {
       workerFactory: unknown
-      onState: (state: RunState) => void
+      onState?: (state: RunState) => void
+      autoRun?: boolean
       onFrame?: (frame: Frame, metadata?: { preview: true }) => void
       batchSteps?: number
       intervalMs?: number
@@ -472,7 +488,10 @@ export const core = implementation as {
     }): Run
     presentationFrame(s: RunState): Frame | null
   }
-  browserTransport: { factory(options: { url: URL }): unknown }
+  adapter: { compile(document: CircuitDocument): { canonical: string } }
+  browserTransport: {
+    factory(options: { url: URL }): SimulationWorkerFactory
+  }
   signals: {
     create(options?: { capacity?: number; historySpan?: number }): {
       setHistorySpan(span: number): void

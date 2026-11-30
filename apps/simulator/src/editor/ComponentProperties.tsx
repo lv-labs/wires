@@ -1,4 +1,4 @@
-import { parseNumber } from "./parseNumber"
+import { formatNumberInput, parseNumber, parseVoltageInput } from "./parseNumber"
 import { useId, useState } from "react"
 import type { ChangeEvent, FormEvent } from "react"
 import { Button } from "@/components/ui/button"
@@ -18,7 +18,11 @@ import {
   isCustomTransistor,
 } from "./TransistorModelFields"
 import type { TransistorModel } from "./TransistorModelFields"
-import { DiodeModelFields, isCustomDiode } from "./DiodeModelFields"
+import {
+  DiodeModelFields,
+  diodeModelNumberFields,
+  isCustomDiode,
+} from "./DiodeModelFields"
 import type { DiodeModel } from "./DiodeModelFields"
 import {
   ledColourPresets,
@@ -115,6 +119,12 @@ const waveformLabels: Record<string, string> = {
   offset: "DC offset · V",
   phase: "Phase · degrees",
   dutyCycle: "Duty cycle · %",
+}
+
+const waveformRmsToPeak: Record<string, number> = {
+  sine: Math.SQRT2,
+  triangle: Math.sqrt(3),
+  sawtooth: Math.sqrt(3),
 }
 
 const labeledNodeBoxStyles = {
@@ -236,14 +246,14 @@ export function ComponentProperties({
     Record<string, unknown> | undefined
   const [waveform, setWaveform] = useState(String(source?.kind ?? "dc"))
   const [waveValues, setWaveValues] = useState(() => ({
-    voltage: String(source?.voltage ?? 0),
-    amplitude: String(
-      source?.amplitude ?? Math.abs(Number(source?.voltage ?? 1))
+    voltage: formatNumberInput(Number(source?.voltage ?? 0)),
+    amplitude: formatNumberInput(
+      Number(source?.amplitude ?? Math.abs(Number(source?.voltage ?? 1)))
     ),
-    frequency: String(source?.frequency ?? 1000),
-    offset: String(source?.offset ?? 0),
-    phase: String((Number(source?.phase ?? 0) * 180) / Math.PI),
-    dutyCycle: String(Number(source?.dutyCycle ?? 0.5) * 100),
+    frequency: formatNumberInput(Number(source?.frequency ?? 1000)),
+    offset: formatNumberInput(Number(source?.offset ?? 0)),
+    phase: formatNumberInput((Number(source?.phase ?? 0) * 180) / Math.PI),
+    dutyCycle: formatNumberInput(Number(source?.dutyCycle ?? 0.5) * 100),
   }))
   const waveFields: (keyof typeof waveValues)[] =
     waveform === "dc"
@@ -366,7 +376,8 @@ export function ComponentProperties({
           for (const key of Object.keys(core.catalog.transistorModelFields))
             model[key] = parseNumber(
               String(data.get(`transistorModel-${key}`)),
-              core.catalog.transistorModelFields[key].label
+              core.catalog.transistorModelFields[key].label,
+              model[key]
             )
         }
         core.catalog.resolveTransistorModel(model)
@@ -376,16 +387,11 @@ export function ComponentProperties({
         let model = structuredClone(diodeModel)
         if (isCustomDiode(model) && data.has("diodeModelName")) {
           model.name = String(data.get("diodeModelName")).trim()
-          for (const key of [
-            "saturationCurrent",
-            "breakdownVoltage",
-            ...(model.mode === "simple"
-              ? ["forwardVoltage", "forwardCurrent"]
-              : ["seriesResistance", "emissionCoefficient"]),
-          ])
-            (model as unknown as Record<string, unknown>)[key] = parseNumber(
+          for (const key of diodeModelNumberFields(model.mode))
+            model[key] = parseNumber(
               String(data.get(`diodeModel-${key}`)),
-              key
+              key,
+              model[key]
             )
         }
         core.catalog.resolveDiodeModel(model)
@@ -403,7 +409,12 @@ export function ComponentProperties({
           parameters[key] = data.get(key) === "closed"
         else if (typeof value === "boolean") parameters[key] = data.has(key)
         else if (typeof value === "number") {
-          const entered = parseNumber(String(data.get(key)), caption)
+          const parse =
+            component.kind === "variableVoltage" &&
+            ["voltage", "minVoltage", "maxVoltage"].includes(key)
+              ? parseVoltageInput
+              : parseNumber
+          const entered = parse(String(data.get(key)), caption, value)
           // Avoid round-off changes when an existing value is left untouched.
           parameters[key] =
             entered === value && typeof parameters[key] === "number"
@@ -418,22 +429,23 @@ export function ComponentProperties({
       )
         delete parameters.seriesResistance
       if (component.kind === "threePhaseMotor") {
+        const original = component.parameters
+        const originalCoupling = propertyNumber(
+          component,
+          "mutualInductance",
+          Number(original.mutualInductance)
+        )
         const coupling = parseNumber(
           String(data.get("mutualInductance")),
-          "Coupling coefficient"
+          "Coupling coefficient",
+          originalCoupling
         )
         if (!(coupling > 0 && coupling < 1))
           throw new Error(
             "Coupling coefficient must be greater than 0 and less than 1."
           )
-        const original = component.parameters
         if (
-          coupling !==
-            propertyNumber(
-              component,
-              "mutualInductance",
-              Number(original.mutualInductance)
-            ) ||
+          coupling !== originalCoupling ||
           parameters.statorInductance !== original.statorInductance ||
           parameters.rotorInductance !== original.rotorInductance
         )
@@ -461,7 +473,7 @@ export function ComponentProperties({
       if (source) {
         const values: Record<string, unknown> = { kind: waveform }
         for (const key of waveFields) {
-          const value = parseNumber(waveValues[key], waveformLabels[key])
+          if (key === "amplitude") continue
           const original = source[key]
           const displayed =
             key === "phase"
@@ -469,6 +481,13 @@ export function ComponentProperties({
               : key === "dutyCycle"
                 ? Number(original) * 100
                 : original
+          const parse =
+            key === "voltage" || key === "offset" ? parseVoltageInput : parseNumber
+          const value = parse(
+            String(data.get(`wave-${key}`)),
+            waveformLabels[key],
+            displayed
+          )
           if (source.kind === waveform && value === displayed) {
             // Preserve exact radians/duty fractions and absent optional phase
             // when opening a source and applying without changing that field.
@@ -481,6 +500,19 @@ export function ComponentProperties({
               : key === "dutyCycle"
                 ? value / 100
                 : value
+        }
+        if (waveform !== "dc") {
+          // Pulse RMS depends on the duty cycle submitted with this amplitude.
+          const rmsToPeak =
+            waveform === "pulse"
+              ? 1 / Math.sqrt(Number(values.dutyCycle))
+              : (waveformRmsToPeak[waveform] ?? 1)
+          values.amplitude = parseVoltageInput(
+            String(data.get("wave-amplitude")),
+            waveformLabels.amplitude,
+            source.amplitude,
+            rmsToPeak
+          )
         }
         parameters.waveform = values
       }
@@ -639,13 +671,26 @@ export function ComponentProperties({
                 {waveformLabels[key]}
                 <Input
                   required
+                  name={`wave-${key}`}
                   data-primary={index === 0 ? "" : undefined}
                   value={waveValues[key]}
-
+                  aria-describedby={
+                    index === 0 ? `${fieldId}-voltage-rms` : undefined
+                  }
                   onChange={(event) =>
                     setWaveValues({ ...waveValues, [key]: event.target.value })
                   }
                 />
+                {index === 0 && (
+                  <span
+                    id={`${fieldId}-voltage-rms`}
+                    className="text-xs text-muted-foreground"
+                  >
+                    {waveform === "dc"
+                      ? "Append rms to enter RMS voltage."
+                      : "Append rms to enter RMS amplitude. DC offset is applied separately."}
+                  </span>
+                )}
               </label>
             ))}
           </>
@@ -782,7 +827,9 @@ export function ComponentProperties({
               ) : (
                 <Input
                   name={key}
-                  defaultValue={value}
+                  defaultValue={
+                    typeof value === "number" ? formatNumberInput(value) : value
+                  }
                   maxLength={output?.fields[key]?.maxLength}
                   required={typeof value === "number"}
                   data-primary={primary}

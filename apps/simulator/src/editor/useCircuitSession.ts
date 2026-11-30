@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { core } from "./core"
 import type { CircuitDocument, Command, Run, RunState } from "./core"
 import { defaultSimulationSpeed, simulationPacing } from "./simulationSpeed"
+import { simulationWorkerFactory } from "./simulationWorker"
 import { splitLegacyProbes } from "./voltageProbes"
 
 import { startWorkspace, rememberDraft, writeEntry } from "./circuitWorkspace"
@@ -85,12 +86,7 @@ export function useCircuitSession(
       ...simulationPacing(defaultSimulationSpeed),
       autoBatchBudgetMs: 16,
       retainSampleBatches: false,
-      workerFactory: core.browserTransport.factory({
-        url: new URL(
-          `${import.meta.env.BASE_URL}engine/revision-worker.js`,
-          location.href
-        ),
-      }),
+      workerFactory: simulationWorkerFactory(),
       onFrame: (frame, metadata) => {
         if (!active) return
         if (metadata?.preview) previewReady = true

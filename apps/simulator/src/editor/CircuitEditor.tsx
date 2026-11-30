@@ -26,7 +26,12 @@ import {
 import { CircuitSheet } from "./CircuitSheet"
 import { ComponentProperties } from "./ComponentProperties"
 import { ComponentSliderPanel } from "./ComponentSliderPanel"
-import { PropertySliderDialog, numericProperties } from "./PropertySliders"
+import { SliderResponsePanel } from "./SliderResponsePanel"
+import { BodePanel } from "./BodePanel"
+import { SliderResponseDock } from "./SliderResponseDock"
+import type { SliderItem } from "./SliderList"
+import { PropertySliderDialog } from "./PropertySliders"
+import { componentSliderItems } from "./componentSliderItems"
 import type { PropertySlider } from "./PropertySliders"
 import {
   componentSliders,
@@ -47,6 +52,7 @@ const examples = new Map(
 )
 const exampleNames = [...examples.keys()].sort((a, b) => a.localeCompare(b))
 const scopeRenderingKey = "circuit-editor.scope-rendering.v1"
+const emptyPropertySliders: PropertySlider[] = []
 let falstadExamples: Record<string, CircuitDocument> | undefined
 
 type PendingAdjustment = SliderAdjustment & { document: CircuitDocument }
@@ -183,6 +189,11 @@ export function CircuitEditor({
   const [sliderComponentId, setSliderComponentId] = useState<string | null>(
     null
   )
+  const [analysis, setAnalysis] = useState<
+    | { kind: "slider"; documentId: string; item: SliderItem }
+    | { kind: "bode"; documentId: string }
+    | null
+  >(null)
   const [propertySlidersByDocument, setPropertySlidersByDocument] = useState<
     Record<string, PropertySlider[]>
   >(() => {
@@ -221,7 +232,9 @@ export function CircuitEditor({
   })
   const savedPropertySliders = editor.document.layout.propertySliders
   const propertySliders =
-    savedPropertySliders ?? propertySlidersByDocument[editor.document.id] ?? []
+    savedPropertySliders ??
+    propertySlidersByDocument[editor.document.id] ??
+    emptyPropertySliders
   function updatePropertySliders(
     update: PropertySlider[] | ((current: PropertySlider[]) => PropertySlider[])
   ) {
@@ -257,21 +270,15 @@ export function CircuitEditor({
   const [sliderPanel, setSliderPanel] = useState<"manual" | "placement" | null>(
     null
   )
-  const sliderComponents = useMemo(
-    () => editor.document.electrical.components.filter(hasSlider),
-    [editor.document]
+  const sliderItems = useMemo(
+    () =>
+      componentSliderItems(
+        editor.document.electrical.components,
+        propertySliders
+      ),
+    [editor.document.electrical.components, propertySliders]
   )
-  const sliderPanelRequired =
-    sliderComponents.length > 0 ||
-    propertySliders.some((slider) =>
-      editor.document.electrical.components.some(
-        (component) =>
-          component.id === slider.componentId &&
-          numericProperties(component.parameters).some(
-            ([field]) => field === slider.field
-          )
-      )
-    )
+  const sliderPanelRequired = sliderItems.length > 0
   const sliderPanelOpen = sliderPanelRequired || sliderPanel !== null
   const [sliderAdjustment, setSliderAdjustment] =
     useState<PendingAdjustment | null>(null)
@@ -761,6 +768,7 @@ export function CircuitEditor({
   }
   function replaceDocument(document: CircuitDocument, message: string) {
     editor.openDocument(document)
+    setAnalysis(null)
     setRecoveryOpen(false)
     setSelection([])
     closeProperties()
@@ -1125,116 +1133,145 @@ export function CircuitEditor({
           }}
         />
       )}
-      <div ref={workspace} className="relative flex min-h-0 flex-1 flex-col">
-        <CircuitSheet
-          document={editor.document}
-          execute={editor.execute}
-          undo={editor.session.undo}
-          redo={editor.session.redo}
-          selection={selection}
-          onSelection={setSelection}
-          tool={tool}
-          onToolChange={setTool}
-          onAddProbe={addProbe}
-          onPlotVoltage={plotVoltage}
-          onPlotProbe={plotProbe}
-          onWireDisplay={(ids, field, value) =>
-            editor.session.transaction("Wire reading", (draft) => {
-              for (const id of ids)
-                if (draft.layout.wires[id])
-                  draft.layout.wires[id][field] = value
-            })
-          }
-          onEdit={beginEdit}
-          onConfigureSlider={(id) => {
-            cancelSliderAdjustment()
-            setEditingPropertySlider(undefined)
-            setSliderComponentId(id)
-          }}
-          onPlotComponent={plotComponent}
-          onToggleComponent={toggleComponent}
-          onPressComponent={pressComponent}
-          onReleaseComponent={releaseComponent}
-          onSaveDocument={saveDocument}
-          onRecoverDocument={() => setRecoveryOpen(true)}
-          onOpenLink={() => setOpenLink(true)}
-          onShareDocument={() => void shareProject()}
-          onExportError={setProjectError}
-          onExportImage={(blob, extension) => {
-            const name =
-              editor.document.title.replace(/[^\w -]/g, "").trim() || "circuit"
-            download(blob, `${name}.${extension}`, blob.type)
-          }}
-          onOpenDocument={() => fileInput.current?.click()}
-          onImportFalstad={() => setImportFalstad(true)}
-          onNewDocument={newDocument}
-          onLoadExample={loadExample}
-          onLoadFalstadExample={loadFalstadExample}
-          exampleNames={exampleNames}
-          canUndo={editor.session.canUndo}
-          canRedo={editor.session.canRedo}
-          gridMode={gridMode}
-          simulationRunning={!!editor.simulation.runRequested}
-          onGridModeChange={setGridMode}
-          scopeRendering={scopeRendering}
-          onScopeRenderingChange={setScopeRendering}
-          hoveredTrace={hoveredTrace}
-          onPlaceSlider={() =>
-            setSliderPanel((current) => current ?? "placement")
-          }
-          sliderPreview={activeSliderAdjustment}
-          onNotice={setNotice}
-          frame={frame}
-          fitRequest={fitRequest}
-          onViewportChange={scopeViewport.publish}
-        />
-        <ComponentSliderPanel
-          open={sliderPanelOpen}
-          dismissible={!sliderPanelRequired}
-          focusOnOpen={sliderPanel === "manual"}
-          documentId={editor.document.id}
-          persistOrder={autosave}
-          components={sliderComponents}
-          adjustment={activeSliderAdjustment}
-          onPreview={previewSlider}
-          onCommit={commitSlider}
-          onCancelAdjustment={cancelSliderAdjustment}
-          onClose={() => setSliderPanelVisibility(false)}
-          propertySliders={propertySliders}
-          allComponents={editor.document.electrical.components}
-          onPropertyPreview={previewPropertySlider}
-          onEditPropertySlider={(config) => {
-            cancelSliderAdjustment()
-            setEditingPropertySlider(config)
-            setSliderComponentId(config.componentId)
-          }}
-          onRemovePropertySlider={(id) => {
-            cancelSliderAdjustment()
-            updatePropertySliders((current) =>
-              current.filter((slider) => slider.id !== id)
-            )
-          }}
-        />
-        {sliderComponent && (
-          <PropertySliderDialog
-            key={`${editor.document.id}:${sliderComponent.id}:${editingPropertySlider?.id ?? "new"}`}
-            existing={editingPropertySlider}
-            component={sliderComponent}
-            onClose={() => setSliderComponentId(null)}
-            onSave={(slider) => {
+      <SliderResponseDock
+        panel={
+          analysis?.documentId === editor.document.id &&
+          (analysis.kind === "bode" ? (
+            <BodePanel
+              document={editor.document}
+              sliders={sliderItems}
+              onClose={() => setAnalysis(null)}
+            />
+          ) : (
+            <SliderResponsePanel
+              key={analysis.item.id}
+              document={editor.document}
+              slider={analysis.item}
+              onClose={() => setAnalysis(null)}
+            />
+          ))
+        }
+      >
+        <div
+          ref={workspace}
+          className="relative flex min-h-0 min-w-0 flex-1 flex-col"
+        >
+          <CircuitSheet
+            document={editor.document}
+            execute={editor.execute}
+            undo={editor.session.undo}
+            redo={editor.session.redo}
+            selection={selection}
+            onSelection={setSelection}
+            tool={tool}
+            onToolChange={setTool}
+            onAddProbe={addProbe}
+            onPlotVoltage={plotVoltage}
+            onPlotProbe={plotProbe}
+            onWireDisplay={(ids, field, value) =>
+              editor.session.transaction("Wire reading", (draft) => {
+                for (const id of ids)
+                  if (draft.layout.wires[id])
+                    draft.layout.wires[id][field] = value
+              })
+            }
+            onEdit={beginEdit}
+            onOpenBode={() => {
+              cancelSliderAdjustment()
+              setAnalysis({ kind: "bode", documentId: editor.document.id })
+            }}
+            onConfigureSlider={(id) => {
+              cancelSliderAdjustment()
+              setEditingPropertySlider(undefined)
+              setSliderComponentId(id)
+            }}
+            onPlotComponent={plotComponent}
+            onToggleComponent={toggleComponent}
+            onPressComponent={pressComponent}
+            onReleaseComponent={releaseComponent}
+            onSaveDocument={saveDocument}
+            onRecoverDocument={() => setRecoveryOpen(true)}
+            onOpenLink={() => setOpenLink(true)}
+            onShareDocument={() => void shareProject()}
+            onExportError={setProjectError}
+            onExportImage={(blob, extension) => {
+              const name =
+                editor.document.title.replace(/[^\w -]/g, "").trim() || "circuit"
+              download(blob, `${name}.${extension}`, blob.type)
+            }}
+            onOpenDocument={() => fileInput.current?.click()}
+            onImportFalstad={() => setImportFalstad(true)}
+            onNewDocument={newDocument}
+            onLoadExample={loadExample}
+            onLoadFalstadExample={loadFalstadExample}
+            exampleNames={exampleNames}
+            canUndo={editor.session.canUndo}
+            canRedo={editor.session.canRedo}
+            gridMode={gridMode}
+            simulationRunning={!!editor.simulation.runRequested}
+            onGridModeChange={setGridMode}
+            scopeRendering={scopeRendering}
+            onScopeRenderingChange={setScopeRendering}
+            hoveredTrace={hoveredTrace}
+            onPlaceSlider={() =>
+              setSliderPanel((current) => current ?? "placement")
+            }
+            sliderPreview={activeSliderAdjustment}
+            onNotice={setNotice}
+            frame={frame}
+            fitRequest={fitRequest}
+            onViewportChange={scopeViewport.publish}
+          />
+          <ComponentSliderPanel
+            open={sliderPanelOpen}
+            dismissible={!sliderPanelRequired}
+            focusOnOpen={sliderPanel === "manual"}
+            documentId={editor.document.id}
+            persistOrder={autosave}
+            items={sliderItems}
+            adjustment={activeSliderAdjustment}
+            onPreview={previewSlider}
+            onCommit={commitSlider}
+            onCancelAdjustment={cancelSliderAdjustment}
+            onClose={() => setSliderPanelVisibility(false)}
+            onPropertyPreview={previewPropertySlider}
+            onPlotResponse={(item) => {
+              cancelSliderAdjustment()
+              setAnalysis({ kind: "slider", documentId: editor.document.id, item })
+            }}
+            onEditPropertySlider={(config) => {
+              cancelSliderAdjustment()
+              setEditingPropertySlider(config)
+              setSliderComponentId(config.componentId)
+            }}
+            onRemovePropertySlider={(id) => {
+              cancelSliderAdjustment()
               updatePropertySliders((current) =>
-                editingPropertySlider
-                  ? current.map((item) =>
-                      item.id === slider.id ? slider : item
-                    )
-                  : [...current, slider]
+                current.filter((slider) => slider.id !== id)
               )
-              setSliderComponentId(null)
-              setSliderPanelVisibility(true)
             }}
           />
-        )}
-      </div>
+          {sliderComponent && (
+            <PropertySliderDialog
+              key={`${editor.document.id}:${sliderComponent.id}:${editingPropertySlider?.id ?? "new"}`}
+              existing={editingPropertySlider}
+              component={sliderComponent}
+              onClose={() => setSliderComponentId(null)}
+              onSave={(slider) => {
+                updatePropertySliders((current) =>
+                  editingPropertySlider
+                    ? current.map((item) =>
+                        item.id === slider.id ? slider : item
+                      )
+                    : [...current, slider]
+                )
+                setSliderComponentId(null)
+                setSliderPanelVisibility(true)
+              }}
+            />
+          )}
+        </div>
+      </SliderResponseDock>
       <div
         className="flex min-h-9 items-center gap-3 border-b px-2 text-xs"
         aria-label="Oscilloscope"

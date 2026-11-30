@@ -4,11 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Component, Point } from "./core"
 import type { SliderItem } from "./SliderList"
-import { numericProperties } from "./PropertySliders"
 import type { PropertySlider } from "./PropertySliders"
-import { format } from "./componentValue"
 import { SliderList } from "./SliderList"
-import { componentSliders, potPositionRange } from "./componentSliders"
 import type { SliderAdjustment, SliderKind } from "./componentSliders"
 
 const orderStorageKey = "circuit-editor.slider-orders.v1"
@@ -60,25 +57,23 @@ function clampPosition(card: HTMLDivElement, point: Point): Point {
 }
 
 export function ComponentSliderPanel({
-  propertySliders,
-  allComponents,
+  items,
   onPropertyPreview,
   onEditPropertySlider,
   onRemovePropertySlider,
+  onPlotResponse,
   open,
   dismissible,
   focusOnOpen,
   documentId,
   persistOrder,
-  components,
   adjustment,
   onPreview,
   onCommit,
   onCancelAdjustment,
   onClose,
 }: {
-  propertySliders: PropertySlider[]
-  allComponents: Component[]
+  items: SliderItem[]
   onPropertyPreview: (
     component: Component,
     field: string,
@@ -86,12 +81,12 @@ export function ComponentSliderPanel({
   ) => void
   onEditPropertySlider: (config: PropertySlider) => void
   onRemovePropertySlider: (id: string) => void
+  onPlotResponse: (item: SliderItem) => void
   open: boolean
   dismissible: boolean
   focusOnOpen: boolean
   documentId: string
   persistOrder: boolean
-  components: (Component & { kind: SliderKind })[]
   adjustment: SliderAdjustment | null
   onPreview: (kind: SliderKind, id: string, value: number) => void
   onCommit: (id: string, value: number) => void
@@ -102,77 +97,6 @@ export function ComponentSliderPanel({
   const [orders, setOrders] = useState(() =>
     persistOrder ? readSliderOrders() : new Map<string, string[]>()
   )
-  const sliderNames = useMemo(() => {
-    const names = new Map<string, string>()
-    const counts = new Map<string, number>()
-    for (const component of components) {
-      const base =
-        String(component.parameters.label ?? "").trim() ||
-        componentSliders[component.kind].defaultLabel
-      const count = (counts.get(base) ?? 0) + 1
-      counts.set(base, count)
-      names.set(component.id, count === 1 ? base : `${base} ${count}`)
-    }
-    return names
-  }, [components])
-  const items = useMemo<SliderItem[]>(() => {
-    const propertyItems = propertySliders.flatMap((config): SliderItem[] => {
-      const component = allComponents.find(
-        ({ id }) => id === config.componentId
-      )
-      const value =
-        component &&
-        numericProperties(component.parameters).find(
-          ([field]) => field === config.field
-        )?.[1]
-      if (!component || value === undefined) return []
-      return [
-        {
-          ...config,
-          id: `property:${config.id}`,
-          component,
-          value,
-          config,
-          displayValue: (number) => format(number),
-        },
-      ]
-    })
-    return [
-      ...propertyItems,
-      ...components.map((component): SliderItem => {
-        const isVoltage = component.kind === "variableVoltage"
-        const { field } = componentSliders[component.kind]
-        const min = isVoltage
-          ? Number(component.parameters.minVoltage)
-          : component.kind === "potentiometer"
-            ? potPositionRange.min
-            : 0
-        const max = isVoltage
-          ? Number(component.parameters.maxVoltage)
-          : component.kind === "potentiometer"
-            ? potPositionRange.max
-            : 1
-        return {
-          id: component.id,
-          component,
-          field,
-          label: sliderNames.get(component.id) ?? "Slider",
-          min,
-          max,
-          step: Math.max(Number.MIN_VALUE, Math.abs(max - min) / 1000),
-          value: Number(component.parameters[field]),
-          displayValue: (number) =>
-            isVoltage
-              ? format(number, "V")
-              : component.kind === "thermistor"
-                ? `${Math.round(Number(component.parameters.minTemperature) + number * (Number(component.parameters.maxTemperature) - Number(component.parameters.minTemperature)))} °C`
-                : component.kind === "photoresistor"
-                  ? format(10000 * number + 0.1, "lx")
-                  : `${Number((number * 100).toPrecision(4))}%`,
-        }
-      }),
-    ]
-  }, [propertySliders, allComponents, components, sliderNames])
   const order = orders.get(documentId)
   const orderedItems = useMemo(() => {
     if (!order) return items
@@ -349,6 +273,7 @@ export function ComponentSliderPanel({
             onReorder={reorder}
             onEdit={onEditPropertySlider}
             onRemove={onRemovePropertySlider}
+            onPlot={onPlotResponse}
           />
         ) : (
           <p className="py-1 text-muted-foreground">

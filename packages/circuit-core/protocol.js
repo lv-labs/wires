@@ -51,9 +51,16 @@
               channels = Adapter.normalizeSampleChannels(liveStep.channels);
             }
             switch (message.operation) {
-              case 'installCircuit': {
-                check(state.documentId === null, 'ALREADY_INSTALLED', 'Install into a fresh candidate worker');
+              case 'installCircuit':
+              case 'reloadCircuit': {
+                if (message.operation === 'installCircuit')
+                  check(state.documentId === null, 'ALREADY_INSTALLED', 'Install into a fresh candidate worker');
                 const next = target(message.target);
+                if (message.operation === 'reloadCircuit') {
+                  check(state.documentId !== null && next.circuitRevision > state.circuitRevision &&
+                    next.runEpoch > state.runEpoch && message.payload?.statePolicy === 'reset',
+                    'INVALID_TARGET', 'Reload must reset state and advance the circuit revision and run epoch');
+                }
                 result = adapterSession.installProjection(message.payload?.circuit, next.documentId);
                 state = next;
                 break;

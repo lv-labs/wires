@@ -172,6 +172,47 @@ try {
       `${kind}: opening and applying preserves defaults`
     )
   }
+  for (const text of ["10u", "100p"]) {
+    const saved = panel("capacitor").apply({ capacitance: text })
+    const reopened = panel("capacitor", saved)
+    assert.match(reopened.html, new RegExp(`name="capacitance"[^>]*value="${text}"`))
+    assert.equal(reopened.apply().capacitance, saved.capacitance)
+  }
+  const source = panel("voltageSource", {
+    waveform: {
+      kind: "sine",
+      amplitude: 1,
+      frequency: 1234.5678912345678,
+      offset: -1e-5,
+    },
+  })
+  assert.match(source.html, /value="1\.23456789123457k"/)
+  assert.match(source.html, /value="-10u"/)
+  assert.deepEqual(source.apply().waveform, source.component.parameters.waveform)
+
+  const diodeModel = {
+    name: "Test diode",
+    mode: "advanced",
+    saturationCurrent: 1.2345678912345678e-14,
+    breakdownVoltage: 0,
+    seriesResistance: 0,
+    emissionCoefficient: 1,
+  }
+  const diode = panel("diode", { model: diodeModel })
+  assert.match(diode.html, /name="diodeModel-saturationCurrent"[^>]*value="0\.0123456789123457p"/)
+  assert.deepEqual(diode.apply({
+    diodeModelName: diodeModel.name,
+    "diodeModel-saturationCurrent": "0.0123456789123457p",
+    "diodeModel-breakdownVoltage": "0",
+    "diodeModel-seriesResistance": "0",
+    "diodeModel-emissionCoefficient": "1",
+  }).model, diodeModel)
+
+  const transistor = panel("npn", {
+    model: { name: "Test transistor", ...core.catalog.resolveTransistorModel("default") },
+  })
+  assert.match(transistor.html, /name="transistorModel-saturationCurrent"[^>]*value="0\.1p"/)
+
   assert.equal(panel("logicInput").apply({ momentary: "on" }).momentary, true)
   const pot = panel("potentiometer")
   assert.match(pot.html, />Show values<\/label>/)
@@ -193,6 +234,40 @@ try {
     true
   )
   for (const kind of ["voltageSource", "voltageRail"]) {
+    const dc = panel(kind)
+    assert.equal(dc.apply({ "wave-voltage": "1rms" }).waveform.voltage, 1)
+    assert.equal(dc.apply({ "wave-voltage": "-250m V RMS" }).waveform.voltage, -0.25)
+    for (const [wave, peak] of [
+      ["sine", Math.SQRT2],
+      ["square", 1],
+      ["triangle", Math.sqrt(3)],
+      ["sawtooth", Math.sqrt(3)],
+      ["pulse", 2],
+    ]) {
+      const ac = panel(kind, {
+        waveform: {
+          kind: wave,
+          amplitude: 2.5,
+          frequency: 1000,
+          offset: 0,
+          ...(["square", "pulse"].includes(wave) ? { dutyCycle: 0.5 } : {}),
+        },
+      })
+      const changes = wave === "pulse" ? { "wave-dutyCycle": "25" } : {}
+      assert.equal(
+        ac.apply({ ...changes, "wave-amplitude": "1rms" }).waveform.amplitude,
+        peak
+      )
+      const prefixed = ac.apply({
+        ...changes,
+        "wave-amplitude": "100mrms",
+        "wave-offset": "10mrms",
+      }).waveform
+      assert.equal(prefixed.amplitude, 0.1 * peak)
+      assert.equal(prefixed.offset, 0.01)
+      assert.equal(ac.apply({ "wave-amplitude": "1" }).waveform.amplitude, 1)
+      assert.throws(() => ac.apply({ "wave-frequency": "100rms" }), /Apply must succeed/)
+    }
     for (const wave of [
       "dc",
       "sine",
@@ -224,6 +299,7 @@ try {
       }
     }
   }
+  assert.equal(panel("variableVoltage").apply({ voltage: "1rms" }).voltage, 1)
   const { componentValue } = await server.ssrLoadModule(
     "/src/editor/componentValue.ts"
   )
@@ -438,6 +514,9 @@ try {
   const { ComponentSliderPanel } = await server.ssrLoadModule(
     "/src/editor/ComponentSliderPanel.tsx"
   )
+  const { componentSliderItems } = await server.ssrLoadModule(
+    "/src/editor/componentSliderItems.ts"
+  )
   const sensorComponents = [
     {
       ...panel("thermistor").component,
@@ -458,9 +537,7 @@ try {
   ]
   const sensorPanel = renderToStaticMarkup(
     React.createElement(ComponentSliderPanel, {
-      propertySliders: [],
-      allComponents: sensorComponents,
-      components: sensorComponents,
+      items: componentSliderItems(sensorComponents, []),
       open: true,
       dismissible: true,
       focusOnOpen: false,
@@ -470,6 +547,7 @@ try {
       onPropertyPreview() {},
       onEditPropertySlider() {},
       onRemovePropertySlider() {},
+      onPlotResponse() {},
       onPreview() {},
       onCommit() {},
       onCancelAdjustment() {},

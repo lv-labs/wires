@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { core } from "./core"
 import type { Component } from "./core"
+import { formatNumberInput } from "./parseNumber"
 
 export type CustomDiodeModel = {
   name: string
@@ -18,6 +19,16 @@ export type CustomDiodeModel = {
 export type DiodeModel = string | CustomDiodeModel
 export const isCustomDiode = (value: unknown): value is CustomDiodeModel =>
   value !== null && typeof value === "object" && "mode" in value && "name" in value
+
+export function diodeModelNumberFields(mode: CustomDiodeModel["mode"]) {
+  return [
+    "saturationCurrent",
+    ...(mode === "simple"
+      ? (["forwardVoltage", "forwardCurrent"] as const)
+      : (["seriesResistance", "emissionCoefficient"] as const)),
+    "breakdownVoltage",
+  ] as const
+}
 
 const fields: Record<string, string> = {
   saturationCurrent: "Saturation current · A",
@@ -80,11 +91,12 @@ export function DiodeModelFields({ kind, model, onChange, components }: {
       <label className="grid gap-1">Model name
         <Input name="diodeModelName" defaultValue={model.name} required maxLength={80} />
       </label>
-      {["saturationCurrent", ...(model.mode === "simple" ? ["forwardVoltage", "forwardCurrent"] : ["seriesResistance", "emissionCoefficient"]), "breakdownVoltage"].map(key =>
-        <label key={key} className="grid gap-1">{fields[key]}
-          <Input name={`diodeModel-${key}`} defaultValue={String(model[key as keyof CustomDiodeModel])} required />
+      {diodeModelNumberFields(model.mode).map(key => {
+        const value = model[key]
+        return <label key={key} className="grid gap-1">{fields[key]}
+          <Input name={`diodeModel-${key}`} defaultValue={typeof value === "number" ? formatNumberInput(value) : String(value)} required />
         </label>
-      )}
+      })}
     </div>}
   </fieldset>
 }

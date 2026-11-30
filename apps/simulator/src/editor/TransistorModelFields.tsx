@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { core } from "./core"
 import type { Component } from "./core"
+import { formatNumberInput } from "./parseNumber"
 
 export type CustomTransistorModel = { name: string } & Record<string, string | number>
 export type TransistorModel = string | CustomTransistorModel
@@ -46,11 +47,12 @@ export function TransistorModelFields({ model, onChange, components }: {
       <label className="grid gap-1">Model name
         <Input name="transistorModelName" defaultValue={model.name} required maxLength={80} />
       </label>
-      {Object.entries(core.catalog.transistorModelFields).map(([key, field]) =>
-        <label key={key} className="grid gap-1">{field.label}
-          <Input name={`transistorModel-${key}`} defaultValue={String(model[key])} required />
+      {Object.entries(core.catalog.transistorModelFields).map(([key, field]) => {
+        const value = model[key]
+        return <label key={key} className="grid gap-1">{field.label}
+          <Input name={`transistorModel-${key}`} defaultValue={typeof value === "number" ? formatNumberInput(value) : String(value)} required />
         </label>
-      )}
+      })}
     </div>}
   </fieldset>
 }

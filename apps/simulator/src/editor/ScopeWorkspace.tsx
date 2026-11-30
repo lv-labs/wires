@@ -25,8 +25,6 @@ import { defaultScopeSize, sheetScopeDisplay } from "./scopeViewport"
 import type { ScopeViewportStore } from "./scopeViewport"
 import {
   memo,
-  createContext,
-  useContext,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -42,6 +40,7 @@ import { ScopeContextMenu } from "./ScopeContextMenu"
 import type { ScopeMode, TracePatch } from "./ScopeContextMenu"
 import { scopeWindow, nearestScopeSample } from "./scopeDisplay"
 import type { ScopeRendering } from "./scopeDisplay"
+import { DragHandle, DragHandleGestures } from "./DragHandle"
 import { ScopePane } from "./ScopePane"
 import type { ScopeTrace } from "./ScopePane"
 
@@ -62,10 +61,6 @@ type ScopeDrag = {
   edge?: DockEdge
 }
 type Layout = ScopePaneLayout
-const ScopeGestures = createContext<{
-  begin: () => void
-  end: () => void
-} | null>(null)
 const initialLayout = (): Layout => ({
   mode: "docked",
   timeDivision: 0.02,
@@ -79,105 +74,6 @@ const scopeGripClass =
   "flex w-5 shrink-0 cursor-grab touch-none items-center justify-center border-r border-border/70 bg-muted/25 text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:bg-primary/10 focus-visible:text-primary focus-visible:outline-none active:cursor-grabbing"
 const revealScopeHandle =
   "opacity-0 group-hover/scope-shell:opacity-100 group-focus-within/scope-shell:opacity-100 [@media(hover:none)]:opacity-100"
-/** Pointer capture keeps resizing local, including when the pointer leaves the handle. */
-function DragHandle({
-  label,
-  orientation,
-  className,
-  style,
-  onStart,
-  onDelta,
-  onKey,
-  onFinish,
-  children,
-}: {
-  label: string
-  orientation?: "horizontal" | "vertical"
-  className: string
-  style?: CSSProperties
-  onStart: (
-    element: HTMLDivElement,
-    event: PointerEvent<HTMLDivElement>
-  ) => void
-  onDelta: (x: number, y: number, event: PointerEvent<HTMLDivElement>) => void
-  onKey: (key: string) => void
-  onFinish?: (cancelled: boolean) => void
-  children?: ReactNode
-}) {
-  const gestures = useContext(ScopeGestures)
-  const origin = useRef<{ x: number; y: number; pointerId: number } | null>(
-    null
-  )
-  function end(event: PointerEvent<HTMLDivElement>) {
-    if (origin.current?.pointerId !== event.pointerId) return
-    origin.current = null
-    onFinish?.(event.type === "pointercancel")
-    gestures?.end()
-    if (event.currentTarget.hasPointerCapture(event.pointerId))
-      event.currentTarget.releasePointerCapture(event.pointerId)
-  }
-  return (
-    <div
-      role={orientation ? "separator" : "button"}
-      aria-label={label}
-      aria-orientation={orientation}
-      tabIndex={0}
-      className={className}
-      style={style}
-      onPointerDown={(event) => {
-        if (event.button !== 0) return
-        event.preventDefault()
-        event.stopPropagation()
-        event.currentTarget.focus()
-        gestures?.begin()
-        onStart(event.currentTarget, event)
-        origin.current = {
-          x: event.clientX,
-          y: event.clientY,
-          pointerId: event.pointerId,
-        }
-        event.currentTarget.setPointerCapture(event.pointerId)
-      }}
-      onPointerMove={(event) => {
-        if (origin.current?.pointerId === event.pointerId)
-          onDelta(
-            event.clientX - origin.current.x,
-            event.clientY - origin.current.y,
-            event
-          )
-      }}
-      onPointerUp={end}
-      onPointerCancel={end}
-      onLostPointerCapture={() => {
-        if (origin.current) {
-          onFinish?.(true)
-          gestures?.end()
-        }
-        origin.current = null
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && origin.current) {
-          event.preventDefault()
-          event.stopPropagation()
-          const pointerId = origin.current.pointerId
-          origin.current = null
-          onFinish?.(true)
-          gestures?.end()
-          if (event.currentTarget.hasPointerCapture(pointerId))
-            event.currentTarget.releasePointerCapture(pointerId)
-          return
-        }
-        if (!event.key.startsWith("Arrow")) return
-        event.preventDefault()
-        event.stopPropagation()
-        onKey(event.key)
-      }}
-    >
-      {children}
-    </div>
-  )
-}
-
 /** Presentation-only grouping: new trace IDs get their own scope without changing acquisition. */
 export function ScopeWorkspace({
   channels,
@@ -931,7 +827,7 @@ export function ScopeWorkspace({
   }
   const selected = menu ? groups.get(menu.id) : undefined
   return (
-    <ScopeGestures.Provider value={gestures}>
+    <DragHandleGestures value={gestures}>
       {((open && docked.length > 0) || scopeDrag?.moved) && (
         <div
           ref={panel}
@@ -1265,7 +1161,7 @@ export function ScopeWorkspace({
           }}
         />
       )}
-    </ScopeGestures.Provider>
+    </DragHandleGestures>
   )
 }
 

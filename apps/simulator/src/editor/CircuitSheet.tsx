@@ -158,6 +158,7 @@ export const CircuitSheet = memo(function CircuitSheet({
   onWireDisplay,
   onEdit,
   onConfigureSlider,
+  onOpenBode,
   onPlotComponent,
   onToggleComponent,
   onPressComponent,
@@ -206,6 +207,7 @@ export const CircuitSheet = memo(function CircuitSheet({
     value: boolean
   ) => void
   onConfigureSlider: (id: string) => void
+  onOpenBode: () => void
   onPlotComponent: (id: string, pin?: string) => void
   onEdit: (entity: Entity) => void
   onToggleComponent: (id: string) => void
@@ -813,7 +815,8 @@ export const CircuitSheet = memo(function CircuitSheet({
       event.altKey ||
       componentMenuOpen ||
       itemMenu !== null ||
-      !(target instanceof Element)
+      !(target instanceof Element) ||
+      target.closest("[data-slider-response-dock]")
     )
       return
     const key = event.key.toLowerCase()
@@ -2001,6 +2004,8 @@ export const CircuitSheet = memo(function CircuitSheet({
                   {shortcut && <MenubarShortcut>{shortcut}</MenubarShortcut>}
                 </MenubarItem>
               ))}
+              <MenubarSeparator />
+              <MenubarItem onClick={onOpenBode}>Bode plot…</MenubarItem>
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>

@@ -25,6 +25,7 @@ and duplicate requests before mutating the engine.
 | Operation | Effect |
 | --- | --- |
 | `installCircuit` | Load a canonical electrical projection into a fresh worker and adopt its target identity. |
+| `reloadCircuit` | Load a fresh circuit in the same analysis worker. Requires reset state policy and advances both circuit revision and run epoch. |
 | `step` | Advance a bounded step count and optionally sample channels at each completed step. |
 | `updateCircuit` | Apply a supported electrical edit and advance the circuit revision while preserving the run epoch. |
 | `setSwitch`, `setContact`, `setVariableVoltage`, `setSourceFrequency`, `setPotPosition` | Apply a negotiated live update and advance the revision while preserving the run epoch. |

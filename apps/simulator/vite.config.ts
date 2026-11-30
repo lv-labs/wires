@@ -15,7 +15,7 @@ export default defineConfig({
     engineAssets(import.meta.dirname),
     symbolWorkbench(),
   ],
-  server: { port: 5173, strictPort: true },
+  server: { port: 5173, strictPort: false },
   build: {
     rollupOptions: {
       input: {

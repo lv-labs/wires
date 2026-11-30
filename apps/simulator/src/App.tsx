@@ -1,5 +1,7 @@
 import { lazy, Suspense } from "react"
 import { CircuitEditor } from "@/editor/CircuitEditor"
+import defaultCircuit from "./default-circuit.json"
+import type { CircuitDocument } from "./editor/core"
 
 const SymbolWorkbench = import.meta.env.DEV
   ? lazy(() => import("./symbol-workbench/App"))
@@ -24,7 +26,7 @@ export function App() {
   }
   return (
     <div className="flex h-full flex-col">
-      <CircuitEditor />
+      <CircuitEditor initialDocument={defaultCircuit as CircuitDocument} />
     </div>
   )
 }

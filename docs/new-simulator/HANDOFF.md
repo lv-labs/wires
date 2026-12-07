@@ -1,13 +1,12 @@
 # Wires handoff
 
 [The parity plan](PLAN.md) tracks full parity with the pinned Falstad component
-catalog and example library. The pinned Circuits menu enables 319 of 367 entries
-and 202 saved files have scope panes. The [import guide](FALSTAD-IMPORT.md)
+catalog and example library. The pinned Circuits menu enables 357 of 367 entries
+and 228 saved files have scope panes. The [import guide](FALSTAD-IMPORT.md)
 describes accepted formats and limitations.
 
-7-Segment LED Decoder, 8-Bit Ripple Counter and Flash ADC pass worker startup. The
-[plan](PLAN.md#next-batch) identifies multiplexers and demultiplexers as the next
-batch.
+The [next batch](PLAN.md#next-batch) covers nested XML subcircuit definitions and
+instances, including the decoder used by the TD4 examples.
 
 ## Where to work
 

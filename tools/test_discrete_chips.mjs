@@ -142,7 +142,7 @@ for (const [legacy, xml] of [
   assert.deepEqual(converted.layout.junctions, text.layout.junctions);
   assert.deepEqual(converted.layout.wires, text.layout.wires);
 }
-for (const text of ['184 0 0 64 0 0 7', '184 0 0 64 0 8 2', '<cir><mux x="0 0 64 0" im="2"/></cir>',
+for (const text of ['184 0 0 64 0 0 7', '184 0 0 64 0 16 2', '<cir><mux x="0 0 64 0" im="2" dw="1"/></cir>',
   '<cir><ADC x="0 0 64 0" bo="2"/></cir>', '197 0 0 64 0 0 3', '194 0 0 64 0 0 false -1']) {
   assert.equal(falstad.importText(text).document, null, text);
 }

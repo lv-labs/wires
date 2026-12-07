@@ -101,6 +101,7 @@ type WireDraft = {
   points: Point[]
   automatic?: boolean
   firstAxis?: "x" | "y"
+  reversePosture?: boolean
   lastClick?: Point & { time: number }
 }
 
@@ -112,8 +113,9 @@ function routeLeg(document: CircuitDocument, route: WireDraft, end: Point): Poin
   }
   if (start.x === end.x && start.y === end.y) return []
   if (start.x === end.x || start.y === end.y) return [end]
+  const verticalFirst = (route.firstAxis === "y") !== !!route.reversePosture
   const corner =
-    route.firstAxis === "y"
+    verticalFirst
       ? { x: start.x, y: end.y }
       : { x: end.x, y: start.y }
   return [corner, end]
@@ -937,6 +939,15 @@ export const CircuitSheet = memo(function CircuitSheet({
       return
     }
 
+    if (key === "/" && route && !route.automatic) {
+      event.preventDefault()
+      if (!event.repeat) {
+        setRoute((draft) =>
+          draft ? { ...draft, reversePosture: !draft.reversePosture } : null
+        )
+      }
+      return
+    }
     if (key === " " || key === "enter") {
       if (target.closest("button, a")) return
       if (key === " ") {
@@ -1256,7 +1267,7 @@ export const CircuitSheet = memo(function CircuitSheet({
   function componentClick(id: string, point: Point) {
     const kind = document.electrical.components.find((c) => c.id === id)?.kind
     // Switch operation takes priority over double-click property editing.
-    if (core.catalog.switchKind(kind || "") || kind === "logicInput") {
+    if (core.catalog.switchKind(kind || "") || kind === "logicInput" || kind === "busInput") {
       lastBodyClick.current = null
       onToggleComponent(id)
       return
@@ -2081,7 +2092,7 @@ export const CircuitSheet = memo(function CircuitSheet({
         {(tool === "wire" || tool === "routedWire" || route) && (
           <span role="status" className="text-xs">
             {route
-              ? "W places the wire and continues · click to add a bend or attach · Enter or double-click to finish · Esc cancels"
+              ? `W places the wire and continues · click to add a bend or attach${route.automatic ? "" : " · / switches bend direction"} · Enter or double-click to finish · Esc cancels`
               : "Press W or click a pin, wire or junction to start · Esc cancels"}
           </span>
         )}

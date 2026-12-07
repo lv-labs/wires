@@ -22,11 +22,12 @@
     CC2Elm:'currentConveyor', CC2NegElm:'negativeCurrentConveyor',
     VCVSElm:'vcvs', VCCSElm:'vccs', CCVSElm:'ccvs', CCCSElm:'cccs',
     NDarlingtonElm:'npnDarlington', PDarlingtonElm:'pnpDarlington', UnijunctionElm:'unijunction',
-    OpAmpRealElm:'opampReal', ComparatorElm:'comparator', OTAElm:'ota', OptocouplerElm:'optocoupler',
+    OpAmpRealElm:'opampReal', ComparatorElm:'comparator', NortonAmpElm:'nortonAmp', OTAElm:'ota', OptocouplerElm:'optocoupler',
     GyratorElm:'gyrator', DelayBufferElm:'delayBuffer', TriStateElm:'tristateBuffer',
     VCOElm:'voltageControlledOscillator', AnalogMuxElm:'analogMultiplexer', MonostableElm:'monostable',
     SipoShiftElm:'sipoShift', PisoShiftElm:'pisoShift', SeqGenElm:'sequenceGenerator',
     UserDefinedLogicElm:'customLogic', SRAMElm:'sram', ROMElm:'rom', BusTransceiverElm:'busTransceiver',
+    BusLogicInputElm:'busInput', BusSplitterElm:'busSplitter',
     MultiplexerElm:'multiplexer', DeMultiplexerElm:'demultiplexer', ADCElm:'adc', DACElm:'dac', SevenSegDecoderElm:'sevenSegmentDecoder', PhaseCompElm:'phaseComparator',
     TimerElm:'timer555', CounterElm:'counter', Counter2Elm:'loadCounter', DecadeElm:'ringCounter', LatchElm:'latch', HalfAdderElm:'halfAdder', FullAdderElm:'fullAdder', Select:'select'
   };

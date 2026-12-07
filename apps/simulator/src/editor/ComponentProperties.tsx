@@ -56,6 +56,11 @@ const labels: Record<string, string> = {
   initialVoltage: "Initial voltage on reset · V",
   maxReverseVoltage: "Maximum reverse voltage · V",
   inductance: "Inductance · H",
+  saturationCurrent: "Saturation current · A (0 = linear)",
+  busMode: "Use grouped bus pins",
+  busSelect: "Use a bus for select inputs",
+  inputMode: "Data mode (0 = scalar, 1 = bit selector, 2 = bus)",
+  dataBusWidth: "Data bus width",
   initialCurrent: "Initial current on reset · A",
   ratio: "Turns ratio · secondary / primary",
   reverseSecondary: "Reverse secondary polarity",
@@ -307,6 +312,13 @@ export function ComponentProperties({
     ...(["capacitor", "polarizedCapacitor"].includes(component.kind)
       ? { seriesResistance: 0 }
       : {}),
+    ...(["inductor", "transformer"].includes(component.kind)
+      ? { saturationCurrent: 0 }
+      : {}),
+    ...(component.kind === "multiplexer"
+      ? { inputMode: 0, dataBusWidth: 4, busSelect: false }
+      : {}),
+    ...(["fullAdder", "rom"].includes(component.kind) ? { busMode: false } : {}),
     ...editableParameters,
   })
     .sort(
@@ -428,6 +440,11 @@ export function ComponentProperties({
         !Object.hasOwn(component.parameters, "seriesResistance")
       )
         delete parameters.seriesResistance
+      if (
+        parameters.saturationCurrent === 0 &&
+        !Object.hasOwn(component.parameters, "saturationCurrent")
+      )
+        delete parameters.saturationCurrent
       if (component.kind === "threePhaseMotor") {
         const original = component.parameters
         const originalCoupling = propertyNumber(

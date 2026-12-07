@@ -89,7 +89,7 @@
         "initialTemperature": {
           "label": "Initial temperature · K",
           "type": "number",
-          "min": 300,
+          "min": 293,
           "max": 5000,
           "default": 300
         }
@@ -532,6 +532,12 @@
       },
       "type": "instruction",
       "fields": {
+        "busMode": {
+          "label": "Grouped bus input",
+          "type": "boolean",
+          "optional": true,
+          "default": false
+        },
         "bitCount": {
           "label": "Bits · 1 to 16",
           "type": "number",
@@ -555,6 +561,7 @@
       },
       "parameters": {
         "bitCount": 4,
+        "busMode": false,
         "threshold": 2.5,
         "lookup": "0=NOP\n1=LOAD\n2-15=OP {a}"
       },
@@ -2750,6 +2757,37 @@
       },
       "sign": null
     },
+    "nortonAmp": {
+      "name": "Norton amplifier (LM3900)",
+      "prefix": "U",
+      "drawingScale": 1,
+      "pins": {
+        "plus": [
+          -150,
+          -50
+        ],
+        "minus": [
+          -150,
+          50
+        ],
+        "out": [
+          150,
+          0
+        ]
+      },
+      "type": "nor",
+      "fields": {
+        "swapInputs": {
+          "label": "Swap inputs",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "parameters": {
+        "swapInputs": true
+      },
+      "sign": null
+    },
     "opampReal": {
       "name": "Op amp (real)",
       "prefix": "U",
@@ -2930,6 +2968,95 @@
       "parameters": {
         "ctr": 1,
         "diodeModel": "default-optocoupler-led"
+      },
+      "sign": null
+    },
+    "busInput": {
+      "name": "Bus Input",
+      "prefix": "BUS",
+      "drawingScale": 1,
+      "pins": {
+        "bus": [
+          150,
+          0
+        ]
+      },
+      "type": "bli",
+      "fields": {
+        "bits": {
+          "label": "Bus width",
+          "type": "number",
+          "integer": true,
+          "min": 2,
+          "max": 32,
+          "default": 4
+        },
+        "value": {
+          "label": "Value",
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "max": 4294967295,
+          "default": 0
+        },
+        "highVoltage": {
+          "label": "High voltage · V",
+          "type": "number",
+          "default": 5
+        },
+        "lowVoltage": {
+          "label": "Low voltage · V",
+          "type": "number",
+          "default": 0
+        }
+      },
+      "parameters": {
+        "bits": 4,
+        "value": 0,
+        "highVoltage": 5,
+        "lowVoltage": 0
+      },
+      "sign": null
+    },
+    "busSplitter": {
+      "name": "Bus Splitter",
+      "prefix": "BUS",
+      "drawingScale": 1,
+      "pins": {
+        "bus": [
+          -150,
+          -50
+        ],
+        "B0": [
+          150,
+          100
+        ],
+        "B1": [
+          150,
+          50
+        ],
+        "B2": [
+          150,
+          0
+        ],
+        "B3": [
+          150,
+          -50
+        ]
+      },
+      "type": "433",
+      "fields": {
+        "bits": {
+          "label": "Bus width",
+          "type": "number",
+          "integer": true,
+          "min": 2,
+          "max": 32,
+          "default": 4
+        }
+      },
+      "parameters": {
+        "bits": 4
       },
       "sign": null
     }
@@ -4252,7 +4379,8 @@
         "bits": 4,
         "initialValue": 0,
         "modulus": 0,
-        "lsbFirst": false
+        "lsbFirst": false,
+        "busMode": false
       }
     },
     "multiplexer": {
@@ -5221,7 +5349,8 @@
   }
   function validateDiscreteChip(kind,p){
     const defaults=definitions[kind].parameters;
-    if(!p||Object.keys(p).length!==Object.keys(defaults).length||Object.entries(defaults).some(([key,value])=>typeof p[key]!==typeof value)||
+    const optional=kind==='multiplexer'?['inputMode','dataBusWidth','busSelect']:kind==='rom'?['busMode']:[];
+    if(!p||Object.keys(p).some(key=>!Object.hasOwn(defaults,key)&&!optional.includes(key))||Object.entries(defaults).some(([key,value])=>typeof p[key]!==typeof value)||
       (Object.hasOwn(defaults,'highVoltage')&&(!Number.isFinite(p.highVoltage)||p.highVoltage<=0))||
       (kind==='analogMultiplexer'&&(![p.onResistance,p.offResistance].every(r=>r>0&&Number.isFinite(r)&&Number.isFinite(1/r))||!Number.isFinite(p.threshold)))||
       (kind==='monostable'&&(!Number.isFinite(p.delay)||p.delay<=0))||
@@ -5230,6 +5359,12 @@
       (shiftChipKind(kind)&&(!Number.isInteger(p.initialValue)||p.initialValue<0||p.initialValue>=2**p.bits))||
       (kind==='sequenceGenerator'&&(p.sequence.length>4096||/[^01]/.test(p.sequence)))||
       (kind==='sevenSegmentDecoder'&&![0,1,2].includes(p.segmentMode)))throw new Error('Invalid '+definitions[kind].name+' settings');
+    if(kind==='multiplexer'&&(![0,1,2].includes(p.inputMode??0)||
+      (p.inputMode===1&&p.selectBits>5)||
+      (Object.hasOwn(p,'dataBusWidth')&&(!Number.isInteger(p.dataBusWidth)||p.dataBusWidth<2||p.dataBusWidth>32))||
+      (Object.hasOwn(p,'busSelect')&&typeof p.busSelect!=='boolean')))
+      throw new Error('Invalid multiplexer bus settings');
+    if(kind==='rom'&&Object.hasOwn(p,'busMode')&&typeof p.busMode!=='boolean')throw new Error('Invalid ROM bus mode');
     if(kind==='customLogic')logicRules(p);
     if(memoryChipKind(kind)||kind==='busTransceiver'){
       const widths=memoryChipKind(kind)?[p.addressBits,p.dataBits]:[p.dataBits];
@@ -5242,9 +5377,9 @@
   // are the west/east posts, and row count is the south post.
   function discreteChipLayout(kind,p){
     if(kind==='multiplexer'||kind==='demultiplexer'||kind==='analogMultiplexer'){
-      const analog=kind==='analogMultiplexer',mux=kind!=='demultiplexer',count=2**p.selectBits,columns=p.selectBits+1,rows=count+1;
-      const data=Array.from({length:count},(_,i)=>mux?['I'+i,-1,i]:['Q'+i,columns,i,true]);
-      const select=Array.from({length:p.selectBits},(_,i)=>['S'+i,i+(mux?1:0),rows]);
+      const analog=kind==='analogMultiplexer',mux=kind!=='demultiplexer',count=2**p.selectBits,columns=p.selectBits+1,rows=p.inputMode===1?3:count+1;
+      const data=p.inputMode===1?[['I',-1,0]]:Array.from({length:count},(_,i)=>mux?['I'+i,-1,i]:['Q'+i,columns,i,true]);
+      const select=p.busSelect?[['S',0,rows]]:Array.from({length:p.selectBits},(_,i)=>['S'+i,i+(mux?1:0),rows]);
       const extra=mux?[
         [analog?'out':'Q',columns,0,!analog],
         ...(p.invertedOutput?[['Qn',columns,1,true]]:[]),
@@ -5272,6 +5407,7 @@
     }
     if(memoryChipKind(kind)||kind==='busTransceiver'){
       const transceiver=kind==='busTransceiver',ram=kind==='sram';
+      if(kind==='rom'&&p.busMode)return {columns:2,rows:2,pins:[['enable',-1,0],['A',-1,1],['D',2,1]]};
       const rows=transceiver?p.dataBits+2:Math.max(p.addressBits,p.dataBits)+1;
       const posts=(name,bits,col)=>Array.from({length:bits},(_,i)=>[name+(bits-1-i),col,rows-bits+(p.lsbFirst?bits-1-i:i)]);
       const pins=transceiver?[['enable',-1,0],['direction',2,0]]:ram?[['write',-1,0],['enable',2,0]]:[['enable',-1,0]];
@@ -5310,11 +5446,11 @@
     const ring=kind==='ringCounter',binary=kind==='counter';
     const required=['highVoltage','initialValue',...(ring?['bits','invertReset','clockInhibit']:
       ['modulus',...(binary?['invertReset','negativeEdge']:['bits','lsbFirst'])])];
-    const optional=binary?['bits','upDown','lsbFirst']:[];
+    const optional=binary?['bits','upDown','lsbFirst']:ring?[]:['busMode'];
     if(!p||required.some(key=>!Object.hasOwn(p,key))||
       Object.keys(p).some(key=>!required.includes(key)&&!optional.includes(key)))throw new Error('Invalid counter parameters');
     const limit=2**counterWidth(kind,p);
-    const booleans=['invertReset','negativeEdge','upDown','lsbFirst','clockInhibit'];
+    const booleans=['invertReset','negativeEdge','upDown','lsbFirst','clockInhibit','busMode'];
     if(!Number.isFinite(p.highVoltage)||p.highVoltage<=0||
       !Number.isInteger(p.initialValue)||p.initialValue<0||p.initialValue>=limit||
       !ring&&(!Number.isInteger(p.modulus)||p.modulus<0||p.modulus>limit)||
@@ -5333,14 +5469,14 @@
       if(p.clockInhibit&&bits>=3)pins.push(['inhibit',1,2]);
       return {columns,rows:2,anchorColumn:Math.floor((columns-1)/2),anchorRow:0,pins};
     }
-    const load=kind==='loadCounter',rows=load?bits+3:bits;
+    const load=kind==='loadCounter',grouped=load&&p.busMode,bitRows=grouped?1:bits,rows=load?bitRows+3:bits;
     const bitRow=index=>(load?1:0)+(p.lsbFirst?bits-1-index:index);
-    const bitPins=(prefix,column)=>Array.from({length:bits},(_,index)=>[prefix+(bits-1-index),column,bitRow(index)]);
-    const pins=load?[...bitPins('Q',2),...bitPins('I',-1),['clock',-1,0],['clear',-1,bits+1],
-      ['enableP',-1,bits+2],['carry',2,0],['load',2,bits+1],['enableT',2,bits+2]]:
+    const bitPins=(prefix,column)=>grouped?[[prefix,column,1]]:Array.from({length:bits},(_,index)=>[prefix+(bits-1-index),column,bitRow(index)]);
+    const pins=load?[...bitPins('Q',2),...bitPins('I',-1),['clock',-1,0],['clear',-1,bitRows+1],
+      ['enableP',-1,bitRows+2],['carry',2,0],['load',2,bitRows+1],['enableT',2,bitRows+2]]:
       [['clock',-1,0],['reset',-1,bits-1],...bitPins('Q',2)];
     if(!load&&p.upDown)pins.push(['direction',-1,bits-2]);
-    return {columns:2,rows,anchorColumn:.5,anchorRow:(rows-1)/2,pins};
+    return {columns:2,rows,anchorColumn:.5,anchorRow:grouped?Math.floor((rows-1)/2):(rows-1)/2,pins};
   }
   const controlledSourceKind=kind=>['vcvs','vccs','ccvs','cccs'].includes(kind);
   const currentControlled=kind=>kind==='ccvs'||kind==='cccs';
@@ -5438,6 +5574,13 @@
   }
   function componentPins(component, definition=definitions[component.kind]) {
     const kind=component.kind,p=component.parameters||{};
+    if(kind==='busSplitter'){
+      const bits=busWidth(p.bits);
+      const top=-50*Math.floor((bits-1)/2);
+      return {bus:[-150,top],...Object.fromEntries(Array.from({length:bits},(_,i)=>['B'+i,[150,top+50*(bits-1-i)]]))};
+    }
+    if(kind==='instructionDisplay'&&p.busMode)return {bus:[-150,0]};
+    if(kind==='fullAdder'&&p.busMode)return Object.fromEntries(fullAdderBusPosts.map(([pin,column,row])=>[pin,[column<0?-150:150,(row-1)*50]]));
     if(displayChipKind(kind)){
       const {columns,rows,pins}=displayChipLayout(kind,p);
       const bitDisplay=kind==='decimalDisplay'||kind==='instructionDisplay';
@@ -5502,7 +5645,7 @@
         return [name+(i+1),pin];
       })).flat());
     }
-    if((kind==='opampReal'||kind==='comparator')&&p.swapInputs)
+    if((kind==='opampReal'||kind==='comparator'||kind==='nortonAmp')&&p.swapInputs)
       return {...definition.pins,minus:definition.pins.plus,plus:definition.pins.minus};
     if(transistorKind(kind)&&p.swapTerminals){const pins=definition.pins;return {...pins,collector:pins.emitter,emitter:pins.collector};}
     if(kind==='transformer'&&p.reverseSecondary){const pins=definition.pins;return {...pins,s1:pins.s2,s2:pins.s1};}
@@ -5516,9 +5659,36 @@
   }
   function componentModel(component) {
     const model=simulationModels[component.kind];
+    if(component.kind==='busSplitter'||['instructionDisplay','fullAdder'].includes(component.kind)&&component.parameters.busMode){const pins=Object.keys(componentPins(component));return {...model,pins,postOrder:pins};}
     if(discreteChipKind(component.kind)||displayChipKind(component.kind)||counterKind(component.kind)||controlledSourceKind(component.kind)||gateKind(component.kind)||mosfetKind(component.kind)||['spdtSwitch','dpdtSwitch','timer555','relay'].includes(component.kind)){const pins=Object.keys(componentPins(component));return {...model,pins,postOrder:pins};}
     return model;
   }
+  function busWidth(width) {
+    if(!Number.isInteger(width)||width<2||width>32)throw new Error('Bus width must be 2 to 32 bits');
+    return width;
+  }
+  const fullAdderBusPosts=Object.freeze([['A',-1,0],['B',-1,1],['S',2,2],['carryIn',-1,2],['carryOut',2,0]].map(Object.freeze));
+  function busPins(component) {
+    const {kind,parameters:p}=component;
+    if(kind==='busInput'||kind==='busSplitter')return {bus:busWidth(p.bits)};
+    if(kind==='instructionDisplay'&&p.busMode)return {bus:p.bitCount??4};
+    if(kind==='loadCounter'&&p.busMode)return {Q:p.bits,I:p.bits};
+    if(kind==='fullAdder'&&p.busMode)return {A:4,B:4,S:4};
+    if(kind==='rom'&&p.busMode)return {A:p.addressBits,D:p.dataBits};
+    if(kind==='multiplexer'){
+      const pins=p.busSelect&&p.selectBits>1?{S:p.selectBits}:{};
+      if(p.inputMode===1)pins.I=2**p.selectBits;
+      if(p.inputMode===2){
+        const width=p.dataBusWidth??4;
+        for(let i=0;i<2**p.selectBits;i++)pins['I'+i]=width;
+        pins.Q=width;
+        if(p.invertedOutput)pins.Qn=width;
+      }
+      return pins;
+    }
+    return {};
+  }
+  function pinWidth(component,pinId) { return busPins(component)[pinId]??1; }
   const mosfetKind=kind=>['nmos','pmos'].includes(kind);
   const mosfetOptions={bodyDiode:true,bodyTerminal:false,showBulk:true,digitalSymbol:false,showBodyDiode:false,swapTerminals:false};
   const activeBody=p=>p.bodyDiode===true&&p.bodyTerminal===true&&p.showBulk!==false&&!p.digitalSymbol;
@@ -5644,6 +5814,7 @@
     if (component.kind==='triode'&&(!Number.isFinite(1/p.mu)||!Number.isFinite(1/p.kg1)))
       throw new Error('Invalid triode parameters');
     if(component.kind==='labeledNode'&&!p.name.trim())throw new Error('Enter a net name');
+    if(component.kind==='busInput'&&(p.value>=2**p.bits||!Number.isFinite(p.highVoltage-p.lowVoltage)))throw new Error('Bus input value or voltage is out of range');
     if(component.kind==='voltmeter'&&p.resistance!==0&&!Number.isFinite(1/p.resistance))throw new Error('Invalid meter resistance');
     if(component.kind==='audioOutput'&&(Math.floor(p.duration*p.sampleRate)<1||p.duration*p.sampleRate>1000000||timeStep>1/p.sampleRate))throw new Error('Audio capture needs 1 to 1000000 samples and a timestep no larger than its sample period');
     if(component.kind==='threePhaseMotor'&&(!Number.isFinite(p.statorInductance*p.rotorInductance)||p.statorInductance*p.rotorInductance<=p.mutualInductance*p.mutualInductance))throw new Error('Motor inductance matrix must be positive definite');
@@ -5663,7 +5834,7 @@
   };
   function validWaveform(w) {
     return w?.kind === 'dc' ? Number.isFinite(w.voltage) : ['sine', 'square', 'triangle', 'sawtooth', 'pulse'].includes(w?.kind) &&
-      Number.isFinite(w.amplitude) && w.amplitude >= 0 && Number.isFinite(w.frequency) && w.frequency > 0 && Number.isFinite(2 * Math.PI * w.frequency) &&
+      Number.isFinite(w.amplitude) && (w.kind !== 'sine' || w.amplitude >= 0) && Number.isFinite(w.frequency) && w.frequency > 0 && Number.isFinite(2 * Math.PI * w.frequency) &&
       (!Object.hasOwn(w,'phase')||Number.isFinite(w.phase)) && Number.isFinite(w.offset) && Number.isFinite(w.offset + w.amplitude) && Number.isFinite(w.offset - w.amplitude) &&
       (!['square', 'pulse'].includes(w.kind) || (Number.isFinite(w.dutyCycle) && w.dutyCycle > 0 && w.dutyCycle < 1));
   }
@@ -5888,7 +6059,7 @@
     return [kind,{type:metadata.type,sign:metadata.sign,pins,postOrder}];
   }));
   // Placement grid: five 10-unit symbol design steps per interval.
-  const api=Object.freeze({grid:50,relayPostOffsets,timerPostOffsets,conveyorPostOffsets,displayChipKind,displayChipLayout,discreteChipKind,discreteChipLayout,discreteChipAnchor,validateDiscreteChip,memoryChipKind,shiftChipKind,counterKind,counterLayout,validateCounterParameters,controlledSourcePosts,controlledSourceKind,currentControlled,controlledVoltageOutput,switchKind,switchDefaults,switchPositionCount,momentary,validateSwitchParameters,switchPairs,switchPostPoints,mosfetKind,mosfetOptions,activeBody,validateMosfetParameters,gateKind,gateOffsets,validateGateParameters,componentPins,componentModel,transistorModels,transistorModelFields,transistorKind,resolveTransistorModel,validateTransistorParameters,validateSharedTransistorModels,diodeModels,diodeModelSpecs,diodeKind,resolveDiodeModel,validateDiodeParameters,diodeEditorParameters,validateSharedDiodeModels,definitions,placementDefinitions,outputSpecs,graphic,validateOutput,validWaveform,waveformNames,simulationModels});
+  const api=Object.freeze({grid:50,relayPostOffsets,timerPostOffsets,conveyorPostOffsets,displayChipKind,displayChipLayout,discreteChipKind,discreteChipLayout,discreteChipAnchor,validateDiscreteChip,memoryChipKind,shiftChipKind,counterKind,counterLayout,validateCounterParameters,controlledSourcePosts,controlledSourceKind,currentControlled,controlledVoltageOutput,switchKind,switchDefaults,switchPositionCount,momentary,validateSwitchParameters,switchPairs,switchPostPoints,mosfetKind,mosfetOptions,activeBody,validateMosfetParameters,gateKind,gateOffsets,validateGateParameters,componentPins,componentModel,fullAdderBusPosts,busPins,pinWidth,transistorModels,transistorModelFields,transistorKind,resolveTransistorModel,validateTransistorParameters,validateSharedTransistorModels,diodeModels,diodeModelSpecs,diodeKind,resolveDiodeModel,validateDiodeParameters,diodeEditorParameters,validateSharedDiodeModels,definitions,placementDefinitions,outputSpecs,graphic,validateOutput,validWaveform,waveformNames,simulationModels});
 
   registry.catalog=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

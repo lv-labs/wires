@@ -14,6 +14,7 @@ final class EngineOutputSupport {
     static CircuitElm construct(String[] f, double dt) {
         String type=f[0];
         int count=type.equals("172")?13:type.equals("181")?11:type.equals("207")?7:type.equals("p")?9:
+            type.equals("bli")?10:type.equals("433")?7:type.equals("ins")?9:
             type.equals("216")||type.equals("370")||type.equals("420")||type.equals("368")||type.equals("instruction")?8:
             type.equals("210")?7:type.equals("211")||type.equals("408")?9:type.equals("415")?14:type.equals("427")?13:0;
         if(count==0)return null;
@@ -24,25 +25,39 @@ final class EngineOutputSupport {
         if(type.equals("420")||type.equals("427")||type.equals("instruction"))require(y==32&&y2==32&&x2-x==64,"Invalid output chip geometry");
         String args="";for(int i=6;i<f.length;i++)args+=f[i]+" ";
         StringTokenizer st=new StringTokenizer(args);
+        if(type.equals("bli")){
+            int bits=integer(f,6,2,32);
+            long value=Long.parseLong(f[7]);
+            double high=number(f,8),low=number(f,9);
+            require(value>=0&&value<(1L<<bits)&&finite(high-low),"Invalid bus input value or levels");
+            BusLogicInputElm elm=new BusLogicInputElm(x,y);
+            elm.x2=x2;elm.y2=y2;elm.busWidth=bits;elm.value=(int)value;elm.hiV=high;elm.loV=low;elm.allocNodes();
+            return elm;
+        }
+        if(type.equals("433")){
+            integer(f,6,2,32);
+            require(y==32&&y2==32&&x2-x==64,"Invalid bus splitter geometry");
+            return new BusSplitterElm(x,y,x2,y2,0,st);
+        }
         if(type.equals("172")) {
             require(f[6].equals("6") && f[10].equals("0") && f[11].equals("0.5"),"Invalid variable source waveform");
             double v=number(f,7),hi=number(f,8),lo=number(f,9);require(lo<hi&&finite(hi-lo)&&v>=lo&&v<=hi,"Invalid variable source range/value");
             String label=decode(f[12]);require(label.length()<=80,"Source label too long");
             VarRailElm elm=new VarRailElm(x,y,x2,y2,0,new StringTokenizer("6 "+v+" "+hi+" "+lo+" 0 0.5 Voltage"));elm.sliderText=label;return elm;
         }
-        if(type.equals("181")){require(number(f,6)>=300&&number(f,6)<=5000,"Invalid initial lamp temperature");positive(f,7,8,9,10);return new LampElm(x,y,x2,y2,0,st);}
+        if(type.equals("181")){require(number(f,6)>=293&&number(f,6)<=5000,"Invalid initial lamp temperature");positive(f,7,8,9,10);return new LampElm(x,y,x2,y2,0,st);}
         if(type.equals("207")){String name=decode(f[6]);require(name.length()>0&&name.length()<=256,"Invalid private net label");return new LabeledNodeElm(x,y,x2,y2,4,new StringTokenizer(CustomLogicModel.escape(name)));}
         if(type.equals("p")){integer(f,6,0,5);require(f[7].equals("0")&&number(f,8)>=0&&(number(f,8)==0||finite(1/number(f,8))),"Invalid voltmeter resistance/scale");return new ProbeElm(x,y,x2,y2,3,st);}
         if(type.equals("216")){require(number(f,6)>=0&&number(f,6)<=1,"Invalid test current");require(number(f,7)>=0,"Invalid current compliance");OhmMeterElm elm=new OhmMeterElm(x,y,x2,y2,0,st);elm.currentValue=number(f,6);return elm;}
         if(type.equals("370")){integer(f,6,0,1);require(f[7].equals("0"),"Invalid ammeter scale");return new AmmeterElm(x,y,x2,y2,3,st);}
         if(type.equals("420")){require(f[6].equals("32"),"Invalid wattmeter width");integer(f,7,0,1);return new WattmeterElm(x,y,x2,y2,0,st);}
         if(type.equals("368")){integer(f,6,0,5);String label=decode(f[7]);require(label.length()<=80,"Test-point label too long");return new TestPointElm(x,y,x2,y2,1,new StringTokenizer(f[6]+" "+CustomLogicModel.escape(label)));}
-        if(type.equals("instruction")){
+        if(type.equals("instruction")||type.equals("ins")){
             double threshold=number(f,6);
             String lookup=decode(f[7]);
             require(lookup.length()<=4096,"Lookup too long");
             int bits=f.length==9?integer(f,8,1,16):4;
-            return new EngineInstructionDisplay(x,y,x2,y2,threshold,lookup,bits);
+            return new EngineInstructionDisplay(x,y,x2,y2,threshold,lookup,bits,type.equals("ins"));
         }
         if(type.equals("210")){integer(f,6,1,100000);return new DataRecorderElm(x,y,x2,y2,0,st);}
         if(type.equals("211")){
@@ -60,9 +75,10 @@ final class EngineOutputSupport {
     }
     // Only the post geometry changes: the original display's lookup/evaluation is reused.
     static final class EngineInstructionDisplay extends InstructionDisplayElm {
-        EngineInstructionDisplay(int x,int y,int x2,int y2,double threshold,String lookup,int bits){super(x,y);this.x2=x2;this.y2=y2;this.threshold=threshold;lookupText=lookup;busWidth=bits;parseEntries(null);allocNodes();}
-        Point getPost(int n){return new Point(x,y+32*(busWidth-1-n));}
-        int getPostWidth(int n){return 1;}
+        final boolean grouped;
+        EngineInstructionDisplay(int x,int y,int x2,int y2,double threshold,String lookup,int bits,boolean grouped){super(x,y);this.x2=x2;this.y2=y2;this.threshold=threshold;lookupText=lookup;busWidth=bits;this.grouped=grouped;parseEntries(null);allocNodes();}
+        Point getPost(int n){return grouped?super.getPost(n):new Point(x,y+32*(busWidth-1-n));}
+        int getPostWidth(int n){return grouped?busWidth:1;}
     }
     static void initialize(CircuitElm elm){if(elm instanceof AudioOutputElm){AudioOutputElm e=(AudioOutputElm)elm;e.dataStart=CircuitElm.sim.t;e.nextDataSample=e.dataStart+e.sampleStep;e.dataSampleCount=0;e.dataSample=0;}}
     static boolean stopRequested(Vector<CircuitElm> elements){for(CircuitElm elm:elements)if(elm instanceof StopTriggerElm&&((StopTriggerElm)elm).stopped)return true;return false;}

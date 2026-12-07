@@ -28,7 +28,7 @@ for(const kind of ['diode','opamp','npn'])for(const rotation of [0,90,180,270])f
 }
 // Even wires between two selected components stay behind during a flip.
 {
- const model=M.create(M.empty(),()=>{},{wireSections:true}),a=model.addComponent('resistor',0,0,270),b=model.addComponent('resistor',500,0,270);
+ const model=M.create(M.empty(),()=>{},{wireSections:true}),a=model.addComponent('resistor',0,0,180),b=model.addComponent('resistor',500,0,180);
  model.connect({kind:'pin',componentId:a,pinId:'b'},{kind:'pin',componentId:b,pinId:'a'});const before=model.document;
  model.transaction('Flip pair',d=>M.transformSelection(d,new Set([M.token('component',a),M.token('component',b)]),0,0,{orientations:[{axis:'x'}]}));assert.deepEqual(geometry(model.document),geometry(before));
 }

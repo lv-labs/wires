@@ -13,16 +13,17 @@
     i:'currentSource',s:'switch',O:'output',L:'logicInput',M:'logicOutput',d:'diode',z:'zener','162':'led',
     a:'opamp',S:'spdtSwitch',t:'npn',f:'nmos',j:'njfet',p:'voltmeter',I:'inverter',n:'noiseSource',A:'antennaSource',T:'transformer',m:'memristor',
     '150':'andGate','151':'nandGate','152':'orGate','153':'norGate','154':'xorGate','431':'xnorGate',
-    '155':'dFlipFlop','156':'jkFlipFlop','193':'tFlipFlop','165':'timer555',
-    Gyrator:'gyrator','400':'npnDarlington','401':'comparator','402':'ota','407':'optocoupler','409':'opampReal','417':'unijunction','208':'customLogic','413':'sram','436':'rom',BusTransceiver:'busTransceiver','414':'timeDelayRelay','425':'relayCoil','426':'relayContact','428':'motorProtectionSwitch','412':'crystal','430':'crossSwitch','180':'tristateBuffer','422':'delayBuffer',
+    '155':'dFlipFlop','156':'jkFlipFlop','193':'tFlipFlop','165':'timer555','168':'latch',
+    Gyrator:'gyrator','400':'npnDarlington','401':'comparator',nor:'nortonAmp','402':'ota','407':'optocoupler','409':'opampReal','417':'unijunction','208':'customLogic','413':'sram','436':'rom',BusTransceiver:'busTransceiver','414':'timeDelayRelay','425':'relayCoil','426':'relayContact','428':'motorProtectionSwitch','412':'crystal','430':'crossSwitch','180':'tristateBuffer','422':'delayBuffer',
     '158':'voltageControlledOscillator','194':'monostable','432':'analogMultiplexer','161':'phaseComparator','166':'dac','167':'adc','184':'multiplexer','185':'demultiplexer','186':'pisoShift','188':'sequenceGenerator','189':'sipoShift','197':'sevenSegmentDecoder',
     '163':'ringCounter','164':'counter','421':'loadCounter',
     '159':'analogSwitch','160':'analogSpdtSwitch','182':'schmittTrigger','183':'invertingSchmittTrigger',
     '169':'tappedTransformer','170':'sweepSource','171':'transmissionLine','172':'variableVoltage','173':'triode','174':'potentiometer',
     '175':'tunnelDiode','176':'varactor','177':'scr','178':'relay','179':'currentConveyor','181':'lamp','187':'sparkGap','207':'labeledNode',
-    '200':'amSource','201':'fmSource','203':'diac','206':'triac','211':'audioOutput',
+    '200':'amSource','201':'fmSource','203':'diac','206':'triac','211':'audioOutput','427':'threePhaseMotor',
     '212':'vcvs','213':'vccs','214':'ccvs','215':'cccs',
     '157':'sevenSegment','209':'polarizedCapacitor','368':'testPoint','370':'ammeter','405':'ledArray','419':'decimalDisplay',
+    bli:'busInput','433':'busSplitter',ins:'instructionDisplay','196':'fullAdder',
   };
   const quarterTurn=angle=>((Math.round(angle/(Math.PI/2))*90)%360+360)%360;
   const midpoint=(a,b)=>({x:a.x+(b.x-a.x)/2,y:a.y+(b.y-a.y)/2});
@@ -31,6 +32,14 @@
   const textEscapes={n:'\n',r:'\r',s:' ',p:'+',q:'=',h:'#',a:'&'};
   const unescapeText=text=>text==='\\0'?'':text.replace(/\\(.)/gs,(_,key)=>textEscapes[key]??key);
   const oldLedModel={name:'old-default-led',mode:'advanced',saturationCurrent:2.2349907006671927e-18,seriesResistance:0,emissionCoefficient:2,breakdownVoltage:0};
+  const transistorDumpFields=[
+    'saturationCurrent','forwardRollOff','beLeakageCurrent','beLeakageEmissionCoefficient',
+    'reverseRollOff','bcLeakageCurrent','bcLeakageEmissionCoefficient','forwardEmissionCoefficient',
+    'reverseEmissionCoefficient','forwardEarlyVoltage','reverseEarlyVoltage','reverseBeta',
+    'beCapacitance','beJunctionPotential','beGradingCoefficient','bcCapacitance',
+    'bcJunctionPotential','bcGradingCoefficient','forwardTransitTime','reverseTransitTime',
+  ];
+  const reciprocalTransistorFields=new Set(['forwardRollOff','reverseRollOff','forwardEarlyVoltage','reverseEarlyVoltage']);
   const flipFlopPosts={
     '155':[[-1,0],[2,0],[2,2],[-1,1]],
     '156':[[-1,0],[-1,1],[-1,2],[2,0],[2,2]],
@@ -113,6 +122,19 @@
     const offsets=Catalog.componentPins(component),first=offsets[type==='173'?'grid':pins[0]];
     const dx=end.x-start.x,dy=end.y-start.y;
     if(Object.hasOwn(flipFlopPosts,type))return chipLayout(record,offsets,2,3,flipFlopPosts[type]);
+    if(type==='433'){
+      const bits=component.parameters.bits;
+      const posts=[[-1,0],...Array.from({length:bits},(_,i)=>[2,bits-1-i])];
+      return chipLayout(record,offsets,2,bits,posts,Math.floor((bits-1)/2));
+    }
+    if(type==='196'&&component.parameters.busMode){
+      return chipLayout(record,offsets,2,3,Catalog.fullAdderBusPosts.map(([,column,row])=>[column,row]));
+    }
+    if(type==='168'){
+      const rows=record.lsbFirst?[0,1,2,3]:[3,2,1,0];
+      const posts=[...rows.map(row=>[-1,row]),...rows.map(row=>[2,row]),[-1,4]];
+      return chipLayout(record,offsets,2,5,posts);
+    }
     if(Catalog.discreteChipKind(component.kind)){
       const native=Catalog.discreteChipLayout(component.kind,component.parameters);
       const {columns,rows,pins}=native,anchor=Catalog.discreteChipAnchor(native);
@@ -154,7 +176,7 @@
       const layout=chipLayout(record,offsets,2,Math.max(2,inputCount),posts,0);
       return {...layout,minScale:200/(3*(record.flags&1?16:32))};
     }
-    if(Catalog.displayChipKind(component.kind)){
+    if(Catalog.displayChipKind(component.kind)&&type!=='ins'){
       const {columns,rows,pins}=Catalog.displayChipLayout(component.kind,component.parameters);
       const posts=pins.map(([,column,row])=>[column,row]);
       const layout=chipLayout(record,offsets,columns,rows,posts);
@@ -166,13 +188,13 @@
     if(type==='407'){
       return chipLayout(record,offsets,2,2,[[-1,0],[-1,1],[2,0],[2,1]]);
     }
-    if(['400','401','402','409','417'].includes(type)){
+    if(['400','401','402','409','417','nor'].includes(type)){
       const along=dx?'x':'y',across=dx?'y':'x';
       const mirror=((dx||dy)<0)!==(type==='417'&&!!(record.flags&2));
       const rotation=quarterTurn(Math.atan2(dy,dx)+(mirror?Math.PI:0));
       const span=Math.abs(end[along]-start[along]);
       const layout={anchor:midpoint(start,end),offsets,rotation,mirror,originOffset:[0,0],
-        posts:record.posts,along,across,minScale:Math.max(300/span,type==='401'&&(record.flags&2)?100/8:100/16)};
+        posts:record.posts,along,across,minScale:Math.max(300/span,(type==='401'||type==='nor')&&(record.flags&2)?100/8:100/16)};
       if(type==='409')layout.postAxes=[along,along,along,across,across];
       if(type==='402')layout.postAxes=[along,along,along,across,along];
       return layout;
@@ -191,6 +213,10 @@
         originOffset:[0,0],posts:record.posts,along,across,minScale:Math.max(300/Math.abs(endA[along]-start[along]),100/48)};
     }
     if(type==='Gyrator')return rectangularLayout(offsets,record.posts,start,end,record.posts[3],'port1Plus','port2Plus','port1Minus');
+    if(type==='427'){
+      const layout=rectangularLayout(offsets,record.posts,start,end,record.posts[5],'V1','V2','W2');
+      return {...layout,anchor:midpoint(start,end)};
+    }
     if(type==='171') {
       return rectangularLayout(offsets,record.posts,start,end,record.posts[1],'left','right','leftReturn');
     }
@@ -258,11 +284,13 @@
     const diagnostic=(severity,line,code,message)=>diagnostics.push({severity,line,code,message});
     const doc={schemaVersion:1,id:options.id||'falstad-import',title:options.title||'Imported Falstad circuit',electrical:{components:[],junctions:[],wires:[]},layout:{components:{},junctions:{},wires:{}},probes:[],simulation:{timeStep:5e-6}};
     let header=false,legacyGrid=16;
-    const logicModels=new Map();
+    const logicModels=new Map(),transistorModels=new Map();
     const lines=text.replace(/^\uFEFF/,'').split(/\r\n|\r|\n/);
     for(let index=0;index<lines.length;index++) {
       const raw=lines[index].trim(); if(!raw)continue;
-      const tokens=raw.split(/\s+/),type=tokens.shift(),line=index+1;
+      const tokens=raw.split(/\s+/),tag=tokens.shift(),line=index+1;
+      // Older text exports use the ASCII codes of R and v for these sources.
+      const type=tag==='82'?'R':tag==='118'?'v':tag;
       const number=(i,fallback)=>{const value=tokens[i]===undefined?fallback:Number(tokens[i]);if(!Number.isFinite(value))throw new Error(`Invalid or missing numeric field ${i+1}`);return value;};
       const flagsAllowed=(flags,mask)=>{if((flags&mask)!==flags)throw new Error(`Unsupported flags ${flags} for ${type}`);};
       try {
@@ -270,6 +298,19 @@
           const name=unescapeText(tokens[0]??'');
           if(tokens.length!==6||!name||logicModels.has(name)||number(1)!==0)throw new Error('Invalid or unsupported custom logic model');
           logicModels.set(name,{modelName:name,inputLabels:unescapeText(tokens[2]),outputLabels:unescapeText(tokens[3]),rules:unescapeText(tokens[5])});
+          continue;
+        }
+        if(type==='32'){
+          const name=unescapeText(tokens[0]??'');
+          if(transistorModels.has(name)||number(1)!==0||tokens.length>2+transistorDumpFields.length)
+            throw new Error('Invalid or duplicate custom transistor model');
+          const model={name};
+          for(const [index,key] of transistorDumpFields.entries()){
+            const value=number(index+2,index>=12?Catalog.transistorModelFields[key].default:undefined);
+            model[key]=reciprocalTransistorFields.has(key)&&value!==0?1/value:value;
+          }
+          Catalog.resolveTransistorModel(model);
+          transistorModels.set(name,model);
           continue;
         }
         if(type==='$') {
@@ -308,12 +349,46 @@
           records.push(record);continue;
         }
         let kind=types[type],parameters={},maxFields=5;
+        if(type==='bli'){
+          flagsAllowed(flags,0);
+          parameters={bits:number(5,4),value:number(6,0),highVoltage:number(7,5),lowVoltage:number(8,0)};
+          maxFields=9;
+        }
+        if(type==='433'){
+          flagsAllowed(flags,1|1024|2048|4096);
+          parameters={bits:number(5,4)};
+          maxFields=6;
+        }
+        if(type==='ins'){
+          flagsAllowed(flags,0);
+          parameters={bitCount:number(5,4),threshold:number(6,2.5),lookup:unescapeText(tokens[7]??''),busMode:true};
+          maxFields=8;
+        }
+        if(type==='196'){
+          flagsAllowed(flags,1|2|1024|2048|4096|8192);
+          if(!(flags&2)||number(5)!==4||xml?.bitOrders.get(line)!==2)throw new Error('Expected a four-bit grouped Full Adder');
+          parameters={highVoltage:flags&8192?number(6):5,busMode:true};
+          maxFields=flags&8192?7:6;
+        }
+        if(type==='168'){
+          flagsAllowed(flags,1|2|4|1024|2048|4096|8192);
+          let index=5;
+          if(number(index++,4)!==4)throw new Error('Only four-bit latches and registers are supported');
+          const highVoltage=flags&8192?number(index++):5;
+          let initialValue=0;
+          if(flags&2)for(let bit=0;bit<4;bit++){
+            if(number(index++)>highVoltage/2)initialValue|=1<<bit;
+          }
+          parameters={highVoltage,initialValue,edgeTriggered:!(flags&4)};
+          record.lsbFirst=xml?.bitOrders.get(line)===1;
+          maxFields=index;
+        }
         if(Catalog.discreteChipKind(kind)){
           const routing=type==='184'||type==='185'||type==='432',converter=type==='166'||type==='167';
           const memory=Catalog.memoryChipKind(kind);
           const optional=type==='184'||type==='197';
-          if(routing&&(flags&8))throw new Error('Bus select pins are not supported');
-          flagsAllowed(flags,1|1024|2048|4096|8192|(optional?6:type==='186'?2:type==='188'?14:memory?6:0));
+          if(routing&&type!=='184'&&(flags&8))throw new Error('Bus select pins are not supported');
+          flagsAllowed(flags,1|1024|2048|4096|8192|(type==='184'?14:optional?6:type==='186'?2:type==='188'?14:memory?6:0));
           let index=5;
           const shift=Catalog.shiftChipKind(kind);
           const bits=converter?number(index++,4):shift?number(index++,8):null;
@@ -345,6 +420,7 @@
               contents=rows.join('\n');
             }
             Object.assign(parameters,{addressBits,dataBits,contents,hexDisplay,reloadOnReset:!!(flags&2),lsbFirst});
+            if(kind==='rom'&&xml?.bitOrders.get(line)===2)parameters.busMode=true;
           }
           if(kind==='busTransceiver')Object.assign(parameters,{dataBits:number(index++,4),lsbFirst});
           if(type==='432'){
@@ -369,7 +445,14 @@
           }
           if(routing){
             parameters.selectBits=number(index++,2);
-            if(type==='184')Object.assign(parameters,{invertedOutput:!!(flags&2),strobePin:!!(flags&4)});
+            if(type==='184'){
+              Object.assign(parameters,{invertedOutput:!!(flags&2),strobePin:!!(flags&4)});
+              if(flags&8)parameters.busSelect=true;
+              if(tokens[index]!==undefined){
+                parameters.inputMode=number(index++);
+                parameters.dataBusWidth=number(index++,4);
+              }
+            }
             if(type==='432')Object.assign(parameters,{onResistance:number(index++,20),offResistance:number(index++,1e10),threshold:number(index++,2.5)});
           }
           if(type==='194'){
@@ -404,6 +487,7 @@
             }
             parameters.modulus=number(maxFields++,0);
             parameters.lsbFirst=xml?.bitOrders.get(line)===1;
+            if(kind==='loadCounter'&&xml?.bitOrders.get(line)===2)parameters.busMode=true;
           }
           Catalog.validateCounterParameters(kind,parameters);
         }
@@ -422,7 +506,7 @@
           if(flags&9)diagnostic('warning',line,'UNSUPPORTED_PRESENTATION','Wires uses standard labeled-node appearance');
           parameters={name};maxFields=tokens.length;
         }
-        if(['400','401','402','409','417'].includes(type)){
+        if(['400','401','402','409','417','nor'].includes(type)){
           const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy);
           if(!length||dx&&dy)throw new Error('Expected horizontal or vertical analog component geometry');
           const side=[dy/length,-dx/length],sign=Math.sign(dx||dy),start={x:x1,y:y1},end={x:x2,y:y2};
@@ -431,6 +515,13 @@
             return {x:round(x1+dx*fraction+side[0]*offset),y:round(y1+dy*fraction+side[1]*offset)};
           };
           const unpack=token=>flags&1?unescapeText(token??''):(token??'').replace(/_/g,' ');
+          if(type==='nor'){
+            flagsAllowed(flags,3);
+            const swapInputs=!!(flags&1);
+            const offset=(flags&2?8:16)*sign*(swapInputs?-1:1);
+            record.posts=[point(0,offset),point(0,-offset),end];
+            parameters={swapInputs};
+          }
           if(type==='400'){
             flagsAllowed(flags,1);
             const polarity=number(7);
@@ -611,7 +702,10 @@
         }
         if(type==='l') {
           flagsAllowed(flags,3);parameters={inductance:number(5),initialCurrent:number(7,0),integration:flags&2?'backwardEuler':'trapezoidal'};
-          number(6);if(number(8,0)!==0)throw new Error('Inductor saturation is not supported');maxFields=9;
+          number(6);
+          const saturationCurrent=number(8,0);
+          if(saturationCurrent!==0)parameters.saturationCurrent=saturationCurrent;
+          maxFields=9;
           diagnostic('warning',line,'RESET_STATE','Inductor starts at its initial current, rather than the saved running current');
         }
         if(type==='172') {
@@ -649,7 +743,8 @@
             record.posts=[{x:x1,y:y1},{x:x1+2*shiftX,y:y1+2*shiftY},{x:x2,y:y2},
               {x:x2+shiftX,y:y2+shiftY},{x:x2+2*shiftX,y:y2+2*shiftY}];
           }else{
-            if(number(10,0)!==0)throw new Error('Transformer core saturation is not supported');
+            const saturationCurrent=number(10,0);
+            if(saturationCurrent!==0)parameters.saturationCurrent=saturationCurrent;
             const vertical=!!(flags&8),span=vertical?dy:dx;
             if(!span)throw new Error('Zero-length transformer layout is not supported');
             const width=number(11,vertical?-Math.max(32,Math.abs(dx)):Math.max(32,Math.abs(dy)));
@@ -747,7 +842,7 @@
           maxFields=customVoltage?7:6;
           parameters={highVoltage,initialState:number(maxFields-1)>highVoltage/2,...(jk?{positiveEdge:!!(flags&4)}:{})};
         }
-        if(Catalog.displayChipKind(kind)){
+        if(Catalog.displayChipKind(kind)&&type!=='ins'){
           flagsAllowed(flags,1|1024|2048|4096|(type==='405'?0:8192));
           const custom=!!(flags&8192),first=custom?6:5,highVoltage=custom?number(5):5;
           if(type==='419'){
@@ -871,8 +966,7 @@
           const polarity=number(5);
           if(![1,-1].includes(polarity))throw new Error('Invalid transistor polarity');
           kind=polarity===1?'npn':'pnp';
-          const model=tokens[9]??'default';
-          Catalog.resolveTransistorModel(model);
+          const model=unescapeText(tokens[9]??'default');
           parameters={beta:number(8,100),model,drawCircle:!!(flags&2)};
           maxFields=10;
           if(number(6,0)!==0||number(7,0)!==0)diagnostic('warning',line,'RESET_STATE','The simulator recalculates transistor junction voltages on startup');
@@ -901,6 +995,20 @@
           record.posts=[{x:x1,y:y1},{x:x2-(dy?side:0),y:y2+(dx?side:0)},{x:x2+(dy?side:0),y:y2-(dx?side:0)}];
           if(mosfet&&Catalog.activeBody(parameters))record.posts.push({x:x2,y:y2});
           maxFields=7;
+        }
+        if(type==='427'){
+          flagsAllowed(flags,0);
+          parameters={statorResistance:number(5),rotorResistance:number(6),statorInductance:number(7),
+            rotorInductance:number(8),mutualInductance:number(9),friction:number(10),inertia:number(11,1)};
+          const dx=x2-x1,dy=y2-y1;
+          if((!dx&&!dy)||(dx&&dy))throw new Error('Expected an orthogonal three-phase motor layout');
+          // Native post pairs are U1/U2, V1/V2 and W1/W2. The far side is crossed.
+          const across=dx?{x:0,y:-32*Math.sign(dx)}:{x:-32*Math.sign(dy),y:0};
+          record.posts=[1,0,-1].flatMap(offset=>[
+            {x:x1+offset*across.x,y:y1+offset*across.y},
+            {x:x2-offset*across.x,y:y2-offset*across.y},
+          ]);
+          maxFields=12;
         }
         if(type==='g'){flagsAllowed(flags,1);number(5,0);maxFields=6;}
         if(type==='s') {
@@ -934,6 +1042,12 @@
           throw new Error('Zero-length component layout is not supported');
         records.push({...record,kind,parameters,pins});
       }catch(error){diagnostic('error',line,'UNSUPPORTED_OR_INVALID_RECORD',error.message);}
+    }
+    for(const record of records)if(record.type==='t'){
+      const name=record.parameters.model;
+      if(transistorModels.has(name))record.parameters.model=transistorModels.get(name);
+      else if(!Catalog.transistorModels.includes(name))
+        diagnostic('error',record.line,'UNSUPPORTED_OR_INVALID_RECORD',`Unknown transistor model ${name}`);
     }
     if(!records.some(r=>r.kind||Object.hasOwn(drawingKinds,r.type))&&(!header||records.some(r=>r.type!=='403')))diagnostic('error',0,'EMPTY_CIRCUIT','No supported components found');
     if(diagnostics.some(d=>d.severity==='error'))return {document:null,diagnostics};

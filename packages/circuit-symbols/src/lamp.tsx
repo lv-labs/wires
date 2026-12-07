@@ -45,7 +45,7 @@ export const output = {
     initialTemperature: {
       label: "Initial temperature · K",
       type: "number",
-      min: 300,
+      min: 293,
       max: 5000,
     },
   },

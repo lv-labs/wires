@@ -3,6 +3,7 @@
 (() => {
   const registry=globalThis.CircuitCoreModules ||= {};
   const Catalog=typeof module==='object'&&module.exports?require('./catalog.js'):registry.catalog;
+  const Geometry=typeof module==='object'&&module.exports?require('./geometry.js'):registry.geometry;
   const {definitions,outputSpecs,validateOutput,validWaveform}=Catalog;
   function validate(document) {
     const assert = (ok, message) => { if (!ok) throw new Error(message); };
@@ -57,6 +58,10 @@
       if (c.kind === 'inductor') assert(Number.isFinite(v.inductance) && v.inductance > 0 && Number.isFinite(v.initialCurrent) && ['backwardEuler', 'trapezoidal'].includes(v.integration), 'Invalid inductor parameters');
       if (c.kind === 'currentSource') assert(Number.isFinite(v.current) && Number.isFinite(v.maxVoltage) && v.maxVoltage >= 0, 'Invalid current source parameters');
       if(c.kind==='transformer')assert(v.reverseSecondary===undefined||typeof v.reverseSecondary==='boolean','Invalid transformer secondary orientation');
+      if(['inductor','transformer'].includes(c.kind)&&Object.hasOwn(v,'saturationCurrent')){
+        const current=v.saturationCurrent,secondary=c.kind==='transformer'?current*v.ratio:current;
+        assert(Number.isFinite(current)&&current>=0&&(current===0||Number.isFinite(1/current)&&Number.isFinite(secondary)&&Number.isFinite(1/secondary)),'Invalid saturation current');
+      }
       if (c.kind === 'potentiometer') {
         assert(Number.isFinite(v.resistance) && v.resistance > 0 && Number.isFinite(v.position) && v.position >= 0 && v.position <= 1, 'Potentiometer position must be between 0 and 1');
         assert(!Object.hasOwn(v, 'label') || typeof v.label === 'string', 'Potentiometer slider label must be text');
@@ -74,7 +79,7 @@
       if (['dFlipFlop', 'jkFlipFlop', 'tFlipFlop'].includes(c.kind)) assert(Number.isFinite(v.highVoltage) && v.highVoltage > 0 && typeof v.initialState === 'boolean' && (c.kind !== 'jkFlipFlop' || typeof v.positiveEdge === 'boolean'), 'Invalid flip-flop parameters');
       if (c.kind === 'polarizedCapacitor') assert(Number.isFinite(v.maxReverseVoltage) && v.maxReverseVoltage >= 0, 'Maximum reverse voltage must be nonnegative');
       if (['capacitor', 'polarizedCapacitor'].includes(c.kind)) assert(Number.isFinite(v.capacitance) && v.capacitance > 0 && Number.isFinite(v.initialVoltage) && ['backwardEuler', 'trapezoidal'].includes(v.integration) && (!Object.hasOwn(v,'seriesResistance') || Number.isFinite(v.seriesResistance) && v.seriesResistance>=0 && (v.seriesResistance===0 || Number.isFinite(1/v.seriesResistance))), 'Invalid capacitor parameters');
-      if (c.kind === 'voltageSource' || c.kind === 'voltageRail') assert(validWaveform(v.waveform), 'Expected finite source values, nonnegative amplitude, positive AC frequency and duty cycle between 0 and 100%.');
+      if (c.kind === 'voltageSource' || c.kind === 'voltageRail') assert(validWaveform(v.waveform), 'Expected finite source values, nonnegative sine amplitude, positive AC frequency and duty cycle between 0 and 100%.');
       if (c.kind === 'opamp') assert(Number.isFinite(v.gain) && v.gain > 0 && Number.isFinite(v.minOutput) && Number.isFinite(v.maxOutput) && v.minOutput < v.maxOutput && Number.isFinite(v.maxOutput - v.minOutput), 'Invalid op-amp gain or output limits');
       if (c.kind === 'switch') assert(typeof v.closed === 'boolean', 'Invalid switch state');
     }
@@ -86,12 +91,15 @@
       return Object.hasOwn(Catalog.componentPins(c), ref.pinId);
     };
     for (const w of e.wires) assert(endpoint(w.from) && endpoint(w.to) && Array.isArray(l.wires?.[w.id]?.bends) && l.wires[w.id].bends.every(point), 'Invalid wire endpoint or route');
+    const busConnections=Geometry.busConnections(document);
+    assert(!busConnections.conflicts.length,'Incompatible bus widths on connected pins');
     for(const route of Object.values(l.wires))for(const field of ['showVoltage','showCurrent'])assert(route[field]===undefined||typeof route[field]==='boolean','Invalid wire display setting');
     assert(Array.isArray(document.probes) && document.simulation && Number.isFinite(document.simulation.timeStep) && document.simulation.timeStep > 0, 'Invalid probes or timestep');
     const probeIds = ids(document.probes);
     const markerIds = new Set(document.probes.filter(p => p.scope === false).map(p => p.id));
     for (const p of document.probes) assert(p.kind === 'voltage' ? endpoint(p.positive) && (p.reference === 'ground' || endpoint(p.negative)) : p.kind === 'current' && components.has(p.componentId), 'Invalid probe target');
     for (const p of document.probes) {
+      if(p.kind==='voltage')assert(![p.positive,p.negative].some(ref=>ref&&busConnections.widths.has(Geometry.referenceKey(ref))), 'Use a bus splitter to probe individual bits');
       assert(p.scope === undefined || p.scope === false && p.kind === 'voltage' && l.probes && Object.hasOwn(l.probes, p.id), 'Invalid probe scope setting');
       assert(p.sourceProbeId === undefined || p.kind === 'voltage' && p.scope !== false && markerIds.has(p.sourceProbeId), 'Invalid trace probe source');
       assert(p.color === undefined || typeof p.color === 'string' && p.color.length > 0 && p.color.length <= 200, 'Invalid trace colour');

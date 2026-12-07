@@ -174,6 +174,7 @@ export type Frame = {
   timeStep: number
   stopRequested?: boolean
   pinVoltages: Record<string, Record<string, number>>
+  busVoltages?: Record<string, Record<string, number[]>>
   pinCurrents?: Record<string, Record<string, number>>
   componentCurrents?: Record<string, number>
   componentMeasurements?: Record<
@@ -307,6 +308,7 @@ export const core = implementation as {
       w: CircuitDocument["electrical"]["wires"][number]
     ): Point[]
     referenceKey(ref: Target): string
+    busConnections(d: CircuitDocument): { widths: Map<string, number>; conflicts: string[] }
     hit(
       d: CircuitDocument,
       p: Point,

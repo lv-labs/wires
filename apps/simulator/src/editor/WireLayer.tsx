@@ -23,6 +23,7 @@ export const WireLayer = memo(function WireLayer({
 }) {
   const { dots, looseJunctions, wires } = useMemo(() => {
     const connections = new Map<string, number>()
+    const { widths } = core.geometry.busConnections(document)
     function countJunction(id: string) {
       connections.set(id, (connections.get(id) ?? 0) + 1)
     }
@@ -39,6 +40,7 @@ export const WireLayer = memo(function WireLayer({
       return {
         id: wire.id,
         display,
+        width: widths.get(core.geometry.referenceKey(wire.from)) ?? 1,
         points: route.map((point) => `${point.x},${point.y}`).join(" "),
         geometry:
           display.showVoltage || display.showCurrent
@@ -96,13 +98,13 @@ export const WireLayer = memo(function WireLayer({
   }, [running, showCurrent])
   return (
     <g fill="none" stroke="currentColor" strokeWidth={6.25}>
-      {wires.map(({ id, display, points, geometry }) => {
+      {wires.map(({ id, display, points, geometry, width }) => {
         const isSelected = selection.some(
           (s) => s.kind === "wire" && s.id === id
         )
         const scopeHighlighted = highlighted?.has(id)
-        const value = signals.voltages[id]
-        const current = signals.currents[id]
+        const value = width === 1 ? signals.voltages[id] : NaN
+        const current = width === 1 ? signals.currents[id] : 0
         const tint = showVoltage ? voltageColour(value) : "currentColor"
         const direction = current < 0 ? -1 : 1
         const arrow = !geometry
@@ -114,7 +116,7 @@ export const WireLayer = memo(function WireLayer({
             : geometry.midpoint.dy * direction >= 0
               ? "↓"
               : "↑"
-        const label = [
+        const label = width > 1 ? "" : [
           display.showVoltage ? format(value, "V") : "",
           display.showCurrent
             ? Number.isFinite(current)
@@ -137,7 +139,11 @@ export const WireLayer = memo(function WireLayer({
                     ? undefined
                     : tint
               }
-              strokeWidth={scopeHighlighted || isSelected ? 9.375 : undefined}
+              strokeWidth={
+                width > 1
+                  ? (scopeHighlighted || isSelected ? 15 : 11.25)
+                  : (scopeHighlighted || isSelected ? 9.375 : undefined)
+              }
               points={points}
             />
             {showCurrent &&

@@ -12,7 +12,7 @@ assert.equal(calls.length,1);assert.equal(model.document.layout.components.r1.x,
 assert.equal(A.compile(model.document).canonical,canonical);
 model.undo();assert.deepEqual(model.document,initial);model.redo();assert.equal(calls.length,3);model.undo();
 const before=model.document;model.transaction('Rotate',d=>d.layout.components.r1.rotation=90);
-assert.deepEqual(M.pin(model.document,{kind:'pin',componentId:'r1',pinId:'a'}),{x:250,y:100});
+assert.deepEqual(M.pin(model.document,{kind:'pin',componentId:'r1',pinId:'a'}),{x:150,y:200});
 model.undo();assert.deepEqual(model.document,before);
 const camera={x:80,y:-45,scale:.7},cursor={x:344,y:270},changed=M.zoom(camera,cursor,1.5);
 for(const axis of ['x','y'])assert.ok(Math.abs((cursor[axis]-camera[axis])/camera.scale-(cursor[axis]-changed[axis])/changed.scale)<1e-9);
@@ -30,12 +30,12 @@ for(const [kind,definition] of Object.entries(M.definitions))for(const rotation 
  assert.deepEqual(M.create(JSON.parse(JSON.stringify(d))).document,d);editor.undo();assert.equal(editor.document.electrical.components.length,0);
 }
 // Contacts, detached movement and replacement are one undoable operation each.
-const contact=M.create(M.empty()),r=contact.addComponent('resistor',0,0,270),g=contact.addComponent('ground',100,0),touching=contact.document;
+const contact=M.create(M.empty()),r=contact.addComponent('resistor',0,0),g=contact.addComponent('ground',100,0),touching=contact.document;
 assert.equal(touching.electrical.wires.length,1);assert.equal(M.route(touching,touching.electrical.wires[0]).length,1);
 contact.transaction('Detach ground',d=>M.transformSelection(d,new Set([M.token('component',g)]),0,200,{disconnect:true,contacts:true}));
 assert.equal(contact.document.electrical.wires.length,0);assert.equal(contact.document.electrical.junctions.length,0);contact.undo();assert.deepEqual(contact.document,touching);
 // Clipboard clones graph IDs and preserves the selected internal connection.
-const pair=M.create(M.empty()),a=pair.addComponent('resistor',0,0,270),b=pair.addComponent('resistor',600,0,270);
+const pair=M.create(M.empty()),a=pair.addComponent('resistor',0,0,180),b=pair.addComponent('resistor',600,0,180);
 pair.connect({kind:'pin',componentId:a,pinId:'b'},{kind:'pin',componentId:b,pinId:'a'});
 const original=pair.document,selection=new Set([M.token('component',a),M.token('component',b)]),fragment=M.copySelection(original,selection),copy=structuredClone(original);
 const pasted=M.pasteSelection(copy,fragment);M.validate(copy);assert.equal(pasted.size,3);assert.equal(copy.electrical.components.length,4);
@@ -69,12 +69,12 @@ assert.ok(!chain.document.electrical.junctions.some(j=>j.id==='mid'));assert.equ
 for(const protectedBy of ['branch','probe']){
  const editor=span('resistor',0,true);
  if(protectedBy==='probe')editor.addProbe({kind:'junction',junctionId:'mid'});
- else {const ground=editor.addComponent('ground',300,0);editor.connect({kind:'junction',junctionId:'mid'},{kind:'pin',componentId:ground,pinId:'g'});}
+ else {const ground=editor.addComponent('ground',0,300);editor.connect({kind:'junction',junctionId:'mid'},{kind:'pin',componentId:ground,pinId:'g'});}
  const before=editor.document;assert.throws(()=>editor.addComponent('resistor',0,0),/branch|probe/);assert.deepEqual(editor.document,before);
 }
 // Crossing geometry remains a different net when inserting into the wire span.
 const crossing=span();crossing.transaction('Crossing',d=>{
- for(const [id,x] of [['left',-300],['right',300]]){d.electrical.junctions.push({id});d.layout.junctions[id]={x,y:0};}
- d.electrical.wires.push({id:'cross',from:{kind:'junction',junctionId:'left'},to:{kind:'junction',junctionId:'right'}});d.layout.wires.cross={bends:[]};
+ for(const [id,y] of [['top',-300],['bottom',300]]){d.electrical.junctions.push({id});d.layout.junctions[id]={x:0,y};}
+ d.electrical.wires.push({id:'cross',from:{kind:'junction',junctionId:'top'},to:{kind:'junction',junctionId:'bottom'}});d.layout.wires.cross={bends:[]};
 });const crossBefore=crossing.document.electrical.wires.find(w=>w.id==='cross');crossing.addComponent('resistor',0,0);assert.deepEqual(crossing.document.electrical.wires.find(w=>w.id==='cross'),crossBefore);
 console.log('Editor model passed: current-grid normalization, caller ownership, history, camera, all catalog poses, contacts, clipboard, probes, invalid loads, 16 inline poses, protected branches/probes and disconnected crossings.');

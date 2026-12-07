@@ -34,7 +34,7 @@ export function Symbol({
       caption="MUX"
       pose={pose}
       columns={bits + 1}
-      rows={2 ** bits + 1}
+      rows={parameters?.inputMode === 1 ? 3 : 2 ** bits + 1}
       labels={{ Qn: "Q", strobe: "STR" }}
       inverted={["Qn"]}
     />

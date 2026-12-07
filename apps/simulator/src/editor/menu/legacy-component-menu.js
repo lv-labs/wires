@@ -405,6 +405,10 @@ globalThis.CircuitLegacyComponentMenu = [
         "legacyClass": "OTAElm"
       },
       {
+        "label": "Add Norton Amp (LM3900)",
+        "legacyClass": "NortonAmpElm"
+      },
+      {
         "label": "Add Voltage-Controlled Voltage Source (VCVS)",
         "legacyClass": "VCVSElm"
       },

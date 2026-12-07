@@ -11,6 +11,45 @@
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const pinCenteredSources = new Set(['antennaSource','amSource','fmSource','noiseSource']);
   const bitDisplays = new Set(['decimalDisplay','instructionDisplay']);
+  function busConnections({electrical}) {
+    const widths = new Map(), conflicts = [];
+    const busPorts = electrical.components.flatMap(component => Object.entries(Catalog.busPins(component))
+      .filter(([,width])=>width>1).map(([pinId])=>referenceKey({kind:'pin',componentId:component.id,pinId})));
+    if (!busPorts.length) return { widths, conflicts };
+
+    const adjacency = new Map(), pinWidths = new Map(), labels = new Map();
+    function link(a,b) {
+      if (!adjacency.has(a)) adjacency.set(a,[]);
+      if (!adjacency.has(b)) adjacency.set(b,[]);
+      adjacency.get(a).push(b);
+      adjacency.get(b).push(a);
+    }
+    for (const wire of electrical.wires) link(referenceKey(wire.from),referenceKey(wire.to));
+    for (const component of electrical.components) {
+      for (const pinId of Object.keys(Catalog.componentPins(component))) {
+        const key = referenceKey({kind:'pin',componentId:component.id,pinId});
+        if (component.kind==='labeledNode') {
+          const name=component.parameters.name;
+          if (labels.has(name)) link(key,labels.get(name));
+          else labels.set(name,key);
+        } else pinWidths.set(key,Catalog.pinWidth(component,pinId));
+      }
+    }
+    for (const key of busPorts) {
+      if (widths.has(key)) continue;
+      const width=pinWidths.get(key), queue=[key];
+      widths.set(key,width);
+      for (const terminal of queue) {
+        if (pinWidths.has(terminal)&&pinWidths.get(terminal)!==width) conflicts.push(terminal);
+        for (const neighbor of adjacency.get(terminal)??[]) {
+          if (widths.has(neighbor)) continue;
+          widths.set(neighbor,width);
+          queue.push(neighbor);
+        }
+      }
+    }
+    return { widths, conflicts };
+  }
   function pin(document, ref) {
     if (ref.kind === 'junction') return document.layout.junctions[ref.junctionId];
     const component = document.electrical.components.find(c => c.id === ref.componentId);
@@ -323,7 +362,7 @@
     }
     return null;
   }
-  const api=Object.freeze({routedWireLeg,componentHitBox,drawingBounds,drawingHit,clone,grid,snap,token,referenceKey,same,distance,pin,rotateOffset,placementPose,flipPose,probePoint,probeBounds,probeVoltage,scopeChannels,alignGrid,clean,route,closest,graphicSize,bounds,hit,boxSelection,zoom});
+  const api=Object.freeze({routedWireLeg,componentHitBox,drawingBounds,drawingHit,clone,grid,snap,token,referenceKey,busConnections,same,distance,pin,rotateOffset,placementPose,flipPose,probePoint,probeBounds,probeVoltage,scopeChannels,alignGrid,clean,route,closest,graphicSize,bounds,hit,boxSelection,zoom});
 
   registry.geometry=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

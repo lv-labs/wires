@@ -123,7 +123,7 @@ public class EngineEntryPoint implements EntryPoint {
                 if (!countOk)
                     throw new IllegalArgumentException("Unsupported type or field count: " + type);
                 int chipFlags = flags & ~8192;
-                boolean nextChipFlags = type.equals("168") ? chipFlags == 2 || chipFlags == 6 : type.equals("196") ? chipFlags == 2 : chipFlags == 0;
+                boolean nextChipFlags = type.equals("168") ? chipFlags == 2 || chipFlags == 6 : type.equals("196") ? chipFlags == 2 || chipFlags == (2|16384) : chipFlags == 0;
                 if (nextChip && !nextChipFlags)
                     throw new IllegalArgumentException("Unsupported chip flags");
                 if (flags != 0 && !(gate && (flags == 2 || flags == 4 || flags == 6)) && !(passive && (type.equals("169") || type.equals("406")) && flags == 2) && !(nextChip && nextChipFlags) && !(chip && (type.equals("156") ? (flags == 4 || flags == 8192 || flags == 8196) : flags == 8192)) && !(analog && flags >= 0 && flags <= 3) && !(display && flags >= 0 && flags <= (type.equals("M") ? 7 : 3)) && !((type.equals("S") || type.equals("162") || type.equals("z")) && flags == 1) && !(type.equals("T") && flags == 2) && !(fet && (type.equals("f") ? flags >= 0 && flags <= 255 : flags == 1)) && !(capacitor && (flags & ~(capacitorSeries ? 6 : 2)) == 0) && !(type.equals("l") && flags == 2) && !(type.equals("a") && flags == 8) && !(voltage && flags == 4 && fields[6].equals("5")))
@@ -212,10 +212,13 @@ public class EngineEntryPoint implements EntryPoint {
                 if (type.equals("T")) {
                     double l = Double.parseDouble(fields[6]), ratio = Double.parseDouble(fields[7]), k = Double.parseDouble(fields[10]);
                     double l2 = l*ratio*ratio, mutual = k*Math.sqrt(l*l2), determinant = l*l2-mutual*mutual;
+                    double saturation = Double.parseDouble(fields[11]), secondarySaturation = saturation*ratio;
                     if (l <= 0 || ratio <= 0 || k <= 0 || k >= 1 || !finite(determinant) || determinant <= 0 || !finite(1/determinant) ||
-                        Double.parseDouble(fields[8]) != 0 || Double.parseDouble(fields[9]) != 0 || Double.parseDouble(fields[11]) != 0 ||
+                        Double.parseDouble(fields[8]) != 0 || Double.parseDouble(fields[9]) != 0 ||
                         x2-x1 != 64 || y1 != 32 || y2 != 64)
                         throw new IllegalArgumentException("Invalid linear transformer parameters or geometry");
+                    if (saturation < 0 || (saturation > 0 && (!finite(1/saturation) || !finite(secondarySaturation) || !finite(1/secondarySaturation))))
+                        throw new IllegalArgumentException("Invalid transformer saturation current");
                 }
                 if ((gate || type.equals("t") || fet) && (y1 != y2 || x2-x1 != 64))
                     throw new IllegalArgumentException("Model requires horizontal synthetic geometry");
@@ -241,8 +244,11 @@ public class EngineEntryPoint implements EntryPoint {
                     throw new IllegalArgumentException("Expected duty cycle between 0 and 1; pulse requires duty flag");
                 if (voltage && Double.parseDouble(fields[7]) < 0)
                     throw new IllegalArgumentException("Frequency must be nonnegative");
-                if (type.equals("l") && Double.parseDouble(fields[9]) != 0)
-                    throw new IllegalArgumentException("Saturating inductors are not supported yet");
+                if (type.equals("l")) {
+                    double saturation = Double.parseDouble(fields[9]);
+                    if (saturation < 0 || (saturation > 0 && !finite(1/saturation)))
+                        throw new IllegalArgumentException("Invalid inductor saturation current");
+                }
                 if (type.equals("s") && (!(fields[6].equals("0") || fields[6].equals("1")) || !(fields[7].equals("false") || fields[7].equals("true"))))
                     throw new IllegalArgumentException("Switch requires position 0/1 and boolean momentary");
                 if (type.equals("O") && fields.length == 7) {
@@ -307,7 +313,14 @@ public class EngineEntryPoint implements EntryPoint {
                 else if (type.equals("416")) elm = new MBBSwitchElm(x1, y1, x2, y2, flags, tokens);
                 else if (type.equals("168")) elm = new LatchElm(x1, y1, x2, y2, flags, tokens);
                 else if (type.equals("195")) elm = new HalfAdderElm(x1, y1, x2, y2, flags, tokens);
-                else if (type.equals("196")) elm = new FullAdderElm(x1, y1, x2, y2, flags, tokens);
+                else if (type.equals("196")) {
+                    FullAdderElm adder = new FullAdderElm(x1, y1, x2, y2, flags & ~16384, tokens);
+                    if ((flags & 16384) != 0) {
+                        adder.bitOrder = ChipElm.BIT_ORDER_BUS;
+                        adder.setupPins();
+                    }
+                    elm = adder;
+                }
                 else if (type.equals("155")) elm = new DFlipFlopElm(x1, y1, x2, y2, flags, tokens);
                 else if (type.equals("156")) elm = new JKFlipFlopElm(x1, y1, x2, y2, flags, tokens);
                 else if (type.equals("193")) elm = new TFlipFlopElm(x1, y1, x2, y2, flags, tokens);

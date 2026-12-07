@@ -9,3 +9,15 @@
      boolean doDcAnalysis() { return app.dcAnalysisFlag; }
      boolean isPrintable() { return app.isPrintable(); }
  
+--- a/src/com/lushprojects/circuitjs1/client/NortonAmpElm.java
++++ b/src/com/lushprojects/circuitjs1/client/NortonAmpElm.java
+@@ -87,1 +87,9 @@
++    // The worker supplies the same internal circuit without using the DOM XML parser.
++    NortonAmpElm(int x, int y, int x2, int y2, StringTokenizer state, String model) {
++	super(x, y, x2, y2, 0, state, model, modelExternalNodes);
++	flags &= ~FLAG_SWAP; // The base loader sets its escape flag in the same bit.
++	noDiagonal = true;
++	setSize(2);
++    }
++
+     String getXmlDumpType() { return "nor"; }

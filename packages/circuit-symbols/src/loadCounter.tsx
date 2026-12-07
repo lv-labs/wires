@@ -27,6 +27,7 @@ export const metadata = {
     initialValue: 0,
     modulus: 0,
     lsbFirst: false,
+    busMode: false,
   },
 } as const;
 

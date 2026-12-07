@@ -32,8 +32,7 @@ export function Symbol({
   parameters = metadata.parameters,
   pose,
 }: SymbolProps) {
-  const rows =
-    Math.max(Number(parameters.addressBits), Number(parameters.dataBits)) + 1;
+  const rows = (parameters.busMode ? 1 : Math.max(Number(parameters.addressBits), Number(parameters.dataBits))) + 1;
   return (
     <DiscreteChip
       pins={pinPositions}

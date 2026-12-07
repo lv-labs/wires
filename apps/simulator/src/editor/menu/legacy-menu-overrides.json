@@ -1,4 +1,4 @@
 {
-  "excludedClasses": ["NortonAmpElm"],
+  "excludedClasses": [],
   "labels": {"LatchElm": "Add Latch"}
 }

@@ -10,7 +10,7 @@ assert.deepEqual(tree,expected,'Generated menu exactly matches current bundled s
 assert.deepEqual(tree.map(e=>e.label),['Add Wire','Add Routed Wire','Add Resistor','Passive Components','Inputs and Sources','Outputs and Labels','Active Components','Active Building Blocks','Logic Gates, Input and Output','Digital Chips','Analog and Hybrid Chips','Subcircuits','Drag','Select/Drag Sel']);
 const source=readFileSync('engine/upstream/src/com/lushprojects/circuitjs1/client/Menus.java','utf8').split('public void composeMainMenu(')[1].split('void makeClassCheckItems(')[0];
 const overrides=JSON.parse(readFileSync('apps/simulator/src/editor/menu/legacy-menu-overrides.json','utf8'));
-assert.deepEqual(overrides,{excludedClasses:['NortonAmpElm'],labels:{LatchElm:'Add Latch'}},'Only recorded migration menu differences are permitted');
+assert.deepEqual(overrides,{excludedClasses:[],labels:{LatchElm:'Add Latch'}},'Only recorded migration menu differences are permitted');
 const sourcePairs=[...source.matchAll(/"(Add [^"\n]*)", "([^"\n]*)"/g)].map(m=>({label:m[1],legacyClass:m[2]})).filter(e=>!overrides.excludedClasses.includes(e.legacyClass)).map(e=>({...e,label:overrides.labels[e.legacyClass]??e.label}));
 const leaves=tree.flatMap(e=>e.children||[e]).filter(e=>e.legacyClass);
 assert.deepEqual(leaves.filter(e=>e.label.startsWith('Add ')).map(e=>JSON.stringify(e)).sort(),sourcePairs.map(e=>JSON.stringify(e)).sort(),'Every legacy component appears once, including named subcircuits and unresolved classes');
@@ -25,6 +25,9 @@ assert.ok(resolved.find(e=>e.label==='Outputs and Labels').children.every(e=>e.a
 assert.equal(available.find(e=>e.legacyClass==='VarRailElm').tool,'variableVoltage');
 assert.equal(available.find(e=>e.legacyClass==='CC2Elm').tool,'currentConveyor');
 assert.equal(available.find(e=>e.legacyClass==='CC2NegElm').tool,'negativeCurrentConveyor');
+assert.equal(available.find(e=>e.legacyClass==='NortonAmpElm').tool,'nortonAmp');
+assert.equal(available.find(e=>e.legacyClass==='BusLogicInputElm').tool,'busInput');
+assert.equal(available.find(e=>e.legacyClass==='BusSplitterElm').tool,'busSplitter');
 for(const kind of ['vcvs','vccs','ccvs','cccs'])
   assert.equal(available.find(e=>e.legacyClass===kind.toUpperCase()+'Elm').tool,kind);
 assert.equal(available.find(e=>e.legacyClass==='DecadeElm').tool,'ringCounter');

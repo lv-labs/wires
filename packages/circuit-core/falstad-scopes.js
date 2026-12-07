@@ -198,6 +198,7 @@
 
   function restore(doc,records,scopes,scale,warning) {
     if(!scopes.length)return;
+    const {widths}=Geometry.busConnections(doc);
     const pending=[];
     const paneSettings=new Map();
     let dockIndex=0;
@@ -218,6 +219,9 @@
           const record=records[plot.element];
           const probe=measurement(record,plot.value);
           if(!probe){warn(`Scope measurement ${plot.value} on element ${plot.element} is unavailable`);continue;}
+          if([probe.positive,probe.negative].some(ref=>ref&&widths.has(Geometry.referenceKey(ref)))){
+            warn('Grouped bus traces require individual pins from a bus splitter');continue;
+          }
           if(plot.flags&~1)warn('Some Falstad trace options could not be restored');
           const name=record.type==='w'?'Wire':Catalog.definitions[record.kind].name;
           probe.label=`${scope.label?`${scope.label} · `:''}${name} ${probe.kind}`;

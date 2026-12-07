@@ -15,12 +15,11 @@ with real exports from maintained public releases and older user saves.
 
 ## Checkpoint
 
-The pinned Circuits menu has 367 entries. 336 open and pass the library's
-worker startup check, across 335 distinct files. 31 example entries remain
-unavailable. The component menu has eight unavailable entries, excluding drag
+The pinned Circuits menu has 367 entries. 357 open and pass the library's
+worker startup check, across 356 distinct files. 10 example entries remain
+unavailable. The component menu has six unavailable entries, excluding drag
 commands. External Audio Input, Data Input and JavaScript Voltage, along with
-the three subcircuit entries, are deferred. Bus Input and Bus Splitter require
-grouped wire support. The enabled examples also need verification of simulation behavior
+the three subcircuit entries, are deferred. The enabled examples also need verification of simulation behavior
 and saved settings. [Import coverage](FALSTAD-IMPORT.md) documents the supported
 formats and known limitations.
 
@@ -92,13 +91,33 @@ pin patterns and output rules. Its LED Array example now runs. SRAM, ROM, and
 the bidirectional transceiver support individual pins. SRAM can preserve
 writes on reset or restore the document's initial contents.
 
+The example library now includes Resistor Cube, Delta-Sigma ADC, Switch-Tree
+DAC, QAM-256, Light Bulb, 3-Phase Motor, Lissajous Figures, both checkerboards,
+and Smiley. Import handles numeric voltage-source tags, inverted sawtooth
+sources, four-bit latches with saved outputs, and the motor's six native posts.
+The four XY examples open and run with warnings for their saved XY views.
+
+Early Effect opens with its named transistor model. The three core saturation
+examples use editable inductor and transformer saturation currents. The three
+inductive kickback examples preserve their initial switch positions and use the
+native capacitor discharge when a closed switch bypasses a capacitor.
+
+The Norton amplifier (LM3900) is available for placement and XML import. All
+three Norton examples pass worker startup and retain their scope channels.
+
+Bus Input and Bus Splitter are placeable and importable. Width follows the
+connected grouped pins through wires and net labels. Instruction displays,
+parallel-load counters, multiplexers, four-bit adders and ROMs support grouped
+pins. The 74181 ALU passes startup and its instruction display decodes the
+initial selection.
+
 ## Next batch
 
-Add a width-aware bus representation across the document, editor, importer and
-worker. Implement bus input and splitter alongside it, then enable bus modes
-on multiplexers, converters, counters, decoders and tristate buffers. Use the
-TD4 examples to verify bit order and mixed single-pin and bus connections.
-Those examples also need ROM bus mode and instruction-model support.
+Support nested XML subcircuit definitions and instances. They are the first
+remaining blocker for eight examples, including all five TD4 examples. Use the
+TD4 examples to verify mixed single-pin and grouped connections across
+subcircuit boundaries. Additional bus modes on other chip families still need
+implementation and verification.
 
 ## Work in order
 

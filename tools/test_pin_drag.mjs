@@ -2,13 +2,13 @@ import {editing as CircuitEditorModel, adapter as CircuitDocumentAdapter} from '
 import assert from 'node:assert/strict';
 const M=CircuitEditorModel,A=CircuitDocumentAdapter;
 for(const rotation of [0,90,180,270])for(const reverse of [false,true])for(const motion of ['parallel','perpendicular','diagonal'])for(const attachment of ['loose','corner','branch','pin']){
- const d=M.empty();d.electrical.components.push({id:'r',kind:'resistor',reference:'R1',modelVersion:1,parameters:{resistance:1000}});d.layout.components.r={x:0,y:0,rotation:(rotation+270)%360,mirror:false};
+ const d=M.empty();d.electrical.components.push({id:'r',kind:'resistor',reference:'R1',modelVersion:1,parameters:{resistance:1000}});d.layout.components.r={x:0,y:0,rotation:(rotation+180)%360,mirror:false};
  const ref={kind:'pin',componentId:'r',pinId:'b'},a=M.pin(d,ref),horizontal=rotation%180===0,sign=Math.sign(horizontal?a.x:a.y),b=horizontal?{x:a.x+sign*400,y:a.y}:{x:a.x,y:a.y+sign*400};
  let fixed;
  function node(id,p){d.electrical.junctions.push({id});d.layout.junctions[id]=p;return {kind:'junction',junctionId:id};}
  function wire(id,from,to){d.electrical.wires.push({id,from,to});d.layout.wires[id]={bends:[]};}
  if(attachment==='pin'){
-  d.electrical.components.push({id:'fixed-part',kind:'resistor',reference:'R2',modelVersion:1,parameters:{resistance:1000}});d.layout.components['fixed-part']={x:b.x+a.x,y:b.y+a.y,rotation:(rotation+270)%360,mirror:false};fixed={kind:'pin',componentId:'fixed-part',pinId:'a'};
+  d.electrical.components.push({id:'fixed-part',kind:'resistor',reference:'R2',modelVersion:1,parameters:{resistance:1000}});d.layout.components['fixed-part']={x:b.x+a.x,y:b.y+a.y,rotation:(rotation+180)%360,mirror:false};fixed={kind:'pin',componentId:'fixed-part',pinId:'a'};
  }else fixed=node('fixed',b);
  wire('lead',reverse?fixed:ref,reverse?ref:fixed);
  if(['corner','branch'].includes(attachment))wire('neighbour',fixed,node('end',horizontal?{x:b.x,y:b.y+300}:{x:b.x+300,y:b.y}));
@@ -32,7 +32,7 @@ for(const rotation of [0,90,180,270])for(const reverse of [false,true])for(const
 }
 // Both selected endpoints travel together without adding connector geometry.
 {
- const model=M.create(M.empty(),()=>{},{wireSections:true});const a=model.addComponent('resistor',0,0,270),b=model.addComponent('resistor',600,0,270);
+ const model=M.create(M.empty(),()=>{},{wireSections:true});const a=model.addComponent('resistor',0,0,180),b=model.addComponent('resistor',600,0,180);
  model.connect({kind:'pin',componentId:a,pinId:'b'},{kind:'pin',componentId:b,pinId:'a'});
  model.transaction('Drag group',d=>M.move(d,new Set([M.token('component',a),M.token('component',b)]),100,200));assert.equal(model.document.electrical.wires.length,1);
 }

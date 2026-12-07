@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const M=CircuitEditorModel,key=M.referenceKey;
 function connected(d,a,b){const seen=new Set(),queue=[a];for(const ref of queue){const k=key(ref);if(k===key(b))return true;if(seen.has(k))continue;seen.add(k);for(const w of d.electrical.wires){if(key(w.from)===k)queue.push(w.to);if(key(w.to)===k)queue.push(w.from);}}return false;}
 function fixture(vertical=false,endpoint=false,both=false){
- const d=M.empty();d.electrical.components.push({id:'part',kind:'resistor',reference:'R1',modelVersion:1,parameters:{resistance:1000}});d.layout.components.part={x:400,y:400,rotation:vertical?0:270,mirror:false};
+ const d=M.empty();d.electrical.components.push({id:'part',kind:'resistor',reference:'R1',modelVersion:1,parameters:{resistance:1000}});d.layout.components.part={x:400,y:400,rotation:vertical?270:180,mirror:false};
  const a=endpoint?300:100,b=both?700:500;
  for(const [id,n] of [['left',a],['right',b]]){d.electrical.junctions.push({id});d.layout.junctions[id]=vertical?{x:200,y:n}:{x:n,y:200};}
  d.electrical.wires.push({id:'moving',from:{kind:'junction',junctionId:'left'},to:{kind:'junction',junctionId:'right'}});d.layout.wires.moving={bends:[]};return M.validate(d);

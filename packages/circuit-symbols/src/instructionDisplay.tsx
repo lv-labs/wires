@@ -13,6 +13,7 @@ export const metadata = {
   },
   parameters: {
     bitCount: 4,
+    busMode: false,
     threshold: 2.5,
     lookup: "0=NOP\n1=LOAD\n2-15=OP {a}",
   },
@@ -21,6 +22,7 @@ export const metadata = {
 export const output = {
   type: "instruction",
   fields: {
+    busMode: { label: "Grouped bus input", type: "boolean", optional: true, default: false },
     bitCount: {
       label: "Bits · 1 to 16",
       type: "number",

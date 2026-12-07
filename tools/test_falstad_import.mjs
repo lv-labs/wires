@@ -762,9 +762,9 @@ const savedRing=parse('<cir><RingCounter x="64 96 128 96" f="5127" bi="4" hv="3.
 const textRing=parse('$ 0 .000005 10 50 5\n163 64 96 128 96 13319 4 3.3 0 3.3 0 0');
 assert.deepEqual(savedRing.electrical,textRing.electrical);
 assert.deepEqual(savedRing.layout,textRing.layout);
-const busCounter=falstad.importText('<cir><ctr2 x="64 96 128 96" bi="4" bo="2"/></cir>');
-assert.equal(busCounter.document,null);
-assert.match(busCounter.diagnostics[0].message,/Bus counter pins/);
+const busCounter=parse('<cir><ctr2 x="64 96 128 96" bi="4" bo="2"/></cir>');
+assert.equal(busCounter.electrical.components[0].parameters.busMode,true);
+assert.match(falstad.importText('<cir><ctr x="64 96 128 96" bi="4" bo="2"/></cir>').diagnostics[0].message,/counter bit order/);
 
 for(const [name,steps,value,traceCount] of [
   ['counter8',1000,181,8],['flashadc',2000,4,4],

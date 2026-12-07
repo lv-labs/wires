@@ -5,6 +5,8 @@
   const textEscapes={'\\':'\\','\n':'n','\r':'r',' ':'s','+':'p','=':'q','#':'h','&':'a'};
   const escapeText=text=>text.replace(/[\\\n\r +=#&]/g,char=>'\\'+textEscapes[char])||'\\0';
   const gateTypes={And:'150',Nand:'151',Or:'152',Nor:'153',Xor:'154',Xnor:'431'};
+  const transistorModelDefaults={is:undefined,ikf:0,ise:0,ne:undefined,ikr:0,isc:0,nc:undefined,nf:undefined,nr:undefined,vaf:0,var:0,br:undefined,
+    cje:0,vje:.75,mje:.33,cjc:0,vjc:.75,mjc:.33,tf:0,tr:0};
   function read(text) {
     let cursor=0,root=null;const stack=[];
     const lineAt=offset=>text.slice(0,offset).split('\n').length;
@@ -102,7 +104,13 @@
       if(name==='adj'){emit(line,'&');adjustables.set(lines.length,node);continue;}
       if(name==='h'){emit(line,name);continue;}
       try{
-        if((node.children.length&&!['cr','dar','OTA','Comparator','Optocoupler'].includes(name))||(!['rw','SRAM','ROM'].includes(name)&&node.text?.trim()))throw new Error(`Unsupported nested XML record <${name}>`);
+        if((node.children.length&&!['cr','dar','OTA','Comparator','Optocoupler','nor'].includes(name))||(!['rw','SRAM','ROM','ins'].includes(name)&&node.text?.trim()))throw new Error(`Unsupported nested XML record <${name}>`);
+        if(name==='tm'){
+          check(node,['nm','f',...Object.keys(transistorModelDefaults)]);
+          const values=Object.entries(transistorModelDefaults).map(([key,fallback])=>numeric(a,key,fallback));
+          emit(line,['32',escapeText(a.nm??''),numeric(a,'f',0),...values].join(' '));
+          continue;
+        }
         const voltage=['wf','fr','maxv','bias','phaseShift','dutyCycle','riseTime','ir'];
         const gate=Object.hasOwn(gateTypes,name);
         const counterType={RingCounter:'163',Decade:'163',ctr:'164',Counter:'164',ctr2:'421',Counter2:'421'}[name];
@@ -115,9 +123,9 @@
         const shift=discreteType==='189'||discreteType==='186';
         const allowed=discreteType?['hv','bi','bo',...(routing?['se',name==='mux'?'im':'om','dw']:name==='SevenSegDecoder'?['sgt']:name==='AnalogMux'?['sb','ron','rof','thr']:name==='Monostable'?['rt','dl']:shift?['dt']:name==='SeqGen'?['bc','dt']:memory?['ab','db']:name==='BusTransceiver'?['db']:name==='cl'?['mo',...Array.from({length:32},(_,i)=>'v'+i)]:[])]:gate?['in','o','hi','pd']:controlledType?['hv','ic','ex']:flipFlopType?['hv',flipFlopState]:counterType?
           ['bi','bo','hv',...(counterType==='163'?[]:counterType==='164'?['in','mo']:['mo']),...Array.from({length:32},(_,i)=>'v'+i)]:{
-          dar:['pnp'],Unijunction:[],OpAmpReal:['slr','vd','cl','mt'],Comparator:[],OTA:['pv','nv'],Optocoupler:['ctr','dmo'],
+          dar:['pnp'],Unijunction:[],OpAmpReal:['slr','vd','cl','mt'],Comparator:[],nor:[],OTA:['pv','nv'],Optocoupler:['ctr','dmo'],
           RelayCoil:['lb','in','oc','cr','ofc','swt','tp','ci','st','sp'],RelayContact:['lb','ron','roff','ip'],
-          TimeDelayRelay:['ond','ofd','onr','ofr'],MotorProtectionSwitch:['re','i2','bl','la'],
+          TimeDelayRelay:['ond','ofd','onr','ofr'],MotorProtectionSwitch:['re','i2','bl','la'],ThreePhaseMotor:['rs','rr','ls','lr','lm','b','j'],
           cr:['pc','sc','in','r'],CrossSwitch:['p','mm','lab','key','r'],Gyrator:[],DelayBuffer:['dl','th','hv'],ts:['ron','roff','rog','hi','bw'],
           w:[],rw:[],ln:['te'],x:['si','te'],b:[],Line:[],t:['pn','be','mo','vbe','vbc'],f:['vt','be'],j:['vt','be'],r:['r'],c:['c','iv','sr','vd'],pc:['c','iv','sr','vd','mv'],l:['l','ic','isat','i'],
           v:voltage,R:voltage,A:voltage,VarRail:[...voltage,'st'],sw:['mi','ma','mv','sw'],tl:['de','im','wi'],
@@ -125,7 +133,8 @@
           T:['in','ra','co','wi','isat','c0','c1'],tt:['in','ra','co','c0','c1','c2'],
           as:['ron','roff','th'],as2:['ron','roff','th'],Schmitt:['slr','lt','ut','lon','loff'],InvertingSchmitt:['slr','lt','ut','lon','loff'],
           Ammeter:['me','sc'],TestPoint:['me','lb'],m:['ron','rof','do','to','mo'],dd:['bc','dm','bo','hv'],
-          ssd:['bi','bo','hv','ba','ex','di'],LEDArray:['sx','sy'],
+          ssd:['bi','bo','hv','ba','ex','di'],LEDArray:['sx','sy'],Latch:['hv','bi','bo','v4','v5','v6','v7'],
+          bs:['bi'],bli:['bw','va','hi','lo'],ins:['bw','th'],FullAdder:['bi','bo','hv'],
           SparkGap:['on','of','br','ho'],TunnelDiode:[],Lamp:['te','np','nv','wa','co'],Varactor:['mo','ca','ba'],Triode:['mu','kg'],
           rl:['mo','i','ip','po','in','ron','roff','on','coR','of','sw'],Timer:['hv','v5'],SCR:['tr','ho','gr'],Diac:['ron','roff','bd','hc'],Triac:['ti','hi','cr','st'],
           CC2:['hv','ga'],CC2Neg:['hv','ga'],
@@ -137,10 +146,27 @@
         if(!a.x||a.x.trim().split(/\s+/).length!==4)throw new Error(`Expected four coordinates on <${name}>`);
         const defaultFlags={RelayContact:4,sw:2,as:2,as2:2,Ammeter:3,Triode:2,SCR:1};
         const conveyor=name==='CC2'||name==='CC2Neg';
-        let flags=numeric(a,'f',defaultFlags[name]??0);if(!Number.isSafeInteger(flags)||flags<0||flags>(discreteType||flipFlopType||conveyor||controlledType||counterType||['Timer','dd','ssd','LEDArray','TimeDelayRelay','Optocoupler'].includes(name)?16383:255))throw new Error('Invalid XML component flags');const num=(key,fallback)=>numeric(a,key,fallback);let fields=[];
+        let flags=numeric(a,'f',defaultFlags[name]??0);if(!Number.isSafeInteger(flags)||flags<0||flags>(discreteType||flipFlopType||conveyor||controlledType||counterType||['Latch','Timer','dd','ssd','LEDArray','TimeDelayRelay','Optocoupler','bs','FullAdder'].includes(name)?16383:255))throw new Error('Invalid XML component flags');const num=(key,fallback)=>numeric(a,key,fallback);let fields=[];
+        if(name==='bs')fields=[num('bi',4)];
+        if(name==='bli')fields=[num('bw',4),num('va',0),num('hi',5),num('lo',0)];
+        if(name==='ins')fields=[num('bw',4),num('th',2.5),escapeText(node.text?.trim()??'')];
+        if(name==='FullAdder'){
+          const bits=num('bi',4),voltage=num('hv',5);
+          if(voltage!==5||flags&8192)flags|=8192;
+          fields=[bits,...(flags&8192?[voltage]:[])];
+          bitOrders.set(lines.length+1,num('bo',0));
+        }
+        if(name==='Latch'){
+          const order=num('bo',0),voltage=num('hv',5);
+          if(![0,1].includes(order))throw new Error('Bus latch pins are not supported');
+          if(voltage!==5||flags&8192)flags|=8192;
+          flags|=2;
+          fields=[num('bi',4),...(flags&8192?[voltage]:[]),...Array.from({length:4},(_,i)=>num('v'+(i+4),0))];
+          bitOrders.set(lines.length+1,order);
+        }
         if(discreteType){
           const order=num('bo',0),voltage=num('hv',5);
-          if(![0,1].includes(order)||routing&&num(name==='mux'?'im':'om',0)!==0)throw new Error('Bus chip pins are not supported');
+          if((![0,1].includes(order)&&!(name==='ROM'&&order===2))||name==='dmux'&&num('om',0)!==0)throw new Error('Bus chip pins are not supported');
           if(voltage!==5||flags&8192)flags|=8192;
           fields=[...(converter||shift?[num('bi',shift?8:4)]:[]),...(flags&8192?[voltage]:[])];
           if(shift)fields.push(...(a.dt?.trim()||'0').split(/\s+/));
@@ -161,6 +187,7 @@
             fields.push(escapeText(name),...Array.from({length:model.outputs},(_,i)=>num('v'+(model.inputs+i),0)));
           }
           if(routing)fields.push(num('se',2));
+          if(name==='mux'&&num('im',0)!==0)fields.push(num('im',0),num('dw',4));
           if(name==='AnalogMux')fields.push(num('sb',2),num('ron',20),num('rof',1e10),num('thr',2.5));
           if(name==='Monostable')fields.push(a.rt??'false',num('dl',.01));
           if(name==='SevenSegDecoder')fields.push(num('sgt',0));
@@ -170,7 +197,7 @@
           const ring=counterType==='163',binary=counterType==='164';
           const bits=num('bi',ring?10:4),order=num('bo',0),voltage=num('hv',5);
           if(!Number.isInteger(bits)||bits<(binary?3:2)||bits>30)throw new Error('Unsupported counter width');
-          if(![0,1].includes(order))throw new Error('Bus counter pins are not supported');
+          if(![0,1].includes(order)&&!(counterType==='421'&&order===2))throw new Error('Unsupported counter bit order');
           if(voltage!==5||flags&8192)flags|=8192;
           const outputs=Array.from({length:bits},(_,i)=>num('v'+(i+(ring||binary?2:0)),0));
           fields=[bits,...(flags&8192?[voltage]:[]),...outputs];
@@ -183,8 +210,8 @@
           const expression=a.ex??(name.startsWith('CC')?'2*a':'.1*(a-b)');
           fields=[...(flags&8192?[num('hv',5)]:[]),num('ic',2),escapeText(expression)];
         }
-        if(['dar','OTA','Comparator','Optocoupler'].includes(name)){
-          const types={dar:['t','t'],OTA:['R','R',...Array(16).fill('t')],Comparator:['a','as','g'],Optocoupler:['d','CCCS','t']}[name];
+        if(['dar','OTA','Comparator','Optocoupler','nor'].includes(name)){
+          const types={dar:['t','t'],OTA:['R','R',...Array(16).fill('t')],Comparator:['a','as','g'],Optocoupler:['d','CCCS','t'],nor:['d','d','CCCS','a']}[name];
           const saved=new Set();
           for(const child of node.children){
             const index=numeric(child.attrs,'ix',-1);
@@ -209,6 +236,7 @@
         if(name==='RelayContact')fields=[escapeText(a.lb??'label'),num('ron',.05),num('roff',1e6),num('ip',0)];
         if(name==='TimeDelayRelay')fields=[num('ond',1),num('ofd',0),num('onr',1),num('ofr',1e7)];
         if(name==='MotorProtectionSwitch')fields=[num('re',.0613),num('i2',6.73),a.bl??'false',escapeText(a.la??'')];
+        if(name==='ThreePhaseMotor')fields=[num('rs',.435),num('rr',.816),num('ls',.0294),num('lr',.0297),num('lm',.0287),num('b',.05),num('j',1)];
         if(name==='cr'){
           const saved=new Map();
           for(const child of node.children){
@@ -242,8 +270,7 @@
           fields=[num('si',24),escapeText(a.te??'hello')];
         }
         if(name==='t'){
-          const model=a.mo??'default';
-          if(!model||/\s/.test(model))throw new Error(`Unsupported XML transistor model ${model}`);
+          const model=escapeText(a.mo??'default');
           fields=[num('pn',1),num('vbe',0),num('vbc',0),num('be',100),model];
         }
         if(name==='f'||name==='j')fields=[num('vt',name==='f'?1.5:-4),num('be',name==='f' ? .02 : .00125)];
@@ -378,7 +405,7 @@
         const type=gate?gateTypes[name]:discreteType||counterType||controlledType||flipFlopType||{
           dar:'400',Comparator:'401',OTA:'402',Optocoupler:'407',OpAmpReal:'409',Unijunction:'417',RelayCoil:'425',RelayContact:'426',TimeDelayRelay:'414',MotorProtectionSwitch:'428',cr:'412',CrossSwitch:'430',DelayBuffer:'422',ts:'180',pt:'174',VarRail:'172',sw:'170',tl:'171',tt:'169',ln:'207',rw:'w',AM:'200',FM:'201',aout:'211',
           LED:'162',as:'159',as2:'160',Schmitt:'182',InvertingSchmitt:'183',pc:'209',Ammeter:'370',TestPoint:'368',dd:'419',
-          ssd:'157',LEDArray:'405',
+          ssd:'157',LEDArray:'405',Latch:'168',ThreePhaseMotor:'427',bs:'433',FullAdder:'196',
           SparkGap:'187',TunnelDiode:'175',Lamp:'181',Varactor:'176',Triode:'173',Line:'423',
           SCR:'177',Diac:'203',Triac:'206',Timer:'165',rl:'178',CC2:'179',CC2Neg:'179',
         }[name]||name;

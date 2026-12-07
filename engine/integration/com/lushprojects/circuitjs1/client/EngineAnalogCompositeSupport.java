@@ -22,6 +22,13 @@ final class EngineAnalogCompositeSupport {
             part.setSize(2);
             return part;
         }
+        if (type.equals("nor")) {
+            require(f.length == 6 && flags == 0 && horizontal(x,y,x2,y2,64), "Invalid Norton amplifier format");
+            // NortonAmpElm.modelXmlStr in the pinned source defines these four elements.
+            String model = "DiodeElm 1 0\rDiodeElm 2 0\rCCCSElm 3 2 1 0\rOpAmpElm 1 0 4";
+            StringTokenizer state = new StringTokenizer("2_default 2_default 0_2_-a 8_12_0_1000000_0_0_100000");
+            return new NortonAmpElm(x,y,x2,y2,state,model);
+        }
         if (type.equals("402")) {
             require(f.length == 8 && flags == 0 && horizontal(x,y,x2,y2,96), "Invalid OTA format");
             double negative = EngineOutputSupport.number(f,6), positive = EngineOutputSupport.number(f,7);

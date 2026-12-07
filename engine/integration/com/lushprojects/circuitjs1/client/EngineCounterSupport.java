@@ -5,13 +5,14 @@ import java.util.HashMap;
 
 /** Native counter construction and preservation of live output state across edits. */
 final class EngineCounterSupport {
+    private static final int FLAG_GROUPED_PORTS = 16384;
     static ChipElm construct(String[] fields, int x, int y, int x2, int y2, int flags) {
         boolean ring = fields[0].equals("163");
         boolean binary = fields[0].equals("164");
         if (!ring && !binary && !fields[0].equals("421"))
             return null;
 
-        int mask = ChipElm.FLAG_CUSTOM_VOLTAGE | (ring ? 6 : binary ? 12 : 0);
+        int mask = ChipElm.FLAG_CUSTOM_VOLTAGE | (ring ? 6 : binary ? 12 : FLAG_GROUPED_PORTS);
         EngineOutputSupport.require(fields.length >= 7, "Unsupported type or field count: " + fields[0]);
         EngineOutputSupport.require((flags & ~mask) == 0, "Unsupported chip flags");
         int bits = Integer.parseInt(fields[6]);
@@ -42,7 +43,16 @@ final class EngineCounterSupport {
         StringTokenizer args = new StringTokenizer(values.toString());
         if (ring) return new RingCounterElm(x, y, x2, y2, flags, args);
         if (binary) return new CounterElm(x, y, x2, y2, flags, args);
-        Counter2Elm counter = new Counter2Elm(x, y, x2, y2, flags, args);
+        Counter2Elm counter = new Counter2Elm(x, y, x2, y2, flags & ~FLAG_GROUPED_PORTS, args);
+        if ((flags & FLAG_GROUPED_PORTS) != 0) {
+            counter.bitOrder = ChipElm.BIT_ORDER_BUS;
+            counter.setupPins();
+            counter.allocNodes();
+            for (int i = 0; i < bits; i++) {
+                counter.volts[i] = EngineOutputSupport.number(fields, first+i);
+                counter.pins[i].value = counter.volts[i] != 0;
+            }
+        }
         // Match the XML loader: let the solver establish CLR before it clears
         // the saved outputs. Subsequent steps use the actual terminal voltage.
         counter.pins[counter.clr].value = true;
@@ -55,8 +65,9 @@ final class EngineCounterSupport {
         double[] voltages = Arrays.copyOf(current.volts, current.volts.length);
         HashMap<String, Integer> index = new HashMap<String, Integer>();
         for (int i = 0; i < previous.length; i++)
-            index.put(previous[i].text, i);
+            index.put(pinKey(previous[i]), i);
         current.bits = fresh.bits;
+        current.bitOrder = fresh.bitOrder;
         if (current instanceof CounterElm) {
             ((CounterElm)current).invertreset = ((CounterElm)fresh).invertreset;
             ((CounterElm)current).modulus = ((CounterElm)fresh).modulus;
@@ -67,9 +78,13 @@ final class EngineCounterSupport {
         current.allocNodes();
         for (int i = 0; i < current.pins.length; i++) {
             ChipElm.Pin pin = current.pins[i];
-            Integer old = index.get(pin.text);
+            Integer old = index.get(pinKey(pin));
             pin.value = old != null && previous[old].value;
             current.volts[i] = old == null ? 0 : voltages[old];
         }
+    }
+
+    private static String pinKey(ChipElm.Pin pin) {
+        return pin.busWidth > 1 ? pin.text + pin.busZ : pin.text;
     }
 }

@@ -15,7 +15,7 @@ final class EngineDiscreteChipSupport {
 
         int customFlag = ChipElm.FLAG_CUSTOM_VOLTAGE;
         boolean custom = (flags & customFlag) != 0;
-        int mask = (analog ? 0 : customFlag) | (mux || decoder ? 6 : piso ? 2 : sequence ? 14 : 0);
+        int mask = (analog ? 0 : customFlag) | (mux ? 14 : decoder ? 6 : piso ? 2 : sequence ? 14 : 0);
         EngineOutputSupport.require((flags & ~mask) == 0 && y == y2 && x2 - x == 64,
             "Invalid discrete chip flags or geometry");
         int expected = 6 + (custom ? 1 : 0) + (phase || vco ? 0 : analog ? 4 : mono || shift ? 2 : 1);
@@ -26,7 +26,8 @@ final class EngineDiscreteChipSupport {
             EngineOutputSupport.require(length >= 0 && length <= 4096, "Invalid sequence length");
             words = (length + 31) / 32;
         }
-        EngineOutputSupport.require(fields.length == expected + words, "Invalid discrete chip field count");
+        boolean muxMode = mux && fields.length == expected + 2;
+        EngineOutputSupport.require(muxMode || fields.length == expected + words, "Invalid discrete chip field count");
         for (int i = expected; i < fields.length; i++)
             Integer.parseInt(fields[i]);
         if (custom)
@@ -68,7 +69,16 @@ final class EngineDiscreteChipSupport {
         if (analog) return new AnalogMuxElm(x, y, x2, y2, flags, args);
         if (vco) return new VCOElm(x, y, x2, y2, flags, args);
         if (mono) return new MonostableElm(x, y, x2, y2, flags, args);
-        if (mux) return new MultiplexerElm(x, y, x2, y2, flags, args);
+        if (mux) {
+            MultiplexerElm part = new MultiplexerElm(x, y, x2, y2, flags, args);
+            if (muxMode) {
+                part.inputMode = EngineOutputSupport.integer(fields, expected, 1, 2);
+                part.dataBusWidth = EngineOutputSupport.integer(fields, expected+1, 2, 32);
+                EngineOutputSupport.require(part.inputMode != 1 || part.selectBitCount <= 5, "Bit selector requires at most 32 bits");
+                part.setupPins();
+            }
+            return part;
+        }
         if (demux) return new DeMultiplexerElm(x, y, x2, y2, flags, args);
         if (adc) return new ADCElm(x, y, x2, y2, flags, args);
         if (dac) return new DACElm(x, y, x2, y2, flags, args);
@@ -83,9 +93,12 @@ final class EngineDiscreteChipSupport {
             current.r_on = next.r_on;
             current.r_off = next.r_off;
             current.threshold = next.threshold;
-        } else if (old instanceof MultiplexerElm)
-            ((MultiplexerElm) old).selectBitCount = ((MultiplexerElm) fresh).selectBitCount;
-        else if (old instanceof DeMultiplexerElm)
+        } else if (old instanceof MultiplexerElm) {
+            MultiplexerElm current = (MultiplexerElm) old, next = (MultiplexerElm) fresh;
+            current.selectBitCount = next.selectBitCount;
+            current.inputMode = next.inputMode;
+            current.dataBusWidth = next.dataBusWidth;
+        } else if (old instanceof DeMultiplexerElm)
             ((DeMultiplexerElm) old).selectBitCount = ((DeMultiplexerElm) fresh).selectBitCount;
         else if (old instanceof SevenSegDecoderElm)
             ((SevenSegDecoderElm) old).segmentType = ((SevenSegDecoderElm) fresh).segmentType;

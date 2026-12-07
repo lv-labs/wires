@@ -47,8 +47,8 @@ const propertyOrders: Record<string, string[]> = {
     "initialVoltage",
     "seriesResistance",
   ],
-  inductor: ["inductance", "integration", "initialCurrent"],
-  transformer: ["inductance", "ratio", "coupling", "integration"],
+  inductor: ["inductance", "integration", "initialCurrent", "saturationCurrent"],
+  transformer: ["inductance", "ratio", "coupling", "integration", "saturationCurrent"],
   tappedTransformer: ["inductance", "ratio", "coupling", "integration"],
   threePhaseMotor: [
     "statorInductance",

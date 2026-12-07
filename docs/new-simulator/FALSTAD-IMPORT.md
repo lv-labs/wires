@@ -18,19 +18,25 @@ headers use the native 5 µs default.
 
 ## Supported imports
 
-- `r`, `c`, `209`, `l`: resistor, linear and polarized capacitors, linear
-  inductor, and saved integration mode.
-- `v`, `R`: DC, sine, square, triangle, sawtooth, pulse and one-terminal rails;
-  source phase, old cosine flags and legacy pulse-duty defaults.
+- `r`, `c`, `209`, `l`: resistor, linear and polarized capacitors, and inductors.
+  Import preserves integration mode, capacitor series resistance and inductor
+  saturation current.
+- `v`, `R` and their numeric aliases `118`, `82`: DC, sine, square, triangle,
+  sawtooth, pulse and one-terminal rails. Import preserves source phase, old
+  cosine flags, legacy pulse-duty defaults and inverted sawtooth ramps.
 - `g`, `i`, `s`, `S`: ground, current source, SPST/push and two-throw SPDT switches.
 - `172`, `174`: variable voltage and potentiometers, including native post geometry.
 - `a`: small/large, swapped and low/explicit-gain op-amps, all orthogonal directions.
+- XML `nor`: the Norton amplifier (LM3900) with native input placement, small
+  symbols, and swapped input options. The worker loads Falstad's fixed internal
+  circuit and recalculates internal voltages at startup.
 - `d`, `z`, `162`: diodes, Zeners and LEDs with bundled and legacy models.
   LEDs retain their RGB values and brightness current.
 - `O`, `L`, `M`: output markers, logic inputs including momentary controls,
   and logic outputs.
-- `t`: orthogonal NPN and PNP transistors with built-in models, beta and native
-  terminal placement. The simulator recalculates junction voltages at startup.
+- `t`: orthogonal NPN and PNP transistors with built-in or named custom models,
+  beta and native terminal placement. Model definitions use `32` in text and
+  `tm` in XML. The simulator recalculates junction voltages at startup.
 - `x`, `b`, `423`: editable sheet annotations, including multiline text,
   overlines, boxes, and lines.
 - `170`, `n`, `R` with waveform 6, `A`, `200`, `201`: sweep, noise, antenna,
@@ -46,18 +52,23 @@ headers use the native 5 µs default.
 - `171`, XML `tl`: lossless transmission lines with original return and signal
   posts, width-derived placement, impedance, and propagation delay. The native
   solver checks that both returns stay near zero voltage during simulation.
-- `T`, `169`: linear transformers, including center taps, winding orientation,
-  secondary phase reversal on two-winding transformers, and integration mode.
-  Winding currents start at zero.
+- `T`, `169`: transformers with winding orientation and integration mode.
+  Two-winding transformers also preserve secondary phase reversal and core
+  saturation. Center-tapped transformers use the linear model. Winding currents
+  start at zero.
 - `159`, `160`, `182`, `183`: analog SPST/SPDT switches and Schmitt triggers.
 - `155`, `156`, `193`: D, JK and T flip-flops with saved output state and
   chip orientation. Optional asynchronous pins still require worker support.
+- `168` / XML `Latch`: four-bit latches and registers with discrete pins,
+  level or edge triggering, chip orientation, logic voltage and saved outputs.
 - `m`, `368`, `370`, `419`: memristors, test points, ammeters and four-bit
   decimal displays. Test-point readouts use the Wires modes for voltage, RMS,
   maximum, minimum, peak-to-peak, and binary.
 - `173`, `175`, `176`, `181`, `187`: triodes, tunnel diodes, default-model
-  varactors, lamps within the worker's supported starting temperature range,
+  varactors, lamps with starting temperatures from 293 K to 5000 K,
   and spark gaps. Varactors start at zero bias.
+- `427` / XML `ThreePhaseMotor`: orthogonal six-terminal motors with editable
+  winding resistance and inductance, mutual inductance, friction and inertia.
 - `165` / XML `Timer` imports the native 555 timer, including its small and
   transformed layouts, optional reset and ground pins, pin numbering and saved
   output voltage.
@@ -69,6 +80,10 @@ headers use the native 5 µs default.
   resistance settings. SCR and TRIAC gate posts follow the original layout.
   Saved SCR bias and TRIAC conduction state reset with a diagnostic.
 - `207` and XML `ln`: labeled nets. XML `rw` wires preserve routed bends.
+- XML `bli`, `bs` and `ins`: Bus Input, Bus Splitter and instruction displays.
+  Wires and matching labels carry the width of the connected grouped ports.
+  Use a splitter to connect or probe individual bits. Grouped ports are also
+  supported on parallel-load counters, multiplexers, four-bit full adders and ROMs.
 
 Posts at identical original coordinates become one explicit junction. Wires join
 only their endpoints: interior contacts and wire crossings do not invent nodes.
@@ -80,10 +95,10 @@ Electrical connections are established before layout adaptation.
 
 Capacitors/inductors start at saved **initial** values; saved running state is not
 restored. Hints (`h`) and slider settings (`&`/`38`) still produce warnings.
-Unknown records, unsupported flags/variants, model definitions,
-nonzero capacitor ESR, inductor saturation, adaptive timestep, automatic DC
-operating point and diagonal op-amps/SPDT switches block import. Diagonal two-pin
-parts retain their original connections using orthogonal Wires symbols and leads.
+Unknown records, unsupported flags or model definitions, adaptive timestep,
+automatic DC operating point and diagonal op-amps/SPDT switches block import.
+Diagonal two-pin parts retain their original connections using orthogonal Wires
+symbols and leads.
 
 XML exports use the same supported component set, including `VarRail` and `pt`.
 The DOM-free XML reader decodes attributes/entities, validates structure, preserves
@@ -101,7 +116,7 @@ source is unsupported.
 Ring counter (`163`), binary counter (`164`) and counter with load (`421`)
 records preserve saved outputs, width, native pin positions and supported
 clock/reset options. XML also preserves the selected order of discrete pins.
-Bus counter pins are unsupported.
+Parallel-load counters also support grouped input and output ports.
 
 Decimal display (`419`, XML `dd`) preserves 1–16 discrete bits, radix,
 logic voltage and XML bit order. Segment display (`157`, XML `ssd`) preserves

@@ -262,17 +262,17 @@
               {
                 "title": "Saturable vs Linear Inductor (DC)",
                 "file": "satcore-inductor.txt",
-                "enabled": false
+                "enabled": true
               },
               {
                 "title": "Low vs High Drive (AC Saturation)",
                 "file": "satcore-comparison.txt",
-                "enabled": false
+                "enabled": true
               },
               {
                 "title": "Transformer with Saturable Core",
                 "file": "satcore-transformer.txt",
-                "enabled": false
+                "enabled": true
               }
             ]
           }
@@ -361,12 +361,12 @@
       {
         "title": "Inductive Kickback",
         "file": "inductkick.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Blocking Inductive Kickback",
         "file": "inductkick-snub.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Power Factor",
@@ -393,7 +393,7 @@
       {
         "title": "Resistor Cube",
         "file": "cube.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Coupled LC's",
@@ -498,7 +498,7 @@
       {
         "title": "Blocking Inductive Kickback",
         "file": "inductkick-block.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Spike Generator",
@@ -953,7 +953,8 @@
       {
         "title": "Early Effect",
         "file": "early.txt",
-        "enabled": false
+        "enabled": true,
+        "scopeWarning": true
       }
     ]
   },
@@ -1408,7 +1409,7 @@
       {
         "title": "74181 ALU",
         "file": "alu74181.txt",
-        "enabled": false
+        "enabled": true
       }
     ]
   },
@@ -1585,7 +1586,7 @@
       {
         "title": "Delta-Sigma ADC",
         "file": "deltasigma.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Half-Flash (Subranging) ADC",
@@ -1605,7 +1606,7 @@
       {
         "title": "Switch-Tree DAC",
         "file": "swtreedac.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Digital Sine Wave",
@@ -1615,7 +1616,8 @@
       {
         "title": "QAM-256 Modulator/Demodulator",
         "file": "qam-256.txt",
-        "enabled": false
+        "enabled": true,
+        "scopeWarning": true
       }
     ]
   },
@@ -2093,7 +2095,8 @@
           {
             "title": "Light Bulb",
             "file": "lightbulb.txt",
-            "enabled": false
+            "enabled": true,
+            "scopeWarning": true
           },
           {
             "title": "Wien Bridge Oscillator",
@@ -2126,17 +2129,17 @@
           {
             "title": "Norton Inverting Amplifier",
             "file": "norton-invert.txt",
-            "enabled": false
+            "enabled": true
           },
           {
             "title": "Norton Noninverting Amplifier",
             "file": "norton-noninvert.txt",
-            "enabled": false
+            "enabled": true
           },
           {
             "title": "Norton Sawtooth Oscillator",
             "file": "norton-saw.txt",
-            "enabled": false
+            "enabled": true
           }
         ]
       },
@@ -2159,7 +2162,7 @@
       {
         "title": "3-Phase Motor",
         "file": "3motor.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Latching Relay",
@@ -2179,22 +2182,26 @@
       {
         "title": "Lissajous Figures",
         "file": "lissa.txt",
-        "enabled": false
+        "enabled": true,
+        "scopeWarning": true
       },
       {
         "title": "Checkerboard",
         "file": "plot2d-checker.txt",
-        "enabled": false
+        "enabled": true,
+        "scopeWarning": true
       },
       {
         "title": "Color Checkerboard",
         "file": "plot2d-color.txt",
-        "enabled": false
+        "enabled": true,
+        "scopeWarning": true
       },
       {
         "title": "Smiley",
         "file": "plot2d-smile.txt",
-        "enabled": false
+        "enabled": true,
+        "scopeWarning": true
       }
     ]
   },

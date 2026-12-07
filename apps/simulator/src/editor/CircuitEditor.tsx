@@ -380,6 +380,8 @@ export function CircuitEditor({
         core.editing.toggleSwitches(draft, id)
       else if (component.kind === "logicInput")
         p.state = (p.state + 1) % (p.mode === "ternary" ? 3 : 2)
+      else if (component.kind === "busInput")
+        p.value = (p.value + 1) % 2 ** p.bits
     })
   }
   function pressComponent(id: string) {

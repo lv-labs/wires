@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Vector;
 
-/** Validated individual-pin logic models and memories. */
+/** Validated logic models and memories. */
 final class EngineLogicMemorySupport {
     static ChipElm construct(String[] fields,int x,int y,int x2,int y2,int flags) {
         String type=fields[0];
@@ -15,7 +15,7 @@ final class EngineLogicMemorySupport {
         boolean custom=(flags&8192)!=0;
         int index=custom?7:6;
         int count=logic?5:transceiver?1:3;
-        int mask=8192|(ram||rom?6:0);
+        int mask=8192|(ram||rom?6:0)|(rom?16384:0);
         require(fields.length==index+count && (flags&~mask)==0 && x2-x==64 && y==32 && y2==32,
             "Invalid custom logic or memory record");
         double high=custom?EngineOutputSupport.number(fields,6):5;
@@ -76,7 +76,11 @@ final class EngineLogicMemorySupport {
         String contents=EngineOutputSupport.decode(fields[index+2]);
         HashMap<Integer,Integer> words=memoryWords(contents,addressBits,dataBits,(flags&4)!=0);
         StringTokenizer args=new StringTokenizer((custom?high+" ":"")+addressBits+" "+dataBits+" -2");
-        SRAMElm memory=ram?new SRAMElm(x,y,x2,y2,flags,args):new ROMElm(x,y,x2,y2,flags,args);
+        SRAMElm memory=ram?new SRAMElm(x,y,x2,y2,flags,args):new ROMElm(x,y,x2,y2,flags&~16384,args);
+        if (rom && (flags&16384)!=0) {
+            memory.bitOrder=ChipElm.BIT_ORDER_BUS;
+            memory.setupPins();
+        }
         memory.map=words;
         if ((flags&2)!=0) memory.initialMap=new HashMap<Integer,Integer>(words);
         return memory;

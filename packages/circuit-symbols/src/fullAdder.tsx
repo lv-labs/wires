@@ -26,10 +26,10 @@ export const metadata = {
   },
 } as const;
 
-export function Symbol({ pose }: SymbolProps) {
+export function Symbol({ pose, pinPositions = metadata.pins }: SymbolProps) {
   return (
     <Chip
-      pins={metadata.pins}
+      pins={pinPositions}
       labels={{ carryIn: "Cin", carryOut: "C" }}
       pose={pose}
     />

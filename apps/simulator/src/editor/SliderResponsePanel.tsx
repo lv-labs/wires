@@ -13,6 +13,7 @@ import {
   runSliderResponse,
 } from "./sliderResponse"
 import { simulationWorkerFactory } from "./simulationWorker"
+import { scopeUnit } from "./scopeDisplay"
 import type { CircuitDocument } from "./core"
 import type { SliderItem } from "./SliderList"
 import type {
@@ -117,7 +118,7 @@ export function SliderResponsePanel({
     setResult({
       slider,
       measurement: `${responseMeasurements[measurement]} · ${output.label}${reference ? ` / ${reference.label}` : ""}`,
-      unit: reference ? "" : output.kind === "current" ? "A" : "V",
+      unit: reference ? "" : scopeUnit(output.kind),
       total: settings.length,
       points: [],
       waveforms: [],
@@ -204,7 +205,7 @@ export function SliderResponsePanel({
               >
                 {probes.map(({ id, label, kind }) => (
                   <NativeSelectOption key={id} value={id}>
-                    {label} ({kind === "current" ? "A" : "V"})
+                    {label} ({scopeUnit(kind)})
                   </NativeSelectOption>
                 ))}
               </NativeSelect>

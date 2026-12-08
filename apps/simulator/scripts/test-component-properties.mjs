@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { createServer } from "vite"
@@ -161,7 +162,13 @@ try {
   assert.equal(logarithmicSliderValue(1, 1000, 1000000, 5000), 1000000)
   assert.equal(logarithmicSliderValue(0.5, 1000, 1000000, 5000), 31000)
   console.log("Slider checks passed: prefixes, linear/logarithmic creation and editing, positive limits, mapping and step snapping.")
-  for (const kind of Object.keys(core.catalog.definitions)) {
+  const flipFlop = panel("dFlipFlop")
+  assert.deepEqual(flipFlop.apply(), flipFlop.component.parameters)
+  assert.deepEqual(flipFlop.apply({ resetPin: "on", setPin: "on", invertReset: "on" }), {
+    ...flipFlop.component.parameters, resetPin: true, setPin: true, invertReset: true,
+  })
+  const panelKinds = Object.keys(core.catalog.definitions).filter(kind => kind !== "subcircuit")
+  for (const kind of panelKinds) {
     const p = panel(kind)
     assert.doesNotMatch(p.html, /Sheet label|labelPosition|labelShowValue/)
     const saved = p.apply()
@@ -535,16 +542,15 @@ try {
       },
     },
   ]
-  const sensorPanel = renderToStaticMarkup(
+  const renderSliderPanel = items => renderToStaticMarkup(
     React.createElement(ComponentSliderPanel, {
-      items: componentSliderItems(sensorComponents, []),
+      items,
       open: true,
       dismissible: true,
       focusOnOpen: false,
       documentId: "sensor-test",
       persistOrder: false,
       adjustment: null,
-      onPropertyPreview() {},
       onEditPropertySlider() {},
       onRemovePropertySlider() {},
       onPlotResponse() {},
@@ -554,10 +560,16 @@ try {
       onClose() {},
     })
   )
+  const sensorPanel = renderSliderPanel(componentSliderItems(sensorComponents, []))
   assert.match(sensorPanel, /Room temperature/)
   assert.match(sensorPanel, /Window light/)
   assert.match(sensorPanel, /25 °C/)
   assert.match(sensorPanel, /3.4 klx/)
+  const shared = core.falstad.importText(readFileSync(new URL('../../../tools/fixtures/falstad-import/shared-slider.xml',import.meta.url),'utf8')).document
+  const sharedPanel = renderSliderPanel(componentSliderItems(shared.electrical.components,shared.layout.propertySliders))
+  assert.equal((sharedPanel.match(/data-slider-row=/g) ?? []).length,1)
+  assert.match(sharedPanel,/Bias and load/)
+  assert.match(sharedPanel,/3 properties/)
   // Conversion symmetry also covers non-default signed and fractional values.
   for (const [kind, key, value] of [
     ["transformer", "ratio", 0.3],
@@ -575,7 +587,7 @@ try {
       ) < 1e-14
     )
   console.log(
-    `Property panels passed: ${Object.keys(core.catalog.definitions).length} default submissions, numeric/string choices, original units/ratios, signed FET thresholds, conditional MOSFET controls, dependent switch fields and unchanged waveform precision.`
+    `Property panels passed: ${panelKinds.length} default submissions, numeric/string choices, original units/ratios, signed FET thresholds, conditional MOSFET controls, dependent switch fields and unchanged waveform precision.`
   )
 } finally {
   globalThis.FormData = BrowserFormData

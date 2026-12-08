@@ -85,6 +85,7 @@ const labels: Record<string, string> = {
   maxOutput: "Maximum output · V",
   initialState: "Q starts high",
   positiveEdge: "Positive-edge clock",
+  setPin: "Set pin",
   invertReset: "Active-low reset",
   negativeEdge: "Falling-edge clock",
   edgeTriggered: "Edge-triggered register",
@@ -149,6 +150,8 @@ function choices(component: Component, key: string): string[] | undefined {
     return ["Low / 0", "High / 1", "Ternary 2"]
   if (key === "boxStyle" && component.kind === "labeledNode")
     return Object.values(labeledNodeBoxStyles)
+  if (key === "scope" && component.kind === "labeledNode")
+    return ["Legacy labeled node", "Local label", "Hierarchical label", "Global label"]
   if (key === "diodeModel" && component.kind === "optocoupler")
     return ["Optocoupler LED", "Default diode"]
   if (component.kind === "relay") {
@@ -174,6 +177,8 @@ function optionValue(component: Component, key: string, index: number) {
     return ["logic", "numeric", "ternary"][index]
   if (key === "boxStyle" && component.kind === "labeledNode")
     return Object.keys(labeledNodeBoxStyles)[index]
+  if (key === "scope" && component.kind === "labeledNode")
+    return ["legacy", "local", "hierarchical", "global"][index]
   if (key === "diodeModel" && component.kind === "optocoupler")
     return ["default-optocoupler-led", "default"][index]
   return String(index)
@@ -308,6 +313,7 @@ export function ComponentProperties({
                           ...component.parameters,
                         }
                       : component.parameters))
+  const flipFlop = ["dFlipFlop", "jkFlipFlop", "tFlipFlop"].includes(component.kind)
   const fields = Object.entries<unknown>({
     ...(["capacitor", "polarizedCapacitor"].includes(component.kind)
       ? { seriesResistance: 0 }
@@ -319,6 +325,9 @@ export function ComponentProperties({
       ? { inputMode: 0, dataBusWidth: 4, busSelect: false }
       : {}),
     ...(["fullAdder", "rom"].includes(component.kind) ? { busMode: false } : {}),
+    ...(flipFlop ? { resetPin: false } : {}),
+    ...(["dFlipFlop", "tFlipFlop"].includes(component.kind) ? { setPin: false } : {}),
+    ...(["dFlipFlop", "jkFlipFlop"].includes(component.kind) ? { invertReset: false } : {}),
     ...editableParameters,
   })
     .sort(
@@ -341,6 +350,7 @@ export function ComponentProperties({
           : value,
       caption:
         propertyCaption(component, key) ??
+        (component.kind === "dFlipFlop" && key === "invertReset" ? "Active-low set/reset" : undefined) ??
         (component.kind === "potentiometer" && key === "position"
           ? "Wiper position · 0.001 to 0.999 (0.1–99.9%)"
           : undefined) ??
@@ -445,6 +455,21 @@ export function ComponentProperties({
         !Object.hasOwn(component.parameters, "saturationCurrent")
       )
         delete parameters.saturationCurrent
+      if (flipFlop) {
+        for (const key of ["resetPin", "setPin", "invertReset"]) {
+          if (parameters[key] === false && !Object.hasOwn(component.parameters, key))
+            delete parameters[key]
+        }
+      }
+      if (parameters.busMode === false && !Object.hasOwn(component.parameters, "busMode"))
+        delete parameters.busMode
+      if (component.kind === "multiplexer" && parameters.inputMode === 0) {
+        const defaults = { inputMode: 0, dataBusWidth: 4, busSelect: false }
+        for (const [key, value] of Object.entries(defaults)) {
+          if (parameters[key] === value && !Object.hasOwn(component.parameters, key))
+            delete parameters[key]
+        }
+      }
       if (component.kind === "threePhaseMotor") {
         const original = component.parameters
         const originalCoupling = propertyNumber(

@@ -14,6 +14,8 @@ export const metadata = {
   parameters: {
     name: "NET",
     boxStyle: "none",
+    internal: false,
+    scope: "legacy",
   },
 } as const;
 
@@ -32,6 +34,14 @@ export const output = {
       choices: ["solid", "dashed", "none"],
       optional: true,
     },
+    internal: { label: "Internal node", type: "boolean", optional: true },
+    scope: {
+      label: "Label type",
+      type: "string",
+      maxLength: 12,
+      choices: ["legacy", "local", "hierarchical", "global"],
+      optional: true,
+    },
   },
   sign: null,
 };
@@ -41,7 +51,9 @@ export function Symbol({
   pose,
 }: SymbolProps) {
   const label = String(parameters.name ?? metadata.parameters.name);
-  const boxStyle = parameters.boxStyle ?? metadata.parameters.boxStyle;
+  const boxStyle = parameters.scope === "global" ? "solid"
+    : parameters.scope === "hierarchical" ? "dashed"
+    : parameters.boxStyle ?? metadata.parameters.boxStyle;
   const text = useRef<SVGTextElement>(null);
   const [size, setSize] = useState({
     width: Array.from(label).length * 10 + 12,

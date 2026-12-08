@@ -29,8 +29,8 @@ package neither constructs a Worker nor reads `window`, DOM or storage. Modern
 | Namespace / source | Responsibility |
 | --- | --- |
 | `catalog` / `catalog.js` | Component definitions, stable pin names/positions, defaults, placement presets, output field schemas and legacy mapping metadata |
-| `geometry` / `geometry.js` | Grid/world-coordinate transforms, routes, bounds, hit testing, selection geometry and probe reference helpers |
-| `document` / `document.js` | Saved graph/layout validation and empty schema-v1 document creation |
+| `geometry` / `geometry.js` | Grid/world-coordinate transforms, routes, bounds, hit testing, selection geometry, hierarchical sheet projection and probe reference resolution |
+| `document` / `document.js` | Saved graph/layout validation, subcircuit models, persistent scope targets and empty schema-v1 document creation |
 | `history` / `history.js` | Generic transactional snapshots, bounded undo/redo and change notifications |
 | `editing` / `commands.js` | Circuit-specific commands, contact resolution, normalization, deletion, copy/paste and editor document/history sessions |
 | `drag.js` | Persistent drag graph; its command dependencies are supplied by `commands.js` rather than importing UI code |
@@ -59,7 +59,11 @@ form-generation schema has been invented in this extraction.
 
 Catalog metadata is shared and read-only by contract: clone defaults before editing.
 Saved documents belong to the caller. Mutable solver state belongs to its engine
-session; frames/results are separate from saved circuit JSON.
+session; frames/results are separate from saved circuit JSON. Saved voltage probes
+can address an internal signal through a path of subcircuit instance IDs or one
+bit of a grouped wire. Targets stay attached to their selected instance through
+save/reopen; missing instances, wires, or bits are reported without discarding
+the saved trace.
 
 ## Edit with history
 
@@ -164,6 +168,8 @@ Java/GWT artifacts remain runtime host/deployment concerns, not document state.
 
 See the [worker protocol](../../docs/new-simulator/WORKER-PROTOCOL.md)
 for revision guards, native edits, reset/recovery and sample batches.
+The [subcircuit guide](../../docs/new-simulator/SUBCIRCUITS.md) describes live
+instance inspection and editing workflows.
 
 ## Verification
 

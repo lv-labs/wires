@@ -7,7 +7,10 @@ Wires examples are under **File → Open example**.
 
 Use **File → Import Falstad…** to paste Falstad's exported text or XML and inspect
 line-numbered diagnostics before importing. **File → Open from file…** also accepts `.txt`, `.xml`
-and `.cir` alongside Wires JSON. A failed import preserves the current circuit.
+and `.cir` alongside Wires JSON. **File → Open from link…** accepts self-contained
+Falstad `cct` and `ctz` links. The editor checks the normalized graph before any
+of these routes replaces the current circuit. Errors leave the current circuit
+in place. File and link imports display any warnings after opening the circuit.
 Successful imports remain ordinary editable Wires JSON documents.
 
 The pure API is `core.falstad.importText(text, {id, title})`, returning
@@ -57,8 +60,9 @@ headers use the native 5 µs default.
   saturation. Center-tapped transformers use the linear model. Winding currents
   start at zero.
 - `159`, `160`, `182`, `183`: analog SPST/SPDT switches and Schmitt triggers.
-- `155`, `156`, `193`: D, JK and T flip-flops with saved output state and
-  chip orientation. Optional asynchronous pins still require worker support.
+- `155`, `156`, `193`: D, JK and T flip-flops with saved output state, chip
+  orientation and optional asynchronous reset. D and T also support set.
+  D and JK support active-low asynchronous inputs.
 - `168` / XML `Latch`: four-bit latches and registers with discrete pins,
   level or edge triggering, chip orientation, logic voltage and saved outputs.
 - `m`, `368`, `370`, `419`: memristors, test points, ammeters and four-bit
@@ -82,8 +86,16 @@ headers use the native 5 µs default.
 - `207` and XML `ln`: labeled nets. XML `rw` wires preserve routed bends.
 - XML `bli`, `bs` and `ins`: Bus Input, Bus Splitter and instruction displays.
   Wires and matching labels carry the width of the connected grouped ports.
-  Use a splitter to connect or probe individual bits. Grouped ports are also
+  Use a splitter to wire individual bits to a component. Grouped ports are also
   supported on parallel-load counters, multiplexers, four-bit full adders and ROMs.
+  Saved wire readouts preserve voltage and current on scalar wires and decimal
+  and hexadecimal values on buses.
+- XML `ccm` and `cc`, and legacy text `.` and `410`: subcircuit definitions and
+  instances. XML supports scalar and grouped terminals, saved gate outputs,
+  and instance logic voltage. Legacy imports support scalar terminals and
+  instance settings for supported component records. **File → Import subcircuit
+  models…** adds definitions to the current circuit. The LM317 and TL431 presets
+  also load when a file references them by name without including a definition.
 
 Posts at identical original coordinates become one explicit junction. Wires join
 only their endpoints: interior contacts and wire crossings do not invent nodes.
@@ -93,20 +105,29 @@ Falstad's no-ground/no-rail fallback applies. Layout is scaled uniformly to leav
 room for fixed Wires symbols and to survive editor grid preparation unchanged.
 Electrical connections are established before layout adaptation.
 
-Capacitors/inductors start at saved **initial** values; saved running state is not
-restored. Hints (`h`) and slider settings (`&`/`38`) still produce warnings.
-Unknown records, unsupported flags or model definitions, adaptive timestep,
-automatic DC operating point and diagonal op-amps/SPDT switches block import.
+Capacitors and inductors start at saved **initial** values and report when a
+saved running value differs. Hints (`h`) still produce warnings.
+The adaptive timestep flag preserves the maximum and minimum from the text
+header or XML `ts` and `mts` attributes. The Simulation settings dialog can
+change the bounds or switch between fixed and adaptive timestepping.
+Unknown records, unsupported flags or model definitions, automatic DC operating
+point and diagonal op-amps/SPDT switches block import.
 Diagonal two-pin parts retain their original connections using orthogonal Wires
 symbols and leads.
 
 XML exports use the same supported component set, including `VarRail` and `pt`.
-The DOM-free XML reader decodes attributes/entities, validates structure, preserves
+The DOM-free XML reader decodes Falstad's escaped attributes, validates structure, preserves
 source line diagnostics and maps XML defaults separately from legacy text defaults.
 Unsupported XML components and attributes produce specific errors. DTDs and entity
-declarations are rejected. XML sliders that adjust the current of an independent
-current source or the voltage of an unbiased DC source are saved with the circuit.
-Other adjustable records and circuit hints produce import warnings.
+declarations are rejected. XML and legacy text sliders (`adj`, `&`, and `38`)
+restore independent controls for resistance, capacitance, inductance, transistor
+beta, potentiometer resistance, source voltage or current, frequency, and duty
+cycle. Periodic voltage sources also support amplitude and offset sliders.
+Named XML phase sliders convert degrees to radians. Duty cycle uses a fraction
+on the Wires slider, with endpoints just inside 0 and 1. Shared assignments
+restore one control with each property's own range and scale. Moving the
+control applies all linked changes in a single undoable edit. Unsupported
+targets produce diagnostics.
 
 VCVS, VCCS, CCVS and CCCS preserve their input count and output expression in
 both formats. Current-controlled models use their built-in current-sensing
@@ -124,16 +145,27 @@ logic voltage and XML bit order. Segment display (`157`, XML `ssd`) preserves
 LED arrays (`405`, XML `LEDArray`) preserve 2–16 rows and columns and their
 native terminal positions. Bus display pins are unsupported.
 
-Ordinary voltage and supported component-current scopes import from legacy text,
-multi-plot text and XML. Wires restores docked pane grouping, trace labels,
-measurement polarity, time divisions, manual scale, and AC coupling selection.
-Undocked scopes in XML (`<Scope>`) and legacy text (`403`) become Wires sheet
-scopes with their positions and sizes preserved relative to the circuit.
-Explicit XML trigger settings map to Wires triggers. Automatic scaling and AC
-display use Wires' existing behavior. XY, I–V, FFT, wire current, and unsupported
-measurement or display options produce scope diagnostics. Opening a bundled example
-with unavailable scope settings also shows a notice. Wires currently imports
-up to 32 traces.
+Scopes import from legacy text, multi-plot text, and XML. Wires restores pane
+grouping, trace labels and polarity, time and vertical divisions, manual scale,
+range fitting, AC coupling, and readouts. Voltage, component and terminal
+current, power, capacitor charge, and supported resistance measurements can be
+plotted. Wire current is available on scalar branches with an unambiguous
+current.
+
+Select a grouped wire and choose **Inspect bus bits**, or use that command in
+the wire's context menu. The inspector shows each bit's voltage and its logic
+state at the selected threshold. **Plot** samples that bit's voltage in the
+oscilloscope. Bit 0 is the least significant bit. Traces survive save and reopen
+and report when an edit removes the wire or changes its width so the selected
+bit is unavailable.
+
+XY and I–V plots use paired samples. XY plots can use additional traces for
+brightness and color, and can fade the trail over the retained capture window.
+FFT overlays support linear magnitude, relative decibels, and a voltage–current
+phase readout. Undocked scopes in XML (`<Scope>`) and legacy text (`403`) become
+sheet scopes and keep their positions and sizes. Explicit XML triggers map to
+Wires triggers. Unsupported options produce diagnostics. Wires imports up to
+32 traces.
 
 ## Measured coverage
 
@@ -145,22 +177,12 @@ it also steps past the longest configured propagation delay.
 `node tools/generate_falstad_examples.mjs --check --report` verifies the saved
 library and prints each disabled entry's first blocker.
 
-The menu currently enables 319 of 367 entries, including Blank Circuit and all
-ten **Transmission Lines** examples, across 318 distinct files. Of those files,
-202 open with imported scope panes. The nine native 555 examples, nine
-ordinary relay examples, eight current conveyor examples, and all twelve
-**Controlled Sources** examples are enabled. The VCVS Multiplier and VCVS Full
-Rectifier warn about the saved maximum-scale scope option.
-The Cascading Ring Counters, LED Flasher, Traffic Light and Gray Code Counter
-examples are enabled, along with 7-Segment LED Decoder, 8-Bit Ripple Counter and
-Flash ADC. The LED Array example remains blocked by the demultiplexer and
-custom logic records.
-VCCS, Current Integrator, and Current-Controlled Voltage Source in the
-**Current Conveyor** submenu warn about saved wire-current traces.
+All 367 menu entries pass worker startup, across 366 distinct files. Of those
+files, 252 open with imported scope panes. The saved panes include 26 XY plots,
+16 I–V plots, four FFT overlays, and ten wire-current traces. Unijunction
+Oscillator runs with adaptive timestepping.
 The separate `node tools/audit_falstad_import.mjs`
-audit covers all 373 bundled files,
-including files outside the menu. Three inductor-kick examples encounter the
-ideal capacitor/source-loop preflight restriction. A short worker run verifies
+audit covers all 373 bundled files, including files outside the menu. A short worker run verifies
 startup for the saved examples. Numerical parity needs circuit-specific checks.
 
 `tools/test_falstad_import.mjs` checks topology, implicit ground, source polarity,
@@ -177,5 +199,12 @@ pinned legacy examples and independently serialized XML equivalents.
 compares both formats' compiled graphs, verifies editor normalization and steps each
 in the actual worker engine. It checks Ohm's Law currents and potentiometer-divider
 voltage numerically. It does not verify live-browser exports or pointer interactions.
+
+`tools/test_saved_falstad_imports.mjs` round-trips pinned exports and the saved
+circuit fixtures through Wires JSON. It checks electrical topology, scope
+grouping and triggers, slider settings, and sampled RC and divider waveforms.
+The workspace tests also run the fixtures through `cct`, `ctz`, and Wires share
+links and check that rejected imports leave the current document and undo
+history intact.
 
 See the [Falstad parity plan](PLAN.md) for remaining milestones and release checks.

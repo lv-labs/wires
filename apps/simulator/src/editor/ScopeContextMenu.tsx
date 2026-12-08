@@ -9,15 +9,22 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
 } from "@/components/ui/dropdown-menu"
-import { formatScope, traceDisplay } from "./scopeDisplay"
+import { formatScope, scopeUnit, traceDisplay } from "./scopeDisplay"
 import {
   minimumValueDivision,
   timeDivisions,
   valueDivisions,
 } from "./scopeScales"
 import type { ScopeTrace } from "./ScopePane"
+import type { ScopeDisplaySettings, ScopePlot2d, ScopeSpectrum } from "./core"
 export type ScopeMode = "docked" | "floating" | "sheet"
 export type TracePatch = { scale?: number; offset?: number }
+
+const scopeDisplayChoices = [
+  ["maximum", "Maximum"], ["minimum", "Minimum"], ["peakToPeak", "Peak to peak"],
+  ["average", "Mean"], ["frequency", "Frequency"], ["dutyCycle", "Duty cycle"],
+  ["scales", "Scale readout"], ["source", "Trace name"], ["fitRange", "Fit entire range"],
+] as const
 
 export function ScopeContextMenu({
   menu,
@@ -28,10 +35,16 @@ export function ScopeContextMenu({
   mode,
   timeDivision,
   hideUi,
+  plot2d,
+  spectrum,
+  display,
   owner,
   onClose,
   onTime,
   onToggleUi,
+  onPlot,
+  onSpectrum,
+  onDisplay,
   onTrace,
   getDisplayScale,
   onMode,
@@ -48,10 +61,16 @@ export function ScopeContextMenu({
   mode: ScopeMode
   timeDivision: number
   hideUi: boolean
+  plot2d?: ScopePlot2d
+  spectrum?: ScopeSpectrum
+  display?: ScopeDisplaySettings
   owner: RefObject<HTMLDivElement | null>
   onClose: () => void
   onTime: (value: number) => void
   onToggleUi: () => void
+  onPlot: (plot: ScopePlot2d | undefined) => void
+  onSpectrum: (spectrum: ScopeSpectrum) => void
+  onDisplay: (display: ScopeDisplaySettings) => void
   onTrace: (id: string, patch: TracePatch) => void
   getDisplayScale: (id: string) => number | undefined
   onMode: (mode: ScopeMode) => void
@@ -60,8 +79,10 @@ export function ScopeContextMenu({
   onDelete: () => void
   onArrange: (axis: "horizontal" | "vertical") => void
 }) {
+  const voltage = traces.find((trace) => trace.kind === "voltage")
+  const current = traces.find((trace) => trace.kind === "current")
   function scaleItems(trace: ScopeTrace) {
-    const unit = trace.kind === "current" ? "A" : "V"
+    const unit = scopeUnit(trace.kind)
     const scale = () => getDisplayScale(trace.id) ?? traceDisplay(trace).scale
     return (
       <>
@@ -149,7 +170,61 @@ export function ScopeContextMenu({
         <DropdownMenuItem onClick={onToggleUi}>
           {hideUi ? "Show UI" : "Hide UI"}
         </DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Plot display</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem onClick={() => onPlot(undefined)}>
+              {!plot2d ? "✓ " : ""}Time domain
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={traces.length < 2} onClick={() => {
+              if (plot2d?.mode === "xy") return
+              onPlot({ mode: "xy", x: traces[0].id, y: traces[1].id })
+            }}>
+              {plot2d?.mode === "xy" ? "✓ " : ""}XY plot
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={!voltage || !current} onClick={() => {
+              if (plot2d?.mode !== "iv" && voltage && current)
+                onPlot({ mode: "iv", x: voltage.id, y: current.id })
+            }}>
+              {plot2d?.mode === "iv" ? "✓ " : ""}I–V plot
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger disabled={!!plot2d}>Spectrum</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem onClick={() => onSpectrum({ ...spectrum, enabled: !spectrum?.enabled })}>
+              {spectrum?.enabled ? "✓ " : ""}Show FFT
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onSpectrum({ enabled: true, ...spectrum, log: !spectrum?.log })}>
+              {spectrum?.log ? "✓ " : ""}Log magnitude
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onSpectrum({ enabled: false, ...spectrum, phase: !spectrum?.phase })}>
+              {spectrum?.phase ? "✓ " : ""}Voltage–current phase angle
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
         <DropdownMenuSeparator />
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger disabled={!!plot2d}>Scope readouts</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            {scopeDisplayChoices.map(([key, label]) => (
+              <DropdownMenuItem key={key} onClick={() => onDisplay({ ...display, [key]: !display?.[key] })}>
+                {display?.[key] ? "✓ " : ""}{label}
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>Vertical divisions</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                {[4, 6, 8, 10, 12, 16].map((divisions) => (
+                  <DropdownMenuItem key={divisions} onClick={() => onDisplay({ ...display, divisions })}>
+                    {(display?.divisions ?? 8) === divisions ? "✓ " : ""}{divisions}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>Time scale</DropdownMenuSubTrigger>
           <DropdownMenuSubContent>

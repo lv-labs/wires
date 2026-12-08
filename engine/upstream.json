@@ -7,6 +7,7 @@
     "03-correctness.patch",
     "04-batched-sampling.patch",
     "05-dense-factorization-locality.patch",
-    "06-headless-composite-constructors.patch"
+    "06-headless-composite-constructors.patch",
+    "07-adaptive-worker-steps.patch"
   ]
 }

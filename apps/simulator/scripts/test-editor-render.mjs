@@ -1,26 +1,73 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import {createServer} from 'vite'
 import React from 'react'
 import {renderToStaticMarkup, renderToString} from 'react-dom/server'
 import {outputFamilyCircuit} from '../../../tools/output_family_fixtures.mjs'
 import {passiveSwitchCircuit} from '../../../tools/passive_switch_fixtures.mjs'
+import {inspectionFixture} from '../../../tools/subcircuit_inspection_fixtures.mjs'
+import {createEngine} from '../../../tools/engine_node_runtime.mjs'
 const server=await createServer({server:{middlewareMode:true,ws:false,watch:null},appType:'custom'})
 try {
   const {CircuitEditor}=await server.ssrLoadModule('/src/editor/CircuitEditor.tsx')
+  const {BusBitReadings}=await server.ssrLoadModule('/src/editor/BusWireInspector.tsx')
+  const {SubcircuitInspector, TerminalReadings, inspectionFrame}=await server.ssrLoadModule('/src/editor/SubcircuitInspector.tsx')
   const {ScopePane}=await server.ssrLoadModule('/src/editor/ScopePane.tsx')
+  const {ScopePhasePlot}=await server.ssrLoadModule('/src/editor/ScopePhasePlot.tsx')
+  const {phasePaths}=await server.ssrLoadModule('/src/editor/scopePhase.ts')
+  const {scopeSpectrum}=await server.ssrLoadModule('/src/editor/scopeSpectrum.ts')
+  const {ScopeSpectrumPlot}=await server.ssrLoadModule('/src/editor/ScopeSpectrumPlot.tsx')
   const {SymbolBody, SymbolLayer}=await server.ssrLoadModule('/src/editor/SymbolLayer.tsx')
   const {sheetScopeDisplay}=await server.ssrLoadModule('/src/editor/scopeViewport.ts')
   const {snapSheetScopeSize}=await server.ssrLoadModule('/src/editor/scopeSnapping.ts')
   const {core}=await server.ssrLoadModule('/src/editor/core.ts')
   const {simulationPacing,snapSimulationSpeed}=await server.ssrLoadModule('/src/editor/simulationSpeed.ts')
-  const {nearestScopeSample, scopeBounds, scopeColumnPath, scopePath, scopeTimeRuler, scopeWindow, traceDisplay, updateAutoRange} = await server.ssrLoadModule('/src/editor/scopeDisplay.ts')
+  const {nearestScopeSample, scopeBounds, scopeColumnPath, scopePath, scopeReadouts, scopeTimeRuler, scopeWindow, traceDisplay, updateAutoRange} = await server.ssrLoadModule('/src/editor/scopeDisplay.ts')
   const {adjacentPositions, adjacentValueDivisions} = await server.ssrLoadModule('/src/editor/scopeScales.ts')
   const {scopeSource} = await server.ssrLoadModule('/src/editor/scopeSource.ts')
   const {expandSelection} = await server.ssrLoadModule('/src/editor/expandSelection.ts')
   const {formatProbeVoltage, splitLegacyProbes} = await server.ssrLoadModule('/src/editor/voltageProbes.ts')
   const initialDocument=JSON.parse(readFileSync(new URL('../../../docs/new-simulator/examples/voltage-divider.json',import.meta.url),'utf8'))
   const html=renderToString(React.createElement(CircuitEditor,{initialDocument,autosave:false}))
+  const axis = values => ({values, scale: 1, offset: 0, mean: 0})
+  const plain = {colors: [undefined, undefined, undefined]}
+  assert.deepEqual(phasePaths(axis([0, 1, 0]), axis([0, 0, 1]), [0, 1, 2], plain), [
+    {color: 'currentColor', opacity: 1, path: 'M500 250L625 250L500 187.5'},
+  ])
+  const beam = phasePaths(axis([0, 1, 0]), axis([0, 0, 1]), [0, 1, 2], {
+    brightness: [0, 0, 2.5], colors: [[0, 0, 5], undefined, undefined],
+  })
+  assert.deepEqual(beam, [{color: 'rgb(255,0,0)', opacity: 0.5, path: 'M625 250L500 187.5'}])
+  const phaseHtml = renderToStaticMarkup(React.createElement(ScopePhasePlot, {
+    id: 'diode-curve', plot: {mode: 'iv', x: 'v', y: 'i'}, times: [0, 1, 2],
+    channels: [
+      {...axis([0, 1, 0]), id: 'v', label: 'Voltage', kind: 'voltage', min: 0, max: 1},
+      {...axis([0, 0, 1]), id: 'i', label: 'Current', kind: 'current', min: 0, max: 1},
+    ],
+  }))
+  assert.match(phaseHtml, /data-scope-plot="iv"/)
+  assert.match(phaseHtml, /M500 250L625 250L500 187\.5/)
+  const fftTimes = Array.from({length: 256}, (_, index) => index / 1024)
+  const sineTrace = (amplitude, phase, dc) => fftTimes.map(t => dc + amplitude * Math.sin(2 * Math.PI * 64 * t + phase))
+  const fftValues = sineTrace(2, 0, 3)
+  const spectrum = scopeSpectrum(fftTimes, fftValues)
+  const strongest = spectrum.bins.slice(1).reduce((a, b) => a.amplitude > b.amplitude ? a : b)
+  assert.equal(strongest.frequency, 64)
+  assert.ok(Math.abs(strongest.amplitude - 2) < 1e-12)
+  assert.ok(Math.abs(spectrum.bins[0].amplitude - 3) < 1e-12)
+  assert.equal(scopeSpectrum(fftTimes, fftValues, true).bins[0].amplitude, 0)
+  const fftHtml = renderToStaticMarkup(React.createElement(ScopeSpectrumPlot, {
+    times: fftTimes, settings: {enabled: true, log: true, phase: true},
+    channels: [{kind: 'voltage', values: fftValues}, {kind: 'current', values: sineTrace(1, -Math.PI / 3, 0)}],
+    left: 0, top: 0, width: 720, height: 180,
+  }))
+  assert.match(fftHtml, /data-scope-spectrum="true"/)
+  assert.match(fftHtml, /512 Hz/)
+  assert.match(fftHtml, /Phase angle 60°/)
+  assert.deepEqual(scopeReadouts({maximum:true, minimum:true, peakToPeak:true, frequency:true, dutyCycle:true},
+    [0, 1, 2, 3, 4, 5], [0, 4, 4, 0, 0, 4], 6, 'V'),
+    ['Max 4 V', 'Min 0 V', 'P–P 4 V', '250 mHz', 'Duty 50%'])
   assert.ok(html.includes('Voltage divider'))
   assert.ok(html.includes('Circuit sheet'))
   assert.match(html, /role="menuitem"[^>]*>Circuits<\/button>/)
@@ -31,6 +78,59 @@ try {
   assert.equal((html.match(/>1 kΩ<\/text>/g)||[]).length,2)
   assert.doesNotMatch(html,/>R[12]<\/text>/)
   assert.ok(!html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').includes('NaN'))
+
+  const busBits = [1.8,...Array(30).fill(0),1.8]
+  const fmtBus = renderToStaticMarkup(React.createElement(BusBitReadings,{
+    width:32,voltages:busBits,threshold:.9,plotted:new Set([31]),canPlot:true,onPlot(){},
+  }))
+  assert.match(fmtBus,/2147483649 · 0x80000001/)
+  assert.match(fmtBus,/31 · MSB/)
+  assert.match(fmtBus,/0 · LSB/)
+  assert.match(fmtBus,/aria-label="Bit 31 plotted"/)
+  assert.match(fmtBus,/aria-label="Plot bit 0"/)
+  assert.match(fmtBus,/>1\.8 V<\/td>/)
+
+  const namedSubcircuit = core.catalog.createSubcircuitParameters('Three-stage signal conditioner', ['IN','REF'], ['OUT'])
+  const subcircuitSymbol = renderToStaticMarkup(React.createElement(SymbolBody, {
+    component: {kind:'subcircuit',parameters:namedSubcircuit}, pose:{rotation:0,mirror:false},
+  }))
+  assert.match(subcircuitSymbol, /transform="scale\(2\)"/)
+  assert.match(subcircuitSymbol, /font-size="19"[^>]*textLength="134"/)
+  assert.match(subcircuitSymbol, /font-size="17"[^>]*>REF<\/text>/)
+  assert.match(subcircuitSymbol, /M -100 50\s+L -75 50/)
+
+  const engine = core.adapter.createSession(createEngine(fileURLToPath(new URL('../dist/engine/',import.meta.url))))
+  for (const kind of ['analog','digital']) {
+    const {root, high, low, nested, device, outputPin} = inspectionFixture(kind)
+    const document = root.document
+    engine.installProjection(JSON.parse(core.adapter.compile(document).canonical), document.id)
+    const frame = engine.step(30)
+    const stage = kind === 'analog' ? 'Divider stage' : 'Inverter stage'
+    const volts = kind === 'analog' ? [3,1] : [0,5]
+    for (const [index, instance] of [high,low].entries()) {
+      const sheet = core.geometry.subcircuitSheet(document,[instance,nested])
+      const component = sheet.document.electrical.components.find(({id})=>id===device)
+      const rendered = renderToStaticMarkup(React.createElement(SubcircuitInspector, {
+        rootTitle:document.title, sheet, crumbs:[index?'Module #2':'Module',stage], frame,
+        running:true, onNavigate(){}, onOpen(){}, onProbe(){},
+      }))
+      assert.match(rendered, /Live inspection · Read only/)
+      assert.match(rendered, /aria-label="Parent simulation time"/)
+      assert.match(rendered, new RegExp(`aria-current="location"[^>]*>${stage}`))
+      assert.ok(rendered.includes(`>${index?'Module #2':'Module'}</button>`))
+      assert.ok(rendered.includes(`>${document.title}</button>`))
+      assert.doesNotMatch(rendered, /Apply subcircuit edits|Save shared model/)
+      const readings = renderToStaticMarkup(React.createElement(TerminalReadings, {
+        component, frame:inspectionFrame(sheet,frame), onProbe(){},
+      }))
+      assert.match(readings, new RegExp(`aria-label="${outputPin} voltage"[^>]*>${volts[index]} V`))
+      assert.match(readings, new RegExp(`aria-label="Plot ${outputPin} voltage"`))
+      if (kind === 'analog') {
+        assert.match(readings, new RegExp(`aria-label="${outputPin} current"[^>]*>${index?1:3} mA`))
+        assert.match(readings, new RegExp(`aria-label="Plot ${outputPin} current"`))
+      }
+    }
+  }
 
   const currentAdderPath=new URL('../../../engine/upstream/src/com/lushprojects/circuitjs1/public/circuits/cs-currentadder.txt',import.meta.url)
   const currentAdder=core.falstad.importText(readFileSync(currentAdderPath,'utf8')).document
@@ -82,7 +182,7 @@ try {
   assert.match(renderPot(), /<text x="-100" y="35" text-anchor="end"[^>]*>250 Ω<\/text>/)
   assert.match(renderPot(), /<text x="100" y="35" text-anchor="start"[^>]*>750 Ω<\/text>/)
   potDocument.layout.components.pot = {x: 0, y: 0, rotation: 90, mirror: true}
-  const potPreview = renderPot({kind: 'potentiometer', id: 'pot', value: 0.4})
+  const potPreview = renderPot([{kind: 'potentiometer', id: 'pot', value: 0.4}])
   assert.match(potPreview, /<text x="-35" y="100" text-anchor="end"[^>]*>400 Ω<\/text>/)
   assert.match(potPreview, /<text x="-35" y="-100" text-anchor="end"[^>]*>600 Ω<\/text>/)
 
@@ -117,11 +217,11 @@ try {
     const frame = control === undefined ? null : {pinVoltages: {part: {control}}}
     return renderToStaticMarkup(React.createElement(SymbolLayer, {document, selected: [], frame}))
   }
-  assert.match(renderAnalogSwitch('analogSwitch'), /M -20 0\s+L 18 -12/)
-  assert.match(renderAnalogSwitch('analogSwitch', 2.9), /M -20 0\s+L 18 -12/)
-  assert.match(renderAnalogSwitch('analogSwitch', 3), /M -20 0\s+L 20 0/)
-  assert.match(renderAnalogSwitch('analogSwitch', 2.9, true), /M -20 0\s+L 20 0/)
-  assert.match(renderAnalogSwitch('analogSwitch', 3, true), /M -20 0\s+L 18 -12/)
+  assert.match(renderAnalogSwitch('analogSwitch'), /M -50 0\s+L 50 -35/)
+  assert.match(renderAnalogSwitch('analogSwitch', 2.9), /M -50 0\s+L 50 -35/)
+  assert.match(renderAnalogSwitch('analogSwitch', 3), /M -50 0\s+L 50 0/)
+  assert.match(renderAnalogSwitch('analogSwitch', 2.9, true), /M -50 0\s+L 50 0/)
+  assert.match(renderAnalogSwitch('analogSwitch', 3, true), /M -50 0\s+L 50 -35/)
   assert.match(renderAnalogSwitch('analogSpdtSwitch'), /M -40 0\s+L 50 -50/)
   assert.match(renderAnalogSwitch('analogSpdtSwitch', 2.9), /M -40 0\s+L 50 50/)
   assert.match(renderAnalogSwitch('analogSpdtSwitch', 3), /M -40 0\s+L 50 -50/)
@@ -338,6 +438,10 @@ try {
   const coordinate = (n) => n
   assert.equal(scopePath([[0, 0], [1, 0], [2, 9], [3, 0], [4, 0]], coordinate, coordinate), 'M0 0H4L8 36L12 0H16')
   assert.equal(scopePath([[0, 3], [1, 3.0001], [2, 3]], coordinate, coordinate), 'M0 12H8')
+  const lateTrace = [[0,NaN],[1,NaN],[2,3],[3,3]]
+  assert.equal(scopePath(lateTrace, coordinate, coordinate), 'M8 12H12')
+  assert.equal(scopeColumnPath(lateTrace, coordinate, coordinate, 0), 'M8 12M8 12H12V12M12 12')
+  assert.deepEqual(scopeReadouts({maximum:true, minimum:true, average:true}, [0,1,2,3], [NaN,NaN,2,4], 4, 'V'), ['Max 4 V','Min 2 V','Mean 3 V'])
 
   const squareColumns = scopeColumnPath([[0.1, -1], [0.8, 1], [1.1, 1], [1.8, -1]], coordinate, coordinate, 0)
   assert.ok(squareColumns.includes('M0 -4V4'), 'Dense square transition retains both extrema at one x')
@@ -370,6 +474,8 @@ try {
   assert.deepEqual(voltage.components, new Set(['r1']))
   assert.deepEqual([...voltage.terminals.values()], [pin, { ...pin, pinId: 'b' }])
   assert.deepEqual(scopeSource(sourceDocument, 'current').components, new Set(['r2']))
+  sourceDocument.probes.push({id:'bus-bit',kind:'voltage',busBit:{wireId:'left',bit:2}})
+  assert.deepEqual(scopeSource(sourceDocument, 'bus-bit').wires, new Set(['left']))
   assert.equal(scopeSource(sourceDocument, 'removed'), null)
 
   const chain = {

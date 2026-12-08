@@ -13,7 +13,7 @@ self.oncircuitengineready = engine => {
     hasDocument: typeof document !== 'undefined', hasWindow: typeof window !== 'undefined'});
 };
 try {
-  importScripts('core/catalog.js','core/adapter.js', 'core/protocol.js', 'circuitjsworker/engine-worker.js');
+  importScripts('core/catalog.js', 'core/geometry.js', 'core/document.js', 'core/adapter.js', 'core/protocol.js', 'circuitjsworker/engine-worker.js');
 } catch (error) {
   self.postMessage({type: 'fatal', error: {message: String(error.stack || error)}});
 }

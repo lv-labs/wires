@@ -5,11 +5,14 @@
   const common=typeof module==='object'&&module.exports;
   const Catalog=common?require('./catalog.js'):registry.catalog;
   const Geometry=common?require('./geometry.js'):registry.geometry;
-  const VOLTAGE=0,CURRENT=3;
-  const SHOW_CURRENT=1,SHOW_VOLTAGE=2,MANUAL=16,Y_ELEMENT=32,XY=64|128,FFT=1024;
+  const VOLTAGE=0,RESISTANCE=2,CURRENT=3,POWER=7,CHARGE=8;
+  const SHOW_CURRENT=1,SHOW_VOLTAGE=2,MANUAL=16,Y_ELEMENT=32,PLOT_2D=64,XY=128,FFT=1024;
+  const FFT_LOG=1<<16,FFT_PHASE=1<<23;
+  const HIDE_MAXIMUM=4,SHOW_RMS=1<<14;
+  const readoutFlags={frequency:8,minimum:256,scales:512,fitRange:8192,dutyCycle:1<<15,average:1<<17,source:1<<20,peakToPeak:1<<22};
   const SECOND_VALUE=2048,PLOTS=4096,PLOT_FLAGS=1<<18,PLOT_SCALE=1<<19,DIVISIONS=1<<21;
-  const BASIC_FLAGS=SHOW_CURRENT|SHOW_VOLTAGE|4|MANUAL|Y_ELEMENT|SECOND_VALUE|PLOTS|PLOT_FLAGS|PLOT_SCALE|DIVISIONS;
-  const scopeAttributes=new Set(['en','sp','f','p','md','x','triggerMode','triggerEdge','triggerLevel']);
+  const BASIC_FLAGS=SHOW_CURRENT|SHOW_VOLTAGE|HIDE_MAXIMUM|MANUAL|Y_ELEMENT|PLOT_2D|XY|FFT|FFT_LOG|FFT_PHASE|SHOW_RMS|SECOND_VALUE|PLOTS|PLOT_FLAGS|PLOT_SCALE|DIVISIONS|Object.values(readoutFlags).reduce((bits,flag)=>bits|flag,0);
+  const scopeAttributes=new Set(['en','sp','f','p','md','x','triggerMode','triggerEdge','triggerLevel','tp','xy2x','xy2y','xy2br','xy2r','xy2g','xy2b']);
   const plotAttributes=new Set(['e','v','f','sc','ms','mp']);
   const maxTraces=32;
 
@@ -45,7 +48,6 @@
     let firstValue=read('measurement');
     if(firstValue===1&&!isTransistor(records,element))firstValue=7; // Older power code.
     const scopeFlags=flags(tokens[cursor++]);
-    if(scopeFlags&(XY|FFT))return {flags:scopeFlags};
     const volts=numeric(tokens[cursor++],'voltage scale')||.5;
     const amps=numeric(tokens[cursor++],'current scale')||1;
     const savedPosition=tokens[cursor]===undefined?-1:read('position',-1);
@@ -78,11 +80,16 @@
         plot(source,value,plotFlags,firstScale);
       }
     }else {
-      if(scopeFlags&Y_ELEMENT)read('Y element index',-1);
+      const yElement=scopeFlags&Y_ELEMENT?read('Y element index',-1):-1;
       const second=scopeFlags&SECOND_VALUE?read('second measurement'):0;
-      plot(element,firstValue,0);
-      if(second>0)plot(element,second,0);
-      else if(firstValue===VOLTAGE&&!['O','M','p','211'].includes(records[element]?.type))plot(element,CURRENT,0);
+      if(!second&&yElement>=0&&(scopeFlags&PLOT_2D)) {
+        plot(element,VOLTAGE,0);
+        plot(yElement,VOLTAGE,0,volts);
+      }else {
+        plot(element,firstValue,0);
+        if(second>0)plot(element,second,0);
+        else if(firstValue===VOLTAGE&&!['O','M','p','211'].includes(records[element]?.type))plot(element,CURRENT,0);
+      }
     }
     const label=tokens.slice(cursor).join(' ').replace(/%2b/ig,'+').replace(/\\(.)/g,(_,key)=>({s:' ',p:'+',q:'=',h:'#',a:'&',n:' ',r:' '}[key]??key));
     return {flags:scopeFlags,speed,position,divisions,label,plots};
@@ -93,7 +100,6 @@
     const element=integer(attrs.en,'element index',-1);
     if(element===-1)return null;
     const scopeFlags=flags(attrs.f??'3');
-    if(scopeFlags&(XY|FFT))return {flags:scopeFlags};
     const speed=integer(attrs.sp??'64','speed',1);
     const position=integer(attrs.p??'0','position',onSheet?-1:0);
     const divisions=integer(attrs.md??'8','vertical divisions',1);
@@ -124,7 +130,13 @@
       if(mode>2||edge>1)throw new Error('Unsupported scope trigger settings');
       if(mode)trigger={mode:mode===1?'normal':'auto',edge:edge?'falling':'rising',level};
     }catch(error){warn(error.message);}
-    return {flags:scopeFlags,speed,position,divisions,label:attrs.x,plots,trigger};
+    const roles={};
+    if((scopeFlags&(PLOT_2D|XY))===(PLOT_2D|XY)) {
+      for(const [role,attr] of Object.entries({x:'xy2x',y:'xy2y',brightness:'xy2br',red:'xy2r',green:'xy2g',blue:'xy2b'}))
+        if(attrs[attr]!==undefined)roles[role]=integer(attrs[attr],`plot ${role} index`,-1);
+    }
+    const persistence=attrs.tp===undefined?0:integer(attrs.tp,'trail persistence');
+    return {flags:scopeFlags,speed,position,divisions,label:attrs.x,plots,trigger,roles,persistence};
   }
 
   function sheetScope(xml,tokens,records,scale,warn) {
@@ -152,12 +164,20 @@
 
   function measurement(record,value) {
     if(!record)return null;
-    if(record.type==='w')return value===VOLTAGE?{kind:'voltage',positive:record.voltageTarget,reference:'ground'}:null;
+    if(record.type==='w'){
+      if(value===VOLTAGE)return {kind:'voltage',positive:record.voltageTarget,reference:'ground'};
+      if(value===CURRENT&&record.wireId)return {kind:'current',wireId:record.wireId};
+      return null;
+    }
     if(!record.component)return null;
     const componentId=record.component.id;
     const pin=pinId=>({kind:'pin',componentId,pinId});
     const voltage=(a,b)=>({kind:'voltage',positive:pin(a),...(b?{negative:pin(b)}:{reference:'ground'})});
+    if(value===POWER&&record.kind!=='subcircuit')return {kind:'power',componentId};
+    if(value===RESISTANCE&&['lamp','memristor','ohmmeter'].includes(record.kind))return {kind:'resistance',componentId};
+    if(value===CHARGE&&['capacitor','polarizedCapacitor'].includes(record.kind))return {kind:'charge',componentId};
     if(record.type==='t') {
+      if(value>=1&&value<=3)return {kind:'current',componentId,pinId:['base','collector','emitter'][value-1]};
       if(value===4)return voltage('base','emitter');
       if(value===5)return voltage('base','collector');
       if(value===6)return voltage('collector','emitter');
@@ -208,17 +228,29 @@
       try {
         const scope=onSheet?sheetScope(xml,tokens,records,scale,warn):xml?xmlScope(xml,warn):legacyScope(tokens,records,index);
         if(!scope)continue;
-        if(scope.flags&(XY|FFT)){
-          warn('XY, I–V and FFT scope modes are not supported');continue;
-        }
+        const twoDimensional=!!(scope.flags&PLOT_2D);
         if(scope.flags&~BASIC_FLAGS)warn('Some Falstad scope display options could not be restored');
         const paneId=`falstad-scope-${line}`;
-        paneSettings.set(paneId,{...scope,order:paneSettings.size,line});
-        for(const plot of scope.plots) {
-          if((plot.value===VOLTAGE&&!(scope.flags&SHOW_VOLTAGE))||(plot.value===CURRENT&&!(scope.flags&SHOW_CURRENT)))continue;
+        const roles=new Map();
+        if(twoDimensional&&scope.plots.length) {
+          const indexFor=(index,fallback)=>index>=0&&index<scope.plots.length?index:Math.min(fallback,scope.plots.length-1);
+          roles.set('x',indexFor(scope.roles?.x,0));
+          roles.set('y',indexFor(scope.roles?.y,1));
+          for(const role of ['brightness','red','green','blue']){
+            const index=scope.roles?.[role];
+            if(index>=0&&index<scope.plots.length)roles.set(role,index);
+          }
+        }
+        paneSettings.set(paneId,{...scope,order:paneSettings.size,line,roles,twoDimensional});
+        const requiredPlots=new Set(roles.values());
+        for(const [index,plot] of scope.plots.entries()) {
+          if(twoDimensional?!requiredPlots.has(index):(plot.value===VOLTAGE&&!(scope.flags&SHOW_VOLTAGE))||(plot.value===CURRENT&&!(scope.flags&SHOW_CURRENT)))continue;
           const record=records[plot.element];
           const probe=measurement(record,plot.value);
           if(!probe){warn(`Scope measurement ${plot.value} on element ${plot.element} is unavailable`);continue;}
+          if(probe.wireId&&!Geometry.wireCurrentTarget(doc,probe.wireId,widths)){
+            warn('Wire current needs an unambiguous scalar branch');continue;
+          }
           if([probe.positive,probe.negative].some(ref=>ref&&widths.has(Geometry.referenceKey(ref)))){
             warn('Grouped bus traces require individual pins from a bus splitter');continue;
           }
@@ -226,15 +258,16 @@
           const name=record.type==='w'?'Wire':Catalog.definitions[record.kind].name;
           probe.label=`${scope.label?`${scope.label} · `:''}${name} ${probe.kind}`;
           if(plot.flags&1)probe.coupling='ac';
-          if(scope.flags&MANUAL) {
+          if(scope.flags&SHOW_RMS)probe.showRms=true;
+          if(scope.flags&MANUAL || twoDimensional&&plot.scale>0) {
             const fullScale=plot.scale>0?plot.scale:probe.kind==='current'?.1:5;
-            const scale=plot.manual>0?plot.manual:2*fullScale/scope.divisions;
+            const scale=(scope.flags&MANUAL)&&plot.manual>0?plot.manual:2*fullScale/scope.divisions;
             if(Number.isFinite(scale)&&scale>0)probe.scale=scale;
             const offset=(scope.divisions+.1)*(plot.offset??0)/200;
             if(Math.abs(offset)<=8&&offset)probe.offset=offset;
             else if(Math.abs(offset)>8)warn('Scope trace vertical position is outside the Wires range');
           }
-          pending.push({paneId,probe,line});
+          pending.push({paneId,probe,line,index});
         }
       }catch(error){warn(error.message);}
     }
@@ -248,7 +281,8 @@
       }
     }
     const unresolved=wireTraces.length?new Set(Geometry.scopeChannels({...doc,probes:wireTraces}).unresolved):new Set();
-    for(const {paneId,probe,line} of pending) {
+    const plotted=new Map();
+    for(const {paneId,probe,line,index} of pending) {
       if(unresolved.has(probe.id)){
         warning(line,'UNSUPPORTED_SCOPE','The sampled wire has no simulator terminal');continue;
       }
@@ -258,8 +292,10 @@
       probe.id=`falstad-trace-${String(doc.probes.length+1).padStart(2,'0')}`;
       doc.probes.push(probe);
       assignments[probe.id]=paneId;
+      if(!plotted.has(paneId))plotted.set(paneId,new Map());
+      plotted.get(paneId).set(index,probe.id);
       if(panes[paneId])continue;
-      const {speed,position,order,trigger,placement}=paneSettings.get(paneId);
+      const {speed,position,order,trigger,placement,flags,divisions,twoDimensional}=paneSettings.get(paneId);
       activeTraces[paneId]=probe.id;
       let division=timeDivision(doc.simulation.timeStep,speed);
       if(!placement) {
@@ -271,6 +307,22 @@
       panes[paneId]=placement?{...placement,timeDivision:division,order,weight:1}
         :{mode:'docked',timeDivision:division,order,x:24,y:64,width:640,height:280,weight:1};
       if(trigger)panes[paneId].trigger={...trigger,source:probe.id};
+      if(flags&(FFT|FFT_LOG|FFT_PHASE))panes[paneId].spectrum={enabled:!!(flags&FFT),...(flags&FFT_LOG?{log:true}:{}),...(flags&FFT_PHASE?{phase:true}:{})};
+      if(!twoDimensional){
+        const display=Object.fromEntries(Object.entries(readoutFlags).filter(([,flag])=>flags&flag).map(([key])=>[key,true]));
+        if(!(flags&HIDE_MAXIMUM))display.maximum=true;
+        if(divisions!==8&&divisions<=40)display.divisions=divisions;
+        if(divisions>40)warning(line,'UNSUPPORTED_SCOPE','Scope vertical divisions exceed the Wires range');
+        if(Object.keys(display).length)panes[paneId].display=display;
+      }
+    }
+    for(const [paneId,scope] of paneSettings){
+      if(!scope.twoDimensional)continue;
+      const ids=plotted.get(paneId);
+      const roles=Object.fromEntries([...scope.roles].map(([key,index])=>[key,ids?.get(index)]).filter(([,id])=>id));
+      if(!roles.x||!roles.y){warning(scope.line,'UNSUPPORTED_SCOPE','The two-dimensional plot is missing a sampled axis');continue;}
+      const trailSeconds=scope.persistence*doc.simulation.timeStep;
+      panes[paneId].plot2d={mode:scope.flags&XY?'xy':'iv',...roles,...(trailSeconds>0?{trailSeconds}:{})};
     }
     if(!Object.keys(panes).length)return;
     const rows=[...columns].sort(([a],[b])=>a-b).map(([,items])=>dock(items,'vertical'));

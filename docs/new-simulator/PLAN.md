@@ -15,12 +15,11 @@ with real exports from maintained public releases and older user saves.
 
 ## Checkpoint
 
-The pinned Circuits menu has 367 entries. 357 open and pass the library's
-worker startup check, across 356 distinct files. 10 example entries remain
-unavailable. The component menu has six unavailable entries, excluding drag
-commands. External Audio Input, Data Input and JavaScript Voltage, along with
-the three subcircuit entries, are deferred. The enabled examples also need verification of simulation behavior
-and saved settings. [Import coverage](FALSTAD-IMPORT.md) documents the supported
+All 367 pinned Circuits menu entries open and pass the worker startup check,
+across 366 distinct files. The component menu has three unavailable entries,
+excluding drag commands. External Audio Input, Data Input and JavaScript Voltage
+are deferred. The enabled examples still need broader verification of simulation
+behavior and saved settings. [Import coverage](FALSTAD-IMPORT.md) documents the supported
 formats and known limitations.
 
 The source inventory found 141 component menu classes. The property audit
@@ -31,8 +30,7 @@ The [handoff](HANDOFF.md) lists the inventory commands.
 
 Text and XML import now map SCRs, DIACs and TRIACs to existing editable
 components and native models. Both SCR examples and the TRIAC dimmer pass
-startup checks. The dimmer still reports unsupported scope display and slider
-settings.
+startup checks. The dimmer's saved RMS and range display settings are restored.
 
 The native 555 timer supports editable placement, legacy text and XML
 imports, and saved output voltage. All nine previously blocked 555 examples
@@ -49,18 +47,17 @@ Falstad app to within 2 × 10⁻¹⁵ V at the sampled points.
 
 Both second-generation current conveyors are available for placement and
 text/XML import. All eight formerly blocked conveyor examples pass worker
-startup. Three examples still report unsupported wire-current scope traces.
+startup. The saved wire-current traces in VCCS, Current Integrator, and
+Current-Controlled Voltage Source are restored.
 
 VCVS, VCCS, CCVS and CCCS are available for placement and text/XML import.
 All twelve Controlled Sources examples pass worker startup. The current adder,
 variable capacitor and variable inductor restore their four XML slider
-assignments. The multiplier and full rectifier still warn about the saved
-maximum-scale scope option.
+assignments. The multiplier and full rectifier restore their saved range fitting.
 
 Ring counters, binary up/down counters, and parallel-load counters with discrete
 pins support placement, editing and text/XML import. Cascading Ring Counters,
-LED Flasher, Traffic Light and Gray Code Counter pass worker startup. Bus
-counter pins remain a blocker for the TD4 examples.
+LED Flasher, Traffic Light and Gray Code Counter pass worker startup.
 
 Decimal displays accept 1–16 discrete bits. Segment displays support 7, 14 and
 16 segments with logic, common-anode or common-cathode inputs. LED arrays accept
@@ -82,9 +79,9 @@ relay coils, contacts, time-delay relays, and motor protection switches are
 editable and use the native relay state models. Label links survive edits to
 the running circuit. The native analog parts now include NPN and PNP
 Darlington pairs, the unijunction transistor, transistor-level op amps, the
-ground/Hi-Z comparator, OTA, and optocoupler. The unijunction model runs at a
-fixed timestep in Wires. Its bundled oscillator still requests adaptive
-timestepping.
+ground/Hi-Z comparator, OTA, and optocoupler. Unijunction Oscillator runs with
+its saved adaptive timestep bounds. Simulation settings can enable adaptive
+timestepping and edit the bounds on any Wires circuit.
 
 Custom logic imports inline Falstad model definitions and evaluates the same
 pin patterns and output rules. Its LED Array example now runs. SRAM, ROM, and
@@ -95,7 +92,10 @@ The example library now includes Resistor Cube, Delta-Sigma ADC, Switch-Tree
 DAC, QAM-256, Light Bulb, 3-Phase Motor, Lissajous Figures, both checkerboards,
 and Smiley. Import handles numeric voltage-source tags, inverted sawtooth
 sources, four-bit latches with saved outputs, and the motor's six native posts.
-The four XY examples open and run with warnings for their saved XY views.
+Lissajous Figures, both checkerboards, and Smiley restore their saved XY plots,
+including brightness and color sources where present. The diode and tunnel-diode
+I–V plots, FFT overlays, embedded scopes, and saved scope readouts also open
+with their imported settings.
 
 Early Effect opens with its named transistor model. The three core saturation
 examples use editable inductor and transformer saturation currents. The three
@@ -111,13 +111,44 @@ parallel-load counters, multiplexers, four-bit adders and ROMs support grouped
 pins. The 74181 ALU passes startup and its instruction display decodes the
 initial selection.
 
-## Next batch
+Nested XML subcircuits preserve scalar and grouped terminals. Double-click an
+instance to edit its internal circuit, then apply the edits to that instance.
+The nested Full Adder, Full Rectifier, Brent–Kung Adder and all five TD4 examples
+pass worker startup. Focused tests check the nested adder sum, saved edits, bus
+bit order through two instances, and TD4 Counter register changes. D and T
+flip-flops support asynchronous set and reset. JK supports asynchronous reset.
+Phase Comparator Internals now passes worker startup.
 
-Support nested XML subcircuit definitions and instances. They are the first
-remaining blocker for eight examples, including all five TD4 examples. Use the
-TD4 examples to verify mixed single-pin and grouped connections across
-subcircuit boundaries. Additional bus modes on other chip families still need
-implementation and verification.
+Add → Subcircuits → Subcircuit Instance creates a circuit with named scalar
+terminals or places a copy of a subcircuit already on the sheet.
+It can also save a named shared model without placing an instance. Saved models
+appear by name in the Subcircuits menu and live in the circuit JSON. Editing a
+shared model updates its linked instances in one undoable edit. An instance can
+keep its edits as an independent circuit.
+
+File → Create Subcircuit saves a shared model from the selection or the whole
+sheet. Labeled nodes define the external terminals and their placement suggests
+the pin layout. Internal-node labels stay inside the model. Extraction preserves
+the selected wiring, grouped terminals, and nested model dependencies.
+
+## Remaining work
+
+The work below describes the remaining parity gaps. Live inspection, scope
+probing inside nested instances, and per-bit bus inspection are implemented and
+covered by focused tests.
+
+### Subcircuit workflows
+
+| Pinned Falstad workflow | Remaining work in Wires |
+| --- | --- |
+| Create a named model from the whole sheet or a selection, using labeled nodes as terminals | Extraction, internal labels, side and bus inference, and nested dependencies are covered. Custom pin layout editing is implemented. |
+| Save a model for this circuit, this session, or across sessions | Circuit-local models have stable IDs and appear in Add before any instances exist. Session and persistent libraries and safe deletion remain open. |
+| Place an instance of a named model, change its model, edit the model for all instances, or save a copy | Placement, shared editing, independent copies, clipboard, undo and save/reopen are covered. Model switching preserves wired terminals with matching labels and widths. |
+| Edit a symbol's pin layout, show its name, and annotate clock or active-low pins | Shared models support all four sides, slot changes, show-name control, and clock, inversion and overbar markings, including the label conventions. Moving an existing scalar or grouped pin preserves electrical identity. Editing bus widths remains open. |
+| Inspect an instance's live internals, terminal values, and grouped wire bits | Implemented. The read-only schematic follows the parent simulation through nested instances, reports voltages and component terminal currents, and adds instance-specific internal and bus-bit signals to the parent scope. Tests cover save/reopen and removed targets. |
+| Set an instance's high logic voltage | XML `hv` and the instance editor apply the override recursively. Linked siblings keep their own settings. |
+| Load subcircuit definitions only, or open a saved circuit containing definitions and instances | File import adds reusable definitions without replacing the sheet. Tests cover legacy text `.` and `410`, nested XML `ccm` and `cc`, and save/reopen. Broaden coverage of legacy component records and instance state. |
+| Place the built-in LM317 and TL431 models | Both presets use the pinned definitions and load from a saved model name alone. Focused worker tests check regulation under two loads each. Direct comparison with the upstream app remains open. |
 
 ## Work in order
 
@@ -128,17 +159,15 @@ implementation and verification.
    where they block valid circuits. Track components and options outside the
    example library as well. Compare representative electrical behavior with
    Falstad and regenerate the library under its original headings.
-2. **Restore scopes and controls alongside circuit support.** Verify ordinary
-   traces and their references first. Add XY and I–V plots, FFT, embedded scopes,
-   wire and terminal currents, power, and remaining settings. Use a diode I–V
-   example and a bundled 2-D example as milestones. Restore saved slider
-   assignments and available simulation state. Verify scope targets, settings,
-   order and layout after editing and saving/reopening.
-3. **Validate users' saved circuits.** Route pasted text, files and self-contained
-   `cct`/`ctz` links through the same import path. Decode links locally. Add
+2. **Extend numerical and settings parity.** XY, I–V, FFT, embedded scopes,
+   wire and terminal currents, power, saved scope readouts, sliders and adaptive
+   timestepping are implemented. Compare more representative waveforms, scope
+   settings, controls and targets against pinned Falstad and real exports.
+3. **Validate users' saved circuits.** Pasted text, files and self-contained
+   `cct` and `ctz` links use the same importer, with local link decoding. Add
    versioned fixtures for older text saves, modern XML, unusual geometry, custom
-   models and nested circuits. An invalid or unrepresentable import must leave
-   the open circuit intact and identify the blocking record or option.
+   models and nested circuits. Invalid imports must leave the open circuit intact
+   and identify the blocking record or option.
 
 ## Release checks
 
@@ -155,7 +184,7 @@ implementation and verification.
   documented time windows and tolerances.
 - Keep unsupported settings visible in diagnostics until covered. Confirm a Wires
   save/reopen retains the imported circuit, scopes and controls. Use separate
-  browser checks for interaction and rendering.
+  interaction checks for rendering and pointer behavior.
 - Exercise live controls with a filled scope. Verify simulated time and the
   displayed scope timeline keep advancing during a sustained drag and after
   the scope window fills.

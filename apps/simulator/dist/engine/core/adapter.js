@@ -3,6 +3,8 @@
 (() => {
   const registry=globalThis.CircuitCoreModules ||= {};
   const Catalog=typeof module==='object'&&module.exports?require('./catalog.js'):registry.catalog;
+  const Geometry=typeof module==='object'&&module.exports?require('./geometry.js'):registry.geometry;
+  const Document=typeof module==='object'&&module.exports?require('./document.js'):registry.document;
   const fail = (code, message) => { throw Object.assign(new Error(message), {code}); };
   const check = (condition, message) => { if (!condition) fail('INVALID_DOCUMENT', message); };
   const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -23,7 +25,7 @@
   const logicSource=kind=>kind==='logicInput';
   const railSource=kind=>['voltageRail','variableVoltage','sweepSource','antennaSource','amSource','fmSource','noiseSource'].includes(kind);
   const logicMode=kind=>kind==='logic'||kind==='numeric'||kind==='ternary';
-  const flipFlop=kind=>['dFlipFlop','jkFlipFlop','tFlipFlop'].includes(kind);
+  const flipFlop=Catalog.flipFlopKind;
   // ChipElm stamps each output as an implicit ground-referenced voltage source.
   const nextChip=kind=>['latch','halfAdder','fullAdder'].includes(kind);
   function chipOutputs(device){
@@ -31,16 +33,17 @@
     if(kind==='delayBuffer')return ['out'];
     if(Catalog.discreteChipKind(kind))return Catalog.discreteChipLayout(kind,device.parameters).pins.filter(pin=>pin[3]).map(pin=>pin[0]);
     if(Catalog.counterKind(kind))return Object.keys(device.pins).filter(pin=>pin.startsWith('Q')||pin==='carry');
+    if(kind==='fullAdder'&&device.parameters.busMode)return ['S','carryOut'];
     return {latch:['O0','O1','O2','O3'],halfAdder:['sum','carry'],fullAdder:['S0','S1','S2','S3','carryOut'],currentConveyor:['x']}[kind] ||
       (flipFlop(kind)?['Q','Qn']:[]);
   }
   // Legacy ChipElm post coordinates for the canonical horizontal 2x3 body.
-  function chipPostPoints(kind,x){
+  function chipPostPoints(kind,x,p){
     if(kind==='latch')return [...[0,1,2,3].map(i=>[x,128-i*32]),...[0,1,2,3].map(i=>[x+96,128-i*32]),[x,160]];
     if(kind==='halfAdder')return [[x+96,32],[x+96,64],[x,32],[x,64]];
-    if(kind==='fullAdder')return [...[0,1,2,3].map(i=>[x,128-i*32]),...[0,1,2,3].map(i=>[x,256-i*32]),...[0,1,2,3].map(i=>[x+96,192-i*32]),[x,288],[x+96,32]];
-    return kind==='jkFlipFlop'?[[x,32],[x,64],[x,96],[x+96,32],[x+96,96]]:
-      [[x,32],[x+96,32],[x+96,96],[x,64]];
+    if(kind==='fullAdder')return p.busMode?Catalog.fullAdderBusPosts.map(([,column,row])=>[x+32*(column+1),32+32*row]):
+      [...[0,1,2,3].map(i=>[x,128-i*32]),...[0,1,2,3].map(i=>[x,256-i*32]),...[0,1,2,3].map(i=>[x+96,192-i*32]),[x,288],[x+96,32]];
+    return Catalog.flipFlopLayout(kind,p).map(([,column,row])=>[x+32*(column+1),32+32*row]);
   }
   function analogPairs(device,ground){
     if(device.kind==='timer555'){
@@ -57,12 +60,14 @@
       }
       return pairs;
     }
-    if(Catalog.memoryChipKind(device.kind))return Array.from({length:device.parameters.dataBits},(_,i)=>[device.pins['D'+i],ground]);
+    if(Catalog.memoryChipKind(device.kind))return device.parameters.busMode?[[device.pins.D,ground]]:
+      Array.from({length:device.parameters.dataBits},(_,i)=>[device.pins['D'+i],ground]);
     if(device.kind==='customLogic'&&!chipOutputs(device).length)
       return Object.entries(device.pins).filter(([name])=>name.startsWith('Q')).map(([,pin])=>[pin,ground]);
     if(device.kind==='busTransceiver')
       return Array.from({length:device.parameters.dataBits},(_,i)=>[[device.pins['A'+i],ground],[device.pins['B'+i],ground]]).flat();
     if(device.kind==='comparator')return [[device.pins.out,ground]];
+    if(device.kind==='nortonAmp')return Object.values(device.pins).map(pin=>[pin,ground]);
     if(device.kind==='tristateBuffer')return [[device.pins.out,ground]];
     if(device.kind==='analogMultiplexer')return Array.from({length:2**device.parameters.selectBits},(_,i)=>[device.pins['I'+i],device.pins.out]);
     if(!analog(device.kind))return [];
@@ -144,18 +149,20 @@
     if(kind==='currentConveyor')return Catalog.conveyorPostOffsets.map(([col,row])=>[x+32*(1+col),32+32*row]);
     if(kind==='timeDelayRelay')return [[x,64],[x+96,64],[x,32],[x+96,32]];
     if(kind==='wattmeter')return [[x,64],[x+64,64],[x,32],[x+64,32]];
+    if(kind==='instructionDisplay'&&device.parameters.busMode)return [[x,32]];
     if(Catalog.displayChipKind(kind)){
       const {pins}=Catalog.displayChipLayout(kind,{...device.parameters,lsbFirst:false});
       return pins.map(([,column,row])=>[x+32*(1+column),32+32*row]);
     }
     if(kind==='threePhaseMotor')return [[x,0],[x+64,64],[x,32],[x+64,32],[x,64],[x+64,0]];
+    if(kind==='busSplitter')return [[x,32],...Array.from({length:device.parameters.bits},(_,i)=>[x+96,32+32*(device.parameters.bits-1-i)])];
     return null;
   }
   function semiconductorPostPoints(kind,x) {
     if (kind==='npnDarlington')return [[x,32],[x+64,16],[x+64,48]];
     if (kind==='pnpDarlington')return [[x,32],[x+64,48],[x+64,16]];
     if (kind==='unijunction')return [[x,32],[x+64,64],[x+64,32]];
-    if (kind==='comparator'||kind==='opampReal')return [[x,16],[x,48],[x+64,32],...(kind==='opampReal'?[[x+32,0],[x+32,64]]:[])];
+    if (kind==='comparator'||kind==='opampReal'||kind==='nortonAmp')return [[x,16],[x,48],[x+64,32],...(kind==='opampReal'?[[x+32,0],[x+32,64]]:[])];
     if (kind==='ota')return [[x,0],[x,64],[x,32],[x+80,0],[x+96,32]];
     if (kind==='optocoupler')return [[x,32],[x,64],[x+96,32],[x+96,64]];
     if (kind==='motorProtectionSwitch')return [0,48,96].flatMap(dx=>[[x+dx,32],[x+dx,224]]);
@@ -173,6 +180,7 @@
       pnpDarlington:()=>({flags:0,parameters:` -1 ${p.beta1} ${p.beta2}`}),
       unijunction:()=>({flags:0,parameters:''}),
       comparator:()=>({flags:0,parameters:''}),
+      nortonAmp:()=>({flags:0,parameters:''}),
       opampReal:()=>({flags:0,parameters:` ${p.slewRate} ${p.initialCompensationVoltage} ${p.currentLimit} ${p.modelType}`}),
       ota:()=>({flags:0,parameters:` ${p.negativeSupply} ${p.positiveSupply}`}),
       optocoupler:()=>({flags:0,parameters:` ${p.ctr} ${p.diodeModel}`}),
@@ -220,7 +228,9 @@
         parameters:` ${p.highVoltage===5?'':p.highVoltage+' '}${p.bitCount} ${p.mode}`}),
       sevenSegment:()=>({flags:p.highVoltage===5?0:8192,
         parameters:` ${p.highVoltage===5?'':p.highVoltage+' '}${p.segments} ${p.extra} ${p.diodeDirection}`}),
-      instructionDisplay:()=>({flags:0,parameters:` ${p.threshold} ${enc(p.lookup)||'%00'}${p.bitCount===undefined?'':' '+p.bitCount}`}),
+      instructionDisplay:()=>({flags:0,parameters:` ${p.threshold} ${enc(p.lookup)||'%00'}${p.busMode?' '+(p.bitCount??4):p.bitCount===undefined?'':' '+p.bitCount}`}),
+      busInput:()=>({flags:0,parameters:` ${p.bits} ${p.value} ${p.highVoltage} ${p.lowVoltage}`}),
+      busSplitter:()=>({flags:0,parameters:` ${p.bits}`}),
       ledArray:()=>({flags:0,parameters:` ${p.columns} ${p.rows}`}),
       dataExport:()=>({flags:0,parameters:` ${p.capacity}`}),
       audioOutput:()=>({flags:0,parameters:` ${p.duration} ${p.sampleRate} 1`}),
@@ -232,17 +242,83 @@
     return records[d.kind]();
   }
 
+  function expandSubcircuits(document) {
+    Document.validate(document);
+    const components=[],junctions=[],wires=[];
+    const usedNames=new Set(document.electrical.components.flatMap(({parameters})=>[parameters.name,parameters.label,parameters.linkLabel].filter(Boolean)));
+    let labelNumber=0;
+    const globalNames=new Map();
+    function scopedName(names,original) {
+      if(!names.has(original)){
+        let name;
+        do{name=`subcircuit net ${++labelNumber}`;}while(usedNames.has(name));
+        usedNames.add(name);
+        names.set(original,name);
+      }
+      return names.get(original);
+    }
+    const fixedLogicLevels=new Set(['busInput','logicInput','schmittTrigger','invertingSchmittTrigger']);
+    function expand(sheet,path=[],ports=new Map(),highVoltage){
+      const {electrical}=sheet;
+      const labels=new Map(),instances=new Map();
+      const globals=new Set(electrical.components
+        .filter(component=>component.kind==='labeledNode'&&component.parameters.scope==='global')
+        .map(component=>component.parameters.name));
+      const scoped=id=>Geometry.subcircuitElementId(path,id);
+      const componentId=id=>ports.get(id)??scoped(id);
+      function localName(original){
+        return scopedName(labels,original);
+      }
+      for(const component of electrical.components){
+        if(component.kind==='subcircuit'){
+          const instance=Document.subcircuitParameters(sheet,component);
+          const pins=new Map(instance.ports.map((port,i)=>[`p${i}`,Geometry.subcircuitPortId(componentId(component.id),`p${i}`)]));
+          const childPorts=new Map(instance.ports.map((port,i)=>[port.terminal,pins.get(`p${i}`)]));
+          instances.set(component.id,pins);
+          expand(instance.circuit,[...path,component.id],childPorts,highVoltage??component.parameters.highVoltage);
+          continue;
+        }
+        let {parameters}=component;
+        if(highVoltage!==undefined&&Object.hasOwn(parameters,'highVoltage')&&!fixedLogicLevels.has(component.kind))
+          parameters={...parameters,highVoltage};
+        if(component.kind==='labeledNode'){
+          const name=parameters.name;
+          if(globals.has(name))parameters={...parameters,name:scopedName(globalNames,name)};
+          else if(path.length)parameters={...parameters,name:localName(name)};
+        }
+        if(path.length){
+          if(['relayCoil','relayContact'].includes(component.kind))parameters={...parameters,label:localName(parameters.label)};
+          if(Catalog.switchKind(component.kind)&&parameters.linkLabel){
+            parameters={...parameters,linkLabel:localName(parameters.linkLabel)};
+          }
+        }
+        components.push({...component,id:componentId(component.id),parameters});
+      }
+      for(const item of electrical.junctions)junctions.push({id:scoped(item.id)});
+      const resolve=ref=>{
+        if(ref.kind==='junction')return {kind:'junction',junctionId:scoped(ref.junctionId)};
+        const pins=instances.get(ref.componentId);
+        return {kind:'pin',componentId:pins?pins.get(ref.pinId):componentId(ref.componentId),pinId:pins?'in':ref.pinId};
+      };
+      for(const wire of electrical.wires)wires.push({id:scoped(wire.id),from:resolve(wire.from),to:resolve(wire.to)});
+    }
+    expand(document);
+    check(components.length+junctions.length+wires.length<=150000,'Expanded subcircuit graph is too large');
+    return {components,junctions,wires};
+  }
+
   function compile(document) {
     check(record(document) && document.schemaVersion === 1 && id(document.id), 'Expected version 1 document and ID');
     exactFields(document.electrical, ['components', 'junctions', 'wires'], 'electrical graph');
-    exactFields(document.simulation, ['timeStep'], 'simulation settings');
-    check(record(document.simulation) && Number.isFinite(document.simulation.timeStep) &&
-      document.simulation.timeStep > 0, 'Expected positive finite timestep');
-    const components = unique(document.electrical.components, 'components');
+    let simulation;
+    try{simulation=Document.validateSimulation(document.simulation);}catch(error){fail('INVALID_DOCUMENT',error.message);}
+    const {components:parts,junctions:points,wires:connectionsGraph}=document.electrical.components?.some(c=>c?.kind==='subcircuit')
+      ? expandSubcircuits(document):document.electrical;
+    const components = unique(parts, 'components');
     Catalog.validateSharedDiodeModels([...components.values()]);
     Catalog.validateSharedTransistorModels([...components.values()]);
-    const junctions = unique(document.electrical.junctions, 'junctions');
-    const wires = unique(document.electrical.wires, 'wires');
+    const junctions = unique(points, 'junctions');
+    const wires = unique(connectionsGraph, 'wires');
     check(components.size > 0, 'Circuit must contain components');
     const parent = new Map();
     const rank = new Map();
@@ -272,8 +348,13 @@
       if(outputSpecs[component.kind]){
         try{parameters=validateOutput(component,document.simulation.timeStep);}catch(error){check(false,component.id+': '+error.message);}
         if(component.kind==='voltmeter')delete parameters.showVoltage;
-        if(component.kind==='labeledNode')delete parameters.boxStyle;
+        if(component.kind==='labeledNode'){
+          delete parameters.boxStyle;
+          delete parameters.internal;
+          delete parameters.scope;
+        }
         if(component.kind==='instructionDisplay'&&parameters.bitCount===4)delete parameters.bitCount;
+        if(component.kind==='instructionDisplay'&&!parameters.busMode)delete parameters.busMode;
       }
       else if(Catalog.switchKind(component.kind)){
         parameters=Catalog.validateSwitchParameters(component.kind,component.parameters);
@@ -309,33 +390,44 @@
         parameters = {state, highVoltage, lowVoltage, mode};
       } else if(Catalog.discreteChipKind(component.kind)){
         parameters=Catalog.validateDiscreteChip(component.kind,component.parameters);
+        if(component.kind==='rom'&&!parameters.busMode)delete parameters.busMode;
+        if(component.kind==='multiplexer'){
+          if(!parameters.inputMode)delete parameters.inputMode;
+          if(parameters.inputMode!==2||parameters.dataBusWidth===4)delete parameters.dataBusWidth;
+          if(!parameters.busSelect)delete parameters.busSelect;
+        }
       } else if(Catalog.counterKind(component.kind)){
         parameters=Catalog.validateCounterParameters(component.kind,component.parameters);
+        if(!parameters.busMode)delete parameters.busMode;
       } else if(nextChip(component.kind)){
-        const fields=['highVoltage',...(component.kind==='latch'?['initialValue','edgeTriggered']:[])];
+        const fields=['highVoltage',...(component.kind==='latch'?['initialValue','edgeTriggered']:[]),
+          ...(component.kind==='fullAdder'&&Object.hasOwn(component.parameters,'busMode')?['busMode']:[])];
         exactFields(component.parameters,fields,component.id);
         const p=component.parameters;
         check(Number.isFinite(p.highVoltage)&&p.highVoltage>0,component.id+': invalid chip logic voltage');
         if(component.kind==='latch')check(Number.isInteger(p.initialValue)&&p.initialValue>=0&&p.initialValue<=15,component.id+': initial value must be 0 to 15');
         if(component.kind==='latch')check(typeof p.edgeTriggered==='boolean',component.id+': invalid latch mode');
         parameters=Object.fromEntries(fields.map(field=>[field,p[field]]));
+        if(component.kind==='fullAdder'){
+          check(!Object.hasOwn(p,'busMode')||typeof p.busMode==='boolean',component.id+': invalid adder bus mode');
+          if(!parameters.busMode)delete parameters.busMode;
+        }
       } else if (flipFlop(component.kind)) {
-        const fields=['highVoltage','initialState',...(component.kind==='jkFlipFlop'?['positiveEdge']:[])];
-        exactFields(component.parameters, fields, component.id);
-        const {highVoltage, initialState}=component.parameters;
-        check(Number.isFinite(highVoltage) && highVoltage > 0 && typeof initialState === 'boolean' &&
-          (component.kind !== 'jkFlipFlop' || typeof component.parameters.positiveEdge === 'boolean'),
-          component.id + ': invalid flip-flop parameters');
-        parameters={highVoltage, initialState};
-        if(component.kind==='jkFlipFlop')parameters.positiveEdge=component.parameters.positiveEdge;
+        parameters=Catalog.flipFlopParameters(component.kind,component.parameters);
       } else if(component.kind==='transformer'||component.kind==='tappedTransformer'){
         const hasReverse=component.kind==='transformer'&&Object.hasOwn(component.parameters,'reverseSecondary');
-        exactFields(component.parameters,['inductance','ratio','coupling','integration',...(hasReverse?['reverseSecondary']:[])],component.id);
+        const hasSaturation=component.kind==='transformer'&&Object.hasOwn(component.parameters,'saturationCurrent');
+        exactFields(component.parameters,['inductance','ratio','coupling','integration',...(hasReverse?['reverseSecondary']:[]),...(hasSaturation?['saturationCurrent']:[])],component.id);
         check(!hasReverse||typeof component.parameters.reverseSecondary==='boolean',component.id+': invalid secondary orientation');
         const {inductance,ratio,coupling,integration}=component.parameters;
         const l2=inductance*ratio*ratio/(component.kind==='tappedTransformer'?4:1),mutual=coupling*Math.sqrt(inductance*l2),det=inductance*l2-mutual*mutual;
         check(Number.isFinite(inductance)&&inductance>0&&Number.isFinite(ratio)&&ratio>0&&Number.isFinite(coupling)&&coupling>0&&coupling<1&&Number.isFinite(det)&&det>0&&Number.isFinite(1/det)&&['backwardEuler','trapezoidal'].includes(integration),component.id+': invalid transformer inductance, ratio, coupling or integration');
         parameters={inductance,ratio,coupling,integration};
+        if(hasSaturation){
+          const current=component.parameters.saturationCurrent;
+          check(Number.isFinite(current)&&current>=0&&(current===0||Number.isFinite(1/current)&&Number.isFinite(current*ratio)&&Number.isFinite(1/(current*ratio))),component.id+': invalid saturation current');
+          if(current>0)parameters.saturationCurrent=current;
+        }
       } else if(Catalog.diodeKind(component.kind)){
         parameters=Catalog.validateDiodeParameters(component.kind,component.parameters);
       } else if(analog(component.kind)){
@@ -357,10 +449,16 @@
           check(Number.isFinite(highVoltage)&&highVoltage>0&&Number.isFinite(slewRate)&&slewRate>0,component.id+': invalid inverter parameters');parameters={highVoltage,slewRate};
         }
       } else if (component.kind === 'inductor') {
-        exactFields(component.parameters, ['inductance','initialCurrent','integration'], component.id);
+        const hasSaturation=Object.hasOwn(component.parameters,'saturationCurrent');
+        exactFields(component.parameters, ['inductance','initialCurrent','integration',...(hasSaturation?['saturationCurrent']:[])], component.id);
         const {inductance,initialCurrent,integration}=component.parameters;
         check(Number.isFinite(inductance)&&inductance>0&&Number.isFinite(initialCurrent)&&['backwardEuler','trapezoidal'].includes(integration),component.id+': invalid inductor');
         parameters={inductance,initialCurrent,integration};
+        if(hasSaturation){
+          const current=component.parameters.saturationCurrent;
+          check(Number.isFinite(current)&&current>=0&&(current===0||Number.isFinite(1/current)),component.id+': invalid saturation current');
+          if(current>0)parameters.saturationCurrent=current;
+        }
       } else if (component.kind === 'currentSource') {
         exactFields(component.parameters,['current','maxVoltage'],component.id);
         const {current,maxVoltage}=component.parameters;
@@ -405,7 +503,7 @@
           exactFields(waveform, ['kind', 'amplitude', 'frequency', 'offset', ...(duty?['dutyCycle']:[]),...(Object.hasOwn(waveform,'phase')?['phase']:[])], component.id + ' waveform');
           const {amplitude, frequency, offset}=waveform;
           if(Object.hasOwn(waveform,'phase'))check(Number.isFinite(waveform.phase),'Phase must be finite radians');
-          check(Number.isFinite(amplitude) && amplitude >= 0 && Number.isFinite(frequency) && frequency > 0 &&
+          check(Number.isFinite(amplitude) && (waveform.kind !== 'sine' || amplitude >= 0) && Number.isFinite(frequency) && frequency > 0 &&
             Number.isFinite(2*Math.PI*frequency) && Number.isFinite(offset) && Number.isFinite(offset+amplitude) &&
             Number.isFinite(offset-amplitude), component.id + ': invalid ' + waveform.kind + ' amplitude, frequency or offset');
           if(duty)check(Number.isFinite(waveform.dutyCycle)&&waveform.dutyCycle>0&&waveform.dutyCycle<1,component.id+': duty cycle must be between 0 and 1');
@@ -450,10 +548,14 @@
       groups.get(root).push([device.id, pin]);
     }
     const terminalNets = new Map();
+    const netWidths = new Map();
     const nets = [...groups].map(([root, terminals]) => {
       terminals.sort((a, b) => compare(a[0], b[0]) || compare(a[1], b[1]));
       const grounded = root === find(ground);
       const netKey = key([grounded, terminals]);
+      const widths=new Set(terminals.filter(([c])=>components.get(c).kind!=='labeledNode').map(([c,p])=>Catalog.pinWidth(components.get(c),p)));
+      check(widths.size<=1,'Incompatible bus widths on connected pins: '+terminals.map(([c,p])=>c+'.'+p).join(', '));
+      if(widths.size)netWidths.set(netKey,widths.values().next().value);
       for (const [c, p] of terminals) terminalNets.set(key(['pin', c, p]), netKey);
       return {key: netKey, ground: grounded, terminals};
     }).sort((a, b) => compare(a.key, b.key));
@@ -463,19 +565,22 @@
     // Retain ideal-loop guards; floating islands use the legacy solver stabilization.
     const adjacency = new Map(nets.map(net => [net.key, new Set()]));
     const sourceParent = new Map(nets.map(net => [net.key, net.key]));
-    function sourceRoot(k) { while (sourceParent.get(k) !== k) k = sourceParent.get(k); return k; }
+    const shortParent = new Map(sourceParent);
+    function root(parent, k) { while (parent.get(k) !== k) k = parent.get(k); return k; }
+    const sourceRoot = k => root(sourceParent, k);
+    const shortRoot = k => root(shortParent, k);
     const groundNet = nets.find(net => net.ground)?.key || ground;
-    if(!adjacency.has(groundNet)){adjacency.set(groundNet,new Set());sourceParent.set(groundNet,groundNet);}
+    if(!adjacency.has(groundNet)){adjacency.set(groundNet,new Set());sourceParent.set(groundNet,groundNet);shortParent.set(groundNet,groundNet);}
     // Transmission line returns may be at zero through Falstad's floating-net
     // stabilization. The native model checks their solved voltages during stepping.
     for (const device of devices) {
-      if (railSource(device.kind) || logicSource(device.kind)) {
-        const idealPin = railSource(device.kind) ? device.pins.p : device.pins.out;
+      if (railSource(device.kind) || logicSource(device.kind) || device.kind==='busInput') {
+        const idealPin = railSource(device.kind) ? device.pins.p : device.kind==='busInput'?device.pins.bus:device.pins.out;
         adjacency.get(idealPin).add(groundNet);adjacency.get(groundNet).add(idealPin);
         const a=sourceRoot(idealPin), b=sourceRoot(groundNet);
         check(a!==b,'Unsupported ideal source/rail loop: '+device.id);sourceParent.set(a,b);
       }
-      if (device.kind === 'opamp'||logic(device.kind)) {
+      if (device.kind === 'opamp'||device.kind==='nortonAmp'||logic(device.kind)) {
         const a=sourceRoot(device.pins.out), b=sourceRoot(groundNet);
         check(a !== b, 'Unsupported ideal op-amp output/source loop: ' + device.id);
         sourceParent.set(a,b);
@@ -493,9 +598,11 @@
       }
       for(const [left,right] of windingOrSwitchPairs(device)){
         adjacency.get(left).add(right);adjacency.get(right).add(left);
-        if(device.kind==='voltageControlledOscillator'&&left===device.pins.input&&right===device.pins.resistor1||
-          ['spdtSwitch','dpdtSwitch','mbbSwitch','crossSwitch','ammeter','wattmeter'].includes(device.kind)&&!(device.parameters.onResistance>0)){
+        const wireEquivalent=['spdtSwitch','dpdtSwitch','mbbSwitch','crossSwitch','ammeter'].includes(device.kind)&&!(device.parameters.onResistance>0);
+        if(wireEquivalent||device.kind==='wattmeter'&&!(device.parameters.onResistance>0)||
+          device.kind==='voltageControlledOscillator'&&left===device.pins.input&&right===device.pins.resistor1){
           const a=sourceRoot(left),b=sourceRoot(right);check(a!==b,'Unsupported ideal switch loop: '+device.id);sourceParent.set(a,b);
+          if(wireEquivalent)shortParent.set(shortRoot(left),shortRoot(right));
         }
       }
       for(const [left,right] of analogPairs(device,groundNet)){adjacency.get(left).add(right);adjacency.get(right).add(left);}
@@ -523,10 +630,12 @@
         if (!spst(device.kind) || contactClosed(device)) {
           adjacency.get(pins[0]).add(pins[1]); adjacency.get(pins[1]).add(pins[0]);
         }
-        if (device.kind === 'voltageSource' || (spst(device.kind) && contactClosed(device) && !(device.parameters.onResistance>0))) {
+        const shortingContact=spst(device.kind)&&contactClosed(device)&&!(device.parameters.onResistance>0);
+        if (device.kind === 'voltageSource' || shortingContact) {
           const a = sourceRoot(pins[0]), b = sourceRoot(pins[1]);
           check(a !== b, 'Unsupported ideal source/switch loop: ' + device.id);
           sourceParent.set(a, b);
+          if(shortingContact)shortParent.set(shortRoot(pins[0]),shortRoot(pins[1]));
         }
       }
     }
@@ -554,13 +663,16 @@
       // Open sources use the original solver's high-resistance fallback.
       if(!reached.has(source.pins.b))openSources.push(source.id);
     }
-    // The legacy model repairs ideal capacitor/source loops by adding resistance.
-    // Reject them here rather than silently changing live-state semantics.
+    // The native pre-stamp pass handles bypassed capacitors and stabilizes
+    // capacitor-only loops. Keep the explicit guard for independent source loops.
     for (const device of devices) if (capacitor(device.kind)&&!device.parameters.seriesResistance) {
       const pins=Object.values(device.pins);
+      const passiveA=shortRoot(pins[0]),passiveB=shortRoot(pins[1]);
+      if(pins[0]!==pins[1]&&passiveA===passiveB)continue;
       const a = sourceRoot(pins[0]), b = sourceRoot(pins[1]);
       check(a !== b, 'Unsupported ideal capacitor/source loop: ' + device.id);
       sourceParent.set(a, b);
+      shortParent.set(passiveA,passiveB);
     }
     // OpAmpElm has an implicit ground-referenced output source, but no input
     // conductance. Unreferenced inputs use legacy floating-node stabilization.
@@ -582,7 +694,7 @@
     }));
     for(const net of nets.filter(net=>!reached.has(net.key)))diagnostics.push({code:'FLOATING_NET',severity:'warning',message:'Floating node uses Falstad reference stabilization',pins:net.terminals.map(([componentId,pinId])=>({componentId,pinId}))});
     for(const componentId of openSources)diagnostics.push({code:'OPEN_CURRENT_SOURCE',severity:'warning',message:'Open current source uses Falstad high-resistance fallback',componentId});
-    const projection = {devices, nets, simulation: {timeStep: document.simulation.timeStep}};
+    const projection = {devices, nets, simulation};
     const canonical = JSON.stringify(projection);
     const hubs = new Map(nets.map((net, i) => [net.key, [32 + i * 64, -1024]]));
     check(32 + Math.max(devices.length, nets.length) * 512 < 2147483647, 'Circuit exceeds coordinate limit');
@@ -637,7 +749,7 @@
       if(device.kind==='customTransformer'){const p=device.parameters;flags=p.integration==='backwardEuler'?2:0;parameters=` ${p.inductance} ${p.coupling} ${[p.turns1,p.turns2,p.turns3].map(n=>String(n).replace('e+','e')).join(',').replace(/,([^,]*)$/,':$1')} 3 0 0 0`;}
       if(device.kind==='transmissionLine')parameters=` ${device.parameters.delay} ${device.parameters.impedance} 32 0`;
       if(analog(device.kind)){flags=(device.parameters.inverted?1:0)|(device.parameters.pulldown?2:0);parameters=` ${device.parameters.onResistance} ${device.parameters.offResistance} ${device.parameters.threshold}`;}
-      if(device.kind==='transformer'){flags=device.parameters.integration==='backwardEuler'?2:0;parameters=` ${device.parameters.inductance} ${device.parameters.ratio} 0 0 ${device.parameters.coupling} 0`;}
+      if(device.kind==='transformer'){flags=device.parameters.integration==='backwardEuler'?2:0;parameters=` ${device.parameters.inductance} ${device.parameters.ratio} 0 0 ${device.parameters.coupling} ${device.parameters.saturationCurrent??0}`;}
       if(device.kind==='spdtSwitch'){flags=1;parameters=` ${device.parameters.position} false 0 2`;}
       if(device.kind==='dpdtSwitch')parameters=` ${device.parameters.position} false 2`;
       if(device.kind==='led'&&!Object.hasOwn(device.parameters,'model')){flags=1;parameters=` ${device.parameters.forwardVoltage} 1 0 0 ${device.parameters.maxCurrent}`;}
@@ -652,10 +764,11 @@
         parameters=` ${device.parameters.state} false ${device.parameters.highVoltage} ${device.parameters.lowVoltage}`;
       }
       if(flipFlop(device.kind)){
-        const {highVoltage,initialState}=device.parameters;
-        // ChipElm flags: SMALL=1, CUSTOM_VOLTAGE=8192; JK adds POSITIVE_EDGE=4.
+        const {highVoltage,initialState,resetPin,setPin,invertReset,positiveEdge}=device.parameters;
         if(highVoltage!==5)flags|=8192;
-        if(device.kind==='jkFlipFlop'&&device.parameters.positiveEdge)flags|=4;
+        if(resetPin)flags|=2;
+        if(setPin||positiveEdge)flags|=4;
+        if(invertReset)flags|=8;
         parameters=highVoltage!==5?` ${highVoltage}`:'';
         parameters+=` ${initialState?highVoltage:0} ${initialState?0:highVoltage}`;
       }
@@ -663,6 +776,7 @@
         const p=device.parameters,bits=p.bits??4,ring=device.kind==='ringCounter',custom=p.highVoltage!==5;
         flags=(custom?8192:0)|(ring?(p.clockInhibit?2:0)|(!p.invertReset?4:0):
           device.kind==='counter'?(p.upDown?4:0)|(p.negativeEdge?8:0):0);
+        if(p.busMode)flags|=16384;
         const savedOutputs=Array.from({length:bits},(_,index)=>(p.initialValue>>(ring?index:bits-1-index))&1?p.highVoltage:0);
         const tail=ring?[]:device.kind==='counter'?[p.invertReset,p.modulus]:[p.modulus];
         parameters=' '+[bits,...(custom?[p.highVoltage]:[]),...savedOutputs,...tail].join(' ');
@@ -670,8 +784,10 @@
       if(Catalog.discreteChipKind(device.kind)){
         const p=device.parameters,custom=(p.highVoltage??5)!==5;
         flags=(custom?8192:0)|(p.invertedOutput||p.blankPin?2:0)|(p.strobePin||p.blankOnF?4:0);
+        if(p.busSelect)flags|=8;
         const fields=[...(custom?[p.highVoltage]:[])];
         if(p.selectBits!==undefined)fields.push(p.selectBits);
+        if(p.inputMode)fields.push(p.inputMode,p.dataBusWidth??4);
         if(p.bits!==undefined)fields.unshift(p.bits);
         if(p.segmentMode!==undefined)fields.push(p.segmentMode);
         if(device.kind==='analogMultiplexer')fields.push(p.onResistance,p.offResistance,p.threshold);
@@ -685,6 +801,7 @@
         }
         if(Catalog.memoryChipKind(device.kind)){
           flags|=(p.reloadOnReset?2:0)|(p.hexDisplay?4:0);
+          if(p.busMode)flags|=16384;
           fields.push(p.addressBits,p.dataBits,encodeURIComponent(p.contents)||'%00');
         }
         if(device.kind==='busTransceiver')fields.push(p.dataBits);
@@ -699,6 +816,7 @@
       if(nextChip(device.kind)){
         const p=device.parameters,custom=p.highVoltage!==5;
         flags=(custom?8192:0)|(device.kind==='latch'?2|(p.edgeTriggered?0:4):device.kind==='fullAdder'?2:0);
+        if(p.busMode)flags|=16384;
         parameters=(device.kind==='halfAdder'?'':' 4')+(custom?' '+p.highVoltage:'');
         if(device.kind==='latch')parameters+=' '+[0,1,2,3].map(bit=>(p.initialValue>>bit)&1?p.highVoltage:0).join(' ');
       }
@@ -717,7 +835,7 @@
       if(logic(device.kind)&&!outputSpecs[device.kind])parameters=device.kind==='inverter'?` ${device.parameters.slewRate} ${device.parameters.highVoltage}`:` ${device.parameters.inputCount??2} ${device.parameters.initialOutputVoltage??0} ${device.parameters.highVoltage} ${device.parameters.propagationDelay??0}`;
       if(device.kind==='inductor'){
         flags=device.parameters.integration==='backwardEuler'?2:0;
-        parameters=` ${device.parameters.inductance} ${device.parameters.initialCurrent} ${device.parameters.initialCurrent} 0`;
+        parameters=` ${device.parameters.inductance} ${device.parameters.initialCurrent} ${device.parameters.initialCurrent} ${device.parameters.saturationCurrent??0}`;
       }
       if(device.kind==='currentSource')parameters=` ${device.parameters.current} ${device.parameters.maxVoltage}`;
       if(device.kind==='potentiometer')parameters=` ${device.parameters.resistance} ${device.parameters.position} Resistance`;
@@ -737,20 +855,23 @@
       const semiconductorPosts=semiconductorPostPoints(device.kind,x);
       const pot=device.kind==='potentiometer',three=bipolar(device.kind)||fet(device.kind)||(logic(device.kind)&&!unaryLogic(device.kind));
       const multiSwitch=['spdtSwitch','dpdtSwitch','mbbSwitch','crossSwitch','tappedTransformer','customTransformer','transmissionLine'].includes(device.kind)||analog(device.kind),transformer=device.kind==='transformer';
-      const chip=Catalog.discreteChipKind(device.kind)||Catalog.displayChipKind(device.kind)||Catalog.counterKind(device.kind)||Catalog.controlledSourceKind(device.kind)||flipFlop(device.kind)||nextChip(device.kind)||['wattmeter','threePhaseMotor','timer555','relay','currentConveyor','timeDelayRelay'].includes(device.kind);
-      records.push(`${model.type} ${x} 32 ${device.kind==='ota'?x+96:chip?x+64:device.kind==='opamp'?x+32:pot||three||multiSwitch||transformer||semiconductorPosts?x+64:x} ${chip?32:device.kind==='opamp'||three||multiSwitch||semiconductorPosts?32:pot?0:64} ${flags}${parameters}`);
-      mapping.push({id: device.id, kind: device.kind, index: engineIndex, pins: [...model.pins], sign: model.sign});
+      const chip=Catalog.discreteChipKind(device.kind)||Catalog.displayChipKind(device.kind)||Catalog.counterKind(device.kind)||Catalog.controlledSourceKind(device.kind)||flipFlop(device.kind)||nextChip(device.kind)||['wattmeter','threePhaseMotor','timer555','relay','currentConveyor','timeDelayRelay','busSplitter'].includes(device.kind);
+      const type=device.kind==='instructionDisplay'&&device.parameters.busMode?'ins':model.type;
+      records.push(`${type} ${x} 32 ${device.kind==='ota'?x+96:chip?x+64:device.kind==='opamp'?x+32:pot||three||multiSwitch||transformer||semiconductorPosts?x+64:x} ${chip?32:device.kind==='opamp'||three||multiSwitch||semiconductorPosts?32:pot?0:64} ${flags}${parameters}`);
+      const widths=model.pins.map(pin=>netWidths.get(device.pins[pin])??1);
+      mapping.push({id: device.id, kind: device.kind, index: engineIndex, pins: [...model.pins], sign: model.sign,
+        ...(widths.some(width=>width>1)?{widths}:{})});
       const discretePosts=Catalog.discreteChipKind(device.kind)?
         Catalog.discreteChipLayout(device.kind,{...device.parameters,lsbFirst:false}).pins.map(([,column,row])=>[x+32*(1+column),32*(1+row)]):null;
-      const chipPosts=discretePosts||Catalog.switchPostPoints(device,x)|| (Catalog.mosfetKind(device.kind)?[[x,32],[x+64,device.parameters.swapTerminals?16:48],[x+64,device.parameters.swapTerminals?48:16],...(Catalog.activeBody(device.parameters)?[[x+64,32]]:[])]:null)|| (bipolar(device.kind)?[[x,32],[x+64,(device.kind==='pnp')!==!!device.parameters.swapTerminals?48:16],[x+64,(device.kind==='pnp')!==!!device.parameters.swapTerminals?16:48]]:null)|| (Catalog.gateKind(device.kind)?[...Catalog.gateOffsets(device.parameters.inputCount??2).map(y=>[x,32-y]),[x+64,32]]:null)||outputPostPoints(device,x)|| (chip?chipPostPoints(device.kind,x):null);
+      const chipPosts=discretePosts||Catalog.switchPostPoints(device,x)|| (Catalog.mosfetKind(device.kind)?[[x,32],[x+64,device.parameters.swapTerminals?16:48],[x+64,device.parameters.swapTerminals?48:16],...(Catalog.activeBody(device.parameters)?[[x+64,32]]:[])]:null)|| (bipolar(device.kind)?[[x,32],[x+64,(device.kind==='pnp')!==!!device.parameters.swapTerminals?48:16],[x+64,(device.kind==='pnp')!==!!device.parameters.swapTerminals?16:48]]:null)|| (Catalog.gateKind(device.kind)?[...Catalog.gateOffsets(device.parameters.inputCount??2).map(y=>[x,32-y]),[x+64,32]]:null)||outputPostPoints(device,x)|| (chip?chipPostPoints(device.kind,x,device.parameters):null);
       model.pins.forEach((pin, post) => {
         const [hx, hy] = hubs.get(device.pins[pin]);
         const [px,py]=semiconductorPosts?semiconductorPosts[post]:device.kind==='tappedTransformer'?[[x,32],[x,96],[x+64,32],[x+64,64],[x+64,96]][post]:device.kind==='customTransformer'?[[x,32],[x,64],[x,80],[x,112],[x+64,32],[x+64,112]][post]:device.kind==='transmissionLine'?[[x,64],[x+64,64],[x,32],[x+64,32]][post]:device.kind==='mbbSwitch'?[[x,32],[x+64,16],[x+64,48]][post]:chipPosts?chipPosts[post]:device.kind==='analogSwitch'?[[x,32],[x+64,32],[x+32,48]][post]:device.kind==='analogSpdtSwitch'?[[x,32],[x+64,16],[x+64,48],[x+32,16]][post]:transformer?[[x,32],[x+64,32],[x,64],[x+64,64]][post]:device.kind==='spdtSwitch'?[[x,32],[x+64,16],[x+64,48]][post]:device.kind==='dpdtSwitch'?[[x,32],[x+64,48],[x+64,16],[x,80],[x+64,96],[x+64,64]][post]:bipolar(device.kind)?[[x,32],[x+64,device.kind==='pnp'?48:16],[x+64,device.kind==='pnp'?16:48]][post]:fet(device.kind)?[[x,32],[x+64,48],[x+64,16]][post]:logic(device.kind)&&three?[[x,48],[x,16],[x+64,32]][post]:device.kind==='opamp'?[[x,16],[x,48],[x+32,32]][post]:pot?[[x,32],[x+64,32],[x+32,0]][post]:[x,32+post*32];
-        terminalConnections.push({componentId:device.id,pinId:pin,offset:connections.length});
+        if(widths[post]===1)terminalConnections.push({componentId:device.id,pinId:pin,offset:connections.length});
         connections.push(`w ${px} ${py} ${hx} ${hy} 0`);
       });
     });
-    return {documentId: document.id, timeStep: document.simulation.timeStep,
+    return {documentId: document.id, ...simulation,
       text: [...records, ...connections].join('\n'), mapping, nets, canonical, diagnostics,
       terminalConnections:terminalConnections.map(c=>({...c,index:records.length+c.offset}))};
   }
@@ -781,20 +902,40 @@
     return compiled;
   }
 
+  const scopeMeasurements=new Map([['resistance',2],['power',7],['charge',8]]);
+  // Counter2Elm and ROMElm expose grouped posts from most to least significant.
+  const nativeBusBit=(kind,width,bit)=>kind==='loadCounter'||kind==='rom'?width-1-bit:bit;
   function normalizeSampleChannels(channels=[]) {
     check(Array.isArray(channels)&&channels.length<=32,'Scope supports at most 32 scope channels');
     const seen=new Set();
-    const terminal=ref=>{exactFields(ref,['componentId','pinId'],'sample terminal');check(id(ref.componentId)&&id(ref.pinId),'Invalid sample terminal');return {componentId:ref.componentId,pinId:ref.pinId};};
+    const terminal=(ref,allowBit=false)=>{
+      const fields=['componentId','pinId'],bit=allowBit?ref?.bit:undefined;
+      if(bit!==undefined)fields.push('bit');
+      exactFields(ref,fields,'sample terminal');
+      check(id(ref.componentId)&&id(ref.pinId),'Invalid sample terminal');
+      if(bit!==undefined)check(Number.isInteger(bit)&&bit>=0&&bit<32,'Invalid scope bus bit');
+      return {componentId:ref.componentId,pinId:ref.pinId,...(bit===undefined?{}:{bit})};
+    };
     return channels.map(channel=>{
-      if(channel.kind==='current'){
-        exactFields(channel,['id','kind','componentId',...(Object.hasOwn(channel,'polarity')?['polarity']:[])],'sample channel');
-        const polarity=Object.hasOwn(channel,'polarity')?channel.polarity:1;
-        check(id(channel.id)&&!seen.has(channel.id)&&id(channel.componentId)&&[1,-1].includes(polarity),'Invalid current sample channel');
+      if(scopeMeasurements.has(channel.kind)){
+        exactFields(channel,['id','kind','componentId'],'sample channel');
+        check(id(channel.id)&&!seen.has(channel.id)&&id(channel.componentId),'Invalid component measurement channel');
         seen.add(channel.id);
-        return {id:channel.id,kind:'current',componentId:channel.componentId,...(polarity===-1?{polarity}:{})};
+        return {id:channel.id,kind:channel.kind,componentId:channel.componentId};
+      }
+      if(channel.kind==='current'){
+        const isBranch=Object.hasOwn(channel,'terminals');
+        const isPin=Object.hasOwn(channel,'pinId');
+        exactFields(channel,['id','kind',...(isBranch?['terminals']:['componentId',...(isPin?['pinId']:[])]),...(Object.hasOwn(channel,'polarity')?['polarity']:[])],'sample channel');
+        const polarity=Object.hasOwn(channel,'polarity')?channel.polarity:1;
+        check(id(channel.id)&&!seen.has(channel.id)&&[1,-1].includes(polarity),'Invalid current sample channel');
+        if(isBranch)check(Array.isArray(channel.terminals)&&channel.terminals.length<=100000,'Invalid wire current terminals');
+        else check(id(channel.componentId)&&(!isPin||id(channel.pinId)),'Invalid terminal current channel');
+        seen.add(channel.id);
+        return {id:channel.id,kind:'current',...(isBranch?{terminals:channel.terminals.map(ref=>terminal(ref))}:{componentId:channel.componentId,...(isPin?{pinId:channel.pinId}:{})}),...(polarity===-1?{polarity}:{})};
       }
       exactFields(channel,['id','positive','negative'],'sample channel');check(id(channel.id)&&!seen.has(channel.id),'Missing/duplicate sample channel ID');seen.add(channel.id);
-      return {id:channel.id,positive:terminal(channel.positive),negative:channel.negative===null?null:terminal(channel.negative)};
+      return {id:channel.id,positive:terminal(channel.positive,true),negative:channel.negative===null?null:terminal(channel.negative,true)};
     }).sort((a,b)=>compare(a.id,b.id));
   }
   function createSession(engine) {
@@ -810,12 +951,34 @@
     function frame(raw) {
       check(raw && Number.isFinite(raw.time) && raw.time >= 0 && Number.isFinite(raw.timeStep) && raw.timeStep > 0,
         'Invalid engine time');
-      const pinVoltages = [], componentCurrents = [], componentMeasurements = [];
+      const pinVoltages = [], busVoltages = [], componentCurrents = [], componentMeasurements = [];
+      const subcircuitPins=new Map(),subcircuitBuses=new Map();
       for (const entry of compiled.mapping) {
         const elm = raw.elements[entry.index];
-        check(elm && entry.pins.every((_, post) => Number.isFinite(elm.voltages[post])) &&
-          (entry.sign === null || Number.isFinite(elm.current)), 'Non-finite or missing engine result');
-        pinVoltages.push([entry.id, Object.fromEntries(entry.pins.map((pin, post) => [pin, elm.voltages[post]]))]);
+        check(elm && (entry.sign === null || Number.isFinite(elm.current)), 'Non-finite or missing engine result');
+        const scalar = {}, buses = {};
+        let post = 0;
+        for (const [index,pin] of entry.pins.entries()) {
+          const width = entry.widths?.[index] ?? 1;
+          if(width===1){
+            check(Number.isFinite(elm.voltages[post]), 'Non-finite pin voltage');
+            scalar[pin]=elm.voltages[post];
+          }else{
+            const values=Array.from({length:width},(_,bit)=>elm.voltages[post+nativeBusBit(entry.kind,width,bit)]);
+            check(values.every(Number.isFinite), 'Non-finite bus voltage');
+            buses[pin]=values;
+          }
+          post+=width;
+        }
+        pinVoltages.push([entry.id, scalar]);
+        if(Object.keys(buses).length)busVoltages.push([entry.id,buses]);
+        const subcircuitPort=entry.kind==='labeledNode'&&Geometry.readSubcircuitPortId(entry.id);
+        if(subcircuitPort){
+          const [componentId,pin]=subcircuitPort;
+          const values=Object.hasOwn(scalar,'in')?subcircuitPins:subcircuitBuses;
+          if(!values.has(componentId))values.set(componentId,{});
+          values.get(componentId)[pin]=scalar.in??buses.in;
+        }
         if (entry.sign !== null) componentCurrents.push([entry.id, entry.sign * elm.current]);
         if(elm.measurements&&outputSpecs[entry.kind]){
           const valid=value=>value===null||typeof value==='boolean'||typeof value==='string'&&value.length<=10000||Number.isFinite(value)||Array.isArray(value)&&value.length<=1000000&&value.every(Number.isFinite);
@@ -829,12 +992,14 @@
         if(Number.isFinite(value))(pinCurrents[terminal.componentId]||={})[terminal.pinId]=-value;
       }
       return {pinCurrents,documentId: compiled.documentId, frameSequence: sequence, time: raw.time, timeStep: raw.timeStep,
-        pinVoltages: Object.fromEntries(pinVoltages), componentCurrents: Object.fromEntries(componentCurrents),
+        pinVoltages: Object.fromEntries([...pinVoltages,...subcircuitPins]), componentCurrents: Object.fromEntries(componentCurrents),
+        ...(busVoltages.length?{busVoltages:Object.fromEntries([...busVoltages,...subcircuitBuses])}:{}),
         diagnostics: structuredClone(compiled.diagnostics),...(componentMeasurements.length?{componentMeasurements:Object.fromEntries(componentMeasurements)}:{}),...(raw.stopRequested?{stopRequested:true}:{})};
     }
     function install(next, keepMemory=false) {
+      const settings=next.minTimeStep===undefined?[]:[next.minTimeStep];
       invoke(() => keepMemory&&typeof engine.resetKeepingMemory==='function'?
-        engine.resetKeepingMemory(next.text,next.timeStep):engine.load(next.text,next.timeStep));
+        engine.resetKeepingMemory(next.text,next.timeStep,...settings):engine.load(next.text,next.timeStep,...settings));
       compiled = next; faulted = false; hasFrame = false; sequence = 0;
       return {documentId: next.documentId, time: 0, timeStep: next.timeStep, frameAvailable: false,
         componentIds: next.mapping.map(entry => entry.id), netCount: next.nets.length,
@@ -848,10 +1013,12 @@
         const seenNew=new Set(),seenOld=new Set(),retained=[];
         for(const entry of next.mapping){const old=oldEntries.get(entry.id);if(!old||old.kind!==entry.kind||seenNew.has(entry.index)||seenOld.has(old.index))continue;
           const changed=JSON.stringify(oldDevices.get(entry.id).parameters)!==JSON.stringify(nextDevices.get(entry.id).parameters);
-          if(changed&&(entry.kind==='monostable'||entry.kind==='sequenceGenerator'||entry.kind==='opampReal'||entry.kind==='customLogic'||entry.kind==='busTransceiver'||Catalog.memoryChipKind(entry.kind)||Catalog.shiftChipKind(entry.kind)))continue;
+          if(changed&&(['monostable','sequenceGenerator','opampReal','customLogic','busTransceiver','busInput','busSplitter'].includes(entry.kind)||Catalog.memoryChipKind(entry.kind)||Catalog.shiftChipKind(entry.kind)||
+            ['instructionDisplay','fullAdder'].includes(entry.kind)&&oldDevices.get(entry.id).parameters.busMode!==nextDevices.get(entry.id).parameters.busMode))continue;
           retained.push([entry.index,old.index,changed]);seenNew.add(entry.index);seenOld.add(old.index);
         }
-        const raw=invoke(()=>engine.updateCircuit(next.text,next.timeStep,retained));compiled=next;hasFrame=false;
+        const settings=next.minTimeStep===undefined?[]:[next.minTimeStep];
+        const raw=invoke(()=>engine.updateCircuit(next.text,next.timeStep,retained,...settings));compiled=next;hasFrame=false;
         return {appliedAtTime:raw.time,frameAvailable:false,retainedComponents:retained.length};
       }}:{}),
       loadDocument: document => install(compile(document)),
@@ -859,6 +1026,8 @@
       readCapture: componentId=>{
         active();const entry=compiled.mapping.find(item=>item.id===componentId&&['dataExport','audioOutput'].includes(item.kind));check(entry,'Expected recorder ID');
         const capture=invoke(()=>engine.readCapture(entry.index));check(record(capture)&&Array.isArray(capture.values)&&capture.values.length<=1000000&&capture.values.every(Number.isFinite)&&Number.isFinite(capture.timeStep)&&capture.timeStep>0&&Number.isFinite(capture.startTime),'Invalid capture');
+        if(Object.hasOwn(capture,'times'))check(Array.isArray(capture.times)&&capture.times.length===capture.values.length&&
+          capture.times.every((time,i)=>Number.isFinite(time)&&time>=0&&(i===0||time>capture.times[i-1])),'Invalid capture timestamps');
         return {...structuredClone(capture),componentId};
       },
       setVariableVoltage:(componentId,voltage,{smooth = false}={})=>{
@@ -926,12 +1095,40 @@
         const normalized=normalizeSampleChannels(channels);
         const locate=ref=>{
           if(ref===null)return null;
-          const entry=compiled.mapping.find(item=>item.id===ref.componentId),post=entry?.pins.indexOf(ref.pinId);
-          check(entry&&post>=0,'Unknown scope component/pin');return {index:entry.index,post};
+          const entry=compiled.mapping.find(item=>item.id===ref.componentId),pin=entry?.pins.indexOf(ref.pinId);
+          check(entry&&pin>=0,'Unknown scope component/pin');
+          const width=entry.widths?.[pin]??1;
+          if(ref.bit===undefined)check(width===1,'Scope voltage on a grouped pin needs a bit number.');
+          else check(width>1&&ref.bit<width,'Scope bus bit is unavailable on this pin.');
+          const start=entry.widths?entry.widths.slice(0,pin).reduce((sum,width)=>sum+width,0):pin;
+          const post=start+(ref.bit===undefined?0:nativeBusBit(entry.kind,width,ref.bit));
+          return {index:entry.index,post};
         };
         // Validate every channel before advancing the solver. Only one batch crosses
         // the worker boundary; no display-frame downsampling hides intermediate peaks.
-        const targets=normalized.map(channel=>{if(channel.kind==='current'){const entry=compiled.mapping.find(item=>item.id===channel.componentId);check(entry&&entry.sign!==null,'Current unavailable for scope component');return {current:entry.index,sign:entry.sign*(channel.polarity??1)};}return {positive:locate(channel.positive),negative:locate(channel.negative)};});
+        let terminalIndices;
+        const terminalIndex=ref=>{
+          terminalIndices??=new Map(compiled.terminalConnections.map(ref=>[JSON.stringify([ref.componentId,ref.pinId]),ref.index]));
+          const index=terminalIndices.get(JSON.stringify([ref.componentId,ref.pinId]));
+          check(index!==undefined,'Current unavailable for scope terminal');
+          return index;
+        };
+        const targets=normalized.map(channel=>{
+          if(scopeMeasurements.has(channel.kind)){
+            const entry=compiled.mapping.find(item=>item.id===channel.componentId);
+            check(entry&&typeof engine.stepSampled==='function','Measurement unavailable for scope component');
+            return {measurement:entry.index,value:scopeMeasurements.get(channel.kind)};
+          }
+          if(channel.kind==='current'){
+            const sign=channel.polarity??1;
+            if(channel.terminals)return {currents:channel.terminals.map(terminalIndex),sign};
+            if(channel.pinId)return {current:terminalIndex(channel),sign:-sign};
+            const entry=compiled.mapping.find(item=>item.id===channel.componentId);
+            check(entry&&entry.sign!==null,'Current unavailable for scope component');
+            return {current:entry.index,sign:entry.sign*sign};
+          }
+          return {positive:locate(channel.positive),negative:locate(channel.negative)};
+        });
         return invoke(() => {
           if(!normalized.length&&!voltageRamp){const raw=engine.step(count);sequence++;hasFrame=true;return frame(raw);}
           let raw,times,values;
@@ -946,7 +1143,11 @@
               raw=engine.step(1);
               check(Number.isFinite(raw.time)&&Number.isFinite(raw.timeStep)&&raw.timeStep>0,'Invalid scope sample time');
               times.push(Math.max(0,raw.time-raw.timeStep));
-              targets.forEach((target,j)=>{const value=target.current!==undefined?target.sign*raw.elements[target.current].current:voltage(target.positive)-voltage(target.negative);check(Number.isFinite(value),'Invalid scope sample voltage');values[j].push(value);});
+              targets.forEach((target,j)=>{
+                const value=target.currents?target.sign*target.currents.reduce((sum,index)=>sum+raw.elements[index].current,0)
+                  :target.current!==undefined?target.sign*raw.elements[target.current].current:voltage(target.positive)-voltage(target.negative);
+                check(Number.isFinite(value),'Invalid scope sample');values[j].push(value);
+              });
               if(raw.stopRequested)break;
             }
           }

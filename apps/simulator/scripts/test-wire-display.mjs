@@ -60,6 +60,18 @@ try {
   const plain=renderToStaticMarkup(React.createElement(WireLayer,{document,selection:[],frame,showVoltage:false,showCurrent:false}))
   assert.ok(!plain.includes('stroke-dasharray'));assert.ok(!plain.includes('stroke="rgb('))
   assert.notEqual(voltageColour(1),voltageColour(5));assert.notEqual(voltageColour(-5),voltageColour(5))
+  const busImport=core.falstad.importText(`<cir>
+    <bli x="0 0 -32 0" bw="32" va="2147483649"/>
+    <w x="0 0 96 0" f="12"/>
+  </cir>`)
+  assert.ok(busImport.document,JSON.stringify(busImport.diagnostics))
+  const busDoc=JSON.parse(JSON.stringify(busImport.document))
+  const wire=Object.values(busDoc.layout.wires).find(w=>w.showBusHex)
+  assert.ok(wire?.showBusValue)
+  session.loadDocument(busDoc)
+  const busFrame=session.step(10)
+  const busHtml=renderToStaticMarkup(React.createElement(WireLayer,{document:busDoc,selection:[],frame:busFrame}))
+  assert.match(busHtml, /-2147483647 · 0x80000001/)
   const opamp={id:'u',kind:'opamp',modelVersion:1,parameters:{gain:100000,minOutput:-15,maxOutput:15}}
   assert.equal(sheetValue(opamp),'')
   const opampDoc=core.document.empty();opampDoc.electrical.components.push(opamp);opampDoc.layout.components.u={x:0,y:0,rotation:0,mirror:false}

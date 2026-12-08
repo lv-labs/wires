@@ -126,19 +126,42 @@ for(const [kind,field] of [['dFlipFlop','initialState'],['jkFlipFlop','positiveE
 // Legacy loader validation also covers the three chip records.
 const validRecords=[
   '155 0 32 64 32 0 0 5','155 0 32 64 32 0 5 0','155 0 32 64 32 8192 3.3 0 3.3',
-  '156 0 32 64 32 4 0 5','156 0 32 64 32 8196 3.3 0 3.3','193 0 32 64 32 0 5 0'
+  '156 0 32 64 32 4 0 5','156 0 32 64 32 8196 3.3 0 3.3','193 0 32 64 32 0 5 0',
+  '155 0 32 64 32 14 0 5','156 0 32 64 32 10 0 5','193 0 32 64 32 6 0 5'
 ];
 for(const record of validRecords)assert.doesNotThrow(()=>engine.load(record,1e-5));
 session.loadDocument(flipFlopCircuit('dFlipFlop'));const prior=engine.snapshot();
 for(const record of [
   '155 0 32 64 32 0 0','155 0 32 64 32 0 0 5 0','155 0 32 64 32 1 0 5',
-  '155 0 32 64 32 2 0 5','155 0 32 64 32 8192 3.3 0 0','155 0 32 64 32 0 5 5',
+  '155 0 32 64 32 16 0 5','155 0 32 64 32 8192 3.3 0 0','155 0 32 64 32 0 5 5',
   '155 0 32 64 32 0 0 NaN','155 0 32 32 32 0 0 5','155 0 32 64 48 0 0 5',
-  '156 0 32 64 32 2 0 5','193 0 32 64 32 8196 3.3 0 3.3'
+  '156 0 32 64 32 16 0 5','193 0 32 64 32 8200 3.3 0 3.3'
 ]){assert.throws(()=>engine.load(record,1e-5));assert.deepEqual(engine.snapshot(),prior);}
+
+for(const [kind,parameters,levels,expected] of [
+  ['dFlipFlop',{setPin:true,invertReset:true},{reset:5,set:0},5],
+  ['dFlipFlop',{resetPin:true,initialState:true,invertReset:true},{reset:0},0],
+  ['jkFlipFlop',{resetPin:true,initialState:true},{reset:5},0],
+  ['tFlipFlop',{setPin:true},{reset:0,set:5},5],
+]){
+  const d=flipFlopCircuit(kind,parameters);
+  for(const [pin,voltage] of Object.entries(levels)){
+    const id=`async-${pin}`;
+    d.electrical.components.push({id,kind:'voltageRail',modelVersion:1,parameters:{waveform:{kind:'dc',voltage}}});
+    d.layout.components[id]={x:0,y:200,rotation:0,mirror:false};
+    d.electrical.wires.push({id,from:{kind:'pin',componentId:id,pinId:'p'},to:{kind:'pin',componentId:'part',pinId:pin}});
+    d.layout.wires[id]={bends:[]};
+  }
+  M.validate(d);
+  session.loadDocument(d);
+  const {Q,Qn}=session.step(5).pinVoltages.part;
+  near(Q,expected);
+  near(Qn,5-expected);
+}
 // Repeated-clock coverage retained from the recovery review; match legacy one-step input sampling.
 for(const kind of flipFlopKinds)for(const initialState of [false,true])for(const positiveEdge of kind==='jkFlipFlop'?[false,true]:[true]){
   const d=flipFlopCircuit(kind,{initialState,...(kind==='jkFlipFlop'?{positiveEdge}:{})},{D:5,T:5,J:5,K:5});
+  d.simulation.timeStep=1e-5;
   d.electrical.components.find(c=>c.id==='clock').parameters.waveform={kind:'square',amplitude:2.5,frequency:1000,offset:2.5,dutyCycle:.5};
   if(kind==='dFlipFlop')d.electrical.components.find(c=>c.id==='inD').parameters.waveform={kind:'square',amplitude:2.5,frequency:137,offset:2.5,dutyCycle:.5};
   session.loadDocument(d);let q=initialState,lastClock=false,previous={clock:0,D:0},edges=0;

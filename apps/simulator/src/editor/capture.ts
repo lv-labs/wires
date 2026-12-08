@@ -2,6 +2,7 @@ export type Capture = {
   values: number[]
   timeStep: number
   startTime: number
+  times?: number[]
 }
 
 function validate(capture: Capture) {
@@ -12,13 +13,18 @@ function validate(capture: Capture) {
     !capture.values.every(Number.isFinite) ||
     !Number.isFinite(capture.timeStep) ||
     capture.timeStep <= 0 ||
-    !Number.isFinite(capture.startTime)
+    !Number.isFinite(capture.startTime) ||
+    (capture.times !== undefined && (
+      !Array.isArray(capture.times) ||
+      capture.times.length !== capture.values.length ||
+      capture.times.some((time, index, times) => !Number.isFinite(time) || time < 0 || (index > 0 && time <= times[index - 1]))
+    ))
   ) throw new Error("Invalid capture")
 }
 
 export function captureCsv(capture: Capture) {
   validate(capture)
-  return "time_s,voltage_V\n" + capture.values.map((value, index) => `${capture.startTime + index * capture.timeStep},${value}`).join("\n") + "\n"
+  return "time_s,voltage_V\n" + capture.values.map((value, index) => `${capture.times?.[index] ?? (capture.startTime + index * capture.timeStep)},${value}`).join("\n") + "\n"
 }
 
 export function normalizedAudio(values: number[]) {

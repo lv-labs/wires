@@ -90,7 +90,7 @@ final class EngineCircuitUpdate {
             if(a.model.junctionCapBC==0&&a.model.transitTimeR==0)a.geqBC=a.ceqBC=a.capCurBC=0;
         }
         if(old instanceof TransLineElm){TransLineElm a=(TransLineElm)old,b=(TransLineElm)fresh;if(a.delay!=b.delay){a.delay=b.delay;a.reset();}a.imped=b.imped;}
-        if(old instanceof DataRecorderElm){DataRecorderElm a=(DataRecorderElm)old,b=(DataRecorderElm)fresh;if(a.dataCount!=b.dataCount){a.dataCount=b.dataCount;a.data=b.data;a.dataPtr=0;a.dataFull=false;}}
+        if(old instanceof DataRecorderElm){DataRecorderElm a=(DataRecorderElm)old,b=(DataRecorderElm)fresh;if(a.dataCount!=b.dataCount)a.setDataCount(b.dataCount);}
         if(old instanceof AudioOutputElm){AudioOutputElm a=(AudioOutputElm)old,b=(AudioOutputElm)fresh;if(a.duration!=b.duration||a.samplingRate!=b.samplingRate){a.duration=b.duration;a.samplingRate=b.samplingRate;a.dataCount=b.dataCount;a.data=b.data;a.sampleStep=b.sampleStep;a.reset();EngineOutputSupport.initialize(a);}}
     }
 }

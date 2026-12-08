@@ -1,7 +1,6 @@
 import {
-  clampSliderValue,
+  applySliderSetting,
   logarithmicSliderValue,
-  setProperty,
   sliderVoltage,
 } from "./componentSliders"
 import { core } from "./core"
@@ -68,6 +67,14 @@ export function responseProbes(document: CircuitDocument) {
       .filter((probe) => probe.scope !== false && probe.reference === "ground")
       .map((probe) => probe.sourceProbeId)
   )
+  let compiled: ReturnType<typeof core.adapter.compile> | undefined
+  if (document.probes.some(({ hierarchy, busBit }) => hierarchy || busBit)) {
+    try {
+      compiled = core.adapter.compile(document)
+    } catch {
+      // Present ordinary probe choices while the editable circuit is invalid.
+    }
+  }
   return core.geometry.scopeChannels({
     ...document,
     probes: document.probes.flatMap((probe) =>
@@ -75,9 +82,9 @@ export function responseProbes(document: CircuitDocument) {
         ? linked.has(probe.id)
           ? []
           : [{ ...probe, scope: undefined }]
-        : [probe]
+        : (probe.hierarchy || probe.busBit) && !compiled ? [] : [probe]
     ),
-  }).channels
+  }, compiled).channels
 }
 
 export function responseSettings(slider: SliderItem, count: number) {
@@ -87,7 +94,7 @@ export function responseSettings(slider: SliderItem, count: number) {
         if (index === 0) return slider.min
         if (index === count - 1) return slider.max
         const position = index / (count - 1)
-        if (slider.config?.logarithmic)
+        if (!slider.config?.linked && slider.config?.logarithmic)
           return logarithmicSliderValue(
             position,
             slider.min,
@@ -105,21 +112,7 @@ export function responseSettings(slider: SliderItem, count: number) {
   ]
 }
 
-export function applySliderSetting(
-  document: CircuitDocument,
-  slider: SliderItem,
-  setting: number
-) {
-  const component = document.electrical.components.find(
-    ({ id }) => id === slider.component.id
-  )
-  if (!component) throw new Error("The slider’s component could not be found.")
-  setProperty(
-    component.parameters,
-    slider.field,
-    clampSliderValue(component.kind, slider.field, setting)
-  )
-}
+export { applySliderSetting } from "./componentSliders"
 
 export async function runSliderResponse({
   document,

@@ -1,11 +1,13 @@
 import type { Component, PropertySlider } from "./core"
 import type { SliderItem } from "./SliderList"
-import { numericProperties } from "./PropertySliders"
 import { format } from "./componentValue"
 import {
   componentSliders,
   hasSlider,
+  linkedSliderPosition,
+  linkedSliderValue,
   potPositionRange,
+  sliderPropertyValue,
 } from "./componentSliders"
 
 export function componentSliderItems(
@@ -27,20 +29,19 @@ export function componentSliderItems(
 
   const propertyItems = propertySliders.flatMap((config): SliderItem[] => {
     const component = allComponents.find(({ id }) => id === config.componentId)
-    const value =
-      component &&
-      numericProperties(component.parameters).find(
-        ([field]) => field === config.field
-      )?.[1]
+    const value = component && sliderPropertyValue(component.parameters, config.field)
     if (!component || value === undefined) return []
     return [
       {
         ...config,
+        ...(config.linked ? { min: 0, max: 1, step: .01 } : {}),
         id: `property:${config.id}`,
         component,
-        value,
+        value: config.linked ? linkedSliderPosition(config, value) : value,
         config,
-        displayValue: (number) => format(number),
+        displayValue: (number) => format(config.linked
+          ? linkedSliderValue(number, { ...config, step: config.linked.step })
+          : number),
       },
     ]
   })

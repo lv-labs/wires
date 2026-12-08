@@ -33,7 +33,8 @@ export function canSweepBodeSlider(slider: SliderItem, sourceId: string) {
     Number.isFinite(slider.min) &&
     Number.isFinite(slider.max) &&
     slider.min !== slider.max &&
-    !(slider.component.id === sourceId && slider.field === "waveform.frequency")
+    !(slider.component.id === sourceId && slider.field === "waveform.frequency") &&
+    !slider.config?.linked?.targets.some(target => target.componentId === sourceId && target.field === "waveform.frequency")
   )
 }
 
@@ -227,7 +228,7 @@ export async function runBodeSweep({
           // Each frequency starts with a freshly installed circuit.
           variant.id = `${document.id}:bode:${curveIndex}:${index}`
           const timeStep = timestepAt(frequency)
-          variant.simulation.timeStep = timeStep
+          variant.simulation = { timeStep }
           variant.electrical.components[sourceIndex].parameters.waveform = {
             ...drive,
             frequency,

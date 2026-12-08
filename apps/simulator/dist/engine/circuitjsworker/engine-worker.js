@@ -1,8 +1,8 @@
 (function(){
 var $wnd=self,$doc=undefined,$gwt={},$stats=null,$sessionId=null;
 var $moduleName='circuitjsworker',$moduleBase=new URL('.',self.location.href).href;
-var $gwt_version='2.8.2',$strongName='55C37D1425C267A121AABE74312FB84C';
-var $intern_0 = {3:1, 13:1, 18:1}, $intern_1 = 4194303, $intern_2 = 1048575, $intern_3 = 4194304, $intern_4 = 17592186044416, $intern_5 = 2147483647, $intern_6 = -17592186044416, $intern_7 = {29:1}, $intern_8 = {258:1, 29:1}, $intern_9 = {3:1, 8:1}, $intern_10 = {11:1, 3:1}, $intern_11 = 0.48, $intern_12 = {26:1, 3:1, 8:1}, $intern_13 = {4:1, 7:1}, $intern_14 = 65535, $intern_15 = {3:1}, $intern_16 = 8192, $intern_17 = {9:1, 4:1, 7:1}, $intern_18 = 6.283185307179586, $intern_19 = 10000000000, $intern_20 = {54:1, 4:1, 7:1}, $intern_21 = {14:1, 3:1}, $intern_22 = {4:1, 7:1, 37:1}, $intern_23 = 3.141592653589793, $intern_24 = 0.6366197723675814, $intern_25 = 1.5707963267948966, $intern_26 = {4:1, 7:1, 20:1}, $intern_27 = 0.001, $intern_28 = {4:1, 7:1, 34:1, 20:1}, $intern_29 = 100000000, $intern_30 = 0.01, $intern_31 = {9:1, 4:1, 7:1, 33:1}, $intern_32 = 1.0E-6, $intern_33 = -1.0E-6, $intern_34 = {3:1, 8:1, 73:1}, $intern_35 = {4:1, 7:1, 24:1}, $intern_36 = {4:1, 71:1, 7:1}, $intern_37 = 38.662284941040014, $intern_38 = 0.025865, $intern_39 = {4:1, 35:1, 7:1}, $intern_40 = 1000000000000, $intern_41 = 1.7143528192808883E-7, $intern_42 = 1.0E-8, $intern_43 = 0.11764705882352941, $intern_44 = 100000, $intern_45 = 10000, $intern_46 = 1000, $intern_47 = 1000000000, $intern_48 = 1000000, $intern_49 = {4:1, 7:1, 66:1}, $intern_50 = {4:1, 7:1, 102:1}, $intern_51 = 1.0E-4, $intern_52 = {4:1, 7:1, 45:1}, $intern_53 = {4:1, 7:1, 21:1}, $intern_54 = 0.8297872340425532, $intern_55 = 3.7E-4, $intern_56 = 0.0047, $intern_57 = -20.192307692307693, $intern_58 = {4:1, 7:1, 37:1, 118:1}, $intern_59 = {3:1, 13:1, 12:1, 18:1}, $intern_60 = {64:1}, $intern_61 = 15525485;
+var $gwt_version='2.8.2',$strongName='9C857AF4F75BC34F9FA88281A2F881D1';
+var $intern_0 = {3:1, 13:1, 19:1}, $intern_1 = 4194303, $intern_2 = 1048575, $intern_3 = 524288, $intern_4 = 4194304, $intern_5 = 17592186044416, $intern_6 = 2147483647, $intern_7 = -17592186044416, $intern_8 = {29:1}, $intern_9 = {262:1, 29:1}, $intern_10 = {3:1, 8:1}, $intern_11 = {11:1, 3:1}, $intern_12 = 0.48, $intern_13 = {26:1, 3:1, 8:1}, $intern_14 = {4:1, 7:1}, $intern_15 = 65535, $intern_16 = {3:1}, $intern_17 = 8192, $intern_18 = {10:1, 4:1, 7:1}, $intern_19 = 6.283185307179586, $intern_20 = 10000000000, $intern_21 = {56:1, 4:1, 7:1}, $intern_22 = {14:1, 3:1}, $intern_23 = {4:1, 7:1, 38:1}, $intern_24 = 3.141592653589793, $intern_25 = 0.6366197723675814, $intern_26 = 1.5707963267948966, $intern_27 = {4:1, 7:1, 20:1}, $intern_28 = 0.001, $intern_29 = {4:1, 7:1, 34:1, 20:1}, $intern_30 = {4:1, 7:1, 23:1}, $intern_31 = 100000000, $intern_32 = 0.01, $intern_33 = {10:1, 4:1, 7:1, 33:1}, $intern_34 = 1.0E-6, $intern_35 = -1.0E-6, $intern_36 = {3:1, 8:1, 74:1}, $intern_37 = {4:1, 72:1, 7:1}, $intern_38 = 38.662284941040014, $intern_39 = 0.025865, $intern_40 = {4:1, 35:1, 7:1}, $intern_41 = 1000000000000, $intern_42 = 1.7143528192808883E-7, $intern_43 = 1.0E-8, $intern_44 = 16384, $intern_45 = 0.11764705882352941, $intern_46 = 100000, $intern_47 = 10000, $intern_48 = 1000, $intern_49 = 1000000000, $intern_50 = 1000000, $intern_51 = {4:1, 7:1, 68:1}, $intern_52 = {4:1, 7:1, 103:1}, $intern_53 = 1.0E-4, $intern_54 = {4:1, 7:1, 46:1}, $intern_55 = {4:1, 7:1, 21:1}, $intern_56 = 0.8297872340425532, $intern_57 = 3.7E-4, $intern_58 = 0.0047, $intern_59 = -20.192307692307693, $intern_60 = {4:1, 7:1, 38:1, 118:1}, $intern_61 = {3:1, 13:1, 12:1, 19:1}, $intern_62 = {66:1}, $intern_63 = 15525485;
 var _, prototypesByTypeId_0, initFnList_0, permutationId = -1;
 function setGwtProperty(propertyName, propertyValue){
   typeof window === 'object' && typeof window['$gwt'] === 'object' && (window['$gwt'][propertyName] = propertyValue);
@@ -255,7 +255,7 @@ function maybeSetClassLiteral(typeId, clazz){
   prototype_0.___clazz = clazz;
 }
 
-defineClass(175, 1, {}, Class);
+defineClass(177, 1, {}, Class);
 _.createClassLiteralForArray = function createClassLiteralForArray(dimensions){
   var clazz;
   clazz = new Class;
@@ -292,7 +292,7 @@ _.toString_0 = function toString_14(){
 _.modifiers = 0;
 var nextSequentialId = 1;
 var Ljava_lang_Object_2_classLit = createForClass('java.lang', 'Object', 1);
-var Ljava_lang_Class_2_classLit = createForClass('java.lang', 'Class', 175);
+var Ljava_lang_Class_2_classLit = createForClass('java.lang', 'Class', 177);
 function $fillInStackTrace(this$static){
   this$static.writetableStackTrace && this$static.backingJsObject !== '__noinit__' && this$static.initializeBackingError();
   return this$static;
@@ -320,7 +320,7 @@ function fixIE(e){
   return e;
 }
 
-defineClass(18, 1, {3:1, 18:1});
+defineClass(19, 1, {3:1, 19:1});
 _.createError = function createError(msg){
   return new Error(msg);
 }
@@ -343,8 +343,8 @@ _.toString_0 = function toString_1(){
 ;
 _.backingJsObject = '__noinit__';
 _.writetableStackTrace = true;
-var Ljava_lang_Throwable_2_classLit = createForClass('java.lang', 'Throwable', 18);
-defineClass(13, 18, $intern_0);
+var Ljava_lang_Throwable_2_classLit = createForClass('java.lang', 'Throwable', 19);
+defineClass(13, 19, $intern_0);
 var Ljava_lang_Exception_2_classLit = createForClass('java.lang', 'Exception', 13);
 function RuntimeException(){
   $fillInStackTrace(this);
@@ -359,10 +359,10 @@ function RuntimeException_0(message){
 
 defineClass(28, 13, $intern_0, RuntimeException_0);
 var Ljava_lang_RuntimeException_2_classLit = createForClass('java.lang', 'RuntimeException', 28);
-defineClass(158, 28, $intern_0);
-var Ljava_lang_JsException_2_classLit = createForClass('java.lang', 'JsException', 158);
-defineClass(212, 158, $intern_0);
-var Lcom_google_gwt_core_client_impl_JavaScriptExceptionBase_2_classLit = createForClass('com.google.gwt.core.client.impl', 'JavaScriptExceptionBase', 212);
+defineClass(161, 28, $intern_0);
+var Ljava_lang_JsException_2_classLit = createForClass('java.lang', 'JsException', 161);
+defineClass(214, 161, $intern_0);
+var Lcom_google_gwt_core_client_impl_JavaScriptExceptionBase_2_classLit = createForClass('com.google.gwt.core.client.impl', 'JavaScriptExceptionBase', 214);
 function $clinit_JavaScriptException(){
   $clinit_JavaScriptException = emptyMethod;
   NOT_SET = new Object_0;
@@ -397,7 +397,7 @@ function getExceptionName0(e){
   return e == null?null:e.name;
 }
 
-defineClass(47, 212, {47:1, 3:1, 13:1, 18:1}, JavaScriptException);
+defineClass(48, 214, {48:1, 3:1, 13:1, 19:1}, JavaScriptException);
 _.getMessage = function getMessage_0(){
   $ensureInit(this);
   return this.message_0;
@@ -408,7 +408,7 @@ _.getThrown = function getThrown(){
 }
 ;
 var NOT_SET;
-var Lcom_google_gwt_core_client_JavaScriptException_2_classLit = createForClass('com.google.gwt.core.client', 'JavaScriptException', 47);
+var Lcom_google_gwt_core_client_JavaScriptException_2_classLit = createForClass('com.google.gwt.core.client', 'JavaScriptException', 48);
 function $hashCode(this$static){
   return !!this$static && !!this$static.hashCode?this$static.hashCode():getHashCode(this$static);
 }
@@ -421,8 +421,8 @@ function now_1(){
   return (new Date).getTime();
 }
 
-defineClass(259, 1, {});
-var Lcom_google_gwt_core_client_Scheduler_2_classLit = createForClass('com.google.gwt.core.client', 'Scheduler', 259);
+defineClass(263, 1, {});
+var Lcom_google_gwt_core_client_Scheduler_2_classLit = createForClass('com.google.gwt.core.client', 'Scheduler', 263);
 function $clinit_Impl(){
   $clinit_Impl = emptyMethod;
   !!($clinit_StackTraceCreator() , collector);
@@ -549,10 +549,10 @@ function runScheduledTasks(tasks, rescheduled){
     }
      catch ($e0) {
       $e0 = toJava($e0);
-      if (instanceOf($e0, 18)) {
+      if (instanceOf($e0, 19)) {
         e = $e0;
         $clinit_Impl();
-        reportToBrowser(instanceOf(e, 47)?castTo(e, 47).getThrown():e);
+        reportToBrowser(instanceOf(e, 48)?castTo(e, 48).getThrown():e);
       }
        else 
         throw toJs($e0);
@@ -561,9 +561,9 @@ function runScheduledTasks(tasks, rescheduled){
   return rescheduled;
 }
 
-defineClass(221, 259, {}, SchedulerImpl);
+defineClass(223, 263, {}, SchedulerImpl);
 var INSTANCE;
-var Lcom_google_gwt_core_client_impl_SchedulerImpl_2_classLit = createForClass('com.google.gwt.core.client.impl', 'SchedulerImpl', 221);
+var Lcom_google_gwt_core_client_impl_SchedulerImpl_2_classLit = createForClass('com.google.gwt.core.client.impl', 'SchedulerImpl', 223);
 function $clinit_StackTraceCreator(){
   $clinit_StackTraceCreator = emptyMethod;
   var c, enforceLegacy;
@@ -592,12 +592,12 @@ function supportsErrorStack(){
 }
 
 var collector;
-defineClass(273, 1, {});
-var Lcom_google_gwt_core_client_impl_StackTraceCreator$Collector_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/Collector', 273);
+defineClass(277, 1, {});
+var Lcom_google_gwt_core_client_impl_StackTraceCreator$Collector_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/Collector', 277);
 function StackTraceCreator$CollectorLegacy(){
 }
 
-defineClass(213, 273, {}, StackTraceCreator$CollectorLegacy);
+defineClass(215, 277, {}, StackTraceCreator$CollectorLegacy);
 _.collect = function collect(error){
   var seen = {}, name_1;
   var fnStack = [];
@@ -621,17 +621,17 @@ _.collect = function collect(error){
   }
 }
 ;
-var Lcom_google_gwt_core_client_impl_StackTraceCreator$CollectorLegacy_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/CollectorLegacy', 213);
-defineClass(274, 273, {});
+var Lcom_google_gwt_core_client_impl_StackTraceCreator$CollectorLegacy_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/CollectorLegacy', 215);
+defineClass(278, 277, {});
 _.collect = function collect_0(error){
 }
 ;
-var Lcom_google_gwt_core_client_impl_StackTraceCreator$CollectorModern_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/CollectorModern', 274);
+var Lcom_google_gwt_core_client_impl_StackTraceCreator$CollectorModern_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/CollectorModern', 278);
 function StackTraceCreator$CollectorModernNoSourceMap(){
 }
 
-defineClass(214, 274, {}, StackTraceCreator$CollectorModernNoSourceMap);
-var Lcom_google_gwt_core_client_impl_StackTraceCreator$CollectorModernNoSourceMap_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/CollectorModernNoSourceMap', 214);
+defineClass(216, 278, {}, StackTraceCreator$CollectorModernNoSourceMap);
+var Lcom_google_gwt_core_client_impl_StackTraceCreator$CollectorModernNoSourceMap_2_classLit = createForClass('com.google.gwt.core.client.impl', 'StackTraceCreator/CollectorModernNoSourceMap', 216);
 function canSet(array, value_0){
   var elementTypeCategory;
   switch (getElementTypeCategory(array)) {
@@ -742,14 +742,213 @@ function create(value_0){
   return create0(a0, a1, a2);
 }
 
+function create_0(a){
+  return create0(a.l, a.m, a.h);
+}
+
 function create0(l, m, h){
   return {l:l, m:m, h:h};
 }
 
-function toDoubleHelper(a){
-  return a.l + a.m * $intern_3 + a.h * $intern_4;
+function divMod(a, b, computeRemainder){
+  var aIsCopy, aIsMinValue, aIsNegative, bpower, c, negative;
+  if (b.l == 0 && b.m == 0 && b.h == 0) {
+    throw toJs(new ArithmeticException);
+  }
+  if (a.l == 0 && a.m == 0 && a.h == 0) {
+    computeRemainder && (remainder = create0(0, 0, 0));
+    return create0(0, 0, 0);
+  }
+  if (b.h == $intern_3 && b.m == 0 && b.l == 0) {
+    return divModByMinValue(a, computeRemainder);
+  }
+  negative = false;
+  if (b.h >> 19 != 0) {
+    b = neg_0(b);
+    negative = true;
+  }
+  bpower = powerOfTwo(b);
+  aIsNegative = false;
+  aIsMinValue = false;
+  aIsCopy = false;
+  if (a.h == $intern_3 && a.m == 0 && a.l == 0) {
+    aIsMinValue = true;
+    aIsNegative = true;
+    if (bpower == -1) {
+      a = create_0(($clinit_BigLongLib$Const() , MAX_VALUE));
+      aIsCopy = true;
+      negative = !negative;
+    }
+     else {
+      c = shr(a, bpower);
+      negative && negate(c);
+      computeRemainder && (remainder = create0(0, 0, 0));
+      return c;
+    }
+  }
+   else if (a.h >> 19 != 0) {
+    aIsNegative = true;
+    a = neg_0(a);
+    aIsCopy = true;
+    negative = !negative;
+  }
+  if (bpower != -1) {
+    return divModByShift(a, bpower, negative, aIsNegative, computeRemainder);
+  }
+  if (compare(a, b) < 0) {
+    computeRemainder && (aIsNegative?(remainder = neg_0(a)):(remainder = create0(a.l, a.m, a.h)));
+    return create0(0, 0, 0);
+  }
+  return divModHelper(aIsCopy?a:create0(a.l, a.m, a.h), b, negative, aIsNegative, aIsMinValue, computeRemainder);
 }
 
+function divModByMinValue(a, computeRemainder){
+  if (a.h == $intern_3 && a.m == 0 && a.l == 0) {
+    computeRemainder && (remainder = create0(0, 0, 0));
+    return create_0(($clinit_BigLongLib$Const() , ONE));
+  }
+  computeRemainder && (remainder = create0(a.l, a.m, a.h));
+  return create0(0, 0, 0);
+}
+
+function divModByShift(a, bpower, negative, aIsNegative, computeRemainder){
+  var c;
+  c = shr(a, bpower);
+  negative && negate(c);
+  if (computeRemainder) {
+    a = maskRight(a, bpower);
+    aIsNegative?(remainder = neg_0(a)):(remainder = create0(a.l, a.m, a.h));
+  }
+  return c;
+}
+
+function divModHelper(a, b, negative, aIsNegative, aIsMinValue, computeRemainder){
+  var bshift, gte, quotient, shift_0, a1, a2, a0;
+  shift_0 = numberOfLeadingZeros(b) - numberOfLeadingZeros(a);
+  bshift = shl(b, shift_0);
+  quotient = create0(0, 0, 0);
+  while (shift_0 >= 0) {
+    gte = trialSubtract(a, bshift);
+    if (gte) {
+      shift_0 < 22?(quotient.l |= 1 << shift_0 , undefined):shift_0 < 44?(quotient.m |= 1 << shift_0 - 22 , undefined):(quotient.h |= 1 << shift_0 - 44 , undefined);
+      if (a.l == 0 && a.m == 0 && a.h == 0) {
+        break;
+      }
+    }
+    a1 = bshift.m;
+    a2 = bshift.h;
+    a0 = bshift.l;
+    bshift.h = a2 >>> 1;
+    bshift.m = a1 >>> 1 | (a2 & 1) << 21;
+    bshift.l = a0 >>> 1 | (a1 & 1) << 21;
+    --shift_0;
+  }
+  negative && negate(quotient);
+  if (computeRemainder) {
+    if (aIsNegative) {
+      remainder = neg_0(a);
+      aIsMinValue && (remainder = sub_0(remainder, ($clinit_BigLongLib$Const() , ONE)));
+    }
+     else {
+      remainder = create0(a.l, a.m, a.h);
+    }
+  }
+  return quotient;
+}
+
+function maskRight(a, bits){
+  var b0, b1, b2;
+  if (bits <= 22) {
+    b0 = a.l & (1 << bits) - 1;
+    b1 = b2 = 0;
+  }
+   else if (bits <= 44) {
+    b0 = a.l;
+    b1 = a.m & (1 << bits - 22) - 1;
+    b2 = 0;
+  }
+   else {
+    b0 = a.l;
+    b1 = a.m;
+    b2 = a.h & (1 << bits - 44) - 1;
+  }
+  return create0(b0, b1, b2);
+}
+
+function negate(a){
+  var neg0, neg1, neg2;
+  neg0 = ~a.l + 1 & $intern_1;
+  neg1 = ~a.m + (neg0 == 0?1:0) & $intern_1;
+  neg2 = ~a.h + (neg0 == 0 && neg1 == 0?1:0) & $intern_2;
+  a.l = neg0;
+  a.m = neg1;
+  a.h = neg2;
+}
+
+function numberOfLeadingZeros(a){
+  var b1, b2;
+  b2 = numberOfLeadingZeros_0(a.h);
+  if (b2 == 32) {
+    b1 = numberOfLeadingZeros_0(a.m);
+    return b1 == 32?numberOfLeadingZeros_0(a.l) + 32:b1 + 20 - 10;
+  }
+   else {
+    return b2 - 12;
+  }
+}
+
+function powerOfTwo(a){
+  var h, l, m;
+  l = a.l;
+  if ((l & l - 1) != 0) {
+    return -1;
+  }
+  m = a.m;
+  if ((m & m - 1) != 0) {
+    return -1;
+  }
+  h = a.h;
+  if ((h & h - 1) != 0) {
+    return -1;
+  }
+  if (h == 0 && m == 0 && l == 0) {
+    return -1;
+  }
+  if (h == 0 && m == 0 && l != 0) {
+    return numberOfTrailingZeros(l);
+  }
+  if (h == 0 && m != 0 && l == 0) {
+    return numberOfTrailingZeros(m) + 22;
+  }
+  if (h != 0 && m == 0 && l == 0) {
+    return numberOfTrailingZeros(h) + 44;
+  }
+  return -1;
+}
+
+function toDoubleHelper(a){
+  return a.l + a.m * $intern_4 + a.h * $intern_5;
+}
+
+function trialSubtract(a, b){
+  var sum0, sum1, sum2;
+  sum2 = a.h - b.h;
+  if (sum2 < 0) {
+    return false;
+  }
+  sum0 = a.l - b.l;
+  sum1 = a.m - b.m + (sum0 >> 22);
+  sum2 += sum1 >> 22;
+  if (sum2 < 0) {
+    return false;
+  }
+  a.l = sum0 & $intern_1;
+  a.m = sum1 & $intern_1;
+  a.h = sum2 & $intern_2;
+  return true;
+}
+
+var remainder;
 function compare(a, b){
   var a0, a1, a2, b0, b1, b2, signA, signB;
   signA = a.h >> 19;
@@ -773,7 +972,7 @@ function compare(a, b){
 }
 
 function fromDouble(value_0){
-  var a0, a1, a2, negative, result, neg0, neg1, neg2;
+  var a0, a1, a2, negative, result;
   if (isNaN(value_0)) {
     return $clinit_BigLongLib$Const() , ZERO;
   }
@@ -789,18 +988,18 @@ function fromDouble(value_0){
     value_0 = -value_0;
   }
   a2 = 0;
-  if (value_0 >= $intern_4) {
-    a2 = round_int(value_0 / $intern_4);
-    value_0 -= a2 * $intern_4;
+  if (value_0 >= $intern_5) {
+    a2 = round_int(value_0 / $intern_5);
+    value_0 -= a2 * $intern_5;
   }
   a1 = 0;
-  if (value_0 >= $intern_3) {
-    a1 = round_int(value_0 / $intern_3);
-    value_0 -= a1 * $intern_3;
+  if (value_0 >= $intern_4) {
+    a1 = round_int(value_0 / $intern_4);
+    value_0 -= a1 * $intern_4;
   }
   a0 = round_int(value_0);
   result = create0(a0, a1, a2);
-  negative && (neg0 = ~result.l + 1 & $intern_1 , neg1 = ~result.m + (neg0 == 0?1:0) & $intern_1 , neg2 = ~result.h + (neg0 == 0 && neg1 == 0?1:0) & $intern_2 , result.l = neg0 , result.m = neg1 , result.h = neg2 , undefined);
+  negative && negate(result);
   return result;
 }
 
@@ -857,6 +1056,59 @@ function mul(a, b){
   return create0(c0, c1, c2);
 }
 
+function neg_0(a){
+  var neg0, neg1, neg2;
+  neg0 = ~a.l + 1 & $intern_1;
+  neg1 = ~a.m + (neg0 == 0?1:0) & $intern_1;
+  neg2 = ~a.h + (neg0 == 0 && neg1 == 0?1:0) & $intern_2;
+  return create0(neg0, neg1, neg2);
+}
+
+function shl(a, n){
+  var res0, res1, res2;
+  n &= 63;
+  if (n < 22) {
+    res0 = a.l << n;
+    res1 = a.m << n | a.l >> 22 - n;
+    res2 = a.h << n | a.m >> 22 - n;
+  }
+   else if (n < 44) {
+    res0 = 0;
+    res1 = a.l << n - 22;
+    res2 = a.m << n - 22 | a.l >> 44 - n;
+  }
+   else {
+    res0 = 0;
+    res1 = 0;
+    res2 = a.l << n - 44;
+  }
+  return create0(res0 & $intern_1, res1 & $intern_1, res2 & $intern_2);
+}
+
+function shr(a, n){
+  var a2, negative, res0, res1, res2;
+  n &= 63;
+  a2 = a.h;
+  negative = (a2 & $intern_3) != 0;
+  negative && (a2 |= -1048576);
+  if (n < 22) {
+    res2 = a2 >> n;
+    res1 = a.m >> n | a2 << 22 - n;
+    res0 = a.l >> n | a.m << 22 - n;
+  }
+   else if (n < 44) {
+    res2 = negative?$intern_2:0;
+    res1 = a2 >> n - 22;
+    res0 = a.m >> n - 22 | a2 << 44 - n;
+  }
+   else {
+    res2 = negative?$intern_2:0;
+    res1 = negative?$intern_1:0;
+    res0 = a2 >> n - 44;
+  }
+  return create0(res0 & $intern_1, res1 & $intern_1, res2 & $intern_2);
+}
+
 function sub_0(a, b){
   var sum0, sum1, sum2;
   sum0 = a.l - b.l;
@@ -866,23 +1118,22 @@ function sub_0(a, b){
 }
 
 function toDouble(a){
-  var neg0, neg1, neg2;
   if (compare(a, ($clinit_BigLongLib$Const() , ZERO)) < 0) {
-    return -toDoubleHelper((neg0 = ~a.l + 1 & $intern_1 , neg1 = ~a.m + (neg0 == 0?1:0) & $intern_1 , neg2 = ~a.h + (neg0 == 0 && neg1 == 0?1:0) & $intern_2 , create0(neg0, neg1, neg2)));
+    return -toDoubleHelper(neg_0(a));
   }
-  return a.l + a.m * $intern_3 + a.h * $intern_4;
+  return a.l + a.m * $intern_4 + a.h * $intern_5;
 }
 
 function $clinit_BigLongLib$Const(){
   $clinit_BigLongLib$Const = emptyMethod;
   MAX_VALUE = create0($intern_1, $intern_1, 524287);
-  MIN_VALUE = create0(0, 0, 524288);
-  create(1);
+  MIN_VALUE = create0(0, 0, $intern_3);
+  ONE = create(1);
   create(2);
   ZERO = create(0);
 }
 
-var MAX_VALUE, MIN_VALUE, ZERO;
+var MAX_VALUE, MIN_VALUE, ONE, ZERO;
 function canCast(src_0, dstId){
   if (instanceOfString(src_0)) {
     return !!stringCastMap[dstId];
@@ -957,13 +1208,13 @@ function maskUndefined(src_0){
 }
 
 function round_int(x_0){
-  return Math.max(Math.min(x_0, $intern_5), -2147483648) | 0;
+  return Math.max(Math.min(x_0, $intern_6), -2147483648) | 0;
 }
 
 var booleanCastMap, doubleCastMap, stringCastMap;
 function toJava(e){
   var javaException;
-  if (instanceOf(e, 18)) {
+  if (instanceOf(e, 19)) {
     return e;
   }
   javaException = e && e['__java$exception'];
@@ -993,16 +1244,27 @@ function createLongEmul(big_0){
   var a2;
   a2 = big_0.h;
   if (a2 == 0) {
-    return big_0.l + big_0.m * $intern_3;
+    return big_0.l + big_0.m * $intern_4;
   }
   if (a2 == $intern_2) {
-    return big_0.l + big_0.m * $intern_3 - $intern_4;
+    return big_0.l + big_0.m * $intern_4 - $intern_5;
   }
   return big_0;
 }
 
+function div(a, b){
+  var result;
+  if (isSmallLong0(a) && isSmallLong0(b)) {
+    result = a / b;
+    if ($intern_7 < result && result < $intern_5) {
+      return result < 0?$wnd.Math.ceil(result):$wnd.Math.floor(result);
+    }
+  }
+  return createLongEmul(divMod(isSmallLong0(a)?toBigLong(a):a, isSmallLong0(b)?toBigLong(b):b, false));
+}
+
 function fromDouble_0(value_0){
-  if ($intern_6 < value_0 && value_0 < $intern_4) {
+  if ($intern_7 < value_0 && value_0 < $intern_5) {
     return value_0 < 0?$wnd.Math.ceil(value_0):$wnd.Math.floor(value_0);
   }
   return createLongEmul(fromDouble(value_0));
@@ -1012,7 +1274,7 @@ function gt(a, b){
   return compare_0(a, b) > 0;
 }
 
-function gte(a, b){
+function gte_0(a, b){
   return compare_0(a, b) >= 0;
 }
 
@@ -1020,22 +1282,37 @@ function isSmallLong0(value_0){
   return typeof value_0 === 'number';
 }
 
+function lt(a, b){
+  return compare_0(a, b) < 0;
+}
+
 function mul_0(a, b){
   var result;
   if (isSmallLong0(a) && isSmallLong0(b)) {
     result = a * b;
-    if ($intern_6 < result && result < $intern_4) {
+    if ($intern_7 < result && result < $intern_5) {
       return result;
     }
   }
   return createLongEmul(mul(isSmallLong0(a)?toBigLong(a):a, isSmallLong0(b)?toBigLong(b):b));
 }
 
+function neg_1(a){
+  var result;
+  if (isSmallLong0(a)) {
+    result = 0 - a;
+    if (!isNaN(result)) {
+      return result;
+    }
+  }
+  return createLongEmul(neg_0(a));
+}
+
 function sub_1(a, b){
   var result;
   if (isSmallLong0(a) && isSmallLong0(b)) {
     result = a - b;
-    if ($intern_6 < result && result < $intern_4) {
+    if ($intern_7 < result && result < $intern_5) {
       return result;
     }
   }
@@ -1047,11 +1324,11 @@ function toBigLong(longValue){
   value_0 = longValue;
   a3 = 0;
   if (value_0 < 0) {
-    value_0 += $intern_4;
+    value_0 += $intern_5;
     a3 = $intern_2;
   }
-  a1 = round_int(value_0 / $intern_3);
-  a0 = round_int(value_0 - a1 * $intern_3);
+  a1 = round_int(value_0 / $intern_4);
+  a0 = round_int(value_0 - a1 * $intern_4);
   return create0(a0, a1, a3);
 }
 
@@ -1064,6 +1341,13 @@ function toDouble_0(a){
   return toDouble(a);
 }
 
+function toInt(a){
+  if (isSmallLong0(a)) {
+    return a | 0;
+  }
+  return a.l | a.m << 22;
+}
+
 function init(){
   $onModuleLoad(new EngineEntryPoint);
 }
@@ -1072,8 +1356,8 @@ function DOMException_0(message){
   RuntimeException_0.call(this, message);
 }
 
-defineClass(257, 28, $intern_0);
-var Lcom_google_gwt_xml_client_DOMException_2_classLit = createForClass('com.google.gwt.xml.client', 'DOMException', 257);
+defineClass(261, 28, $intern_0);
+var Lcom_google_gwt_xml_client_DOMException_2_classLit = createForClass('com.google.gwt.xml.client', 'DOMException', 261);
 function $clinit_XMLParser(){
   $clinit_XMLParser = emptyMethod;
   $clinit_XMLParserImpl();
@@ -1083,7 +1367,7 @@ function DOMItem(jso){
   this.jsObject = jso;
 }
 
-defineClass(29, 1, $intern_7);
+defineClass(29, 1, $intern_8);
 _.equals_0 = function equals_0(o){
   if (instanceOf(o, 29)) {
     return this.jsObject == castTo(o, 29).jsObject;
@@ -1109,7 +1393,7 @@ function $appendChild(this$static, newChild){
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (instanceOf($e0, 47)) {
+    if (instanceOf($e0, 48)) {
       e = $e0;
       throw toJs(new DOMNodeException(e, this$static));
     }
@@ -1149,29 +1433,29 @@ function build(node){
   }
 }
 
-defineClass(104, 29, $intern_7, NodeImpl);
+defineClass(105, 29, $intern_8, NodeImpl);
 _.toString_0 = function toString_3(){
   return $clinit_XMLParserImpl() , $toStringImpl(this);
 }
 ;
-var Lcom_google_gwt_xml_client_impl_NodeImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'NodeImpl', 104);
+var Lcom_google_gwt_xml_client_impl_NodeImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'NodeImpl', 105);
 function AttrImpl(o){
   NodeImpl.call(this, o);
 }
 
-defineClass(250, 104, $intern_7, AttrImpl);
-var Lcom_google_gwt_xml_client_impl_AttrImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'AttrImpl', 250);
+defineClass(254, 105, $intern_8, AttrImpl);
+var Lcom_google_gwt_xml_client_impl_AttrImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'AttrImpl', 254);
 function CharacterDataImpl(o){
   NodeImpl.call(this, o);
 }
 
-defineClass(189, 104, $intern_7);
-var Lcom_google_gwt_xml_client_impl_CharacterDataImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'CharacterDataImpl', 189);
+defineClass(191, 105, $intern_8);
+var Lcom_google_gwt_xml_client_impl_CharacterDataImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'CharacterDataImpl', 191);
 function TextImpl(o){
   CharacterDataImpl.call(this, o);
 }
 
-defineClass(190, 189, $intern_8, TextImpl);
+defineClass(192, 191, $intern_9, TextImpl);
 _.toString_0 = function toString_4(){
   var b, i, x_0;
   b = new StringBuilder;
@@ -1208,12 +1492,12 @@ _.toString_0 = function toString_4(){
   return b.string;
 }
 ;
-var Lcom_google_gwt_xml_client_impl_TextImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'TextImpl', 190);
+var Lcom_google_gwt_xml_client_impl_TextImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'TextImpl', 192);
 function CDATASectionImpl(o){
   TextImpl.call(this, o);
 }
 
-defineClass(251, 190, $intern_8, CDATASectionImpl);
+defineClass(255, 192, $intern_9, CDATASectionImpl);
 _.toString_0 = function toString_5(){
   var b;
   b = new StringBuilder_0('<![CDATA[');
@@ -1222,12 +1506,12 @@ _.toString_0 = function toString_5(){
   return b.string;
 }
 ;
-var Lcom_google_gwt_xml_client_impl_CDATASectionImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'CDATASectionImpl', 251);
+var Lcom_google_gwt_xml_client_impl_CDATASectionImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'CDATASectionImpl', 255);
 function CommentImpl(o){
   CharacterDataImpl.call(this, o);
 }
 
-defineClass(252, 189, $intern_7, CommentImpl);
+defineClass(256, 191, $intern_8, CommentImpl);
 _.toString_0 = function toString_6(){
   var b;
   b = new StringBuilder_0('<!--');
@@ -1236,7 +1520,7 @@ _.toString_0 = function toString_6(){
   return b.string;
 }
 ;
-var Lcom_google_gwt_xml_client_impl_CommentImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'CommentImpl', 252);
+var Lcom_google_gwt_xml_client_impl_CommentImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'CommentImpl', 256);
 function DOMNodeException(e, item_0){
   DOMException_0.call(this, 'Error during DOM manipulation of: ' + summarize(item_0.toString_0()));
   checkCriticalState(!this.cause);
@@ -1244,7 +1528,7 @@ function DOMNodeException(e, item_0){
   this.cause = e;
 }
 
-defineClass(114, 257, $intern_0, DOMNodeException);
+defineClass(114, 261, $intern_0, DOMNodeException);
 var Lcom_google_gwt_xml_client_impl_DOMNodeException_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'DOMNodeException', 114);
 function summarize(text_0){
   return $substring_0(text_0, 0, $wnd.Math.min(text_0.length, 128));
@@ -1254,16 +1538,16 @@ function DocumentFragmentImpl(o){
   NodeImpl.call(this, o);
 }
 
-defineClass(253, 104, $intern_7, DocumentFragmentImpl);
-var Lcom_google_gwt_xml_client_impl_DocumentFragmentImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'DocumentFragmentImpl', 253);
+defineClass(257, 105, $intern_8, DocumentFragmentImpl);
+var Lcom_google_gwt_xml_client_impl_DocumentFragmentImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'DocumentFragmentImpl', 257);
 function $createElement(this$static, tagName){
   var e;
   try {
-    return castTo(build(createElement(this$static.jsObject, tagName)), 53);
+    return castTo(build(createElement(this$static.jsObject, tagName)), 55);
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (instanceOf($e0, 47)) {
+    if (instanceOf($e0, 48)) {
       e = $e0;
       throw toJs(new DOMNodeException(e, this$static));
     }
@@ -1275,11 +1559,11 @@ function $createElement(this$static, tagName){
 function $createTextNode(this$static, data_0){
   var e;
   try {
-    return castTo(build(createTextNode(this$static.jsObject, data_0)), 258);
+    return castTo(build(createTextNode(this$static.jsObject, data_0)), 262);
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (instanceOf($e0, 47)) {
+    if (instanceOf($e0, 48)) {
       e = $e0;
       throw toJs(new DOMNodeException(e, this$static));
     }
@@ -1295,7 +1579,7 @@ function $importNode(this$static, importedNode){
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (instanceOf($e0, 47)) {
+    if (instanceOf($e0, 48)) {
       e = $e0;
       throw toJs(new DOMNodeException(e, this$static));
     }
@@ -1308,8 +1592,8 @@ function DocumentImpl(o){
   NodeImpl.call(this, o);
 }
 
-defineClass(254, 104, {279:1, 29:1}, DocumentImpl);
-var Lcom_google_gwt_xml_client_impl_DocumentImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'DocumentImpl', 254);
+defineClass(258, 105, {283:1, 29:1}, DocumentImpl);
+var Lcom_google_gwt_xml_client_impl_DocumentImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'DocumentImpl', 258);
 function $removeAttribute(this$static){
   var e;
   try {
@@ -1317,7 +1601,7 @@ function $removeAttribute(this$static){
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (instanceOf($e0, 47)) {
+    if (instanceOf($e0, 48)) {
       e = $e0;
       throw toJs(new DOMNodeException(e, this$static));
     }
@@ -1333,7 +1617,7 @@ function $setAttribute(this$static, name_0, value_0){
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (instanceOf($e0, 47)) {
+    if (instanceOf($e0, 48)) {
       e = $e0;
       throw toJs(new DOMNodeException(e, this$static));
     }
@@ -1346,13 +1630,13 @@ function ElementImpl(o){
   NodeImpl.call(this, o);
 }
 
-defineClass(255, 104, {53:1, 29:1}, ElementImpl);
-var Lcom_google_gwt_xml_client_impl_ElementImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'ElementImpl', 255);
+defineClass(259, 105, {55:1, 29:1}, ElementImpl);
+var Lcom_google_gwt_xml_client_impl_ElementImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'ElementImpl', 259);
 function NodeListImpl(o){
   DOMItem.call(this, o);
 }
 
-defineClass(191, 29, $intern_7, NodeListImpl);
+defineClass(193, 29, $intern_8, NodeListImpl);
 _.toString_0 = function toString_7(){
   var b, i;
   b = new StringBuilder;
@@ -1362,17 +1646,17 @@ _.toString_0 = function toString_7(){
   return b.string;
 }
 ;
-var Lcom_google_gwt_xml_client_impl_NodeListImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'NodeListImpl', 191);
+var Lcom_google_gwt_xml_client_impl_NodeListImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'NodeListImpl', 193);
 function ProcessingInstructionImpl(o){
   NodeImpl.call(this, o);
 }
 
-defineClass(256, 104, $intern_7, ProcessingInstructionImpl);
+defineClass(260, 105, $intern_8, ProcessingInstructionImpl);
 _.toString_0 = function toString_8(){
   return $clinit_XMLParserImpl() , $toStringImpl(this);
 }
 ;
-var Lcom_google_gwt_xml_client_impl_ProcessingInstructionImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'ProcessingInstructionImpl', 256);
+var Lcom_google_gwt_xml_client_impl_ProcessingInstructionImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'ProcessingInstructionImpl', 260);
 function $clinit_XMLParserImpl(){
   $clinit_XMLParserImpl = emptyMethod;
   new XMLParserImplSafari;
@@ -1447,15 +1731,15 @@ function setAttribute(jsObject, name_0, value_0){
   jsObject.setAttribute(name_0, value_0);
 }
 
-defineClass(278, 1, {});
-var Lcom_google_gwt_xml_client_impl_XMLParserImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'XMLParserImpl', 278);
+defineClass(282, 1, {});
+var Lcom_google_gwt_xml_client_impl_XMLParserImpl_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'XMLParserImpl', 282);
 function $toStringImpl(node){
   var jsNode = node.getJsObject();
   return (new XMLSerializer).serializeToString(jsNode);
 }
 
-defineClass(248, 278, {});
-var Lcom_google_gwt_xml_client_impl_XMLParserImplStandard_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'XMLParserImplStandard', 248);
+defineClass(252, 282, {});
+var Lcom_google_gwt_xml_client_impl_XMLParserImplStandard_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'XMLParserImplStandard', 252);
 function $clinit_XMLParserImplSafari(){
   var result;
   $clinit_XMLParserImplSafari = emptyMethod;
@@ -1473,9 +1757,9 @@ function XMLParserImplSafari(){
   new DOMParser;
 }
 
-defineClass(249, 248, {}, XMLParserImplSafari);
+defineClass(253, 252, {}, XMLParserImplSafari);
 var safari2LevelWebKit = false;
-var Lcom_google_gwt_xml_client_impl_XMLParserImplSafari_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'XMLParserImplSafari', 249);
+var Lcom_google_gwt_xml_client_impl_XMLParserImplSafari_2_classLit = createForClass('com.google.gwt.xml.client.impl', 'XMLParserImplSafari', 253);
 function $adjustBbox(this$static, x1, y1, x2, y2){
   var q;
   if (x1 > x2) {
@@ -1511,8 +1795,8 @@ function $allocNodes(this$static){
   var n;
   n = this$static.getPostCount() + this$static.getInternalNodeCount();
   if (this$static.nodes == null || this$static.nodes.length != n) {
-    this$static.nodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitNode_2_classLit, $intern_9, 27, n, 0, 1);
-    this$static.volts = initUnidimensionalArray(D_classLit, $intern_10, 5, n, 15, 1);
+    this$static.nodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitNode_2_classLit, $intern_10, 27, n, 0, 1);
+    this$static.volts = initUnidimensionalArray(D_classLit, $intern_11, 5, n, 15, 1);
   }
 }
 
@@ -1608,8 +1892,8 @@ function $getSchmittPolygon(this$static, gsize, ctr){
 function $interpPoint(a, b, f){
   var p;
   p = new Point;
-  p.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + $intern_11));
-  p.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + $intern_11));
+  p.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + $intern_12));
+  p.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + $intern_12));
   return p;
 }
 
@@ -1621,8 +1905,8 @@ function $interpPoint_0(a, b, f, g){
 }
 
 function $interpPoint_1(a, b, c, f){
-  c.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + $intern_11));
-  c.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + $intern_11));
+  c.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + $intern_12));
+  c.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + $intern_12));
 }
 
 function $interpPoint_2(a, b, c, f, g){
@@ -1630,8 +1914,8 @@ function $interpPoint_2(a, b, c, f, g){
   gx = b.y_0 - a.y_0;
   gy = a.x_0 - b.x_0;
   g /= $wnd.Math.sqrt(gx * gx + gy * gy);
-  c.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + g * gx + $intern_11));
-  c.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + g * gy + $intern_11));
+  c.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + g * gx + $intern_12));
+  c.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + g * gy + $intern_12));
 }
 
 function $interpPoint2(a, b, c, d, f, g){
@@ -1639,15 +1923,15 @@ function $interpPoint2(a, b, c, d, f, g){
   gx = b.y_0 - a.y_0;
   gy = a.x_0 - b.x_0;
   g /= $wnd.Math.sqrt(gx * gx + gy * gy);
-  c.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + g * gx + $intern_11));
-  c.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + g * gy + $intern_11));
-  d.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f - g * gx + $intern_11));
-  d.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f - g * gy + $intern_11));
+  c.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f + g * gx + $intern_12));
+  c.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f + g * gy + $intern_12));
+  d.x_0 = round_int($wnd.Math.floor(a.x_0 * (1 - f) + b.x_0 * f - g * gx + $intern_12));
+  d.y_0 = round_int($wnd.Math.floor(a.y_0 * (1 - f) + b.y_0 * f - g * gy + $intern_12));
 }
 
 function $newPointArray(n){
   var a;
-  a = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, n, 0, 1);
+  a = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, n, 0, 1);
   while (n > 0)
     a[--n] = new Point;
   return a;
@@ -1764,7 +2048,7 @@ function sign_0(x_0){
   return x_0 < 0?-1:x_0 == 0?0:1;
 }
 
-defineClass(4, 1, $intern_13);
+defineClass(4, 1, $intern_14);
 _.calculateCurrent = function calculateCurrent(){
 }
 ;
@@ -1835,6 +2119,14 @@ _.getPostWidth = function getPostWidth(n){
   return 1;
 }
 ;
+_.getPower = function getPower(){
+  return this.getVoltageDiff() * this.current_1;
+}
+;
+_.getScopeValue = function getScopeValue(x_0){
+  return x_0 == 3?this.getCurrent():x_0 == 7?this.getPower():this.getVoltageDiff();
+}
+;
 _.getVoltageDiff = function getVoltageDiff(){
   return this.volts[0] - this.volts[1];
 }
@@ -1859,7 +2151,7 @@ _.getXmlDumpType = function getXmlDumpType(){
   var t;
   t = this.getDumpType();
   if (t > 64 && t < 127)
-    return String.fromCharCode(t & $intern_14);
+    return String.fromCharCode(t & $intern_15);
   return $replace($replace($getName(this.___clazz), 'com.lushprojects.circuitjs1.client.', ''), 'Elm', '');
 }
 ;
@@ -1891,7 +2183,7 @@ _.nonLinear_0 = function nonLinear(){
 _.preStamp = function preStamp(){
 }
 ;
-_.reset_0 = function reset_0(){
+_.reset_0 = function reset_1(){
   $reset(this);
 }
 ;
@@ -1956,7 +2248,7 @@ var app, sim;
 var Lcom_lushprojects_circuitjs1_client_CircuitElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CircuitElm', 4);
 function $clinit_ChipElm(){
   $clinit_ChipElm = emptyMethod;
-  sideFlipXY = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [2, 3, 0, 1]);
+  sideFlipXY = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [2, 3, 0, 1]);
 }
 
 function $doStep(this$static){
@@ -2040,8 +2332,8 @@ function $setPoints_0(this$static){
         $setPoint(p, x0, y0, 0, 1, 1, 0, xs - this$static.cspc2, 0);
     }
   }
-  this$static.rectPointsX = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [xr, xr + xs, xr + xs, xr]);
-  this$static.rectPointsY = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [yr, yr, yr + ys, yr + ys]);
+  this$static.rectPointsX = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [xr, xr + xs, xr + xs, xr]);
+  this$static.rectPointsY = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [yr, yr, yr + ys, yr + ys]);
   $setBbox(this$static, xr, yr, this$static.rectPointsX[2], this$static.rectPointsY[2]);
 }
 
@@ -2104,7 +2396,7 @@ function ChipElm_0(xa, ya, xb, yb, f, st){
   var i;
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.needsBits() && ($hasMoreTokens(st)?(this.bits = (new Integer_0($nextToken(st))).value_0):(this.bits = this.defaultBitCount()));
-  this.highVoltage = (this.flags & $intern_16) != 0?__parseAndValidateDouble($nextToken(st)):5;
+  this.highVoltage = (this.flags & $intern_17) != 0?__parseAndValidateDouble($nextToken(st)):5;
   this.setupPins();
   $setSize(this, (f & 1) != 0?1:2);
   for (i = 0; i != this.getPostCount(); i++) {
@@ -2120,7 +2412,7 @@ function ChipElm_0(xa, ya, xb, yb, f, st){
 function readBits(st, output){
   var bitIndex, i, integer;
   integer = 0;
-  bitIndex = $intern_5;
+  bitIndex = $intern_6;
   for (i = 0; i < output.length; i++) {
     if (bitIndex >= 32)
       if ($hasMoreTokens(st)) {
@@ -2134,7 +2426,7 @@ function readBits(st, output){
   }
 }
 
-defineClass(9, 4, $intern_17);
+defineClass(10, 4, $intern_18);
 _.defaultBitCount = function defaultBitCount(){
   return 4;
 }
@@ -2189,7 +2481,7 @@ _.needsBits = function needsBits(){
   return false;
 }
 ;
-_.reset_0 = function reset_1(){
+_.reset_0 = function reset_2(){
   $reset_0(this);
 }
 ;
@@ -2238,13 +2530,13 @@ _.lastClock = false;
 _.sizeX = 0;
 _.sizeY = 0;
 var sideFlipXY;
-var Lcom_lushprojects_circuitjs1_client_ChipElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ChipElm', 9);
+var Lcom_lushprojects_circuitjs1_client_ChipElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ChipElm', 10);
 function ADCElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(165, 9, {165:1, 9:1, 4:1, 7:1}, ADCElm);
+defineClass(168, 10, {168:1, 10:1, 4:1, 7:1}, ADCElm);
 _.execute_0 = function execute_0(){
   var i, imax, ival, val;
   imax = (1 << this.bits) - 1;
@@ -2276,14 +2568,14 @@ _.setupPins = function setupPins(){
   this.sizeX = 2;
   bitsY = this.bitOrder == 2?1:this.bits > 2?this.bits:2;
   this.sizeY = bitsY > 2?bitsY:2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this.bits + 2, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this.bits + 2, 0, 1);
   $makeBitPins(this, this.bits, 0, 3, 0, 'D', true, false, false);
   this.pins[this.bits] = new ChipElm$Pin(this, 0, 2, 'In');
   this.pins[this.bits + 1] = new ChipElm$Pin(this, this.sizeY - 1, 2, 'V+');
   $allocNodes(this);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_ADCElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ADCElm', 165);
+var Lcom_lushprojects_circuitjs1_client_ADCElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ADCElm', 168);
 function AMElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.carrierfreq = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -2293,10 +2585,10 @@ function AMElm(xa, ya, xb, yb, f, st){
   this.freqTimeZero = 0;
 }
 
-defineClass(137, 4, {137:1, 4:1, 7:1}, AMElm);
+defineClass(138, 4, {138:1, 4:1, 7:1}, AMElm);
 _.doStep = function doStep_1(){
   var w;
-  $updateVoltageSource(this.voltSource_0, (w = $intern_18 * (sim.t - this.freqTimeZero) , ($wnd.Math.sin(w * this.signalfreq) + 1) / 2 * $wnd.Math.sin(w * this.carrierfreq) * this.maxVoltage));
+  $updateVoltageSource(this.voltSource_0, (w = $intern_19 * (sim.t - this.freqTimeZero) , ($wnd.Math.sin(w * this.signalfreq) + 1) / 2 * $wnd.Math.sin(w * this.carrierfreq) * this.maxVoltage));
 }
 ;
 _.dumpXml = function dumpXml_1(doc, elem){
@@ -2315,6 +2607,10 @@ _.getPostCount = function getPostCount_1(){
   return 1;
 }
 ;
+_.getPower = function getPower_0(){
+  return -this.volts[0] * this.current_1;
+}
+;
 _.getVoltageDiff = function getVoltageDiff_0(){
   return this.volts[0];
 }
@@ -2327,7 +2623,7 @@ _.hasGroundConnection = function hasGroundConnection_1(n1){
   return true;
 }
 ;
-_.reset_0 = function reset_2(){
+_.reset_0 = function reset_3(){
   this.freqTimeZero = 0;
 }
 ;
@@ -2348,7 +2644,7 @@ _.carrierfreq = 0;
 _.freqTimeZero = 0;
 _.maxVoltage = 0;
 _.signalfreq = 0;
-var Lcom_lushprojects_circuitjs1_client_AMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AMElm', 137);
+var Lcom_lushprojects_circuitjs1_client_AMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AMElm', 138);
 function AmmeterElm(xa, ya, xb, yb, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, 3);
   this.zerocount = 0;
@@ -2369,7 +2665,7 @@ function AmmeterElm(xa, ya, xb, yb, st){
   }
 }
 
-defineClass(84, 4, {84:1, 4:1, 7:1}, AmmeterElm);
+defineClass(85, 4, {85:1, 4:1, 7:1}, AmmeterElm);
 _.dumpXml = function dumpXml_2(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
@@ -2379,6 +2675,10 @@ _.dumpXml = function dumpXml_2(doc, elem){
 ;
 _.getDumpType = function getDumpType_2(){
   return 370;
+}
+;
+_.getPower = function getPower_1(){
+  return 0;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_1(){
@@ -2466,13 +2766,13 @@ _.rmsI = 0;
 _.scale = 0;
 _.total = 0;
 _.zerocount = 0;
-var Lcom_lushprojects_circuitjs1_client_AmmeterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AmmeterElm', 84);
+var Lcom_lushprojects_circuitjs1_client_AmmeterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AmmeterElm', 85);
 function $setupPins(this$static){
   var i;
   this$static.inputCount = 1 << this$static.selectBitCount;
   this$static.sizeX = this$static.selectBitCount + 1;
   this$static.sizeY = this$static.inputCount + 1;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.inputCount + this$static.selectBitCount + 1, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.inputCount + this$static.selectBitCount + 1, 0, 1);
   for (i = 0; i != this$static.inputCount; i++)
     this$static.pins[i] = new ChipElm$Pin(this$static, i, 2, 'I' + i);
   for (i = 0; i != this$static.selectBitCount; i++)
@@ -2487,7 +2787,7 @@ function AnalogMuxElm(xa, ya, xb, yb, f, st){
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   this.selectBitCount = 2;
   this.r_on = 20;
-  this.r_off = $intern_19;
+  this.r_off = $intern_20;
   this.threshold = 2.5;
   try {
     this.selectBitCount = __parseAndValidateInt($nextToken(st), 10);
@@ -2503,7 +2803,7 @@ function AnalogMuxElm(xa, ya, xb, yb, f, st){
   $setupPins(this);
 }
 
-defineClass(140, 9, {140:1, 9:1, 4:1, 7:1}, AnalogMuxElm);
+defineClass(142, 10, {142:1, 10:1, 4:1, 7:1}, AnalogMuxElm);
 _.calculateCurrent = function calculateCurrent_0(){
   var c, i, i0, i1, outputCurrent, r, selectedInput;
   selectedInput = 0;
@@ -2580,7 +2880,7 @@ _.r_off = 0;
 _.r_on = 0;
 _.selectBitCount = 0;
 _.threshold = 0;
-var Lcom_lushprojects_circuitjs1_client_AnalogMuxElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AnalogMuxElm', 140);
+var Lcom_lushprojects_circuitjs1_client_AnalogMuxElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AnalogMuxElm', 142);
 function $setPoints_1(this$static){
   $setPoints(this$static);
   $calcLeads(this$static, 32);
@@ -2594,7 +2894,7 @@ function $setPoints_1(this$static){
 function AnalogSwitchElm(){
   CircuitElm.call(this, 0, 0);
   this.r_on = 20;
-  this.r_off = $intern_19;
+  this.r_off = $intern_20;
   this.threshold = 2.5;
   this.flags |= 2;
 }
@@ -2602,7 +2902,7 @@ function AnalogSwitchElm(){
 function AnalogSwitchElm_0(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.r_on = 20;
-  this.r_off = $intern_19;
+  this.r_off = $intern_20;
   this.threshold = 2.5;
   try {
     this.r_on = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -2616,7 +2916,7 @@ function AnalogSwitchElm_0(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(54, 4, $intern_20, AnalogSwitchElm, AnalogSwitchElm_0);
+defineClass(56, 4, $intern_21, AnalogSwitchElm, AnalogSwitchElm_0);
 _.calculateCurrent = function calculateCurrent_1(){
   if (this.resistance == 0)
     return;
@@ -2695,12 +2995,12 @@ _.r_off = 0;
 _.r_on = 0;
 _.resistance = 0;
 _.threshold = 0;
-var Lcom_lushprojects_circuitjs1_client_AnalogSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AnalogSwitchElm', 54);
+var Lcom_lushprojects_circuitjs1_client_AnalogSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AnalogSwitchElm', 56);
 function AnalogSwitch2Elm(xa, ya, xb, yb, f, st){
   AnalogSwitchElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(197, 54, $intern_20, AnalogSwitch2Elm);
+defineClass(199, 56, $intern_21, AnalogSwitch2Elm);
 _.calculateCurrent = function calculateCurrent_2(){
   this.open_0?(this.current_1 = (this.volts[0] - this.volts[2]) / this.r_on):(this.current_1 = (this.volts[0] - this.volts[1]) / this.r_on);
 }
@@ -2778,7 +3078,7 @@ _.stamp = function stamp_5(){
   }
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_AnalogSwitch2Elm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AnalogSwitch2Elm', 197);
+var Lcom_lushprojects_circuitjs1_client_AnalogSwitch2Elm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AnalogSwitch2Elm', 199);
 function $getInput(this$static, x_0){
   var high, res;
   high = (this$static.flags & 4) == 0;
@@ -2792,16 +3092,16 @@ function $getInput(this$static, x_0){
 function $setPoints_2(this$static){
   var adj, hs, i, i0;
   $setPoints(this$static);
-  this$static.inputStates = initUnidimensionalArray(Z_classLit, $intern_21, 5, this$static.inputCount, 16, 1);
+  this$static.inputStates = initUnidimensionalArray(Z_classLit, $intern_22, 5, this$static.inputCount, 16, 1);
   hs = this$static.gheight;
   this$static.ww = this$static.gwidth2;
   this$static.ww > this$static.dn / 2 && (this$static.ww = round_int(this$static.dn / 2));
   this$static.isInverting() && this$static.ww + 8 > this$static.dn / 2 && (this$static.ww = round_int(this$static.dn / 2 - 8));
   $calcLeads(this$static, this$static.ww * 2);
-  this$static.inPosts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this$static.inputCount, 0, 1);
-  this$static.inGates = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this$static.inputCount, 0, 1);
+  this$static.inPosts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this$static.inputCount, 0, 1);
+  this$static.inGates = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this$static.inputCount, 0, 1);
   i0 = -this$static.inputCount / 2 | 0;
-  (this$static.flags & 4) != 0?(this$static.icircles = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this$static.inputCount, 0, 1)):(this$static.icircles = null);
+  (this$static.flags & 4) != 0?(this$static.icircles = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this$static.inputCount, 0, 1)):(this$static.icircles = null);
   for (i = 0; i != this$static.inputCount; ++i , i0++) {
     i0 == 0 && (this$static.inputCount & 1) == 0 && ++i0;
     adj = this$static.getLeadAdjustment(i);
@@ -2846,7 +3146,7 @@ function GateElm(xa, ya, xb, yb, f, st){
   $setupVolts(this);
 }
 
-defineClass(37, 4, $intern_22);
+defineClass(38, 4, $intern_23);
 _.doStep = function doStep_5(){
   var f, res;
   f = this.calcFunction();
@@ -2959,12 +3259,12 @@ _.lastTime = 0;
 _.oscillationCount = 0;
 _.propagationDelay = 0;
 _.ww = 0;
-var Lcom_lushprojects_circuitjs1_client_GateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'GateElm', 37);
+var Lcom_lushprojects_circuitjs1_client_GateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'GateElm', 38);
 function AndGateElm(xa, ya, xb, yb, f, st){
   GateElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(174, 37, $intern_22, AndGateElm);
+defineClass(176, 38, $intern_23, AndGateElm);
 _.calcFunction = function calcFunction(){
   var f, i;
   f = true;
@@ -2991,7 +3291,7 @@ _.setPoints = function setPoints_6(){
   }
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_AndGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AndGateElm', 174);
+var Lcom_lushprojects_circuitjs1_client_AndGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AndGateElm', 176);
 function $dumpXml_0(this$static, elem){
   dumpAttr_1(elem, 'x', this$static.x_0 + ' ' + this$static.y_0 + ' ' + this$static.x2 + ' ' + this$static.y2);
   dumpAttr_0(elem, 'f', this$static.flags);
@@ -3006,9 +3306,9 @@ function $dumpXml_0(this$static, elem){
 }
 
 function $triangleFunc(x_0){
-  if (x_0 < $intern_23)
-    return x_0 * $intern_24 - 1;
-  return 1 - (x_0 - $intern_23) * $intern_24;
+  if (x_0 < $intern_24)
+    return x_0 * $intern_25 - 1;
+  return 1 - (x_0 - $intern_24) * $intern_25;
 }
 
 function VoltageElm(){
@@ -3042,13 +3342,13 @@ function VoltageElm_0(xa, ya, xb, yb, f, st){
   }
   if ((this.flags & 2) != 0) {
     this.flags &= -3;
-    this.phaseShift = $intern_25;
+    this.phaseShift = $intern_26;
   }
   (this.flags & 4) == 0 && this.waveform == 5 && (this.dutyCycle = 0.15915494309189535);
   this.freqTimeZero = 0;
 }
 
-defineClass(20, 4, $intern_26, VoltageElm_0);
+defineClass(20, 4, $intern_27, VoltageElm_0);
 _.doStep = function doStep_6(){
   this.waveform != 0 && $updateVoltageSource(this.voltSource_0, this.getVoltage());
 }
@@ -3065,11 +3365,15 @@ _.getInternalNodeCount = function getInternalNodeCount_0(){
   return this.internalResistance > 0?1:0;
 }
 ;
+_.getPower = function getPower_2(){
+  return -this.getVoltageDiff() * this.current_1;
+}
+;
 _.getVoltage = function getVoltage(){
   var dutyPhase, halfRise, risePhase, t, w, wm;
   if (this.waveform != 0 && app.dcAnalysisFlag)
     return this.bias;
-  w = $intern_18 * (sim.t - this.freqTimeZero) * this.frequency + this.phaseShift;
+  w = $intern_19 * (sim.t - this.freqTimeZero) * this.frequency + this.phaseShift;
   switch (this.waveform) {
     case 0:
       return this.maxVoltage + this.bias;
@@ -3077,10 +3381,10 @@ _.getVoltage = function getVoltage(){
       return $wnd.Math.sin(w) * this.maxVoltage + this.bias;
     case 2:
       {
-        wm = w % $intern_18;
-        dutyPhase = $intern_18 * this.dutyCycle;
+        wm = w % $intern_19;
+        dutyPhase = $intern_19 * this.dutyCycle;
         if (this.riseTime > 0) {
-          risePhase = this.riseTime * this.frequency * 2 * $intern_23;
+          risePhase = this.riseTime * this.frequency * 2 * $intern_24;
           halfRise = risePhase / 2;
           if (wm < halfRise) {
             t = (wm + halfRise) / risePhase;
@@ -3092,10 +3396,10 @@ _.getVoltage = function getVoltage(){
             t = (wm - dutyPhase + halfRise) / risePhase;
             return this.bias + this.maxVoltage * (1 - 2 * t);
           }
-           else if (wm < $intern_18 - halfRise)
+           else if (wm < $intern_19 - halfRise)
             return this.bias - this.maxVoltage;
           else {
-            t = (wm - ($intern_18 - halfRise)) / risePhase;
+            t = (wm - ($intern_19 - halfRise)) / risePhase;
             return this.bias + this.maxVoltage * (2 * t - 1);
           }
         }
@@ -3103,15 +3407,15 @@ _.getVoltage = function getVoltage(){
       }
 
     case 3:
-      return this.bias + $triangleFunc(w % $intern_18) * this.maxVoltage;
+      return this.bias + $triangleFunc(w % $intern_19) * this.maxVoltage;
     case 4:
-      return this.bias + w % $intern_18 * (this.maxVoltage / $intern_23) - this.maxVoltage;
+      return this.bias + w % $intern_19 * (this.maxVoltage / $intern_24) - this.maxVoltage;
     case 5:
       {
-        wm = w % $intern_18;
-        dutyPhase = $intern_18 * this.dutyCycle;
+        wm = w % $intern_19;
+        dutyPhase = $intern_19 * this.dutyCycle;
         if (this.riseTime > 0) {
-          risePhase = this.riseTime * this.frequency * 2 * $intern_23;
+          risePhase = this.riseTime * this.frequency * 2 * $intern_24;
           halfRise = risePhase / 2;
           if (wm < halfRise) {
             t = (wm + halfRise) / risePhase;
@@ -3123,10 +3427,10 @@ _.getVoltage = function getVoltage(){
             t = (wm - dutyPhase + halfRise) / risePhase;
             return this.bias + this.maxVoltage * (1 - t);
           }
-           else if (wm < $intern_18 - halfRise)
+           else if (wm < $intern_19 - halfRise)
             return this.bias;
           else {
-            t = (wm - ($intern_18 - halfRise)) / risePhase;
+            t = (wm - ($intern_19 - halfRise)) / risePhase;
             return this.bias + this.maxVoltage * t;
           }
         }
@@ -3147,7 +3451,7 @@ _.getVoltageSourceCount = function getVoltageSourceCount_5(){
   return 1;
 }
 ;
-_.reset_0 = function reset_3(){
+_.reset_0 = function reset_4(){
   this.freqTimeZero = 0;
 }
 ;
@@ -3179,7 +3483,7 @@ _.validate = function validate_3(){
   if (this.getPostCount() == 2) {
     fpi = new FindPathInfo(2, this, this.nodes[1], sim);
     if ($findPath(fpi, this.nodes[0])) {
-      this.internalResistance = $intern_27;
+      this.internalResistance = $intern_28;
       return false;
     }
   }
@@ -3201,7 +3505,7 @@ function $validateRailNode_0(this$static){
   var fpi;
   fpi = new FindPathInfo(2, this$static, this$static.nodes[0], sim);
   if ($findPath(fpi, ground)) {
-    this$static.internalResistance = $intern_27;
+    this$static.internalResistance = $intern_28;
     return false;
   }
   return true;
@@ -3215,7 +3519,7 @@ function RailElm_0(xa, ya, xb, yb, f, st){
   VoltageElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(34, 20, $intern_28, RailElm, RailElm_0);
+defineClass(34, 20, $intern_29, RailElm, RailElm_0);
 _.doStep = function doStep_7(){
   this.waveform != 0 && $updateVoltageSource(this.voltSource_0, this.getVoltage());
 }
@@ -3265,7 +3569,7 @@ function AntennaElm(xa, ya, xb, yb, f, st){
   this.waveform = 1;
 }
 
-defineClass(233, 34, $intern_28, AntennaElm);
+defineClass(236, 34, $intern_29, AntennaElm);
 _.getDumpType = function getDumpType_9(){
   return 65;
 }
@@ -3273,15 +3577,15 @@ _.getDumpType = function getDumpType_9(){
 _.getVoltage = function getVoltage_0(){
   var fm;
   fm = 3 * $wnd.Math.sin(this.fmphase);
-  return $wnd.Math.sin($intern_18 * sim.t * 3000) * (1.3 + $wnd.Math.sin($intern_18 * sim.t * 12)) * 3 + $wnd.Math.sin($intern_18 * sim.t * 2710) * (1.3 + $wnd.Math.sin($intern_18 * sim.t * 13)) * 3 + $wnd.Math.sin($intern_18 * sim.t * 2433) * (1.3 + $wnd.Math.sin($intern_18 * sim.t * 14)) * 3 + fm;
+  return $wnd.Math.sin($intern_19 * sim.t * 3000) * (1.3 + $wnd.Math.sin($intern_19 * sim.t * 12)) * 3 + $wnd.Math.sin($intern_19 * sim.t * 2710) * (1.3 + $wnd.Math.sin($intern_19 * sim.t * 13)) * 3 + $wnd.Math.sin($intern_19 * sim.t * 2433) * (1.3 + $wnd.Math.sin($intern_19 * sim.t * 14)) * 3 + fm;
 }
 ;
 _.stepFinished = function stepFinished_2(){
-  this.fmphase += $intern_18 * (2200 + $wnd.Math.sin($intern_18 * sim.t * 13) * 100) * sim.timeStep_0;
+  this.fmphase += $intern_19 * (2200 + $wnd.Math.sin($intern_19 * sim.t * 13) * 100) * sim.timeStep_0;
 }
 ;
 _.fmphase = 0;
-var Lcom_lushprojects_circuitjs1_client_AntennaElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AntennaElm', 233);
+var Lcom_lushprojects_circuitjs1_client_AntennaElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AntennaElm', 236);
 function $reset_1(this$static){
   this$static.dataPtr = 0;
   this$static.dataFull = false;
@@ -3298,7 +3602,7 @@ function AudioOutputElm(xa, ya, xb, yb, st){
   this.samplingRate = __parseAndValidateInt($nextToken(st), 10);
   this.labelNum = __parseAndValidateInt($nextToken(st), 10);
   this.dataCount = round_int(this.samplingRate * this.duration);
-  this.data_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, this.dataCount, 15, 1);
+  this.data_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, this.dataCount, 15, 1);
   this.dataStart = sim.t;
   this.dataPtr = 0;
   this.dataFull = false;
@@ -3306,7 +3610,7 @@ function AudioOutputElm(xa, ya, xb, yb, st){
   this.nextDataSample = sim.t + this.sampleStep;
 }
 
-defineClass(48, 4, {48:1, 4:1, 7:1}, AudioOutputElm);
+defineClass(49, 4, {49:1, 4:1, 7:1}, AudioOutputElm);
 _.dumpXml = function dumpXml_7(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
@@ -3331,7 +3635,7 @@ _.getXmlDumpType = function getXmlDumpType_3(){
   return 'aout';
 }
 ;
-_.reset_0 = function reset_4(){
+_.reset_0 = function reset_5(){
   $reset_1(this);
 }
 ;
@@ -3366,7 +3670,260 @@ _.labelNum = 0;
 _.nextDataSample = 0;
 _.sampleStep = 0;
 _.samplingRate = 0;
-var Lcom_lushprojects_circuitjs1_client_AudioOutputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AudioOutputElm', 48);
+var Lcom_lushprojects_circuitjs1_client_AudioOutputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'AudioOutputElm', 49);
+function $dumpXml_1(this$static, elem){
+  dumpAttr_1(elem, 'x', this$static.x_0 + ' ' + this$static.y_0 + ' ' + this$static.x2 + ' ' + this$static.y2);
+  dumpAttr_0(elem, 'f', this$static.flags);
+  this$static.position != 0 && dumpAttr_0(elem, 'p', this$static.position);
+  this$static.momentary && dumpAttr_2(elem, 'mm', this$static.momentary);
+  this$static.label_0 != null && dumpAttr_1(elem, 'lab', this$static.label_0);
+  this$static.keyShortcut != null && dumpAttr_1(elem, 'key', this$static.keyShortcut);
+  this$static.resistance != 0 && dumpAttr(elem, 'r', this$static.resistance);
+}
+
+function $setPoints_3(this$static){
+  $setPoints(this$static);
+  $calcLeads(this$static, 32);
+  new Point;
+  new Point;
+  if ((this$static.flags & 2) != 0) {
+    this$static.extraPoints = $newPointArray(7);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[0], 0.5, 8);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[1], 0.5, 24);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[2], 0.4, 24);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[3], 0.6, 24);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[4], 0.5, 19);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[5], 0.4, 16);
+    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[6], 0.5, 13);
+  }
+}
+
+function SwitchElm(xa, ya, xb, yb, f, st){
+  var str;
+  CircuitElm_0.call(this, xa, ya, xb, yb, f);
+  str = $nextToken(st);
+  $compareTo(str, 'true') == 0?(this.position = instanceOf(this, 59)?0:1):$compareTo(str, 'false') == 0?(this.position = instanceOf(this, 59)?1:0):(this.position = (new Integer_0(str)).value_0);
+  this.momentary = $booleanValue(($clinit_Boolean() , $equalsIgnoreCase($nextToken(st))));
+  this.label_0 = null;
+  (this.flags & 4) != 0 && (this.label_0 = unescape_0($nextToken(st)));
+}
+
+defineClass(23, 4, $intern_30, SwitchElm);
+_.calculateCurrent = function calculateCurrent_3(){
+  this.position == 1?(this.current_1 = 0):this.resistance > 0?(this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance):this.inComposite && (this.current_1 = (this.volts[0] - this.volts[1]) / $intern_28);
+}
+;
+_.dumpXml = function dumpXml_8(doc, elem){
+  $dumpXml_1(this, elem);
+}
+;
+_.getConnection = function getConnection_5(n1, n2){
+  return this.position == 0;
+}
+;
+_.getDumpType = function getDumpType_11(){
+  return 115;
+}
+;
+_.isRemovableWire = function isRemovableWire_0(){
+  return this.position == 0 && !this.inComposite && this.resistance == 0;
+}
+;
+_.isWireEquivalent = function isWireEquivalent_1(){
+  return this.position == 0 && !this.inComposite && this.resistance == 0;
+}
+;
+_.setPoints = function setPoints_10(){
+  $setPoints_3(this);
+}
+;
+_.stamp = function stamp_9(){
+  this.position == 0 && (this.resistance > 0?$stampResistor(this.nodes[0], this.nodes[1], this.resistance):this.inComposite && $stampResistor(this.nodes[0], this.nodes[1], $intern_28));
+}
+;
+_.momentary = false;
+_.position = 0;
+_.resistance = 0;
+var Lcom_lushprojects_circuitjs1_client_SwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SwitchElm', 23);
+function BusLogicInputElm(xx, yy){
+  CircuitElm.call(this, xx, yy);
+  this.momentary = false;
+  this.position = 0;
+  this.label_0 = null;
+  this.keyShortcut = null;
+  this.busWidth = 4;
+  this.value_0 = 0;
+  this.hiV = 5;
+  this.loV = 0;
+}
+
+defineClass(239, 23, $intern_30, BusLogicInputElm);
+_.calculateCurrent = function calculateCurrent_4(){
+}
+;
+_.dumpXml = function dumpXml_9(doc, elem){
+  $dumpXml_1(this, elem);
+  dumpAttr_0(elem, 'bw', this.busWidth);
+  this.value_0 != 0 && dumpAttr_0(elem, 'va', this.value_0);
+  this.hiV != 5 && dumpAttr(elem, 'hi', this.hiV);
+  this.loV != 0 && dumpAttr(elem, 'lo', this.loV);
+}
+;
+_.getCurrentIntoNode = function getCurrentIntoNode_4(n){
+  return this.currents_0[n];
+}
+;
+_.getDumpType = function getDumpType_12(){
+  return 0;
+}
+;
+_.getPost = function getPost_4(n){
+  return new Point_1(this.x_0, this.y_0, n);
+}
+;
+_.getPostCount = function getPostCount_8(){
+  return this.busWidth;
+}
+;
+_.getPostWidth = function getPostWidth_1(n){
+  return this.busWidth;
+}
+;
+_.getVoltageSourceCount = function getVoltageSourceCount_6(){
+  return this.busWidth;
+}
+;
+_.getXmlDumpType = function getXmlDumpType_4(){
+  return 'bli';
+}
+;
+_.hasGroundConnection = function hasGroundConnection_6(n){
+  return true;
+}
+;
+_.isRemovableWire = function isRemovableWire_1(){
+  return false;
+}
+;
+_.isWireEquivalent = function isWireEquivalent_2(){
+  return false;
+}
+;
+_.setCurrent = function setCurrent_1(vs, c){
+  var i;
+  for (i = 0; i < this.busWidth; i++)
+    if (this.voltageSources[i] == vs) {
+      this.currents_0[i] = this.current_1 = c;
+      break;
+    }
+}
+;
+_.setPoints = function setPoints_11(){
+  $setPoints_3(this);
+  this.lead1 = new Point;
+}
+;
+_.setVoltageSource = function setVoltageSource_4(n, v){
+  if (this.voltageSources == null || this.voltageSources.length != this.busWidth) {
+    this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, this.busWidth, 0, 1);
+    this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, this.busWidth, 15, 1);
+  }
+  this.voltageSources[n] = v;
+}
+;
+_.stamp = function stamp_10(){
+  var i, v;
+  for (i = 0; i < this.busWidth; i++) {
+    v = (this.value_0 & 1 << i) != 0?this.hiV:this.loV;
+    $stampVoltageSource_0(ground, this.nodes[i], this.voltageSources[i], v);
+  }
+}
+;
+_.busWidth = 0;
+_.hiV = 0;
+_.loV = 0;
+_.value_0 = 0;
+var Lcom_lushprojects_circuitjs1_client_BusLogicInputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'BusLogicInputElm', 239);
+function BusSplitterElm(xa, ya, xb, yb, st){
+  $clinit_ChipElm();
+  ChipElm_0.call(this, xa, ya, xb, yb, 0, st);
+}
+
+defineClass(147, 10, {147:1, 10:1, 4:1, 7:1}, BusSplitterElm);
+_.getBusWidth = function getBusWidth_0(){
+  return this.bits;
+}
+;
+_.getConnectedPost_0 = function getConnectedPost_1(n){
+  return $getPost_0(this, n + this.bits);
+}
+;
+_.getConnection = function getConnection_6(n1, n2){
+  return $wnd.Math.abs(n1 - n2) == this.bits;
+}
+;
+_.getCurrentIntoNode = function getCurrentIntoNode_5(n){
+  if (n < this.bits)
+    return -this.currents_0[n];
+  return this.currents_0[n - this.bits];
+}
+;
+_.getDumpType = function getDumpType_13(){
+  return 433;
+}
+;
+_.getPostCount = function getPostCount_9(){
+  return this.bits * 2;
+}
+;
+_.getVoltageSourceCount = function getVoltageSourceCount_7(){
+  return 0;
+}
+;
+_.getXmlDumpType = function getXmlDumpType_5(){
+  return 'bs';
+}
+;
+_.isRemovableWire = function isRemovableWire_2(){
+  return true;
+}
+;
+_.isWireEquivalent = function isWireEquivalent_3(){
+  return true;
+}
+;
+_.needsBits = function needsBits_1(){
+  return true;
+}
+;
+_.setWireCurrent = function setWireCurrent_0(bit, c){
+  var i, total;
+  this.currents_0[bit] = c;
+  this.pins[bit + this.bits].current_0 = c;
+  total = 0;
+  for (i = 0; i < this.bits; i++)
+    total += this.currents_0[i];
+  this.pins[0].current_0 = -total;
+}
+;
+_.setupPins = function setupPins_1(){
+  var i, i0, ii;
+  this.sizeX = 2;
+  this.sizeY = this.bits;
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, this.bits, 15, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this.bits * 2, 0, 1);
+  for (i0 = 0; i0 != this.bits; i0++) {
+    this.pins[i0] = new ChipElm$Pin(this, 0, 2, 'Bus');
+    this.pins[i0].busWidth = this.bits;
+    this.pins[i0].busZ = i0;
+  }
+  for (i = 0; i != this.bits; i++) {
+    ii = i + this.bits;
+    this.pins[ii] = new ChipElm$Pin(this, this.bits - 1 - i, 3, '' + i);
+  }
+}
+;
+var Lcom_lushprojects_circuitjs1_client_BusSplitterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'BusSplitterElm', 147);
 function $setupPins_0(this$static){
   var dataY;
   this$static.dataBits == 0 && (this$static.dataBits = 4);
@@ -3374,7 +3931,7 @@ function $setupPins_0(this$static){
   dataY = this$static.bitOrder == 2?1:this$static.dataBits;
   this$static.sizeY = dataY + 2;
   this$static.bits = this$static.dataBits;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 2 + 2 * this$static.dataBits, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 2 + 2 * this$static.dataBits, 0, 1);
   this$static.pins[0] = new ChipElm$Pin(this$static, 0, 2, 'OE');
   this$static.pins[1] = new ChipElm$Pin(this$static, 0, 3, 'DIR');
   this$static.aNodes = 2;
@@ -3392,7 +3949,7 @@ function BusTransceiverElm(xx, yy){
   $setupPins_0(this);
 }
 
-defineClass(227, 9, $intern_17, BusTransceiverElm);
+defineClass(229, 10, $intern_18, BusTransceiverElm);
 _.defaultBitCount = function defaultBitCount_0(){
   return 4;
 }
@@ -3404,19 +3961,19 @@ _.doStep = function doStep_8(){
   for (i = 0; i < this.dataBits; i++) {
     dirAtoB?(srcVal = this.volts[this.aNodes + i] > this.highVoltage / 2):(srcVal = this.volts[this.bNodes + i] > this.highVoltage / 2);
     $updateVoltageSource(this.vSources[i], srcVal?this.highVoltage:0);
-    rDst = outputEnabled?1:$intern_19;
+    rDst = outputEnabled?1:$intern_20;
     if (dirAtoB) {
-      $stampResistor(this.nodes[this.intNodes + i], this.nodes[this.aNodes + i], $intern_29);
+      $stampResistor(this.nodes[this.intNodes + i], this.nodes[this.aNodes + i], $intern_31);
       $stampResistor(this.nodes[this.intNodes + i], this.nodes[this.bNodes + i], rDst);
     }
      else {
       $stampResistor(this.nodes[this.intNodes + i], this.nodes[this.aNodes + i], rDst);
-      $stampResistor(this.nodes[this.intNodes + i], this.nodes[this.bNodes + i], $intern_29);
+      $stampResistor(this.nodes[this.intNodes + i], this.nodes[this.bNodes + i], $intern_31);
     }
   }
 }
 ;
-_.dumpXml = function dumpXml_8(doc, elem){
+_.dumpXml = function dumpXml_10(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'db', this.dataBits);
 }
@@ -3436,11 +3993,11 @@ _.getMatrixConnection = function getMatrixConnection_1(n1, n2){
   return false;
 }
 ;
-_.getPostCount = function getPostCount_8(){
+_.getPostCount = function getPostCount_10(){
   return 2 + 2 * this.dataBits;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_6(){
+_.getVoltageSourceCount = function getVoltageSourceCount_8(){
   return this.dataBits;
 }
 ;
@@ -3448,17 +4005,17 @@ _.nonLinear_0 = function nonLinear_2(){
   return true;
 }
 ;
-_.setVoltageSource = function setVoltageSource_4(j, vs){
-  (this.vSources == null || this.vSources.length != this.dataBits) && (this.vSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, this.dataBits, 0, 1));
+_.setVoltageSource = function setVoltageSource_5(j, vs){
+  (this.vSources == null || this.vSources.length != this.dataBits) && (this.vSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, this.dataBits, 0, 1));
   this.vSources[j] = vs;
   $setNodes(vs, ground, this.nodes[this.intNodes + j]);
 }
 ;
-_.setupPins = function setupPins_1(){
+_.setupPins = function setupPins_2(){
   $setupPins_0(this);
 }
 ;
-_.stamp = function stamp_9(){
+_.stamp = function stamp_11(){
   var i;
   for (i = 0; i < this.dataBits; i++) {
     $stampVoltageSource(ground, this.nodes[this.intNodes + i], this.vSources[i]);
@@ -3469,24 +4026,24 @@ _.aNodes = 0;
 _.bNodes = 0;
 _.dataBits = 0;
 _.intNodes = 0;
-var Lcom_lushprojects_circuitjs1_client_BusTransceiverElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'BusTransceiverElm', 227);
+var Lcom_lushprojects_circuitjs1_client_BusTransceiverElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'BusTransceiverElm', 229);
 function CC2Elm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   this.gain = $doubleValue(__parseAndValidateDouble($nextToken(st)));
 }
 
-defineClass(115, 9, {115:1, 9:1, 4:1, 7:1}, CC2Elm);
-_.calculateCurrent = function calculateCurrent_3(){
+defineClass(115, 10, {115:1, 10:1, 4:1, 7:1}, CC2Elm);
+_.calculateCurrent = function calculateCurrent_5(){
   this.pins[2].current_0 = this.pins[0].current_0 * this.gain;
 }
 ;
-_.dumpXml = function dumpXml_9(doc, elem){
+_.dumpXml = function dumpXml_11(doc, elem){
   $dumpXml(this, elem);
   dumpAttr(elem, 'ga', this.gain);
 }
 ;
-_.getDumpType = function getDumpType_11(){
+_.getDumpType = function getDumpType_14(){
   return 179;
 }
 ;
@@ -3494,25 +4051,25 @@ _.getMatrixConnection = function getMatrixConnection_2(n1, n2){
   return true;
 }
 ;
-_.getPostCount = function getPostCount_9(){
+_.getPostCount = function getPostCount_11(){
   return 3;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_7(){
+_.getVoltageSourceCount = function getVoltageSourceCount_9(){
   return 1;
 }
 ;
-_.setupPins = function setupPins_2(){
+_.setupPins = function setupPins_3(){
   this.sizeX = 2;
   this.sizeY = 3;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 3, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 3, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'X');
   this.pins[0].output = true;
   this.pins[1] = new ChipElm$Pin(this, 2, 2, 'Y');
   this.pins[2] = new ChipElm$Pin(this, 1, 3, 'Z');
 }
 ;
-_.stamp = function stamp_10(){
+_.stamp = function stamp_12(){
   $stampVoltageSource(ground, this.nodes[0], this.pins[0].voltSource);
   $stampVCVS(ground, this.nodes[1], 1, this.pins[0].voltSource);
   $stampCCCS(ground, this.nodes[2], this.pins[0].voltSource, this.gain);
@@ -3522,9 +4079,9 @@ _.gain = 0;
 var Lcom_lushprojects_circuitjs1_client_CC2Elm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CC2Elm', 115);
 function $getConvergeLimit(){
   if (sim.subIterations < 10)
-    return $intern_27;
+    return $intern_28;
   if (sim.subIterations < 200)
-    return $intern_30;
+    return $intern_32;
   return 0.1;
 }
 
@@ -3562,13 +4119,13 @@ function VCCSElm_0(xa, ya, xb, yb, f, st){
   this.setupPins();
 }
 
-defineClass(33, 9, $intern_31, VCCSElm, VCCSElm_0);
+defineClass(33, 10, $intern_33, VCCSElm, VCCSElm_0);
 _.doStep = function doStep_9(){
   var convergeLimit, dv, dx, i, rs, v, v0, v2;
   if (this.broken) {
     this.pins[this.inputCount].current_0 = 0;
     this.pins[this.inputCount + 1].current_0 = 0;
-    $stampResistor(this.nodes[this.inputCount], this.nodes[this.inputCount + 1], $intern_29);
+    $stampResistor(this.nodes[this.inputCount], this.nodes[this.inputCount + 1], $intern_31);
     return;
   }
   convergeLimit = $getConvergeLimit();
@@ -3583,13 +4140,13 @@ _.doStep = function doStep_9(){
     rs = v0;
     for (i = 0; i != this.inputCount; i++) {
       dv = this.volts[i] - this.lastVolts[i];
-      $wnd.Math.abs(dv) < $intern_32 && (dv = $intern_32);
+      $wnd.Math.abs(dv) < $intern_34 && (dv = $intern_34);
       this.exprState.values_0[i] = this.volts[i];
       v = -$eval(this.expr, this.exprState);
       this.exprState.values_0[i] = this.volts[i] - dv;
       v2 = -$eval(this.expr, this.exprState);
       dx = (v - v2) / dv;
-      $wnd.Math.abs(dx) < $intern_32 && (dx = dx > 0?$intern_32:$intern_33);
+      $wnd.Math.abs(dx) < $intern_34 && (dx = dx > 0?$intern_34:$intern_35);
       $stampVCCurrentSource(this.nodes[this.inputCount], this.nodes[this.inputCount + 1], this.nodes[i], ground, dx);
       rs -= dx * this.volts[i];
       this.exprState.values_0[i] = this.volts[i];
@@ -3602,17 +4159,17 @@ _.doStep = function doStep_9(){
     this.lastVolts[i] = this.volts[i];
 }
 ;
-_.dumpXml = function dumpXml_10(doc, elem){
+_.dumpXml = function dumpXml_12(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'ic', this.inputCount);
   dumpAttr_1(elem, 'ex', this.exprString);
 }
 ;
-_.getConnection = function getConnection_5(n1, n2){
+_.getConnection = function getConnection_7(n1, n2){
   return $comparePair(this.inputCount, this.inputCount + 1, n1, n2);
 }
 ;
-_.getDumpType = function getDumpType_12(){
+_.getDumpType = function getDumpType_15(){
   return 213;
 }
 ;
@@ -3620,11 +4177,11 @@ _.getMatrixConnection = function getMatrixConnection_3(n1, n2){
   return true;
 }
 ;
-_.getPostCount = function getPostCount_10(){
+_.getPostCount = function getPostCount_12(){
   return this.inputCount + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_8(){
+_.getVoltageSourceCount = function getVoltageSourceCount_10(){
   return 0;
 }
 ;
@@ -3632,7 +4189,7 @@ _.hasCurrentOutput = function hasCurrentOutput(){
   return true;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_6(n1){
+_.hasGroundConnection = function hasGroundConnection_7(n1){
   return false;
 }
 ;
@@ -3640,26 +4197,26 @@ _.nonLinear_0 = function nonLinear_3(){
   return true;
 }
 ;
-_.reset_0 = function reset_5(){
+_.reset_0 = function reset_6(){
   $reset_0(this);
-  $reset_4(this.exprState);
+  $reset_5(this.exprState);
 }
 ;
-_.setupPins = function setupPins_3(){
+_.setupPins = function setupPins_4(){
   var i;
   this.sizeX = 2;
   this.sizeY = this.inputCount > 2?this.inputCount:2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this.inputCount + 2, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this.inputCount + 2, 0, 1);
   for (i = 0; i != this.inputCount; i++)
-    this.pins[i] = new ChipElm$Pin(this, i, 2, String.fromCharCode(65 + i & $intern_14));
+    this.pins[i] = new ChipElm$Pin(this, i, 2, String.fromCharCode(65 + i & $intern_15));
   this.pins[this.inputCount] = new ChipElm$Pin(this, 0, 3, 'C+');
   this.pins[this.inputCount + 1] = new ChipElm$Pin(this, 1, 3, 'C-');
-  this.lastVolts = initUnidimensionalArray(D_classLit, $intern_10, 5, this.inputCount, 15, 1);
+  this.lastVolts = initUnidimensionalArray(D_classLit, $intern_11, 5, this.inputCount, 15, 1);
   this.exprState = new ExprState;
   $allocNodes(this);
 }
 ;
-_.stamp = function stamp_11(){
+_.stamp = function stamp_13(){
 }
 ;
 _.stepFinished = function stepFinished_4(){
@@ -3685,18 +4242,18 @@ function $setupPins_1(this$static){
   var i;
   this$static.sizeX = 2;
   this$static.sizeY = this$static.inputCount > 2?this$static.inputCount:2;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.inputCount + 2, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.inputCount + 2, 0, 1);
   this$static.inputPairCount = this$static.inputCount / 2 | 0;
   for (i = 0; i != this$static.inputPairCount; i++) {
-    this$static.pins[i * 2] = new ChipElm$Pin(this$static, i * 2, 2, String.fromCharCode(65 + i & $intern_14) + '+');
-    this$static.pins[i * 2 + 1] = new ChipElm$Pin(this$static, i * 2 + 1, 2, String.fromCharCode(65 + i & $intern_14) + '-');
+    this$static.pins[i * 2] = new ChipElm$Pin(this$static, i * 2, 2, String.fromCharCode(65 + i & $intern_15) + '+');
+    this$static.pins[i * 2 + 1] = new ChipElm$Pin(this$static, i * 2 + 1, 2, String.fromCharCode(65 + i & $intern_15) + '-');
     this$static.pins[i * 2 + 1].output = true;
   }
   this$static.pins[i * 2] = new ChipElm$Pin(this$static, 0, 3, 'O+');
   this$static.pins[i * 2].output = true;
   this$static.pins[i * 2 + 1] = new ChipElm$Pin(this$static, 1, 3, 'O-');
   this$static.exprState = new ExprState;
-  this$static.lastCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.inputPairCount + 1, 15, 1);
+  this$static.lastCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.inputPairCount + 1, 15, 1);
   $allocNodes(this$static);
 }
 
@@ -3713,13 +4270,13 @@ function CCCSElm_0(xa, ya, xb, yb, f, st){
   $setupPins_1(this);
 }
 
-defineClass(112, 33, {112:1, 9:1, 4:1, 7:1, 33:1}, CCCSElm, CCCSElm_0);
+defineClass(112, 33, {112:1, 10:1, 4:1, 7:1, 33:1}, CCCSElm, CCCSElm_0);
 _.doStep = function doStep_10(){
   var convergeLimit, cur, dv, dx, i, rs, v, v0, v2;
   if (this.broken) {
     this.pins[this.inputCount].current_0 = 0;
     this.pins[this.inputCount + 1].current_0 = 0;
-    $stampResistor(this.nodes[this.inputCount], this.nodes[this.inputCount + 1], $intern_29);
+    $stampResistor(this.nodes[this.inputCount], this.nodes[this.inputCount + 1], $intern_31);
     return;
   }
   if ((this.flags & FLAG_SPICE) != 0) {
@@ -3744,7 +4301,7 @@ _.doStep = function doStep_10(){
     for (i = 0; i != this.inputPairCount; i++) {
       cur = this.pins[i * 2 + 1].current_0;
       dv = cur - this.lastCurrents[i];
-      $wnd.Math.abs(dv) < $intern_32 && (dv = $intern_32);
+      $wnd.Math.abs(dv) < $intern_34 && (dv = $intern_34);
       i == 0 && this.inputPairCount < 9 && (this.exprState.values_0[8] = cur);
       this.exprState.values_0[i] = cur;
       v = $eval(this.expr, this.exprState);
@@ -3752,7 +4309,7 @@ _.doStep = function doStep_10(){
       this.exprState.values_0[i] = cur - dv;
       v2 = $eval(this.expr, this.exprState);
       dx = (v - v2) / dv;
-      $wnd.Math.abs(dx) < $intern_32 && (dx = dx > 0?$intern_32:$intern_33);
+      $wnd.Math.abs(dx) < $intern_34 && (dx = dx > 0?$intern_34:$intern_35);
       $stampCCCS(this.nodes[this.inputCount + 1], this.nodes[this.inputCount], this.pins[i * 2 + 1].voltSource, dx);
       rs -= dx * cur;
       i == 0 && this.inputPairCount < 9 && (this.exprState.values_0[8] = cur);
@@ -3762,19 +4319,19 @@ _.doStep = function doStep_10(){
   }
 }
 ;
-_.getConnection = function getConnection_6(n1, n2){
+_.getConnection = function getConnection_8(n1, n2){
   return (n1 / 2 | 0) == (n2 / 2 | 0);
 }
 ;
-_.getDumpType = function getDumpType_13(){
+_.getDumpType = function getDumpType_16(){
   return 215;
 }
 ;
-_.getPostCount = function getPostCount_11(){
+_.getPostCount = function getPostCount_13(){
   return this.inputCount + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_9(){
+_.getVoltageSourceCount = function getVoltageSourceCount_11(){
   return (this.flags & FLAG_SPICE) != 0?0:this.inputPairCount;
 }
 ;
@@ -3782,7 +4339,7 @@ _.hasCurrentOutput = function hasCurrentOutput_0(){
   return true;
 }
 ;
-_.setCurrent = function setCurrent_1(vs, c){
+_.setCurrent = function setCurrent_2(vs, c){
   var i;
   for (i = 0; i != this.inputCount; i += 2)
     if (this.pins[i + 1].voltSource == vs) {
@@ -3796,7 +4353,7 @@ _.setParentList = function setParentList_0(elmList){
   var ce, i, j;
   if ((this.flags & FLAG_SPICE) == 0)
     return;
-  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageElm_2_classLit, $intern_9, 20, this.inputPairCount, 0, 1);
+  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageElm_2_classLit, $intern_10, 20, this.inputPairCount, 0, 1);
   for (i = 0; i != this.inputCount; i += 2) {
     for (j = 0; j != elmList.arrayList.array.length; j++) {
       ce = (checkArrayElementIndex(j, elmList.arrayList.array.length) , castTo($get_0(elmList.arrayList, j), 4));
@@ -3807,7 +4364,7 @@ _.setParentList = function setParentList_0(elmList){
   }
 }
 ;
-_.setVoltageSource = function setVoltageSource_5(j, vs){
+_.setVoltageSource = function setVoltageSource_6(j, vs){
   if ((this.flags & FLAG_SPICE) != 0)
     this.pins[this.inputCount].voltSource = vs;
   else {
@@ -3816,11 +4373,11 @@ _.setVoltageSource = function setVoltageSource_5(j, vs){
   }
 }
 ;
-_.setupPins = function setupPins_4(){
+_.setupPins = function setupPins_5(){
   $setupPins_1(this);
 }
 ;
-_.stamp = function stamp_12(){
+_.stamp = function stamp_14(){
   var i, vn1;
   if ((this.flags & FLAG_SPICE) != 0) {
     for (i = 0; i != this.inputCount; i += 2)
@@ -3851,17 +4408,17 @@ function $setupPins_2(this$static){
   this$static.sizeX = 2;
   this$static.sizeY = this$static.inputCount > 2?this$static.inputCount:2;
   this$static.inputPairCount = this$static.inputCount / 2 | 0;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.inputCount + 2, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.inputCount + 2, 0, 1);
   for (i = 0; i != this$static.inputPairCount; i++) {
-    this$static.pins[i * 2] = new ChipElm$Pin(this$static, i * 2, 2, String.fromCharCode(65 + i & $intern_14) + '+');
-    this$static.pins[i * 2 + 1] = new ChipElm$Pin(this$static, i * 2 + 1, 2, String.fromCharCode(65 + i & $intern_14) + '-');
+    this$static.pins[i * 2] = new ChipElm$Pin(this$static, i * 2, 2, String.fromCharCode(65 + i & $intern_15) + '+');
+    this$static.pins[i * 2 + 1] = new ChipElm$Pin(this$static, i * 2 + 1, 2, String.fromCharCode(65 + i & $intern_15) + '-');
     this$static.pins[i * 2 + 1].output = true;
   }
   this$static.pins[i * 2] = new ChipElm$Pin(this$static, 0, 3, 'V+');
   this$static.pins[i * 2].output = true;
   this$static.pins[i * 2 + 1] = new ChipElm$Pin(this$static, 1, 3, 'V-');
   this$static.exprState = new ExprState;
-  this$static.lastCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.inputPairCount, 15, 1);
+  this$static.lastCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.inputPairCount, 15, 1);
   $allocNodes(this$static);
 }
 
@@ -3878,7 +4435,7 @@ function CCVSElm_0(xa, ya, xb, yb, f, st){
   $setupPins_2(this);
 }
 
-defineClass(164, 33, $intern_31, CCVSElm, CCVSElm_0);
+defineClass(167, 33, $intern_33, CCVSElm, CCVSElm_0);
 _.doStep = function doStep_11(){
   var convergeLimitCurrent, convergeLimitVoltage, cur, dv, dx, i, rs, v, v0, v2, vni, vno;
   if ((this.flags & FLAG_SPICE_0) != 0) {
@@ -3903,7 +4460,7 @@ _.doStep = function doStep_11(){
       cur = this.pins[i * 2 + 1].current_0;
       dv = cur - this.lastCurrents[i];
       vni = this.pins[i * 2 + 1].voltSource;
-      $wnd.Math.abs(dv) < $intern_32 && $intern_32;
+      $wnd.Math.abs(dv) < $intern_34 && $intern_34;
       i == 0 && this.inputPairCount < 9 && (this.exprState.values_0[8] = cur);
       this.exprState.values_0[i] = cur;
       v = $eval(this.expr, this.exprState);
@@ -3911,7 +4468,7 @@ _.doStep = function doStep_11(){
       this.exprState.values_0[i] = cur - 1.0E-9;
       v2 = $eval(this.expr, this.exprState);
       dx = (v - v2) / 1.0E-9;
-      $wnd.Math.abs(dx) < $intern_32 && (dx = dx > 0?$intern_32:$intern_33);
+      $wnd.Math.abs(dx) < $intern_34 && (dx = dx > 0?$intern_34:$intern_35);
       $stampMatrix_2(vno, vni, -dx);
       rs -= dx * cur;
       i == 0 && this.inputPairCount < 9 && (this.exprState.values_0[8] = cur);
@@ -3924,19 +4481,19 @@ _.doStep = function doStep_11(){
   this.lastOutput = this.volts[this.inputCount] - this.volts[this.inputCount + 1];
 }
 ;
-_.getConnection = function getConnection_7(n1, n2){
+_.getConnection = function getConnection_9(n1, n2){
   return (n1 / 2 | 0) == (n2 / 2 | 0);
 }
 ;
-_.getDumpType = function getDumpType_14(){
+_.getDumpType = function getDumpType_17(){
   return 214;
 }
 ;
-_.getPostCount = function getPostCount_12(){
+_.getPostCount = function getPostCount_14(){
   return this.inputCount + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_10(){
+_.getVoltageSourceCount = function getVoltageSourceCount_12(){
   return (this.flags & FLAG_SPICE_0) != 0?1:1 + this.inputPairCount;
 }
 ;
@@ -3944,7 +4501,7 @@ _.hasCurrentOutput = function hasCurrentOutput_1(){
   return false;
 }
 ;
-_.setCurrent = function setCurrent_2(vs, c){
+_.setCurrent = function setCurrent_3(vs, c){
   var i;
   if ((this.flags & FLAG_SPICE_0) != 0) {
     i = this.inputCount;
@@ -3967,7 +4524,7 @@ _.setParentList = function setParentList_1(elmList){
   var ce, i, j;
   if ((this.flags & FLAG_SPICE_0) == 0)
     return;
-  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageElm_2_classLit, $intern_9, 20, this.inputPairCount, 0, 1);
+  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageElm_2_classLit, $intern_10, 20, this.inputPairCount, 0, 1);
   for (i = 0; i != this.inputCount; i += 2) {
     for (j = 0; j != elmList.arrayList.array.length; j++) {
       ce = (checkArrayElementIndex(j, elmList.arrayList.array.length) , castTo($get_0(elmList.arrayList, j), 4));
@@ -3978,7 +4535,7 @@ _.setParentList = function setParentList_1(elmList){
   }
 }
 ;
-_.setVoltageSource = function setVoltageSource_6(j, vs){
+_.setVoltageSource = function setVoltageSource_7(j, vs){
   if ((this.flags & FLAG_SPICE_0) != 0) {
     this.pins[this.inputCount].voltSource = vs;
     $setNodes(vs, this.nodes[this.inputCount + 1], this.nodes[this.inputCount]);
@@ -3989,11 +4546,11 @@ _.setVoltageSource = function setVoltageSource_6(j, vs){
   }
 }
 ;
-_.setupPins = function setupPins_5(){
+_.setupPins = function setupPins_6(){
   $setupPins_2(this);
 }
 ;
-_.stamp = function stamp_13(){
+_.stamp = function stamp_15(){
   var i, vn1, vn2;
   if ((this.flags & FLAG_SPICE_0) != 0) {
     for (i = 0; i != this.inputCount; i += 2)
@@ -4020,18 +4577,18 @@ _.stepFinished = function stepFinished_6(){
 _.inputPairCount = 0;
 _.lastOutput = 0;
 var FLAG_SPICE_0 = 2;
-var Lcom_lushprojects_circuitjs1_client_CCVSElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CCVSElm', 164);
+var Lcom_lushprojects_circuitjs1_client_CCVSElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CCVSElm', 167);
 function $calculateCurrent(this$static){
   var voltdiff;
   voltdiff = this$static.volts[0] - this$static.volts[this$static.capNode2];
   if (app.dcAnalysisFlag) {
-    this$static.current_1 = voltdiff / $intern_29;
+    this$static.current_1 = voltdiff / $intern_31;
     return;
   }
   this$static.compResistance > 0 && (this$static.current_1 = voltdiff / this$static.compResistance + this$static.curSourceValue);
 }
 
-function $dumpXml_1(this$static, elem){
+function $dumpXml_2(this$static, elem){
   dumpAttr_1(elem, 'x', this$static.x_0 + ' ' + this$static.y_0 + ' ' + this$static.x2 + ' ' + this$static.y2);
   dumpAttr_0(elem, 'f', this$static.flags);
   dumpAttr(elem, 'c', this$static.capacitance);
@@ -4043,7 +4600,7 @@ function $setCapacitance(this$static, c){
   this$static.capacitance = c;
 }
 
-function $setPoints_3(this$static){
+function $setPoints_4(this$static){
   var f;
   $setPoints(this$static);
   f = (this$static.dn / 2 - 4) / this$static.dn;
@@ -4058,14 +4615,14 @@ function $setPoints_3(this$static){
 function CapacitorElm(){
   CircuitElm.call(this, 0, 0);
   this.capacitance = 1.0E-5;
-  this.initialVoltage = $intern_27;
+  this.initialVoltage = $intern_28;
 }
 
 function CapacitorElm_0(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.capacitance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.voltdiff = $doubleValue(__parseAndValidateDouble($nextToken(st)));
-  this.initialVoltage = $intern_27;
+  this.initialVoltage = $intern_28;
   try {
     this.initialVoltage = $doubleValue(__parseAndValidateDouble($nextToken(st)));
     (this.flags & 4) != 0 && (this.seriesResistance = $doubleValue(__parseAndValidateDouble($nextToken(st))));
@@ -4078,8 +4635,8 @@ function CapacitorElm_0(xa, ya, xb, yb, f, st){
   $allocNodes(this);
 }
 
-defineClass(41, 4, {41:1, 4:1, 7:1}, CapacitorElm, CapacitorElm_0);
-_.calculateCurrent = function calculateCurrent_4(){
+defineClass(42, 4, {42:1, 4:1, 7:1}, CapacitorElm, CapacitorElm_0);
+_.calculateCurrent = function calculateCurrent_6(){
   $calculateCurrent(this);
 }
 ;
@@ -4089,16 +4646,22 @@ _.doStep = function doStep_12(){
   $stampCurrentSource(this.nodes[0], this.nodes[this.capNode2], this.curSourceValue);
 }
 ;
-_.dumpXml = function dumpXml_11(doc, elem){
-  $dumpXml_1(this, elem);
+_.dumpXml = function dumpXml_13(doc, elem){
+  $dumpXml_2(this, elem);
 }
 ;
-_.getDumpType = function getDumpType_15(){
+_.getDumpType = function getDumpType_18(){
   return 99;
 }
 ;
 _.getInternalNodeCount = function getInternalNodeCount_2(){
   return !app.dcAnalysisFlag && this.seriesResistance > 0?1:0;
+}
+;
+_.getScopeValue = function getScopeValue_0(x_0){
+  if (x_0 == 8)
+    return this.capacitance * this.voltdiff;
+  return x_0 == 3?this.current_1:x_0 == 7?(this.volts[0] - this.volts[1]) * this.current_1:this.volts[0] - this.volts[1];
 }
 ;
 _.isIdealCapacitor_0 = function isIdealCapacitor_0(){
@@ -4109,7 +4672,7 @@ _.isIdealCapacitor = function(){
   return this.isIdealCapacitor_0();
 }
 ;
-_.reset_0 = function reset_6(){
+_.reset_0 = function reset_7(){
   $reset(this);
   this.current_1 = this.curSourceValue = 0;
   this.voltdiff = this.initialVoltage;
@@ -4119,13 +4682,13 @@ _.setNodeVoltage = function setNodeVoltage_0(n, c){
   this.volts[n] = c;
 }
 ;
-_.setPoints = function setPoints_10(){
-  $setPoints_3(this);
+_.setPoints = function setPoints_12(){
+  $setPoints_4(this);
 }
 ;
-_.stamp = function stamp_14(){
+_.stamp = function stamp_16(){
   if (app.dcAnalysisFlag) {
-    $stampResistor(this.nodes[0], this.nodes[1], $intern_29);
+    $stampResistor(this.nodes[0], this.nodes[1], $intern_31);
     this.curSourceValue = 0;
     this.capNode2 = 1;
     return;
@@ -4172,7 +4735,7 @@ _.curSourceValue = 0;
 _.initialVoltage = 0;
 _.seriesResistance = 0;
 _.voltdiff = 0;
-var Lcom_lushprojects_circuitjs1_client_CapacitorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CapacitorElm', 41);
+var Lcom_lushprojects_circuitjs1_client_CapacitorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CapacitorElm', 42);
 function $fixName(this$static){
   var result;
   $startsWith(this$static.text_0, '/')?(this$static.text_0 = this$static.text_0.substr(1)):$startsWith(this$static.text_0, '#') && (this$static.text_0 = this$static.text_0.substr(1));
@@ -4212,8 +4775,8 @@ function $setPoint(this$static, px, py, dx, dy, dax, day, sx, sy){
   this$static.post_0.z_0 = this$static.busZ;
   if (this$static.clock) {
     if (this$static.clockPointsX == null) {
-      this$static.clockPointsX = initUnidimensionalArray(I_classLit, $intern_15, 5, 3, 15, 1);
-      this$static.clockPointsY = initUnidimensionalArray(I_classLit, $intern_15, 5, 3, 15, 1);
+      this$static.clockPointsX = initUnidimensionalArray(I_classLit, $intern_16, 5, 3, 15, 1);
+      this$static.clockPointsY = initUnidimensionalArray(I_classLit, $intern_16, 5, 3, 15, 1);
     }
     this$static.clockPointsX[0] = xa + dax * this$static.this$01.cspc - (dx * this$static.this$01.cspc / 2 | 0);
     this$static.clockPointsY[0] = ya + day * this$static.this$01.cspc - (dy * this$static.this$01.cspc / 2 | 0);
@@ -4322,7 +4885,7 @@ function createCe(tint, f, st){
   return $create_0(name_0, f, st);
 }
 
-defineClass(195, 1, {}, CirSim);
+defineClass(197, 1, {}, CirSim);
 _.dcAnalysisFlag = false;
 _.dumpMatrix = false;
 _.gridMask = 0;
@@ -4331,17 +4894,17 @@ _.gridSize = 0;
 _.minFrameRate = 20;
 _.simRunning = false;
 var dumpTypeMap;
-var Lcom_lushprojects_circuitjs1_client_CirSim_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CirSim', 195);
+var Lcom_lushprojects_circuitjs1_client_CirSim_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CirSim', 197);
 function CircuitMatrix(){
   this.nodeList = new Vector;
   this.voltageSourceList = new Vector;
 }
 
-defineClass(156, 1, {156:1}, CircuitMatrix);
+defineClass(159, 1, {159:1}, CircuitMatrix);
 _.nodeCount = 0;
 _.nonLinear = false;
 _.size_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_CircuitMatrix_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CircuitMatrix', 156);
+var Lcom_lushprojects_circuitjs1_client_CircuitMatrix_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CircuitMatrix', 159);
 function CircuitNode(){
   this.links_0 = new Vector;
 }
@@ -4524,15 +5087,15 @@ function $loadComposite(this$static, stIn, model, externalNodes){
       console.log('failed to create ' + ceType + ' in CompositeElm');
       continue;
     }
-    instanceOf(newce, 42) && (castTo(newce, 42).flags |= 1);
+    instanceOf(newce, 43) && (castTo(newce, 43).flags |= 1);
     newce.inComposite = true;
     $add_2(this$static.compElmList, newce);
     $add(nodeInfoList.arrayList, nodeStr);
   }
-  this$static.compNodeInfo = castTo($toArray_1(nodeInfoList, initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_34, 2, 0, 6, 1)), 73);
+  this$static.compNodeInfo = castTo($toArray_1(nodeInfoList, initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_36, 2, 0, 6, 1)), 74);
   this$static.extNodeIds = externalNodes;
   this$static.numPosts = this$static.numNodes = externalNodes.length;
-  this$static.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this$static.numPosts, 0, 1);
+  this$static.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this$static.numPosts, 0, 1);
   this$static.flags |= 1;
 }
 
@@ -4541,15 +5104,15 @@ function $loadCompositeXml(this$static, elmEntries, externalNodes){
   this$static.compElmList = new Vector;
   nodeInfoList = new Vector;
   for (childElem$iterator = new ArrayList$1(elmEntries.arrayList); childElem$iterator.i < childElem$iterator.this$01.array.length;) {
-    childElem = castTo($next_0(childElem$iterator), 53);
+    childElem = castTo($next_0(childElem$iterator), 55);
     getTagName(childElem.jsObject);
     null.$_nullMethod();
     continue;
   }
-  this$static.compNodeInfo = castTo($toArray_1(nodeInfoList, initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_34, 2, 0, 6, 1)), 73);
+  this$static.compNodeInfo = castTo($toArray_1(nodeInfoList, initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_36, 2, 0, 6, 1)), 74);
   this$static.extNodeIds = externalNodes;
   this$static.numPosts = this$static.numNodes = externalNodes.length;
-  this$static.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this$static.numPosts, 0, 1);
+  this$static.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this$static.numPosts, 0, 1);
   this$static.flags |= 1;
 }
 
@@ -4568,7 +5131,15 @@ function CompositeElm(xa, ya, xb, yb, f){
   $$init(this);
 }
 
-function CompositeElm_0(xx, yy, s, externalNodes){
+function CompositeElm_0(xa, ya, xb, yb, st, externalNodes){
+  CircuitElm_0.call(this, xa, ya, xb, yb, 0);
+  $$init(this);
+  $loadComposite(this, st, 'DiodeElm 1 0\rDiodeElm 2 0\rCCCSElm 3 2 1 0\rOpAmpElm 1 0 4', externalNodes);
+  $buildCompNodeList(this);
+  $allocNodes(this);
+}
+
+function CompositeElm_1(xx, yy, s, externalNodes){
   CircuitElm.call(this, xx, yy);
   $$init(this);
   $loadComposite(this, null, s, externalNodes);
@@ -4576,12 +5147,12 @@ function CompositeElm_0(xx, yy, s, externalNodes){
   $allocNodes(this);
 }
 
-defineClass(67, 4, $intern_13);
+defineClass(65, 4, $intern_14);
 _.getChildElmList = function getChildElmList_0(){
   return this.compElmList;
 }
 ;
-_.getConnection_0 = function getConnection_8(n1, n2){
+_.getConnection_0 = function getConnection_10(n1, n2){
   return false;
 }
 ;
@@ -4589,7 +5160,7 @@ _.getConnection = function(n1, n2){
   return this.getConnection_0(n1, n2);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_4(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_6(n){
   return $getCurrentIntoNode(this, n);
 }
 ;
@@ -4597,15 +5168,27 @@ _.getInternalNodeCount = function getInternalNodeCount_3(){
   return this.numNodes - this.numPosts;
 }
 ;
-_.getPost = function getPost_4(n){
+_.getPost = function getPost_5(n){
   return this.posts[n];
 }
 ;
-_.getPostCount = function getPostCount_13(){
+_.getPostCount = function getPostCount_15(){
   return this.numPosts;
 }
 ;
-_.hasGroundConnection_0 = function hasGroundConnection_7(n1){
+_.getPower_0 = function getPower_3(){
+  var i, power;
+  power = 0;
+  for (i = 0; i < this.compElmList.arrayList.array.length; i++)
+    power += castTo($get_2(this.compElmList, i), 4).getPower();
+  return power;
+}
+;
+_.getPower = function(){
+  return this.getPower_0();
+}
+;
+_.hasGroundConnection_0 = function hasGroundConnection_8(n1){
   return false;
 }
 ;
@@ -4623,7 +5206,7 @@ _.preStamp = function preStamp_0(){
   $allocNodes(this);
 }
 ;
-_.reset_1 = function reset_7(){
+_.reset_1 = function reset_8(){
   $reset_2(this);
 }
 ;
@@ -4646,7 +5229,7 @@ _.setNode = function(p, n){
   this.setNode_0(p, n);
 }
 ;
-_.stamp_0 = function stamp_15(){
+_.stamp_0 = function stamp_17(){
   var ce, i;
   for (i = 0; i < this.compElmList.arrayList.array.length; i++) {
     ce = castTo($get_2(this.compElmList, i), 4);
@@ -4660,10 +5243,10 @@ _.stamp = function(){
 ;
 _.numNodes = 0;
 _.numPosts = 0;
-var Lcom_lushprojects_circuitjs1_client_CompositeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CompositeElm', 67);
+var Lcom_lushprojects_circuitjs1_client_CompositeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CompositeElm', 65);
 function $clinit_ComparatorElm(){
   $clinit_ComparatorElm = emptyMethod;
-  modelExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [2, 1, 4]);
+  modelExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [2, 1, 4]);
 }
 
 function $setSize_0(this$static, s){
@@ -4674,16 +5257,16 @@ function $setSize_0(this$static, s){
 
 function ComparatorElm(xx, yy){
   $clinit_ComparatorElm();
-  CompositeElm_0.call(this, xx, yy, modelString, modelExternalNodes);
+  CompositeElm_1.call(this, xx, yy, modelString, modelExternalNodes);
   $setSize_0(this, app.gridSize == 8?1:2);
 }
 
-defineClass(228, 67, $intern_13, ComparatorElm);
-_.getConnection_0 = function getConnection_9(n1, n2){
+defineClass(230, 65, $intern_14, ComparatorElm);
+_.getConnection_0 = function getConnection_11(n1, n2){
   return false;
 }
 ;
-_.getDumpType_0 = function getDumpType_16(){
+_.getDumpType_0 = function getDumpType_19(){
   return 401;
 }
 ;
@@ -4691,7 +5274,7 @@ _.getDumpType = function(){
   return this.getDumpType_0();
 }
 ;
-_.setPoints = function setPoints_11(){
+_.setPoints = function setPoints_13(){
   var hs, sgn, tris, ww;
   $setPoints(this);
   ww = this.opwidth;
@@ -4718,7 +5301,32 @@ _.setPoints = function setPoints_11(){
 _.opheight = 0;
 _.opwidth = 0;
 var modelExternalNodes, modelString = 'OpAmpElm 1 2 3\rAnalogSwitchElm 4 5 3\rGroundElm 5';
-var Lcom_lushprojects_circuitjs1_client_ComparatorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ComparatorElm', 228);
+var Lcom_lushprojects_circuitjs1_client_ComparatorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ComparatorElm', 230);
+function $setupPins_3(this$static){
+  var bitsY, p;
+  this$static.sizeX = 2;
+  bitsY = this$static.bitOrder == 2?1:this$static.bits;
+  this$static.sizeY = bitsY + 3;
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.bits * 2 + 6, 0, 1);
+  $makeBitPins(this$static, this$static.bits, 1, 3, 0, 'Q', true, true, true);
+  $makeBitPins(this$static, this$static.bits, 1, 2, this$static.bits, 'I', false, false, true);
+  p = this$static.bits * 2;
+  this$static.clk = p;
+  this$static.clr = p + 1;
+  this$static.enp = p + 2;
+  this$static.rco = p + 3;
+  this$static.load_0 = p + 4;
+  this$static.ent = p + 5;
+  this$static.pins[this$static.clk] = new ChipElm$Pin(this$static, 0, 2, '');
+  this$static.pins[this$static.clk].clock = true;
+  this$static.pins[this$static.clr] = new ChipElm$Pin(this$static, bitsY + 1, 2, 'CLR');
+  this$static.pins[this$static.enp] = new ChipElm$Pin(this$static, bitsY + 2, 2, 'EnP');
+  this$static.pins[this$static.rco] = new ChipElm$Pin(this$static, 0, 3, 'RCO');
+  this$static.pins[this$static.rco].output = true;
+  this$static.pins[this$static.load_0] = new ChipElm$Pin(this$static, bitsY + 1, 3, 'LOAD');
+  this$static.pins[this$static.ent] = new ChipElm$Pin(this$static, bitsY + 2, 3, 'EnT');
+}
+
 function Counter2Elm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
@@ -4732,8 +5340,8 @@ function Counter2Elm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(110, 9, {9:1, 4:1, 110:1, 7:1}, Counter2Elm);
-_.dumpXml = function dumpXml_12(doc, elem){
+defineClass(110, 10, {10:1, 4:1, 110:1, 7:1}, Counter2Elm);
+_.dumpXml = function dumpXml_14(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'mo', this.modulus);
 }
@@ -4777,49 +5385,28 @@ _.execute_0 = function execute_1(){
   $writeOutput(this, this.rco, this.carry && this.pins[this.ent].value_0);
 }
 ;
-_.getDumpType = function getDumpType_17(){
+_.getDumpType = function getDumpType_20(){
   return 421;
 }
 ;
-_.getPostCount = function getPostCount_14(){
+_.getPostCount = function getPostCount_16(){
   return this.bits * 2 + 6;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_11(){
+_.getVoltageSourceCount = function getVoltageSourceCount_13(){
   return this.bits + 1;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_4(){
+_.getXmlDumpType = function getXmlDumpType_6(){
   return 'ctr2';
 }
 ;
-_.needsBits = function needsBits_1(){
+_.needsBits = function needsBits_2(){
   return true;
 }
 ;
-_.setupPins = function setupPins_6(){
-  var bitsY, p;
-  this.sizeX = 2;
-  bitsY = this.bitOrder == 2?1:this.bits;
-  this.sizeY = bitsY + 3;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this.bits * 2 + 6, 0, 1);
-  $makeBitPins(this, this.bits, 1, 3, 0, 'Q', true, true, true);
-  $makeBitPins(this, this.bits, 1, 2, this.bits, 'I', false, false, true);
-  p = this.bits * 2;
-  this.clk = p;
-  this.clr = p + 1;
-  this.enp = p + 2;
-  this.rco = p + 3;
-  this.load_0 = p + 4;
-  this.ent = p + 5;
-  this.pins[this.clk] = new ChipElm$Pin(this, 0, 2, '');
-  this.pins[this.clk].clock = true;
-  this.pins[this.clr] = new ChipElm$Pin(this, bitsY + 1, 2, 'CLR');
-  this.pins[this.enp] = new ChipElm$Pin(this, bitsY + 2, 2, 'EnP');
-  this.pins[this.rco] = new ChipElm$Pin(this, 0, 3, 'RCO');
-  this.pins[this.rco].output = true;
-  this.pins[this.load_0] = new ChipElm$Pin(this, bitsY + 1, 3, 'LOAD');
-  this.pins[this.ent] = new ChipElm$Pin(this, bitsY + 2, 3, 'EnT');
+_.setupPins = function setupPins_7(){
+  $setupPins_3(this);
 }
 ;
 _.carry = false;
@@ -4846,8 +5433,8 @@ function CounterElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(69, 9, {9:1, 4:1, 69:1, 7:1}, CounterElm);
-_.dumpXml = function dumpXml_13(doc, elem){
+defineClass(70, 10, {10:1, 4:1, 70:1, 7:1}, CounterElm);
+_.dumpXml = function dumpXml_15(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_2(elem, 'in', this.invertreset);
   dumpAttr_0(elem, 'mo', this.modulus);
@@ -4875,30 +5462,30 @@ _.execute_0 = function execute_2(){
   this.lastClock = this.pins[0].value_0;
 }
 ;
-_.getDumpType = function getDumpType_18(){
+_.getDumpType = function getDumpType_21(){
   return 164;
 }
 ;
-_.getPostCount = function getPostCount_15(){
+_.getPostCount = function getPostCount_17(){
   return (this.flags & 4) != 0?this.bits + 3:this.bits + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_12(){
+_.getVoltageSourceCount = function getVoltageSourceCount_14(){
   return this.bits;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_5(){
+_.getXmlDumpType = function getXmlDumpType_7(){
   return 'ctr';
 }
 ;
-_.needsBits = function needsBits_2(){
+_.needsBits = function needsBits_3(){
   return true;
 }
 ;
-_.setupPins = function setupPins_7(){
+_.setupPins = function setupPins_8(){
   this.sizeX = 2;
   this.sizeY = this.bitOrder == 2?3:this.bits;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, (this.flags & 4) != 0?this.bits + 3:this.bits + 2, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, (this.flags & 4) != 0?this.bits + 3:this.bits + 2, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, '');
   this.pins[0].clock = true;
   this.pins[1] = new ChipElm$Pin(this, this.sizeY - 1, 2, 'R');
@@ -4909,111 +5496,38 @@ _.setupPins = function setupPins_7(){
 ;
 _.invertreset = false;
 _.modulus = 0;
-var Lcom_lushprojects_circuitjs1_client_CounterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CounterElm', 69);
-function $dumpXml_2(this$static, elem){
-  dumpAttr_1(elem, 'x', this$static.x_0 + ' ' + this$static.y_0 + ' ' + this$static.x2 + ' ' + this$static.y2);
-  dumpAttr_0(elem, 'f', this$static.flags);
-  this$static.position != 0 && dumpAttr_0(elem, 'p', this$static.position);
-  this$static.momentary && dumpAttr_2(elem, 'mm', this$static.momentary);
-  this$static.label_0 != null && dumpAttr_1(elem, 'lab', this$static.label_0);
-  this$static.resistance != 0 && dumpAttr(elem, 'r', this$static.resistance);
-}
-
-function $setPoints_4(this$static){
-  $setPoints(this$static);
-  $calcLeads(this$static, 32);
-  new Point;
-  new Point;
-  if ((this$static.flags & 2) != 0) {
-    this$static.extraPoints = $newPointArray(7);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[0], 0.5, 8);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[1], 0.5, 24);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[2], 0.4, 24);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[3], 0.6, 24);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[4], 0.5, 19);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[5], 0.4, 16);
-    $interpPoint_2(this$static.lead1, this$static.lead2, this$static.extraPoints[6], 0.5, 13);
-  }
-}
-
-function SwitchElm(xa, ya, xb, yb, f, st){
-  var str;
-  CircuitElm_0.call(this, xa, ya, xb, yb, f);
-  str = $nextToken(st);
-  $compareTo(str, 'true') == 0?(this.position = instanceOf(this, 57)?0:1):$compareTo(str, 'false') == 0?(this.position = instanceOf(this, 57)?1:0):(this.position = (new Integer_0(str)).value_0);
-  this.momentary = $booleanValue(($clinit_Boolean() , $equalsIgnoreCase($nextToken(st))));
-  this.label_0 = null;
-  (this.flags & 4) != 0 && (this.label_0 = unescape_0($nextToken(st)));
-}
-
-defineClass(24, 4, $intern_35, SwitchElm);
-_.calculateCurrent = function calculateCurrent_5(){
-  this.position == 1?(this.current_1 = 0):this.resistance > 0?(this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance):this.inComposite && (this.current_1 = (this.volts[0] - this.volts[1]) / $intern_27);
-}
-;
-_.dumpXml = function dumpXml_14(doc, elem){
-  $dumpXml_2(this, elem);
-}
-;
-_.getConnection = function getConnection_10(n1, n2){
-  return this.position == 0;
-}
-;
-_.getDumpType = function getDumpType_19(){
-  return 115;
-}
-;
-_.isRemovableWire = function isRemovableWire_0(){
-  return this.position == 0 && !this.inComposite && this.resistance == 0;
-}
-;
-_.isWireEquivalent = function isWireEquivalent_1(){
-  return this.position == 0 && !this.inComposite && this.resistance == 0;
-}
-;
-_.setPoints = function setPoints_12(){
-  $setPoints_4(this);
-}
-;
-_.stamp = function stamp_16(){
-  this.position == 0 && (this.resistance > 0?$stampResistor(this.nodes[0], this.nodes[1], this.resistance):this.inComposite && $stampResistor(this.nodes[0], this.nodes[1], $intern_27));
-}
-;
-_.momentary = false;
-_.position = 0;
-_.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_SwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SwitchElm', 24);
+var Lcom_lushprojects_circuitjs1_client_CounterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CounterElm', 70);
 function CrossSwitchElm(xa, ya, xb, yb, f, st){
   SwitchElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(232, 24, $intern_35, CrossSwitchElm);
-_.calculateCurrent = function calculateCurrent_6(){
+defineClass(235, 23, $intern_30, CrossSwitchElm);
+_.calculateCurrent = function calculateCurrent_7(){
   var dst, i;
   if (this.resistance > 0)
     for (i = 0; i != 2; i++) {
       dst = this.position == 0?i * 2 + 1:3 - i * 2;
-      this.currents[i] = (this.volts[i * 2] - this.volts[dst]) / this.resistance;
+      this.currents_0[i] = (this.volts[i * 2] - this.volts[dst]) / this.resistance;
     }
 }
 ;
-_.getConnection = function getConnection_11(n1, n2){
+_.getConnection = function getConnection_12(n1, n2){
   return this.position == 0?n1 == 0 && n2 == 1 || n1 == 1 && n2 == 0 || n1 == 2 && n2 == 3 || n1 == 3 && n2 == 2:n1 == 0 && n2 == 3 || n1 == 3 && n2 == 0 || n1 == 2 && n2 == 1 || n1 == 1 && n2 == 2;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_5(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_7(n){
   if (n == 0 || n == 2)
-    return -this.currents[n / 2 | 0];
+    return -this.currents_0[n / 2 | 0];
   if (this.position == 0)
-    return this.currents[n / 2 | 0];
-  return this.currents[1 - (n / 2 | 0)];
+    return this.currents_0[n / 2 | 0];
+  return this.currents_0[1 - (n / 2 | 0)];
 }
 ;
-_.getDumpType = function getDumpType_20(){
+_.getDumpType = function getDumpType_22(){
   return 430;
 }
 ;
-_.getPost = function getPost_5(n){
+_.getPost = function getPost_6(n){
   if (n == 0 || n == 2)
     return this.polePosts[n / 2 | 0];
   if (n == 1)
@@ -5021,38 +5535,38 @@ _.getPost = function getPost_5(n){
   return this.crossPoints[5];
 }
 ;
-_.getPostCount = function getPostCount_16(){
+_.getPostCount = function getPostCount_18(){
   return 4;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_13(){
+_.getVoltageSourceCount = function getVoltageSourceCount_15(){
   return this.resistance > 0?0:2;
 }
 ;
-_.isRemovableWire = function isRemovableWire_1(){
+_.isRemovableWire = function isRemovableWire_3(){
   return false;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_2(){
+_.isWireEquivalent = function isWireEquivalent_4(){
   return this.resistance == 0;
 }
 ;
-_.setCurrent = function setCurrent_3(vs, c){
-  vs == this.voltageSources[0]?(this.currents[0] = c):(this.currents[1] = c);
+_.setCurrent = function setCurrent_4(vs, c){
+  vs == this.voltageSources[0]?(this.currents_0[0] = c):(this.currents_0[1] = c);
 }
 ;
-_.setPoints = function setPoints_13(){
+_.setPoints = function setPoints_14(){
   var dp, i, offset;
-  $setPoints_4(this);
+  $setPoints_3(this);
   $calcLeads(this, 32);
-  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, 2, 0, 1);
+  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, 2, 0, 1);
   this.throwPosts = $newPointArray(4);
   this.throwLeads = $newPointArray(8);
   this.poleLeads = $newPointArray(2);
   this.polePosts = $newPointArray(2);
   $newPointArray(2);
   this.crossPoints = $newPointArray(6);
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
   for (i = 0; i != 2; i++) {
     offset = -i * 16 * 3;
     $interpPoint_2(this.point1, this.point2, this.polePosts[i], 0, offset);
@@ -5073,12 +5587,12 @@ _.setPoints = function setPoints_13(){
   $interpPoint_2(this.point1, this.point2, this.crossPoints[5], 1 + dp * 3, -64);
 }
 ;
-_.setVoltageSource = function setVoltageSource_7(j, vs){
+_.setVoltageSource = function setVoltageSource_8(j, vs){
   this.voltageSources[j] = vs;
   $setNodes(vs, this.nodes[j * 2], this.nodes[j * 2 + 1]);
 }
 ;
-_.stamp = function stamp_17(){
+_.stamp = function stamp_18(){
   var i;
   if (this.position == 0) {
     for (i = 0; i != 2; i++) {
@@ -5100,14 +5614,14 @@ _.validate = function validate_7(){
     dst = this.position == 0?i * 2 + 1:3 - i * 2;
     fpi = new FindPathInfo(2, this, this.nodes[i * 2], sim);
     if ($findPath(fpi, this.nodes[dst])) {
-      this.resistance = $intern_27;
+      this.resistance = $intern_28;
       return false;
     }
   }
   return true;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_CrossSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CrossSwitchElm', 232);
+var Lcom_lushprojects_circuitjs1_client_CrossSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CrossSwitchElm', 235);
 function $setBroken(this$static, b){
   this$static.broken = b && !(this$static.maxVoltage > 0);
 }
@@ -5125,7 +5639,7 @@ function $setPoints_5(this$static){
 
 function CurrentElm(){
   CircuitElm.call(this, 0, 0);
-  this.currentValue = $intern_30;
+  this.currentValue = $intern_32;
   this.maxVoltage = 0;
 }
 
@@ -5140,10 +5654,10 @@ function CurrentElm_0(xa, ya, xb, yb, f, st){
     if (!instanceOf($e0, 13))
       throw toJs($e0);
   }
-  this.currentValue == 0 && (this.currentValue = $intern_30);
+  this.currentValue == 0 && (this.currentValue = $intern_32);
 }
 
-defineClass(49, 4, {4:1, 49:1, 7:1}, CurrentElm, CurrentElm_0);
+defineClass(50, 4, {4:1, 50:1, 7:1}, CurrentElm, CurrentElm_0);
 _.doStep = function doStep_13(){
   var absG, arg, g, i, maxStep, sech2, tanhArg, vMid, vStart, vWidth, vd, vt;
   if (this.broken || !(this.maxVoltage > 0))
@@ -5152,7 +5666,7 @@ _.doStep = function doStep_13(){
   vStart = 0.95 * this.maxVoltage;
   vWidth = this.maxVoltage - vStart;
   vMid = (vStart + this.maxVoltage) / 2;
-  vt = $wnd.Math.max(vWidth / 5, $intern_27);
+  vt = $wnd.Math.max(vWidth / 5, $intern_28);
   if (this.lastVoltDiff < vStart && vd > vStart) {
     vd = vStart;
     sim.converged = false;
@@ -5162,7 +5676,7 @@ _.doStep = function doStep_13(){
     sim.converged = false;
   }
    else if (this.lastVoltDiff >= vStart && this.lastVoltDiff <= this.maxVoltage) {
-    maxStep = $wnd.Math.max(vWidth / 4, $intern_30);
+    maxStep = $wnd.Math.max(vWidth / 4, $intern_32);
     if (vd > this.lastVoltDiff + maxStep) {
       vd = this.lastVoltDiff + maxStep;
       sim.converged = false;
@@ -5178,21 +5692,25 @@ _.doStep = function doStep_13(){
   i = this.currentValue * 0.5 * (1 - tanhArg);
   sech2 = 1 - tanhArg * tanhArg;
   g = -this.currentValue * 0.5 * sech2 / vt * vd;
-  absG = $wnd.Math.abs(g) + $intern_32;
+  absG = $wnd.Math.abs(g) + $intern_34;
   $stampResistor(this.nodes[0], this.nodes[1], 1 / absG);
   $stampCurrentSource(this.nodes[0], this.nodes[1], i - g * vd);
   this.current_1 = i;
 }
 ;
-_.dumpXml = function dumpXml_15(doc, elem){
+_.dumpXml = function dumpXml_16(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'cu', this.currentValue);
   this.maxVoltage > 0 && dumpAttr(elem, 'mv', this.maxVoltage);
 }
 ;
-_.getDumpType = function getDumpType_21(){
+_.getDumpType = function getDumpType_23(){
   return 105;
+}
+;
+_.getPower = function getPower_4(){
+  return -(this.volts[1] - this.volts[0]) * this.current_1;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_5(){
@@ -5203,18 +5721,18 @@ _.nonLinear_0 = function nonLinear_4(){
   return this.maxVoltage > 0;
 }
 ;
-_.reset_0 = function reset_8(){
+_.reset_0 = function reset_9(){
   $reset(this);
   this.lastVoltDiff = 0;
 }
 ;
-_.setPoints = function setPoints_14(){
+_.setPoints = function setPoints_15(){
   $setPoints_5(this);
 }
 ;
-_.stamp = function stamp_18(){
+_.stamp = function stamp_19(){
   if (this.broken) {
-    $stampResistor(this.nodes[0], this.nodes[1], $intern_29);
+    $stampResistor(this.nodes[0], this.nodes[1], $intern_31);
     this.current_1 = 0;
   }
    else if (this.maxVoltage > 0)
@@ -5236,9 +5754,9 @@ _.broken = false;
 _.currentValue = 0;
 _.lastVoltDiff = 0;
 _.maxVoltage = 0;
-var Lcom_lushprojects_circuitjs1_client_CurrentElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CurrentElm', 49);
+var Lcom_lushprojects_circuitjs1_client_CurrentElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CurrentElm', 50);
 function $allocPins(this$static, n){
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, n, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, n, 0, 1);
 }
 
 function $setPin(this$static, n, p, s, t){
@@ -5252,23 +5770,23 @@ function CustomCompositeChipElm(xx, yy){
   $setSize(this, 2);
 }
 
-defineClass(247, 9, $intern_17, CustomCompositeChipElm);
-_.getPostCount = function getPostCount_17(){
+defineClass(251, 10, $intern_18, CustomCompositeChipElm);
+_.getPostCount = function getPostCount_19(){
   return this.pins == null?1:this.pins.length;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_14(){
+_.getVoltageSourceCount = function getVoltageSourceCount_16(){
   return 0;
 }
 ;
-_.needsBits = function needsBits_3(){
+_.needsBits = function needsBits_4(){
   return false;
 }
 ;
-_.setupPins = function setupPins_8(){
+_.setupPins = function setupPins_9(){
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_CustomCompositeChipElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomCompositeChipElm', 247);
+var Lcom_lushprojects_circuitjs1_client_CustomCompositeChipElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomCompositeChipElm', 251);
 function $dumpXmlModel(this$static, doc){
   var i;
   if (this$static.compElmList) {
@@ -5285,7 +5803,7 @@ function $propagateHighVoltage(this$static){
   for (i = 0; i != this$static.compElmList.arrayList.array.length; i++) {
     ce = castTo($get_2(this$static.compElmList, i), 4);
     ce.setHighVoltage(this$static.highVoltage);
-    instanceOf(ce, 152) && $propagateHighVoltage(castTo(ce, 152));
+    instanceOf(ce, 155) && $propagateHighVoltage(castTo(ce, 155));
   }
 }
 
@@ -5300,7 +5818,7 @@ function $setPoints_6(this$static){
   this$static.chip.sizeY = this$static.model.sizeY;
   $allocPins(this$static.chip, this$static.postCount);
   for (i = 0; i != this$static.postCount; i++) {
-    pin = castTo($get_2(this$static.model.extList, i), 72);
+    pin = castTo($get_2(this$static.model.extList, i), 73);
     $setPin(this$static.chip, i, pin.pos, pin.side, pin.name_0);
     this$static.chip.pins[i].busWidth = pin.busWidth;
     this$static.chip.pins[i].busZ = pin.busZ;
@@ -5319,9 +5837,9 @@ function $updateModels(this$static){
   if (!this$static.model)
     return;
   this$static.postCount = this$static.model.extList.arrayList.array.length;
-  externalNodes = initUnidimensionalArray(I_classLit, $intern_15, 5, this$static.postCount, 15, 1);
+  externalNodes = initUnidimensionalArray(I_classLit, $intern_16, 5, this$static.postCount, 15, 1);
   for (i = 0; i != this$static.postCount; i++)
-    externalNodes[i] = castTo($get_2(this$static.model.extList, i), 72).node;
+    externalNodes[i] = castTo($get_2(this$static.model.extList, i), 73).node;
   $loadCompositeXml(this$static, $getElmEntries(this$static.model), externalNodes);
   $propagateHighVoltage(this$static);
   $allocNodes(this$static);
@@ -5338,8 +5856,8 @@ function CustomCompositeElm(name_0){
   $updateModels(this);
 }
 
-defineClass(152, 67, {4:1, 152:1, 7:1}, CustomCompositeElm);
-_.dumpXml = function dumpXml_16(doc, elem){
+defineClass(155, 65, {4:1, 155:1, 7:1}, CustomCompositeElm);
+_.dumpXml = function dumpXml_17(doc, elem){
   $dumpXmlModel(this, doc);
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
@@ -5351,19 +5869,19 @@ _.dumpXmlModel = function dumpXmlModel_0(doc){
   $dumpXmlModel(this, doc);
 }
 ;
-_.getDumpType = function getDumpType_22(){
+_.getDumpType = function getDumpType_24(){
   return 410;
 }
 ;
-_.getPostCount = function getPostCount_18(){
+_.getPostCount = function getPostCount_20(){
   return this.postCount;
 }
 ;
-_.getPostWidth = function getPostWidth_1(n){
+_.getPostWidth = function getPostWidth_2(n){
   return this.chip?$getPostWidth(this.chip, n):1;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_6(){
+_.getXmlDumpType = function getXmlDumpType_8(){
   return 'cc';
 }
 ;
@@ -5371,13 +5889,13 @@ _.setHighVoltage = function setHighVoltage_2(hv){
   this.highVoltage = hv;
 }
 ;
-_.setPoints = function setPoints_15(){
+_.setPoints = function setPoints_16(){
   $setPoints_6(this);
 }
 ;
 _.highVoltage = 0;
 _.postCount = 0;
-var Lcom_lushprojects_circuitjs1_client_CustomCompositeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomCompositeElm', 152);
+var Lcom_lushprojects_circuitjs1_client_CustomCompositeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomCompositeElm', 155);
 function $buildXmlElement(this$static, doc, elem){
   var bcs, children, ent, ext, i, i0, imported, node;
   dumpAttr_1(elem, 'nm', this$static.name_0);
@@ -5387,7 +5905,7 @@ function $buildXmlElement(this$static, doc, elem){
   bcs = $busNodesConsecutive(this$static);
   bcs && (checkAttr(elem, 'bcs') , $setAttribute(elem, 'bcs', '1'));
   for (i0 = 0; i0 != this$static.extList.arrayList.array.length; i0++) {
-    ent = castTo($get_2(this$static.extList, i0), 72);
+    ent = castTo($get_2(this$static.extList, i0), 73);
     if (bcs && ent.busZ > 0)
       continue;
     ext = $createElement(doc, 'ext');
@@ -5401,12 +5919,12 @@ function $buildXmlElement(this$static, doc, elem){
     }
     $appendChild(elem, ext);
   }
-  children = new NodeListImpl(getChildNodes(castTo(build(getDocumentElement(this$static.elmDoc.jsObject)), 53).jsObject));
+  children = new NodeListImpl(getChildNodes(castTo(build(getDocumentElement(this$static.elmDoc.jsObject)), 55).jsObject));
   for (i = 0; i < getLength(children.jsObject); i++) {
     node = build(item_1(children.jsObject, i));
     if (getNodeType(node.jsObject) != 1)
       continue;
-    imported = castTo($importNode(doc, node), 53);
+    imported = castTo($importNode(doc, node), 55);
     $appendChild(elem, imported);
   }
 }
@@ -5414,8 +5932,8 @@ function $buildXmlElement(this$static, doc, elem){
 function $busNodesConsecutive(this$static){
   var ent, i;
   for (i = 0; i < this$static.extList.arrayList.array.length; i++) {
-    ent = castTo($get_2(this$static.extList, i), 72);
-    if (ent.busZ > 0 && ent.node != castTo($get_2(this$static.extList, i - 1), 72).node + 1)
+    ent = castTo($get_2(this$static.extList, i), 73);
+    if (ent.busZ > 0 && ent.node != castTo($get_2(this$static.extList, i - 1), 73).node + 1)
       return false;
   }
   return true;
@@ -5423,7 +5941,7 @@ function $busNodesConsecutive(this$static){
 
 function $convertOldFormatToXml(this$static, nodeList, elmDump){
   var ce, ceFlags, ceType, child, dumpedCe, elmSt, line, modelLinet, nn, root, stCe, stModel;
-  this$static.elmDoc = ($clinit_XMLParser() , castTo(build(document.implementation.createDocument('', '', null)), 279));
+  this$static.elmDoc = ($clinit_XMLParser() , castTo(build(document.implementation.createDocument('', '', null)), 283));
   root = $createElement(this$static.elmDoc, 'elms');
   $appendChild(this$static.elmDoc, root);
   modelLinet = new StringTokenizer_0(nodeList, '\r');
@@ -5444,7 +5962,7 @@ function $convertOldFormatToXml(this$static, nodeList, elmDump){
       ceFlags = __parseAndValidateInt($nextToken(stCe), 10);
       ce = createCe(ce.getDumpType(), ceFlags, stCe);
     }
-    instanceOf(ce, 42) && (castTo(ce, 42).flags |= 1);
+    instanceOf(ce, 43) && (castTo(ce, 43).flags |= 1);
     child = $createElement(this$static.elmDoc, ce.getXmlDumpType());
     dumpAttr_1(child, 'nn', nn);
     ce.dumpXml(this$static.elmDoc, child);
@@ -5460,16 +5978,16 @@ function $dumpXml_3(this$static, doc){
   this$static.dumped = true;
   elem = $createElement(doc, 'ccm');
   $buildXmlElement(this$static, doc, elem);
-  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 53), elem);
+  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 55), elem);
 }
 
 function $getElmEntries(this$static){
   var children, entries, i, node;
   entries = new Vector;
-  children = new NodeListImpl(getChildNodes(castTo(build(getDocumentElement(this$static.elmDoc.jsObject)), 53).jsObject));
+  children = new NodeListImpl(getChildNodes(castTo(build(getDocumentElement(this$static.elmDoc.jsObject)), 55).jsObject));
   for (i = 0; i < getLength(children.jsObject); i++) {
     node = build(item_1(children.jsObject, i));
-    getNodeType(node.jsObject) == 1 && $add_2(entries, castTo(node, 53));
+    getNodeType(node.jsObject) == 1 && $add_2(entries, castTo(node, 55));
   }
   return entries;
 }
@@ -5509,7 +6027,7 @@ function getModelWithName(name_0){
 
 function loadInternalModels(){
   var i, model, models, st;
-  models = stampJavaTypeInfo(getClassLiteralForArray(Ljava_lang_String_2_classLit, 1), $intern_34, 2, 6, ['. ~LM317-v2 0 2 2 3 adj 2 1 1 in 1 0 2 out 3 0 3 JfetElm\\s3\\s4\\s1\\s\\rResistorElm\\s5\\s39\\rCapacitorElm\\s39\\s6\\rCapacitorElm\\s39\\s5\\rTransistorElm\\s39\\s5\\s6\\s\\rResistorElm\\s7\\s40\\rCapacitorElm\\s40\\s8\\rCapacitorElm\\s40\\s5\\rTransistorElm\\s40\\s5\\s8\\s\\rResistorElm\\s5\\s41\\rCapacitorElm\\s41\\s9\\rCapacitorElm\\s41\\s7\\rTransistorElm\\s41\\s7\\s9\\s\\rResistorElm\\s7\\s42\\rCapacitorElm\\s42\\s3\\rCapacitorElm\\s42\\s10\\rTransistorElm\\s42\\s10\\s3\\s\\rResistorElm\\s10\\s43\\rCapacitorElm\\s43\\s11\\rCapacitorElm\\s43\\s3\\rTransistorElm\\s43\\s3\\s11\\s\\rResistorElm\\s10\\s44\\rCapacitorElm\\s44\\s13\\rCapacitorElm\\s44\\s12\\rTransistorElm\\s44\\s12\\s13\\s\\rResistorElm\\s5\\s45\\rCapacitorElm\\s45\\s14\\rCapacitorElm\\s45\\s11\\rTransistorElm\\s45\\s11\\s14\\s\\rResistorElm\\s12\\s46\\rCapacitorElm\\s46\\s11\\rCapacitorElm\\s46\\s15\\rTransistorElm\\s46\\s15\\s11\\s\\rResistorElm\\s5\\s47\\rCapacitorElm\\s47\\s17\\rCapacitorElm\\s47\\s16\\rTransistorElm\\s47\\s16\\s17\\s\\rResistorElm\\s15\\s48\\rCapacitorElm\\s48\\s18\\rCapacitorElm\\s48\\s16\\rTransistorElm\\s48\\s16\\s18\\s\\rResistorElm\\s19\\s49\\rCapacitorElm\\s49\\s16\\rCapacitorElm\\s49\\s3\\rTransistorElm\\s49\\s3\\s16\\s\\rResistorElm\\s20\\s50\\rCapacitorElm\\s50\\s19\\rCapacitorElm\\s50\\s1\\rTransistorElm\\s50\\s1\\s19\\s\\rResistorElm\\s5\\s51\\rCapacitorElm\\s51\\s21\\rCapacitorElm\\s51\\s20\\rTransistorElm\\s51\\s20\\s21\\s\\rResistorElm\\s22\\s52\\rCapacitorElm\\s52\\s20\\rCapacitorElm\\s52\\s3\\rTransistorElm\\s52\\s3\\s20\\s\\rResistorElm\\s23\\s53\\rCapacitorElm\\s53\\s16\\rCapacitorElm\\s53\\s22\\rTransistorElm\\s53\\s22\\s16\\s\\rResistorElm\\s3\\s54\\rCapacitorElm\\s54\\s24\\rCapacitorElm\\s54\\s22\\rTransistorElm\\s54\\s22\\s24\\s\\rResistorElm\\s23\\s55\\rCapacitorElm\\s55\\s16\\rCapacitorElm\\s55\\s23\\rTransistorElm\\s55\\s23\\s16\\s\\rResistorElm\\s3\\s56\\rCapacitorElm\\s56\\s25\\rCapacitorElm\\s56\\s23\\rTransistorElm\\s56\\s23\\s25\\s\\rResistorElm\\s26\\s57\\rCapacitorElm\\s57\\s16\\rCapacitorElm\\s57\\s3\\rTransistorElm\\s57\\s3\\s16\\s\\rResistorElm\\s27\\s58\\rCapacitorElm\\s58\\s3\\rCapacitorElm\\s58\\s26\\rTransistorElm\\s58\\s26\\s3\\s\\rResistorElm\\s28\\s59\\rCapacitorElm\\s59\\s1\\rCapacitorElm\\s59\\s28\\rTransistorElm\\s59\\s28\\s1\\s\\rResistorElm\\s28\\s60\\rCapacitorElm\\s60\\s1\\rCapacitorElm\\s60\\s16\\rTransistorElm\\s60\\s16\\s1\\s\\rResistorElm\\s16\\s61\\rCapacitorElm\\s61\\s29\\rCapacitorElm\\s61\\s28\\rTransistorElm\\s61\\s28\\s29\\s\\rResistorElm\\s31\\s62\\rCapacitorElm\\s62\\s32\\rCapacitorElm\\s62\\s30\\rTransistorElm\\s62\\s30\\s32\\s\\rResistorElm\\s31\\s63\\rCapacitorElm\\s63\\s33\\rCapacitorElm\\s63\\s30\\rTransistorElm\\s63\\s30\\s33\\s\\rResistorElm\\s34\\s64\\rCapacitorElm\\s64\\s35\\rCapacitorElm\\s64\\s1\\rTransistorElm\\s64\\s1\\s35\\s\\rResistorElm\\s35\\s65\\rCapacitorElm\\s65\\s36\\rCapacitorElm\\s65\\s1\\rTransistorElm\\s65\\s1\\s36\\s\\rDiodeElm\\s3\\s4\\rDiodeElm\\s37\\s1\\rDiodeElm\\s32\\s38\\rResistorElm\\s1\\s6\\rResistorElm\\s1\\s9\\rResistorElm\\s1\\s14\\rResistorElm\\s1\\s17\\rResistorElm\\s1\\s21\\rResistorElm\\s4\\s7\\rResistorElm\\s7\\s10\\rResistorElm\\s11\\s12\\rResistorElm\\s8\\s3\\rResistorElm\\s13\\s3\\rResistorElm\\s15\\s3\\rResistorElm\\s18\\s3\\rResistorElm\\s19\\s3\\rResistorElm\\s2\\s24\\rResistorElm\\s24\\s25\\rResistorElm\\s16\\s26\\rResistorElm\\s16\\s31\\rResistorElm\\s29\\s35\\rResistorElm\\s16\\s34\\rResistorElm\\s27\\s30\\rResistorElm\\s30\\s31\\rResistorElm\\s3\\s35\\rResistorElm\\s37\\s38\\rResistorElm\\s33\\s32\\rResistorElm\\s33\\s36\\rResistorElm\\s36\\s3\\rCapacitorElm\\s22\\s3\\rCapacitorElm\\s22\\s2\\rCapacitorElm\\s26\\s27\\rCapacitorElm\\s5\\s3\\rCapacitorElm\\s28\\s3\\rCapacitorElm\\s23\\s3\\r 0\\\\s-7\\\\s0.0001\\s0\\\\s200\\s2\\\\s1.5000000000000002e-13\\\\s0\\\\s0\\s2\\\\s1e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.1\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s200\\s2\\\\s1.5000000000000002e-13\\\\s0\\\\s0\\s2\\\\s1e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.1\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s50\\s2\\\\s4e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s10\\s2\\\\s3e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A2\\s0\\\\s10\\s2\\\\s3e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A2\\s0\\\\s50\\s2\\\\s4e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s20\\s2\\\\s1e-11\\\\s0\\\\s0\\s2\\\\s5e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A5\\s0\\\\s2\\s2\\\\s1e-10\\\\s0\\\\s0\\s2\\\\s5e-11\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A50\\s2\\\\s~lm317-dz\\s2\\\\s~lm317-dz\\s2\\\\s~lm317-dz\\s0\\\\s310\\s0\\\\s310\\s0\\\\s190\\s0\\\\s82\\s0\\\\s5600\\s0\\\\s100000\\s0\\\\s130\\s0\\\\s12400\\s0\\\\s180\\s0\\\\s4100\\s0\\\\s5800\\s0\\\\s72\\s0\\\\s5100\\s0\\\\s12000\\s0\\\\s2400\\s0\\\\s6700\\s0\\\\s12000\\s0\\\\s130\\s0\\\\s370\\s0\\\\s13000\\s0\\\\s400\\s0\\\\s160\\s0\\\\s18000\\s0\\\\s160\\s0\\\\s3\\s0\\\\s0.1\\s2\\\\s3e-11\\\\s0\\\\s0\\s2\\\\s3e-11\\\\s0\\\\s0\\s2\\\\s5e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s1e-12\\\\s0\\\\s0', '. ~TL431 0 1 3 3 A 2 0 1 C 1 0 0 ref 3 1 2 ResistorElm\\s3\\s18\\rCapacitorElm\\s18\\s4\\rCapacitorElm\\s18\\s1\\rTransistorElm\\s18\\s1\\s4\\s\\rResistorElm\\s4\\s5\\rResistorElm\\s5\\s6\\rResistorElm\\s5\\s7\\rResistorElm\\s6\\s19\\rCapacitorElm\\s19\\s2\\rCapacitorElm\\s19\\s6\\rTransistorElm\\s19\\s6\\s2\\s\\rResistorElm\\s6\\s20\\rCapacitorElm\\s20\\s8\\rCapacitorElm\\s20\\s7\\rTransistorElm\\s20\\s7\\s8\\s\\rResistorElm\\s8\\s2\\rResistorElm\\s4\\s21\\rCapacitorElm\\s21\\s10\\rCapacitorElm\\s21\\s9\\rTransistorElm\\s21\\s9\\s10\\s\\rResistorElm\\s10\\s11\\rResistorElm\\s7\\s22\\rCapacitorElm\\s22\\s2\\rCapacitorElm\\s22\\s11\\rTransistorElm\\s22\\s11\\s2\\s\\rResistorElm\\s13\\s23\\rCapacitorElm\\s23\\s2\\rCapacitorElm\\s23\\s12\\rTransistorElm\\s23\\s12\\s2\\s\\rResistorElm\\s9\\s24\\rCapacitorElm\\s24\\s14\\rCapacitorElm\\s24\\s9\\rTransistorElm\\s24\\s9\\s14\\s\\rResistorElm\\s9\\s25\\rCapacitorElm\\s25\\s15\\rCapacitorElm\\s25\\s12\\rTransistorElm\\s25\\s12\\s15\\s\\rResistorElm\\s1\\s14\\rResistorElm\\s1\\s15\\rResistorElm\\s12\\s26\\rCapacitorElm\\s26\\s16\\rCapacitorElm\\s26\\s1\\rTransistorElm\\s26\\s1\\s16\\s\\rResistorElm\\s17\\s16\\rResistorElm\\s17\\s27\\rCapacitorElm\\s27\\s2\\rCapacitorElm\\s27\\s1\\rTransistorElm\\s27\\s1\\s2\\s\\rResistorElm\\s17\\s2\\rResistorElm\\s12\\s28\\rCapacitorElm\\s28\\s3\\rCapacitorElm\\s28\\s12\\rTransistorElm\\s28\\s12\\s3\\s\\rDiodeElm\\s2\\s12\\rResistorElm\\s13\\s6\\rDiodeElm\\s2\\s1\\rCapacitorElm\\s1\\s12\\rCapacitorElm\\s7\\s11\\r 0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s3280\\s0\\\\s2400\\s0\\\\s7200\\s0\\\\s33.333333333333336\\s2\\\\s1.2e-12\\\\s0\\\\s0\\s2\\\\s2.4e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A1.2\\s0\\\\s18.18181818181818\\s2\\\\s2.2000000000000003e-12\\\\s0\\\\s0\\s2\\\\s4.400000000000001e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A2.2\\s0\\\\s800\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s4000\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s80\\s2\\\\s5e-13\\\\s0\\\\s0\\s2\\\\s1e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A0.5\\s0\\\\s80\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s3e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s60\\\\s~tl431ed-qp_ed\\s0\\\\s80\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s3e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s60\\\\s~tl431ed-qp_ed\\s0\\\\s800\\s0\\\\s800\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s150\\s0\\\\s8\\s2\\\\s5e-12\\\\s0\\\\s0\\s2\\\\s1e-11\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A5\\s0\\\\s10000\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s2\\\\s~tl431ed-d_ed\\s0\\\\s1000\\s2\\\\s~tl431ed-d_ed\\s2\\\\s1e-11\\\\s0\\\\s0\\s2\\\\s2e-11\\\\s0\\\\s0']);
+  models = stampJavaTypeInfo(getClassLiteralForArray(Ljava_lang_String_2_classLit, 1), $intern_36, 2, 6, ['. ~LM317-v2 0 2 2 3 adj 2 1 1 in 1 0 2 out 3 0 3 JfetElm\\s3\\s4\\s1\\s\\rResistorElm\\s5\\s39\\rCapacitorElm\\s39\\s6\\rCapacitorElm\\s39\\s5\\rTransistorElm\\s39\\s5\\s6\\s\\rResistorElm\\s7\\s40\\rCapacitorElm\\s40\\s8\\rCapacitorElm\\s40\\s5\\rTransistorElm\\s40\\s5\\s8\\s\\rResistorElm\\s5\\s41\\rCapacitorElm\\s41\\s9\\rCapacitorElm\\s41\\s7\\rTransistorElm\\s41\\s7\\s9\\s\\rResistorElm\\s7\\s42\\rCapacitorElm\\s42\\s3\\rCapacitorElm\\s42\\s10\\rTransistorElm\\s42\\s10\\s3\\s\\rResistorElm\\s10\\s43\\rCapacitorElm\\s43\\s11\\rCapacitorElm\\s43\\s3\\rTransistorElm\\s43\\s3\\s11\\s\\rResistorElm\\s10\\s44\\rCapacitorElm\\s44\\s13\\rCapacitorElm\\s44\\s12\\rTransistorElm\\s44\\s12\\s13\\s\\rResistorElm\\s5\\s45\\rCapacitorElm\\s45\\s14\\rCapacitorElm\\s45\\s11\\rTransistorElm\\s45\\s11\\s14\\s\\rResistorElm\\s12\\s46\\rCapacitorElm\\s46\\s11\\rCapacitorElm\\s46\\s15\\rTransistorElm\\s46\\s15\\s11\\s\\rResistorElm\\s5\\s47\\rCapacitorElm\\s47\\s17\\rCapacitorElm\\s47\\s16\\rTransistorElm\\s47\\s16\\s17\\s\\rResistorElm\\s15\\s48\\rCapacitorElm\\s48\\s18\\rCapacitorElm\\s48\\s16\\rTransistorElm\\s48\\s16\\s18\\s\\rResistorElm\\s19\\s49\\rCapacitorElm\\s49\\s16\\rCapacitorElm\\s49\\s3\\rTransistorElm\\s49\\s3\\s16\\s\\rResistorElm\\s20\\s50\\rCapacitorElm\\s50\\s19\\rCapacitorElm\\s50\\s1\\rTransistorElm\\s50\\s1\\s19\\s\\rResistorElm\\s5\\s51\\rCapacitorElm\\s51\\s21\\rCapacitorElm\\s51\\s20\\rTransistorElm\\s51\\s20\\s21\\s\\rResistorElm\\s22\\s52\\rCapacitorElm\\s52\\s20\\rCapacitorElm\\s52\\s3\\rTransistorElm\\s52\\s3\\s20\\s\\rResistorElm\\s23\\s53\\rCapacitorElm\\s53\\s16\\rCapacitorElm\\s53\\s22\\rTransistorElm\\s53\\s22\\s16\\s\\rResistorElm\\s3\\s54\\rCapacitorElm\\s54\\s24\\rCapacitorElm\\s54\\s22\\rTransistorElm\\s54\\s22\\s24\\s\\rResistorElm\\s23\\s55\\rCapacitorElm\\s55\\s16\\rCapacitorElm\\s55\\s23\\rTransistorElm\\s55\\s23\\s16\\s\\rResistorElm\\s3\\s56\\rCapacitorElm\\s56\\s25\\rCapacitorElm\\s56\\s23\\rTransistorElm\\s56\\s23\\s25\\s\\rResistorElm\\s26\\s57\\rCapacitorElm\\s57\\s16\\rCapacitorElm\\s57\\s3\\rTransistorElm\\s57\\s3\\s16\\s\\rResistorElm\\s27\\s58\\rCapacitorElm\\s58\\s3\\rCapacitorElm\\s58\\s26\\rTransistorElm\\s58\\s26\\s3\\s\\rResistorElm\\s28\\s59\\rCapacitorElm\\s59\\s1\\rCapacitorElm\\s59\\s28\\rTransistorElm\\s59\\s28\\s1\\s\\rResistorElm\\s28\\s60\\rCapacitorElm\\s60\\s1\\rCapacitorElm\\s60\\s16\\rTransistorElm\\s60\\s16\\s1\\s\\rResistorElm\\s16\\s61\\rCapacitorElm\\s61\\s29\\rCapacitorElm\\s61\\s28\\rTransistorElm\\s61\\s28\\s29\\s\\rResistorElm\\s31\\s62\\rCapacitorElm\\s62\\s32\\rCapacitorElm\\s62\\s30\\rTransistorElm\\s62\\s30\\s32\\s\\rResistorElm\\s31\\s63\\rCapacitorElm\\s63\\s33\\rCapacitorElm\\s63\\s30\\rTransistorElm\\s63\\s30\\s33\\s\\rResistorElm\\s34\\s64\\rCapacitorElm\\s64\\s35\\rCapacitorElm\\s64\\s1\\rTransistorElm\\s64\\s1\\s35\\s\\rResistorElm\\s35\\s65\\rCapacitorElm\\s65\\s36\\rCapacitorElm\\s65\\s1\\rTransistorElm\\s65\\s1\\s36\\s\\rDiodeElm\\s3\\s4\\rDiodeElm\\s37\\s1\\rDiodeElm\\s32\\s38\\rResistorElm\\s1\\s6\\rResistorElm\\s1\\s9\\rResistorElm\\s1\\s14\\rResistorElm\\s1\\s17\\rResistorElm\\s1\\s21\\rResistorElm\\s4\\s7\\rResistorElm\\s7\\s10\\rResistorElm\\s11\\s12\\rResistorElm\\s8\\s3\\rResistorElm\\s13\\s3\\rResistorElm\\s15\\s3\\rResistorElm\\s18\\s3\\rResistorElm\\s19\\s3\\rResistorElm\\s2\\s24\\rResistorElm\\s24\\s25\\rResistorElm\\s16\\s26\\rResistorElm\\s16\\s31\\rResistorElm\\s29\\s35\\rResistorElm\\s16\\s34\\rResistorElm\\s27\\s30\\rResistorElm\\s30\\s31\\rResistorElm\\s3\\s35\\rResistorElm\\s37\\s38\\rResistorElm\\s33\\s32\\rResistorElm\\s33\\s36\\rResistorElm\\s36\\s3\\rCapacitorElm\\s22\\s3\\rCapacitorElm\\s22\\s2\\rCapacitorElm\\s26\\s27\\rCapacitorElm\\s5\\s3\\rCapacitorElm\\s28\\s3\\rCapacitorElm\\s23\\s3\\r 0\\\\s-7\\\\s0.0001\\s0\\\\s200\\s2\\\\s1.5000000000000002e-13\\\\s0\\\\s0\\s2\\\\s1e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.1\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s200\\s2\\\\s1.5000000000000002e-13\\\\s0\\\\s0\\s2\\\\s1e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.1\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s50\\s2\\\\s4e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A2\\s0\\\\s100\\s2\\\\s3.0000000000000003e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s10\\s2\\\\s3e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A2\\s0\\\\s10\\s2\\\\s3e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s40\\\\s~lm317-qpl-A2\\s0\\\\s50\\s2\\\\s4e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s500\\s2\\\\s4e-13\\\\s0\\\\s0\\s2\\\\s2e-13\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A0.2\\s0\\\\s20\\s2\\\\s1e-11\\\\s0\\\\s0\\s2\\\\s5e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A5\\s0\\\\s2\\s2\\\\s1e-10\\\\s0\\\\s0\\s2\\\\s5e-11\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s80\\\\s~lm317-qnl-A50\\s2\\\\s~lm317-dz\\s2\\\\s~lm317-dz\\s2\\\\s~lm317-dz\\s0\\\\s310\\s0\\\\s310\\s0\\\\s190\\s0\\\\s82\\s0\\\\s5600\\s0\\\\s100000\\s0\\\\s130\\s0\\\\s12400\\s0\\\\s180\\s0\\\\s4100\\s0\\\\s5800\\s0\\\\s72\\s0\\\\s5100\\s0\\\\s12000\\s0\\\\s2400\\s0\\\\s6700\\s0\\\\s12000\\s0\\\\s130\\s0\\\\s370\\s0\\\\s13000\\s0\\\\s400\\s0\\\\s160\\s0\\\\s18000\\s0\\\\s160\\s0\\\\s3\\s0\\\\s0.1\\s2\\\\s3e-11\\\\s0\\\\s0\\s2\\\\s3e-11\\\\s0\\\\s0\\s2\\\\s5e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s1e-12\\\\s0\\\\s0', '. ~TL431 0 1 3 3 A 2 0 1 C 1 0 0 ref 3 1 2 ResistorElm\\s3\\s18\\rCapacitorElm\\s18\\s4\\rCapacitorElm\\s18\\s1\\rTransistorElm\\s18\\s1\\s4\\s\\rResistorElm\\s4\\s5\\rResistorElm\\s5\\s6\\rResistorElm\\s5\\s7\\rResistorElm\\s6\\s19\\rCapacitorElm\\s19\\s2\\rCapacitorElm\\s19\\s6\\rTransistorElm\\s19\\s6\\s2\\s\\rResistorElm\\s6\\s20\\rCapacitorElm\\s20\\s8\\rCapacitorElm\\s20\\s7\\rTransistorElm\\s20\\s7\\s8\\s\\rResistorElm\\s8\\s2\\rResistorElm\\s4\\s21\\rCapacitorElm\\s21\\s10\\rCapacitorElm\\s21\\s9\\rTransistorElm\\s21\\s9\\s10\\s\\rResistorElm\\s10\\s11\\rResistorElm\\s7\\s22\\rCapacitorElm\\s22\\s2\\rCapacitorElm\\s22\\s11\\rTransistorElm\\s22\\s11\\s2\\s\\rResistorElm\\s13\\s23\\rCapacitorElm\\s23\\s2\\rCapacitorElm\\s23\\s12\\rTransistorElm\\s23\\s12\\s2\\s\\rResistorElm\\s9\\s24\\rCapacitorElm\\s24\\s14\\rCapacitorElm\\s24\\s9\\rTransistorElm\\s24\\s9\\s14\\s\\rResistorElm\\s9\\s25\\rCapacitorElm\\s25\\s15\\rCapacitorElm\\s25\\s12\\rTransistorElm\\s25\\s12\\s15\\s\\rResistorElm\\s1\\s14\\rResistorElm\\s1\\s15\\rResistorElm\\s12\\s26\\rCapacitorElm\\s26\\s16\\rCapacitorElm\\s26\\s1\\rTransistorElm\\s26\\s1\\s16\\s\\rResistorElm\\s17\\s16\\rResistorElm\\s17\\s27\\rCapacitorElm\\s27\\s2\\rCapacitorElm\\s27\\s1\\rTransistorElm\\s27\\s1\\s2\\s\\rResistorElm\\s17\\s2\\rResistorElm\\s12\\s28\\rCapacitorElm\\s28\\s3\\rCapacitorElm\\s28\\s12\\rTransistorElm\\s28\\s12\\s3\\s\\rDiodeElm\\s2\\s12\\rResistorElm\\s13\\s6\\rDiodeElm\\s2\\s1\\rCapacitorElm\\s1\\s12\\rCapacitorElm\\s7\\s11\\r 0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s3280\\s0\\\\s2400\\s0\\\\s7200\\s0\\\\s33.333333333333336\\s2\\\\s1.2e-12\\\\s0\\\\s0\\s2\\\\s2.4e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A1.2\\s0\\\\s18.18181818181818\\s2\\\\s2.2000000000000003e-12\\\\s0\\\\s0\\s2\\\\s4.400000000000001e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A2.2\\s0\\\\s800\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s4000\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s80\\s2\\\\s5e-13\\\\s0\\\\s0\\s2\\\\s1e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A0.5\\s0\\\\s80\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s3e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s60\\\\s~tl431ed-qp_ed\\s0\\\\s80\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s3e-12\\\\s0\\\\s0\\s0\\\\s-1\\\\s0\\\\s0\\\\s60\\\\s~tl431ed-qp_ed\\s0\\\\s800\\s0\\\\s800\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s0\\\\s150\\s0\\\\s8\\s2\\\\s5e-12\\\\s0\\\\s0\\s2\\\\s1e-11\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed-A5\\s0\\\\s10000\\s0\\\\s40\\s2\\\\s1e-12\\\\s0\\\\s0\\s2\\\\s2e-12\\\\s0\\\\s0\\s0\\\\s1\\\\s0\\\\s0\\\\s140\\\\s~tl431ed-qn_ed\\s2\\\\s~tl431ed-d_ed\\s0\\\\s1000\\s2\\\\s~tl431ed-d_ed\\s2\\\\s1e-11\\\\s0\\\\s0\\s2\\\\s2e-11\\\\s0\\\\s0']);
   for (i = 0; i != models.length; i++) {
     st = new StringTokenizer_0(models[i], ' ');
     $nextToken(st);
@@ -5540,7 +6058,7 @@ function undumpModel(st){
   return model;
 }
 
-defineClass(113, 1, {113:1, 105:1}, CustomCompositeModel);
+defineClass(113, 1, {113:1, 106:1}, CustomCompositeModel);
 _.builtin = false;
 _.dumped = false;
 _.flags = 0;
@@ -5549,7 +6067,7 @@ _.sizeX = 0;
 _.sizeY = 0;
 var globalModelMap, localModelMap, sequenceNumber = 0;
 var Lcom_lushprojects_circuitjs1_client_CustomCompositeModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomCompositeModel', 113);
-function $setupPins_3(this$static){
+function $setupPins_4(this$static){
   var i;
   if (this$static.modelName == null) {
     this$static.postCount = this$static.bits;
@@ -5563,7 +6081,7 @@ function $setupPins_3(this$static){
   this$static.sizeY == 0 && (this$static.sizeY = 1);
   this$static.sizeX = 2;
   this$static.postCount = this$static.inputCount + this$static.outputCount;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.postCount, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.postCount, 0, 1);
   for (i = 0; i != this$static.inputCount; i++) {
     this$static.pins[i] = new ChipElm$Pin(this$static, i, 2, this$static.model.inputs[i]);
     $fixName(this$static.pins[i]);
@@ -5573,16 +6091,16 @@ function $setupPins_3(this$static){
     this$static.pins[i + this$static.inputCount].output = true;
     $fixName(this$static.pins[i + this$static.inputCount]);
   }
-  this$static.lastValues = initUnidimensionalArray(Z_classLit, $intern_21, 5, this$static.postCount, 16, 1);
-  this$static.patternValues = initUnidimensionalArray(Z_classLit, $intern_21, 5, 26, 16, 1);
-  this$static.highImpedance = initUnidimensionalArray(Z_classLit, $intern_21, 5, this$static.postCount, 16, 1);
+  this$static.lastValues = initUnidimensionalArray(Z_classLit, $intern_22, 5, this$static.postCount, 16, 1);
+  this$static.patternValues = initUnidimensionalArray(Z_classLit, $intern_22, 5, 26, 16, 1);
+  this$static.highImpedance = initUnidimensionalArray(Z_classLit, $intern_22, 5, this$static.postCount, 16, 1);
 }
 
 function CustomLogicElm(){
   $clinit_ChipElm();
   ChipElm.call(this, 0, 0);
   this.modelName = lastModelName;
-  $setupPins_3(this);
+  $setupPins_4(this);
 }
 
 function CustomLogicElm_0(xa, ya, xb, yb, f, st){
@@ -5590,7 +6108,7 @@ function CustomLogicElm_0(xa, ya, xb, yb, f, st){
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   this.modelName = unescape_0($nextToken(st));
   this.model = getModelWithNameOrCopy(this.modelName, this.model);
-  $setupPins_3(this);
+  $setupPins_4(this);
   $allocNodes(this);
   $setPoints_0(this);
   for (i = 0; i != this.postCount; i++) {
@@ -5601,7 +6119,7 @@ function CustomLogicElm_0(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(182, 9, $intern_17, CustomLogicElm);
+defineClass(184, 10, $intern_18, CustomLogicElm);
 _.doStep = function doStep_14(){
   var add_0, i, p;
   add_0 = !!this.model && this.model.triState?this.outputCount:0;
@@ -5609,12 +6127,12 @@ _.doStep = function doStep_14(){
     p = this.pins[i];
     if (p.output) {
       $updateVoltageSource(p.voltSource, p.value_0?this.highVoltage:0);
-      !!this.model && this.model.triState && $stampResistor(this.nodes[i + add_0], this.nodes[i], this.highImpedance[i]?$intern_29:$intern_27);
+      !!this.model && this.model.triState && $stampResistor(this.nodes[i + add_0], this.nodes[i], this.highImpedance[i]?$intern_31:$intern_28);
     }
   }
 }
 ;
-_.dumpXml = function dumpXml_17(doc, elem){
+_.dumpXml = function dumpXml_18(doc, elem){
   this.model.dumped || $dumpXml_4(this.model, doc);
   $dumpXml(this, elem);
   dumpAttr_1(elem, 'mo', this.modelName);
@@ -5667,7 +6185,7 @@ _.execute_0 = function execute_3(){
     this.lastValues[j] = this.pins[j].value_0;
 }
 ;
-_.getDumpType = function getDumpType_23(){
+_.getDumpType = function getDumpType_25(){
   return 208;
 }
 ;
@@ -5675,15 +6193,15 @@ _.getInternalNodeCount = function getInternalNodeCount_4(){
   return !!this.model && this.model.triState?this.outputCount:0;
 }
 ;
-_.getPostCount = function getPostCount_19(){
+_.getPostCount = function getPostCount_21(){
   return this.postCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_15(){
+_.getVoltageSourceCount = function getVoltageSourceCount_17(){
   return this.outputCount;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_7(){
+_.getXmlDumpType = function getXmlDumpType_9(){
   return 'cl';
 }
 ;
@@ -5691,11 +6209,11 @@ _.nonLinear_0 = function nonLinear_5(){
   return !!this.model && this.model.triState;
 }
 ;
-_.setupPins = function setupPins_9(){
-  $setupPins_3(this);
+_.setupPins = function setupPins_10(){
+  $setupPins_4(this);
 }
 ;
-_.stamp = function stamp_19(){
+_.stamp = function stamp_20(){
   var add_0, i, p;
   add_0 = !!this.model && this.model.triState?this.outputCount:0;
   for (i = 0; i != this.postCount; i++) {
@@ -5708,7 +6226,7 @@ _.inputCount = 0;
 _.outputCount = 0;
 _.postCount = 0;
 var lastModelName = 'default';
-var Lcom_lushprojects_circuitjs1_client_CustomLogicElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomLogicElm', 182);
+var Lcom_lushprojects_circuitjs1_client_CustomLogicElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomLogicElm', 184);
 function $arrayToList(arr){
   var i, x_0;
   if (arr == null)
@@ -5731,7 +6249,7 @@ function $dumpXml_4(this$static, doc){
   dumpAttr_1(elem, 'o', $arrayToList(this$static.outputs));
   dumpAttr_1(elem, 'if', this$static.infoText);
   $appendChild(elem, $createTextNode(doc, this$static.rules_0));
-  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 53), elem);
+  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 55), elem);
 }
 
 function $parseRules(this$static){
@@ -5758,7 +6276,7 @@ function $parseRules(this$static){
       return;
     }
     rl = s0[0];
-    used = initUnidimensionalArray(Z_classLit, $intern_21, 5, 26, 16, 1);
+    used = initUnidimensionalArray(Z_classLit, $intern_22, 5, 26, 16, 1);
     newRl = '';
     for (j = 0; j != rl.length; j++) {
       x_0 = (checkCriticalStringElementIndex(j, rl.length) , rl.charCodeAt(j));
@@ -5770,7 +6288,7 @@ function $parseRules(this$static){
         return;
       }
       if (used[x_0 - 97]) {
-        newRl += String.fromCharCode(x_0 + 65 - 97 & $intern_14);
+        newRl += String.fromCharCode(x_0 + 65 - 97 & $intern_15);
         continue;
       }
       used[x_0 - 97] = true;
@@ -5872,16 +6390,16 @@ function $parseDescription_0(this$static, desc){
   if (this$static.coilCount == 0) {
     return false;
   }
-  this$static.coilNodes = initUnidimensionalArray(I_classLit, $intern_15, 5, this$static.coilCount, 15, 1);
-  this$static.coilInductances = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.coilCount, 15, 1);
-  (this$static.coilCurrents == null || this$static.coilCurrents.length != this$static.coilCount) && (this$static.coilCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.coilCount, 15, 1));
-  this$static.coilCurCounts = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.coilCount, 15, 1);
-  this$static.coilCurSourceValues = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.coilCount, 15, 1);
-  this$static.coilPolarities = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.coilCount, 15, 1);
+  this$static.coilNodes = initUnidimensionalArray(I_classLit, $intern_16, 5, this$static.coilCount, 15, 1);
+  this$static.coilInductances = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.coilCount, 15, 1);
+  (this$static.coilCurrents == null || this$static.coilCurrents.length != this$static.coilCount) && (this$static.coilCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.coilCount, 15, 1));
+  this$static.coilCurCounts = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.coilCount, 15, 1);
+  this$static.coilCurSourceValues = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.coilCount, 15, 1);
+  this$static.coilPolarities = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.coilCount, 15, 1);
   this$static.nodePoints = $newPointArray(this$static.nodeCount);
   this$static.nodeTaps = $newPointArray(this$static.nodeCount);
-  this$static.nodeCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.nodeCount, 15, 1);
-  this$static.nodeCurCounts = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.nodeCount, 15, 1);
+  this$static.nodeCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.nodeCount, 15, 1);
+  this$static.nodeCurCounts = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.nodeCount, 15, 1);
   st = new StringTokenizer_1(desc, ',:+', true);
   nodeNum = 0;
   coilNum = 0;
@@ -5976,7 +6494,7 @@ function $setPoints_7(this$static){
     $interpPoint_2(this$static.point1, this$static.point2, this$static.ptCore[i + 1], 1 - cd, h);
   }
   if (this$static.needDots) {
-    this$static.dots = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this$static.coilCount, 0, 1);
+    this$static.dots = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this$static.coilCount, 0, 1);
     dotp = $wnd.Math.abs(7 / this$static.width_0);
     for (i = 0; i != this$static.coilCount; i++) {
       n = this$static.coilNodes[i];
@@ -5996,14 +6514,14 @@ function CustomTransformerElm(xa, ya, xb, yb, f, st){
   str = $nextToken(st);
   this.description = unescape_0(str);
   this.coilCount = (new Integer_0($nextToken(st))).value_0;
-  this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, this.coilCount, 15, 1);
+  this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, this.coilCount, 15, 1);
   for (i = 0; i != this.coilCount; i++)
     this.coilCurrents[i] = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   $parseDescription_0(this, this.description);
 }
 
-defineClass(74, 4, {4:1, 74:1, 7:1}, CustomTransformerElm);
-_.calculateCurrent = function calculateCurrent_7(){
+defineClass(75, 4, {4:1, 75:1, 7:1}, CustomTransformerElm);
+_.calculateCurrent = function calculateCurrent_8(){
   var i, j, n, ni, val, voltdiff;
   for (i = 0; i != this.nodeCount; i++)
     this.nodeCurrents[i] = 0;
@@ -6031,7 +6549,7 @@ _.doStep = function doStep_15(){
   }
 }
 ;
-_.dumpXml = function dumpXml_18(doc, elem){
+_.dumpXml = function dumpXml_19(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'in', this.inductance);
@@ -6040,7 +6558,7 @@ _.dumpXml = function dumpXml_18(doc, elem){
   dumpAttr_0(elem, 'nc', this.coilCount);
 }
 ;
-_.getConnection = function getConnection_12(n1, n2){
+_.getConnection = function getConnection_13(n1, n2){
   var i;
   for (i = 0; i != this.coilCount; i++)
     if ($comparePair(n1, n2, this.coilNodes[i], this.coilNodes[i] + 1))
@@ -6048,11 +6566,11 @@ _.getConnection = function getConnection_12(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_6(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_8(n){
   return -this.nodeCurrents[n];
 }
 ;
-_.getDumpType = function getDumpType_24(){
+_.getDumpType = function getDumpType_26(){
   return 406;
 }
 ;
@@ -6060,15 +6578,15 @@ _.getMatrixConnection = function getMatrixConnection_4(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_6(n){
+_.getPost = function getPost_7(n){
   return this.nodePoints[n];
 }
 ;
-_.getPostCount = function getPostCount_20(){
+_.getPostCount = function getPostCount_22(){
   return this.nodeCount;
 }
 ;
-_.reset_0 = function reset_9(){
+_.reset_0 = function reset_10(){
   var i;
   for (i = 0; i != this.coilCount; i++)
     this.coilCurrents[i] = this.coilCurSourceValues[i] = this.coilCurCounts[i] = 0;
@@ -6076,13 +6594,13 @@ _.reset_0 = function reset_9(){
     this.volts[i] = this.nodeCurrents[i] = this.nodeCurCounts[i] = 0;
 }
 ;
-_.setPoints = function setPoints_16(){
+_.setPoints = function setPoints_17(){
   $setPoints_7(this);
 }
 ;
-_.stamp = function stamp_20(){
+_.stamp = function stamp_21(){
   var i, j, ni, nj, ts;
-  this.xformMatrix = initMultidimensionalArray(D_classLit, [$intern_9, $intern_10], [11, 5], 15, [this.coilCount, this.coilCount], 2);
+  this.xformMatrix = initMultidimensionalArray(D_classLit, [$intern_10, $intern_11], [11, 5], 15, [this.coilCount, this.coilCount], 2);
   for (i = 0; i != this.coilCount; i++)
     this.xformMatrix[i][i] = this.coilInductances[i];
   for (i = 0; i != this.coilCount; i++)
@@ -6124,13 +6642,13 @@ _.needDots = false;
 _.nodeCount = 0;
 _.primaryCoils = 0;
 _.width_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_CustomTransformerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomTransformerElm', 74);
+var Lcom_lushprojects_circuitjs1_client_CustomTransformerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'CustomTransformerElm', 75);
 function DACElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(166, 9, {9:1, 4:1, 166:1, 7:1}, DACElm);
+defineClass(169, 10, {10:1, 4:1, 169:1, 7:1}, DACElm);
 _.doStep = function doStep_16(){
   var i, ival, ivalmax, v;
   ival = 0;
@@ -6141,28 +6659,28 @@ _.doStep = function doStep_16(){
   $updateVoltageSource(this.pins[this.bits].voltSource, v);
 }
 ;
-_.getDumpType = function getDumpType_25(){
+_.getDumpType = function getDumpType_27(){
   return 166;
 }
 ;
-_.getPostCount = function getPostCount_21(){
+_.getPostCount = function getPostCount_23(){
   return this.bits + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_16(){
+_.getVoltageSourceCount = function getVoltageSourceCount_18(){
   return 1;
 }
 ;
-_.needsBits = function needsBits_4(){
+_.needsBits = function needsBits_5(){
   return true;
 }
 ;
-_.setupPins = function setupPins_10(){
+_.setupPins = function setupPins_11(){
   var bitsY;
   this.sizeX = 2;
   bitsY = this.bitOrder == 2?1:this.bits > 2?this.bits:2;
   this.sizeY = bitsY > 2?bitsY:2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this.bits + 2, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this.bits + 2, 0, 1);
   $makeBitPins(this, this.bits, 0, 2, 0, 'D', false, false, false);
   this.pins[this.bits] = new ChipElm$Pin(this, 0, 3, 'O');
   this.pins[this.bits].output = true;
@@ -6170,11 +6688,11 @@ _.setupPins = function setupPins_10(){
   $allocNodes(this);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_DACElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DACElm', 166);
+var Lcom_lushprojects_circuitjs1_client_DACElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DACElm', 169);
 function DCMotorElm(xa, ya, xb, yb, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, 0);
-  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, 2, 0, 1);
-  this.angle = $intern_25;
+  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, 2, 0, 1);
+  this.angle = $intern_26;
   this.speed = 0;
   this.inductance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.resistance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -6190,8 +6708,8 @@ function DCMotorElm(xa, ya, xb, yb, st){
   $setup_1(this.indInertia, this.J, 0, 2);
 }
 
-defineClass(63, 4, {4:1, 63:1, 7:1}, DCMotorElm);
-_.calculateCurrent = function calculateCurrent_8(){
+defineClass(64, 4, {4:1, 64:1, 7:1}, DCMotorElm);
+_.calculateCurrent = function calculateCurrent_9(){
   this.coilCurrent = $calculateCurrent_1(this.ind, this.volts[0] - this.volts[2]);
   this.inertiaCurrent = $calculateCurrent_1(this.indInertia, this.volts[4] - this.volts[5]);
   this.speed = this.inertiaCurrent;
@@ -6204,7 +6722,7 @@ _.doStep = function doStep_17(){
   $doStep_1(this.indInertia);
 }
 ;
-_.dumpXml = function dumpXml_19(doc, elem){
+_.dumpXml = function dumpXml_20(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'in', this.inductance);
@@ -6217,7 +6735,7 @@ _.dumpXml = function dumpXml_19(doc, elem){
   dumpAttr(elem, 'ta', this.tau);
 }
 ;
-_.getDumpType = function getDumpType_26(){
+_.getDumpType = function getDumpType_28(){
   return 415;
 }
 ;
@@ -6225,15 +6743,15 @@ _.getInternalNodeCount = function getInternalNodeCount_5(){
   return 4;
 }
 ;
-_.getPostCount = function getPostCount_22(){
+_.getPostCount = function getPostCount_24(){
   return 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_17(){
+_.getVoltageSourceCount = function getVoltageSourceCount_19(){
   return 2;
 }
 ;
-_.reset_0 = function reset_10(){
+_.reset_0 = function reset_11(){
   $reset(this);
   $resetTo(this.ind, 0);
   $resetTo(this.indInertia, 0);
@@ -6241,23 +6759,23 @@ _.reset_0 = function reset_10(){
   this.inertiaCurrent = 0;
 }
 ;
-_.setCurrent = function setCurrent_4(vs, c){
+_.setCurrent = function setCurrent_5(vs, c){
   vs == this.voltSources[0] && (this.current_1 = c);
 }
 ;
-_.setPoints = function setPoints_17(){
+_.setPoints = function setPoints_18(){
   $setPoints(this);
   $calcLeads(this, 36);
   $interpPoint(this.point1, this.point2, 0.5);
   $allocNodes(this);
 }
 ;
-_.setVoltageSource = function setVoltageSource_8(n, v){
+_.setVoltageSource = function setVoltageSource_9(n, v){
   this.voltSources[n] = v;
   n == 0?$setNodes(v, this.nodes[3], this.nodes[1]):$setNodes(v, this.nodes[4], ground);
 }
 ;
-_.stamp = function stamp_21(){
+_.stamp = function stamp_22(){
   $stamp_3(this.ind, this.nodes[0], this.nodes[2]);
   $stampResistor(this.nodes[2], this.nodes[3], this.resistance);
   $stampVoltageSource(this.nodes[3], this.nodes[1], this.voltSources[0]);
@@ -6284,13 +6802,13 @@ _.inertiaCurrent = 0;
 _.resistance = 0;
 _.speed = 0;
 _.tau = 0;
-var Lcom_lushprojects_circuitjs1_client_DCMotorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DCMotorElm', 63);
+var Lcom_lushprojects_circuitjs1_client_DCMotorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DCMotorElm', 64);
 function DCVoltageElm(){
   VoltageElm.call(this);
 }
 
-defineClass(187, 20, $intern_26, DCVoltageElm);
-var Lcom_lushprojects_circuitjs1_client_DCVoltageElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DCVoltageElm', 187);
+defineClass(189, 20, $intern_27, DCVoltageElm);
+var Lcom_lushprojects_circuitjs1_client_DCVoltageElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DCVoltageElm', 189);
 function DFlipFlopElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
@@ -6298,7 +6816,7 @@ function DFlipFlopElm(xa, ya, xb, yb, f, st){
   this.justLoaded = true;
 }
 
-defineClass(205, 9, $intern_17, DFlipFlopElm);
+defineClass(207, 10, $intern_18, DFlipFlopElm);
 _.execute_0 = function execute_4(){
   var isReset, isSet;
   if (this.justLoaded) {
@@ -6324,28 +6842,28 @@ _.execute_0 = function execute_4(){
   this.lastClock = this.pins[3].value_0;
 }
 ;
-_.getDumpType = function getDumpType_27(){
+_.getDumpType = function getDumpType_29(){
   return 155;
 }
 ;
-_.getPostCount = function getPostCount_23(){
+_.getPostCount = function getPostCount_25(){
   return 4 + ((this.flags & 2) != 0 || (this.flags & 4) != 0?1:0) + ((this.flags & 4) != 0?1:0);
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_18(){
+_.getVoltageSourceCount = function getVoltageSourceCount_20(){
   return 2;
 }
 ;
-_.reset_0 = function reset_11(){
+_.reset_0 = function reset_12(){
   $reset_0(this);
   this.volts[2] = this.highVoltage;
   this.pins[2].value_0 = true;
 }
 ;
-_.setupPins = function setupPins_11(){
+_.setupPins = function setupPins_12(){
   this.sizeX = 2;
   this.sizeY = 3;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 4 + ((this.flags & 2) != 0 || (this.flags & 4) != 0?1:0) + ((this.flags & 4) != 0?1:0), 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 4 + ((this.flags & 2) != 0 || (this.flags & 4) != 0?1:0) + ((this.flags & 4) != 0?1:0), 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'D');
   this.pins[1] = new ChipElm$Pin(this, 0, 3, 'Q');
   this.pins[1].output = this.pins[1].state = true;
@@ -6363,7 +6881,7 @@ _.setupPins = function setupPins_11(){
 }
 ;
 _.justLoaded = false;
-var Lcom_lushprojects_circuitjs1_client_DFlipFlopElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DFlipFlopElm', 205);
+var Lcom_lushprojects_circuitjs1_client_DFlipFlopElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DFlipFlopElm', 207);
 function DPDTSwitchElm(xa, ya, xb, yb, f, st){
   SwitchElm.call(this, xa, ya, xb, yb, f, st);
   try {
@@ -6376,20 +6894,20 @@ function DPDTSwitchElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(106, 24, {4:1, 106:1, 7:1, 24:1}, DPDTSwitchElm);
-_.calculateCurrent = function calculateCurrent_9(){
+defineClass(107, 23, {4:1, 107:1, 7:1, 23:1}, DPDTSwitchElm);
+_.calculateCurrent = function calculateCurrent_10(){
   var i;
   if (this.resistance > 0)
     for (i = 0; i != this.poleCount; i++)
-      this.currents[i] = (this.volts[i * 3] - this.volts[i * 3 + 1 + this.position]) / this.resistance;
+      this.currents_0[i] = (this.volts[i * 3] - this.volts[i * 3 + 1 + this.position]) / this.resistance;
 }
 ;
-_.dumpXml = function dumpXml_20(doc, elem){
-  $dumpXml_2(this, elem);
+_.dumpXml = function dumpXml_21(doc, elem){
+  $dumpXml_1(this, elem);
   dumpAttr_0(elem, 'po', this.poleCount);
 }
 ;
-_.getConnection = function getConnection_13(n1, n2){
+_.getConnection = function getConnection_14(n1, n2){
   var i;
   for (i = 0; i != this.poleCount; i++)
     if ($comparePair(n1, n2, i * 3, i * 3 + 1 + this.position))
@@ -6397,22 +6915,22 @@ _.getConnection = function getConnection_13(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_7(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_9(n){
   var n3, t;
   t = n / 3 | 0;
   n3 = n % 3;
   if (n3 == 0)
-    return -this.currents[t];
+    return -this.currents_0[t];
   if (n3 == this.position + 1)
-    return this.currents[t];
+    return this.currents_0[t];
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_28(){
+_.getDumpType = function getDumpType_30(){
   return 429;
 }
 ;
-_.getPost = function getPost_7(n){
+_.getPost = function getPost_8(n){
   var n3, t;
   t = n / 3 | 0;
   n3 = n % 3;
@@ -6421,43 +6939,43 @@ _.getPost = function getPost_7(n){
   return this.throwPosts[t * 2 + n3 - 1];
 }
 ;
-_.getPostCount = function getPostCount_24(){
+_.getPostCount = function getPostCount_26(){
   return 3 * this.poleCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_19(){
+_.getVoltageSourceCount = function getVoltageSourceCount_21(){
   return this.resistance > 0?0:this.poleCount;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_8(){
+_.getXmlDumpType = function getXmlDumpType_10(){
   return 'dpdt';
 }
 ;
-_.isRemovableWire = function isRemovableWire_2(){
+_.isRemovableWire = function isRemovableWire_4(){
   return false;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_3(){
+_.isWireEquivalent = function isWireEquivalent_5(){
   return this.resistance == 0;
 }
 ;
-_.setCurrent = function setCurrent_5(vs, c){
+_.setCurrent = function setCurrent_6(vs, c){
   var i;
   for (i = 0; i != this.poleCount; i++)
-    vs == this.voltageSources[i] && (this.currents[i] = c);
+    vs == this.voltageSources[i] && (this.currents_0[i] = c);
 }
 ;
-_.setPoints = function setPoints_18(){
+_.setPoints = function setPoints_19(){
   var i, offset;
-  $setPoints_4(this);
+  $setPoints_3(this);
   $calcLeads(this, 32);
-  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, this.poleCount, 0, 1);
+  this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, this.poleCount, 0, 1);
   this.throwPosts = $newPointArray(2 * this.poleCount);
   this.throwLeads = $newPointArray(4 * this.poleCount);
   this.poleLeads = $newPointArray(this.poleCount);
   this.polePosts = $newPointArray(this.poleCount);
   $newPointArray(2);
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, this.poleCount, 15, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, this.poleCount, 15, 1);
   for (i = 0; i != this.poleCount; i++) {
     offset = -i * 16 * 3;
     $interpPoint_2(this.point1, this.point2, this.polePosts[i], 0, offset);
@@ -6471,12 +6989,12 @@ _.setPoints = function setPoints_18(){
   }
 }
 ;
-_.setVoltageSource = function setVoltageSource_9(j, vs){
+_.setVoltageSource = function setVoltageSource_10(j, vs){
   this.voltageSources[j] = vs;
   $setNodes(vs, this.nodes[j * 3], this.nodes[this.position + 1 + j * 3]);
 }
 ;
-_.stamp = function stamp_22(){
+_.stamp = function stamp_23(){
   var i;
   for (i = 0; i != this.poleCount; i++) {
     this.resistance > 0?$stampResistor(this.nodes[i * 3], this.nodes[this.position + 1 + i * 3], this.resistance):$stampVoltageSource_1(this.voltageSources[i]);
@@ -6490,7 +7008,7 @@ _.validate = function validate_9(){
   for (i = 0; i != this.poleCount; i++) {
     fpi = new FindPathInfo(2, this, this.nodes[i * 3], sim);
     if ($findPath(fpi, $getNode(this, i * 3 + 1 + this.position))) {
-      this.resistance = $intern_27;
+      this.resistance = $intern_28;
       return false;
     }
   }
@@ -6498,27 +7016,27 @@ _.validate = function validate_9(){
 }
 ;
 _.poleCount = 0;
-var Lcom_lushprojects_circuitjs1_client_DPDTSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DPDTSwitchElm', 106);
+var Lcom_lushprojects_circuitjs1_client_DPDTSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DPDTSwitchElm', 107);
 function $clinit_DarlingtonElm(){
   $clinit_DarlingtonElm = emptyMethod;
-  modelExternalNodes_0 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [1, 2, 3]);
+  modelExternalNodes_0 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [1, 2, 3]);
 }
 
 function DarlingtonElm(xx, yy, pnpflag){
-  CompositeElm_0.call(this, xx, yy, modelString_0, modelExternalNodes_0);
+  CompositeElm_1.call(this, xx, yy, modelString_0, modelExternalNodes_0);
   this.pnp = pnpflag?-1:1;
   castTo($get_2(this.compElmList, 0), 21).pnp = this.pnp;
   castTo($get_2(this.compElmList, 1), 21).pnp = this.pnp;
 }
 
-defineClass(71, 67, $intern_36);
-_.dumpXml = function dumpXml_21(doc, elem){
+defineClass(72, 65, $intern_37);
+_.dumpXml = function dumpXml_22(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'pnp', this.pnp);
 }
 ;
-_.getDumpType_0 = function getDumpType_29(){
+_.getDumpType_0 = function getDumpType_31(){
   return 400;
 }
 ;
@@ -6526,15 +7044,15 @@ _.getDumpType = function(){
   return this.getDumpType_0();
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_9(){
+_.getXmlDumpType = function getXmlDumpType_11(){
   return 'dar';
 }
 ;
-_.reset_1 = function reset_12(){
+_.reset_1 = function reset_13(){
   $reset_2(this);
 }
 ;
-_.setPoints = function setPoints_19(){
+_.setPoints = function setPoints_20(){
   var hs2, pt;
   $setPoints(this);
   hs2 = 16 * this.dsign * this.pnp;
@@ -6564,31 +7082,43 @@ _.setPoints = function setPoints_19(){
 ;
 _.pnp = 0;
 var modelExternalNodes_0, modelString_0 = 'NTransistorElm 1 2 4\rNTransistorElm 4 2 3';
-var Lcom_lushprojects_circuitjs1_client_DarlingtonElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DarlingtonElm', 71);
+var Lcom_lushprojects_circuitjs1_client_DarlingtonElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DarlingtonElm', 72);
+function $reset_3(this$static){
+  this$static.dataPtr = 0;
+  this$static.dataFull = false;
+  this$static.lastTimeStepCount = 0;
+}
+
 function $setDataCount(this$static, ct){
   this$static.dataCount = ct;
-  this$static.data_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.dataCount, 15, 1);
+  this$static.data_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.dataCount, 15, 1);
   this$static.dataPtr = 0;
   this$static.dataFull = false;
 }
 
-function DataRecorderElm(xa, ya, xb, yb, st){
-  CircuitElm_0.call(this, xa, ya, xb, yb, 0);
-  $setDataCount(this, __parseAndValidateInt($nextToken(st), 10));
+function $stepFinished(this$static){
+  if (this$static.lastTimeStepCount == sim.timeStepCount)
+    return;
+  this$static.data_0[this$static.dataPtr++] = this$static.volts[0];
+  this$static.lastTimeStepCount = sim.timeStepCount;
+  if (this$static.dataPtr >= this$static.dataCount) {
+    this$static.dataPtr = 0;
+    this$static.dataFull = true;
+  }
 }
 
-defineClass(62, 4, {4:1, 62:1, 7:1}, DataRecorderElm);
-_.dumpXml = function dumpXml_22(doc, elem){
+defineClass(54, 4, {4:1, 54:1, 7:1});
+_.dumpXml = function dumpXml_23(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'dc', this.dataCount);
 }
 ;
-_.getDumpType = function getDumpType_30(){
+_.getDumpType = function getDumpType_32(){
   return 210;
 }
 ;
-_.getPostCount = function getPostCount_25(){
+_.getPostCount = function getPostCount_27(){
   return 1;
 }
 ;
@@ -6596,33 +7126,28 @@ _.getVoltageDiff = function getVoltageDiff_6(){
   return this.volts[0];
 }
 ;
-_.reset_0 = function reset_13(){
-  this.dataPtr = 0;
-  this.dataFull = false;
-  this.lastTimeStepCount = 0;
+_.reset_0 = function reset_14(){
+  $reset_3(this);
 }
 ;
-_.setPoints = function setPoints_20(){
+_.setDataCount = function setDataCount(ct){
+  $setDataCount(this, ct);
+}
+;
+_.setPoints = function setPoints_21(){
   $setPoints(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 8 / this.dn);
 }
 ;
 _.stepFinished = function stepFinished_8(){
-  if (this.lastTimeStepCount == sim.timeStepCount)
-    return;
-  this.data_0[this.dataPtr++] = this.volts[0];
-  this.lastTimeStepCount = sim.timeStepCount;
-  if (this.dataPtr >= this.dataCount) {
-    this.dataPtr = 0;
-    this.dataFull = true;
-  }
+  $stepFinished(this);
 }
 ;
 _.dataCount = 0;
 _.dataFull = false;
 _.dataPtr = 0;
 _.lastTimeStepCount = 0;
-var Lcom_lushprojects_circuitjs1_client_DataRecorderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DataRecorderElm', 62);
+var Lcom_lushprojects_circuitjs1_client_DataRecorderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DataRecorderElm', 54);
 function $readSelectValue(this$static){
   var i, sel;
   sel = 0;
@@ -6631,7 +7156,7 @@ function $readSelectValue(this$static){
   return sel;
 }
 
-function $setupPins_4(this$static){
+function $setupPins_5(this$static){
   var g, i, inputPinCount, n, outputPinCount;
   this$static.selectBitCount == 0 && (this$static.selectBitCount = 2);
   this$static.outputCount = 1 << this$static.selectBitCount;
@@ -6640,7 +7165,7 @@ function $setupPins_4(this$static){
     outputPinCount = this$static.outputCount * this$static.dataBusWidth;
     this$static.sizeX = this$static.selectBitCount + 1;
     this$static.sizeY = this$static.outputCount + 1;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, inputPinCount + this$static.selectBitCount + outputPinCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, inputPinCount + this$static.selectBitCount + outputPinCount, 0, 1);
     this$static.inputPin = 0;
     for (i = 0; i < this$static.dataBusWidth; i++) {
       this$static.pins[i] = new ChipElm$Pin(this$static, 0, 2, 'Q');
@@ -6673,7 +7198,7 @@ function $setupPins_4(this$static){
    else if (this$static.outputMode == 1) {
     this$static.sizeX = this$static.selectBitCount + 1;
     this$static.sizeY = 3;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 1 + this$static.selectBitCount + this$static.outputCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 1 + this$static.selectBitCount + this$static.outputCount, 0, 1);
     this$static.inputPin = 0;
     this$static.pins[0] = new ChipElm$Pin(this$static, 0, 2, 'Q');
     this$static.selectPin = 1;
@@ -6700,7 +7225,7 @@ function $setupPins_4(this$static){
    else {
     this$static.sizeX = 1 + this$static.selectBitCount;
     this$static.sizeY = 1 + this$static.outputCount;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 1 + this$static.selectBitCount + this$static.outputCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 1 + this$static.selectBitCount + this$static.outputCount, 0, 1);
     this$static.outputPin = 0;
     for (i = 0; i < this$static.outputCount; i++) {
       this$static.pins[i] = new ChipElm$Pin(this$static, i, 3, 'Q' + i);
@@ -6730,7 +7255,7 @@ function DeMultiplexerElm(xa, ya, xb, yb, f, st){
   this.dataBusWidth = 4;
   try {
     this.selectBitCount = __parseAndValidateInt($nextToken(st), 10);
-    $setupPins_4(this);
+    $setupPins_5(this);
     $allocNodes(this);
   }
    catch ($e0) {
@@ -6740,8 +7265,8 @@ function DeMultiplexerElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(142, 9, {9:1, 4:1, 142:1, 7:1}, DeMultiplexerElm);
-_.dumpXml = function dumpXml_23(doc, elem){
+defineClass(143, 10, {10:1, 4:1, 143:1, 7:1}, DeMultiplexerElm);
+_.dumpXml = function dumpXml_24(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'se', this.selectBitCount);
   this.outputMode != 0 && dumpAttr_0(elem, 'om', this.outputMode);
@@ -6770,11 +7295,11 @@ _.execute_0 = function execute_5(){
   }
 }
 ;
-_.getDumpType = function getDumpType_31(){
+_.getDumpType = function getDumpType_33(){
   return 185;
 }
 ;
-_.getPostCount = function getPostCount_26(){
+_.getPostCount = function getPostCount_28(){
   if (this.outputMode == 2)
     return this.dataBusWidth + this.selectBitCount + this.outputCount * this.dataBusWidth;
   if (this.outputMode == 1)
@@ -6782,18 +7307,18 @@ _.getPostCount = function getPostCount_26(){
   return 1 + this.selectBitCount + this.outputCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_20(){
+_.getVoltageSourceCount = function getVoltageSourceCount_22(){
   if (this.outputMode == 2)
     return this.outputCount * this.dataBusWidth;
   return this.outputCount;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_10(){
+_.getXmlDumpType = function getXmlDumpType_12(){
   return 'dmux';
 }
 ;
-_.setupPins = function setupPins_12(){
-  $setupPins_4(this);
+_.setupPins = function setupPins_13(){
+  $setupPins_5(this);
 }
 ;
 _.dataBusWidth = 0;
@@ -6803,11 +7328,11 @@ _.outputMode = 0;
 _.outputPin = 0;
 _.selectBitCount = 0;
 _.selectPin = 0;
-var Lcom_lushprojects_circuitjs1_client_DeMultiplexerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DeMultiplexerElm', 142);
-function $setupPins_5(this$static){
+var Lcom_lushprojects_circuitjs1_client_DeMultiplexerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DeMultiplexerElm', 143);
+function $setupPins_6(this$static){
   this$static.sizeX = 3;
   this$static.sizeY = this$static.bitOrder == 2?2:this$static.bitCount;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.bitCount, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.bitCount, 0, 1);
   $makeBitPins(this$static, this$static.bitCount, 0, 2, 0, 'I', false, false, false);
   $allocNodes(this$static);
 }
@@ -6825,39 +7350,39 @@ function DecimalDisplayElm(xa, ya, xb, yb, f, st){
     if (!instanceOf($e0, 13))
       throw toJs($e0);
   }
-  $setupPins_5(this);
+  $setupPins_6(this);
 }
 
-defineClass(86, 9, {9:1, 4:1, 86:1, 7:1}, DecimalDisplayElm);
-_.dumpXml = function dumpXml_24(doc, elem){
+defineClass(87, 10, {10:1, 4:1, 87:1, 7:1}, DecimalDisplayElm);
+_.dumpXml = function dumpXml_25(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'bc', this.bitCount);
   dumpAttr_0(elem, 'dm', this.displayMode);
 }
 ;
-_.getDumpType = function getDumpType_32(){
+_.getDumpType = function getDumpType_34(){
   return 419;
 }
 ;
-_.getPostCount = function getPostCount_27(){
+_.getPostCount = function getPostCount_29(){
   return this.bitCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_21(){
+_.getVoltageSourceCount = function getVoltageSourceCount_23(){
   return 0;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_11(){
+_.getXmlDumpType = function getXmlDumpType_13(){
   return 'dd';
 }
 ;
-_.setupPins = function setupPins_13(){
-  $setupPins_5(this);
+_.setupPins = function setupPins_14(){
+  $setupPins_6(this);
 }
 ;
 _.bitCount = 0;
 _.displayMode = 0;
-var Lcom_lushprojects_circuitjs1_client_DecimalDisplayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DecimalDisplayElm', 86);
+var Lcom_lushprojects_circuitjs1_client_DecimalDisplayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DecimalDisplayElm', 87);
 function DelayBufferElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.delay = __parseAndValidateDouble($nextToken(st));
@@ -6874,7 +7399,7 @@ function DelayBufferElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(135, 4, {4:1, 135:1, 7:1}, DelayBufferElm);
+defineClass(136, 4, {4:1, 136:1, 7:1}, DelayBufferElm);
 _.doStep = function doStep_18(){
   var inState, outState;
   inState = this.volts[0] > this.threshold;
@@ -6883,7 +7408,7 @@ _.doStep = function doStep_18(){
   $updateVoltageSource(this.voltSource_0, outState?this.highVoltage:0);
 }
 ;
-_.dumpXml = function dumpXml_25(doc, elem){
+_.dumpXml = function dumpXml_26(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'dl', this.delay);
@@ -6891,17 +7416,17 @@ _.dumpXml = function dumpXml_25(doc, elem){
   dumpAttr(elem, 'hv', this.highVoltage);
 }
 ;
-_.getConnection = function getConnection_14(n1, n2){
+_.getConnection = function getConnection_15(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_8(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_10(n){
   if (n == 1)
     return this.current_1;
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_33(){
+_.getDumpType = function getDumpType_35(){
   return 422;
 }
 ;
@@ -6909,11 +7434,11 @@ _.getVoltageDiff = function getVoltageDiff_7(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_22(){
+_.getVoltageSourceCount = function getVoltageSourceCount_24(){
   return 1;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_8(n1){
+_.hasGroundConnection = function hasGroundConnection_9(n1){
   return n1 == 1;
 }
 ;
@@ -6921,7 +7446,7 @@ _.setHighVoltage = function setHighVoltage_3(hv){
   this.highVoltage = hv;
 }
 ;
-_.setPoints = function setPoints_21(){
+_.setPoints = function setPoints_22(){
   var triPoints, ww;
   $setPoints(this);
   ww = 14;
@@ -6935,7 +7460,7 @@ _.setPoints = function setPoints_21(){
   $setBbox_0(this, this.point1, this.point2, 16);
 }
 ;
-_.stamp = function stamp_23(){
+_.stamp = function stamp_24(){
   $stampVoltageSource(ground, this.nodes[1], this.voltSource_0);
 }
 ;
@@ -6943,7 +7468,7 @@ _.delay = 0;
 _.delayEndTime = 0;
 _.highVoltage = 0;
 _.threshold = 0;
-var Lcom_lushprojects_circuitjs1_client_DelayBufferElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DelayBufferElm', 135);
+var Lcom_lushprojects_circuitjs1_client_DelayBufferElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DelayBufferElm', 136);
 function DiacElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.onresistance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -6956,8 +7481,8 @@ function DiacElm(xa, ya, xb, yb, f, st){
   $setup(this.diode2, getModelWithName_1('default'));
 }
 
-defineClass(97, 4, {4:1, 97:1, 7:1}, DiacElm);
-_.calculateCurrent = function calculateCurrent_10(){
+defineClass(98, 4, {4:1, 98:1, 7:1}, DiacElm);
+_.calculateCurrent = function calculateCurrent_11(){
   var r;
   r = this.state?this.onresistance:this.offresistance;
   this.current_1 = (this.volts[0] - this.volts[2]) / r + (this.volts[0] - this.volts[3]) / r;
@@ -6972,7 +7497,7 @@ _.doStep = function doStep_19(){
   $doStep_0(this.diode2, this.volts[1] - this.volts[3]);
 }
 ;
-_.dumpXml = function dumpXml_26(doc, elem){
+_.dumpXml = function dumpXml_27(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ron', this.onresistance);
@@ -6981,7 +7506,7 @@ _.dumpXml = function dumpXml_26(doc, elem){
   dumpAttr(elem, 'hc', this.holdcurrent);
 }
 ;
-_.getDumpType = function getDumpType_34(){
+_.getDumpType = function getDumpType_36(){
   return 203;
 }
 ;
@@ -6993,7 +7518,7 @@ _.nonLinear_0 = function nonLinear_6(){
   return true;
 }
 ;
-_.setPoints = function setPoints_22(){
+_.setPoints = function setPoints_23(){
   var i, p1, p2, p3, sgn;
   $setPoints(this);
   $calcLeads(this, 16);
@@ -7001,7 +7526,7 @@ _.setPoints = function setPoints_22(){
   this.plate2 = $newPointArray(2);
   $interpPoint2(this.lead1, this.lead2, this.plate1[0], this.plate1[1], 0, 16);
   $interpPoint2(this.lead1, this.lead2, this.plate2[0], this.plate2[1], 1, 16);
-  this.arrows = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Polygon_2_classLit, $intern_9, 98, 2, 0, 1);
+  this.arrows = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Polygon_2_classLit, $intern_10, 99, 2, 0, 1);
   for (i = 0; i != 2; i++) {
     sgn = -1 + i * 2;
     p1 = $interpPoint_0(this.lead1, this.lead2, i, 8 * sgn);
@@ -7011,7 +7536,7 @@ _.setPoints = function setPoints_22(){
   }
 }
 ;
-_.stamp = function stamp_24(){
+_.stamp = function stamp_25(){
   $stamp_0(this.diode1, this.nodes[2], this.nodes[1]);
   $stamp_0(this.diode2, this.nodes[1], this.nodes[3]);
 }
@@ -7028,19 +7553,19 @@ _.holdcurrent = 0;
 _.offresistance = 0;
 _.onresistance = 0;
 _.state = false;
-var Lcom_lushprojects_circuitjs1_client_DiacElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DiacElm', 97);
+var Lcom_lushprojects_circuitjs1_client_DiacElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DiacElm', 98);
 function $calculateCurrent_0(this$static, voltdiff){
   if (voltdiff >= 0 || this$static.zvoltage == 0)
     return this$static.leakage * ($wnd.Math.exp(voltdiff * this$static.vdcoef) - 1);
-  return this$static.leakage * ($wnd.Math.exp(voltdiff * this$static.vdcoef) - $wnd.Math.exp((-voltdiff - this$static.zoffset) * $intern_37) - 1);
+  return this$static.leakage * ($wnd.Math.exp(voltdiff * this$static.vdcoef) - $wnd.Math.exp((-voltdiff - this$static.zoffset) * $intern_38) - 1);
 }
 
 function $doStep_0(this$static, voltdiff){
   var eval_0, geq, gmin, nc;
-  $wnd.Math.abs(voltdiff - this$static.lastvoltdiff) > $intern_30 && (this$static.sim.converged = false);
+  $wnd.Math.abs(voltdiff - this$static.lastvoltdiff) > $intern_32 && (this$static.sim.converged = false);
   voltdiff = $limitStep(this$static, voltdiff, this$static.lastvoltdiff);
   this$static.lastvoltdiff = voltdiff;
-  gmin = this$static.leakage * $intern_30;
+  gmin = this$static.leakage * $intern_32;
   if (this$static.sim.subIterations > 100) {
     gmin = $wnd.Math.exp(-9 * $wnd.Math.log(10) * (1 - this$static.sim.subIterations / 3000));
     gmin > 0.1 && (gmin = 0.1);
@@ -7053,8 +7578,8 @@ function $doStep_0(this$static, voltdiff){
     $stampCurrentSource(this$static.nodes[0], this$static.nodes[1], nc);
   }
    else {
-    geq = this$static.leakage * (this$static.vdcoef * $wnd.Math.exp(voltdiff * this$static.vdcoef) + $intern_37 * $wnd.Math.exp((-voltdiff - this$static.zoffset) * $intern_37)) + gmin;
-    nc = this$static.leakage * ($wnd.Math.exp(voltdiff * this$static.vdcoef) - $wnd.Math.exp((-voltdiff - this$static.zoffset) * $intern_37) - 1) + geq * -voltdiff;
+    geq = this$static.leakage * (this$static.vdcoef * $wnd.Math.exp(voltdiff * this$static.vdcoef) + $intern_38 * $wnd.Math.exp((-voltdiff - this$static.zoffset) * $intern_38)) + gmin;
+    nc = this$static.leakage * ($wnd.Math.exp(voltdiff * this$static.vdcoef) - $wnd.Math.exp((-voltdiff - this$static.zoffset) * $intern_38) - 1) + geq * -voltdiff;
     $stampConductance(this$static.nodes[0], this$static.nodes[1], geq);
     $stampCurrentSource(this$static.nodes[0], this$static.nodes[1], nc);
   }
@@ -7077,11 +7602,11 @@ function $limitStep(this$static, vnew, vold){
     vold = -vold - this$static.zoffset;
     if (vnew > this$static.vzcrit && $wnd.Math.abs(vnew - vold) > 0.05173) {
       if (vold > 0) {
-        arg = 1 + (vnew - vold) / $intern_38;
-        arg > 0?(vnew = vold + $intern_38 * $wnd.Math.log(arg)):(vnew = this$static.vzcrit);
+        arg = 1 + (vnew - vold) / $intern_39;
+        arg > 0?(vnew = vold + $intern_39 * $wnd.Math.log(arg)):(vnew = this$static.vzcrit);
       }
        else {
-        vnew = $intern_38 * $wnd.Math.log(vnew / $intern_38);
+        vnew = $intern_39 * $wnd.Math.log(vnew / $intern_39);
       }
       this$static.sim.converged = false;
     }
@@ -7096,8 +7621,8 @@ function $setup(this$static, model){
   this$static.vscale = model.vscale;
   this$static.vdcoef = model.vdcoef;
   this$static.vcrit = this$static.vscale * $wnd.Math.log(this$static.vscale / ($wnd.Math.sqrt(2) * this$static.leakage));
-  this$static.vzcrit = $intern_38 * $wnd.Math.log($intern_38 / ($wnd.Math.sqrt(2) * this$static.leakage));
-  this$static.zvoltage == 0?(this$static.zoffset = 0):(this$static.zoffset = this$static.zvoltage - $wnd.Math.log(-(1 + -0.005 / this$static.leakage)) / $intern_37);
+  this$static.vzcrit = $intern_39 * $wnd.Math.log($intern_39 / ($wnd.Math.sqrt(2) * this$static.leakage));
+  this$static.zvoltage == 0?(this$static.zoffset = 0):(this$static.zoffset = this$static.zvoltage - $wnd.Math.log(-(1 + -0.005 / this$static.leakage)) / $intern_38);
 }
 
 function $stamp_0(this$static, n0, n1){
@@ -7107,7 +7632,7 @@ function $stamp_0(this$static, n0, n1){
 
 function Diode(s){
   this.sim = s;
-  this.nodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitNode_2_classLit, $intern_9, 27, 2, 0, 1);
+  this.nodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitNode_2_classLit, $intern_10, 27, 2, 0, 1);
 }
 
 defineClass(32, 1, {32:1}, Diode);
@@ -7127,7 +7652,7 @@ function $dumpXml_5(this$static, doc, elem){
   dumpAttr_1(elem, 'mo', this$static.modelName);
 }
 
-function $reset_3(this$static){
+function $reset_4(this$static){
   this$static.diode.lastvoltdiff = 0;
   this$static.volts[0] = this$static.volts[1] = 0;
   this$static.hasResistance && (this$static.volts[2] = 0);
@@ -7194,8 +7719,8 @@ function DiodeElm_0(xa, ya, xb, yb, f, st){
   $setup_0(this);
 }
 
-defineClass(35, 4, $intern_39, DiodeElm, DiodeElm_0);
-_.calculateCurrent = function calculateCurrent_11(){
+defineClass(35, 4, $intern_40, DiodeElm, DiodeElm_0);
+_.calculateCurrent = function calculateCurrent_12(){
   this.current_1 = $calculateCurrent_0(this.diode, this.volts[0] - this.volts[this.diodeEndNode]);
 }
 ;
@@ -7203,7 +7728,7 @@ _.doStep = function doStep_20(){
   $doStep_0(this.diode, this.volts[0] - this.volts[this.diodeEndNode]);
 }
 ;
-_.dumpXml = function dumpXml_27(doc, elem){
+_.dumpXml = function dumpXml_28(doc, elem){
   $dumpXml_5(this, doc, elem);
 }
 ;
@@ -7211,7 +7736,7 @@ _.dumpXmlModel = function dumpXmlModel_1(doc){
   this.model.builtIn || this.model.dumped || $dumpXml_6(this.model, doc);
 }
 ;
-_.getDumpType = function getDumpType_35(){
+_.getDumpType = function getDumpType_37(){
   return 100;
 }
 ;
@@ -7223,20 +7748,20 @@ _.nonLinear_0 = function nonLinear_7(){
   return true;
 }
 ;
-_.reset_0 = function reset_14(){
-  $reset_3(this);
+_.reset_0 = function reset_15(){
+  $reset_4(this);
 }
 ;
-_.setPoints = function setPoints_23(){
+_.setPoints = function setPoints_24(){
   $setPoints_8(this);
 }
 ;
-_.stamp = function stamp_25(){
+_.stamp = function stamp_26(){
   $stamp_1(this);
 }
 ;
 _.stepFinished = function stepFinished_9(){
-  $wnd.Math.abs(this.current_1) > $intern_40 && $stop(sim, 'max current exceeded');
+  $wnd.Math.abs(this.current_1) > $intern_41 && $stop(sim, 'max current exceeded');
 }
 ;
 _.diodeEndNode = 0;
@@ -7254,7 +7779,7 @@ function $dumpXml_6(this$static, doc){
   dumpAttr(elem, 'n', this$static.emissionCoefficient);
   dumpAttr(elem, 'bv', this$static.breakdownVoltage);
   this$static.forwardCurrent > 0 && dumpAttr(elem, 'fi', this$static.forwardCurrent);
-  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 53), elem);
+  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 55), elem);
 }
 
 function $setInternal(this$static){
@@ -7280,9 +7805,9 @@ function $undump_0(this$static, st){
 }
 
 function $updateModel(this$static){
-  this$static.vscale = this$static.emissionCoefficient * $intern_38;
+  this$static.vscale = this$static.emissionCoefficient * $intern_39;
   this$static.vdcoef = 1 / this$static.vscale;
-  this$static.fwdrop = $wnd.Math.log(1 / this$static.saturationCurrent + 1) * this$static.emissionCoefficient * $intern_38;
+  this$static.fwdrop = $wnd.Math.log(1 / this$static.saturationCurrent + 1) * this$static.emissionCoefficient * $intern_39;
 }
 
 function DiodeModel(){
@@ -7322,8 +7847,8 @@ function createModelMap(){
     return;
   modelMap_0 = new HashMap;
   addDefaultModel('spice-default', new DiodeModel_0(1.0E-14, 0, 1, 0));
-  addDefaultModel('default', new DiodeModel_0($intern_41, 0, 2, 0));
-  addDefaultModel('default-zener', new DiodeModel_0($intern_41, 0, 2, 5.6));
+  addDefaultModel('default', new DiodeModel_0($intern_42, 0, 2, 0));
+  addDefaultModel('default-zener', new DiodeModel_0($intern_42, 0, 2, 5.6));
   addDefaultModel('old-default-led', $setInternal(new DiodeModel_0(2.2349907006671927E-18, 0, 2, 0)));
   addDefaultModel('default-led', new DiodeModel_0(9.32E-11, 0.042, 3.73, 0));
   addDefaultModel('default-optocoupler-led', new DiodeModel_0(1.714E-7, 0, 4.077, 0));
@@ -7341,7 +7866,7 @@ function createModelMap(){
 function getModelWithName_1(name_0){
   var lm;
   createModelMap();
-  lm = castTo($getStringValue(modelMap_0, name_0), 23);
+  lm = castTo($getStringValue(modelMap_0, name_0), 24);
   if (lm)
     return lm;
   lm = new DiodeModel;
@@ -7353,7 +7878,7 @@ function getModelWithName_1(name_0){
 function getModelWithNameOrCopy_0(name_0, oldmodel){
   var lm;
   createModelMap();
-  lm = castTo($getStringValue(modelMap_0, name_0), 23);
+  lm = castTo($getStringValue(modelMap_0, name_0), 24);
   if (lm)
     return lm;
   if (!oldmodel) {
@@ -7372,8 +7897,8 @@ function getModelWithParameters(fwdrop, zvoltage){
   it = new AbstractHashMap$EntrySetIterator((new AbstractHashMap$EntrySet(modelMap_0)).this$01);
   while (it.hasNext) {
     pair = $next(it);
-    dm0 = castTo(pair.getValue(), 23);
-    if ($wnd.Math.abs(dm0.fwdrop - fwdrop) < $intern_42 && dm0.seriesResistance == 0 && $wnd.Math.abs(dm0.breakdownVoltage - zvoltage) < $intern_42 && dm0.emissionCoefficient == 2)
+    dm0 = castTo(pair.getValue(), 24);
+    if ($wnd.Math.abs(dm0.fwdrop - fwdrop) < $intern_43 && dm0.seriesResistance == 0 && $wnd.Math.abs(dm0.breakdownVoltage - zvoltage) < $intern_43 && dm0.emissionCoefficient == 2)
       return dm0;
   }
   leakage = 1 / ($wnd.Math.exp(fwdrop * 19.331142470520007) - 1);
@@ -7394,7 +7919,7 @@ function loadInternalModel(s){
   dm.builtIn = dm.internal = true;
 }
 
-defineClass(23, 1, {23:1, 7:1, 105:1}, DiodeModel, DiodeModel_0, DiodeModel_1);
+defineClass(24, 1, {24:1, 7:1, 106:1}, DiodeModel, DiodeModel_0, DiodeModel_1);
 _.breakdownVoltage = 0;
 _.builtIn = false;
 _.dumped = false;
@@ -7408,23 +7933,23 @@ _.seriesResistance = 0;
 _.vdcoef = 0;
 _.vscale = 0;
 var modelMap_0;
-var Lcom_lushprojects_circuitjs1_client_DiodeModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DiodeModel', 23);
+var Lcom_lushprojects_circuitjs1_client_DiodeModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'DiodeModel', 24);
 function configure(element, fresh){
   var a, b;
-  if (instanceOf(element, 71)) {
-    a = castTo(element, 71);
-    b = castTo(fresh, 71);
+  if (instanceOf(element, 72)) {
+    a = castTo(element, 72);
+    b = castTo(fresh, 72);
     $setBeta(castTo($get_2(a.compElmList, 0), 21), castTo($get_2(b.compElmList, 0), 21).beta_0);
     $setBeta(castTo($get_2(a.compElmList, 1), 21), castTo($get_2(b.compElmList, 1), 21).beta_0);
-  }
-   else if (instanceOf(element, 132)) {
-    a = castTo(element, 132);
-    b = castTo(fresh, 132);
-    configureOTA(a, b.negVolt, b.posVolt);
   }
    else if (instanceOf(element, 133)) {
     a = castTo(element, 133);
     b = castTo(fresh, 133);
+    configureOTA(a, b.negVolt, b.posVolt);
+  }
+   else if (instanceOf(element, 134)) {
+    a = castTo(element, 134);
+    b = castTo(fresh, 134);
     configureOptocoupler(a, b.ctr, b.diode.modelName);
   }
 }
@@ -7447,13 +7972,13 @@ function configureOptocoupler(part, ctr, model){
 }
 
 function construct(f, x_0, y_0, x2, y2, flags){
-  var adaptive, negative, part, positive, sign, type_0, v;
+  var adaptive, negative, part, positive, sign, state, type_0, v;
   type_0 = f[0];
   if ($equals_0(type_0, '400')) {
     require(f.length == 9 && flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid Darlington format');
     sign = __parseAndValidateInt(f[6], 10);
     require(sign == 1 || sign == -1, 'Invalid Darlington polarity');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 8]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 8]));
     part = sign == 1?new NDarlingtonElm(x_0, y_0):new PDarlingtonElm(x_0, y_0);
     part.x2 = x2;
     part.y2 = y2;
@@ -7469,6 +7994,11 @@ function construct(f, x_0, y_0, x2, y2, flags){
     $setSize_0(part, 2);
     return part;
   }
+  if ($equals_0(type_0, 'nor')) {
+    require(f.length == 6 && flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid Norton amplifier format');
+    state = new StringTokenizer('2_default 2_default 0_2_-a 8_12_0_1000000_0_0_100000');
+    return new NortonAmpElm(x_0, y_0, x2, y2, state);
+  }
   if ($equals_0(type_0, '402')) {
     require(f.length == 8 && flags == 0 && x2 - x_0 == 96 && y_0 == 32 && y2 == 32, 'Invalid OTA format');
     negative = number_0(f, 6);
@@ -7482,7 +8012,7 @@ function construct(f, x_0, y_0, x2, y2, flags){
   }
   if ($equals_0(type_0, '407')) {
     require(f.length == 8 && flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid optocoupler format');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6]));
     require($equals_0(f[7], 'default-optocoupler-led') || $equals_0(f[7], 'default'), 'Unsupported optocoupler diode model');
     part = new OptocouplerElm(x_0, y_0);
     part.x2 = x2;
@@ -7492,7 +8022,7 @@ function construct(f, x_0, y_0, x2, y2, flags){
   }
   if ($equals_0(type_0, '409')) {
     require(f.length == 10 && flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid real op amp format');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 8]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 8]));
     number_0(f, 7);
     v = __parseAndValidateInt(f[9], 10);
     require(v >= 0 && v <= 2, 'Invalid output integer parameter');
@@ -7521,26 +8051,26 @@ function args_0(fields){
 
 function configure_0(old, fresh){
   var a, b;
-  if (instanceOf(old, 130)) {
-    $configureFrom(castTo(old, 130), castTo(fresh, 130));
-  }
-   else if (instanceOf(old, 135)) {
-    a = castTo(old, 135);
-    b = castTo(fresh, 135);
-    a.delay = b.delay;
-    a.threshold = b.threshold;
-    a.highVoltage = b.highVoltage;
+  if (instanceOf(old, 131)) {
+    $configureFrom(castTo(old, 131), castTo(fresh, 131));
   }
    else if (instanceOf(old, 136)) {
     a = castTo(old, 136);
     b = castTo(fresh, 136);
+    a.delay = b.delay;
+    a.threshold = b.threshold;
+    a.highVoltage = b.highVoltage;
+  }
+   else if (instanceOf(old, 137)) {
+    a = castTo(old, 137);
+    b = castTo(fresh, 137);
     a.r_on = b.r_on;
     a.r_off = b.r_off;
     a.r_off_ground = b.r_off_ground;
     a.highVoltage = b.highVoltage;
   }
    else 
-    instanceOf(old, 134) && (castTo(old, 134).gyrResistance = castTo(fresh, 134).gyrResistance);
+    instanceOf(old, 135) && (castTo(old, 135).gyrResistance = castTo(fresh, 135).gyrResistance);
 }
 
 function construct_0(fields, x_0, y_0, x2, y2, flags, dt){
@@ -7548,7 +8078,7 @@ function construct_0(fields, x_0, y_0, x2, y2, flags, dt){
   type_0 = fields[0];
   if ($equals_0(type_0, '412')) {
     require(fields.length == 10 && (flags & -3) == 0 && x_0 == x2 && y_0 == 32 && y2 == 64, 'Invalid crystal format');
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7, 8, 9]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7, 8, 9]));
     for (i = 6; i <= 7; i++) {
       capacitance = number_0(fields, i);
       require(!isNaN(capacitance * 2 / dt) && !(!isNaN(capacitance * 2 / dt) && !isFinite(capacitance * 2 / dt)) && !isNaN(dt / (2 * capacitance)) && !(!isNaN(dt / (2 * capacitance)) && !isFinite(dt / (2 * capacitance))), 'Invalid crystal capacitance');
@@ -7560,7 +8090,7 @@ function construct_0(fields, x_0, y_0, x2, y2, flags, dt){
     require(fields.length == 9 && flags == 0 && x_0 == x2 && y_0 == 32 && y2 == 64, 'Invalid delay buffer format');
     require(number_0(fields, 6) >= 0, 'Delay must be nonnegative');
     number_0(fields, 7);
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [8]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [8]));
     return new DelayBufferElm(x_0, y_0, x2, y2, flags, args_0(fields));
   }
   if (!$equals_0(type_0, '180') && !$equals_0(type_0, 'Gyrator'))
@@ -7568,13 +8098,13 @@ function construct_0(fields, x_0, y_0, x2, y2, flags, dt){
   require(flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid building block geometry');
   if ($equals_0(type_0, '180')) {
     require(fields.length == 10, 'Invalid tristate buffer format');
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7, 9]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7, 9]));
     pulldown = number_0(fields, 8);
     require(pulldown >= 0 && (pulldown == 0 || !isNaN(1 / pulldown) && !(!isNaN(1 / pulldown) && !isFinite(1 / pulldown))), 'Invalid tristate buffer pulldown');
     return new TriStateElm(x_0, y_0, x2, y2, flags, args_0(fields));
   }
   require(fields.length == 7, 'Invalid gyrator format');
-  positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6]));
+  positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6]));
   gyrator = new GyratorElm(x_0, y_0);
   gyrator.x2 = x2;
   gyrator.y2 = y2;
@@ -7609,32 +8139,32 @@ function EngineBuildingBlockSupport$WorkerCrystal(x_0, y_0, x2, y2, flags, paral
     element = castTo($next_0(element$iterator), 4);
     element.inComposite = true;
   }
-  this.compNodeInfo = stampJavaTypeInfo(getClassLiteralForArray(Ljava_lang_String_2_classLit, 1), $intern_34, 2, 6, ['1 2', '1 3', '3 4', '4 2']);
-  this.extNodeIds = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [1, 2]);
+  this.compNodeInfo = stampJavaTypeInfo(getClassLiteralForArray(Ljava_lang_String_2_classLit, 1), $intern_36, 2, 6, ['1 2', '1 3', '3 4', '4 2']);
+  this.extNodeIds = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [1, 2]);
   this.numPosts = this.extNodeIds.length;
-  this.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, this.numPosts, 0, 1);
+  this.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, this.numPosts, 0, 1);
   $configure(this, parallelCapacitance, seriesCapacitance, inductance, resistance);
   $buildCompNodeList(this);
   $allocNodes(this);
   $reset_2(this);
 }
 
-defineClass(130, 67, {4:1, 7:1, 130:1}, EngineBuildingBlockSupport$WorkerCrystal);
+defineClass(131, 65, {4:1, 7:1, 131:1}, EngineBuildingBlockSupport$WorkerCrystal);
 _.getCurrent = function getCurrent_0(){
   return $getCurrentIntoNode(this, 1);
 }
 ;
-_.getDumpType = function getDumpType_36(){
+_.getDumpType = function getDumpType_38(){
   return 412;
 }
 ;
-_.setPoints = function setPoints_24(){
+_.setPoints = function setPoints_25(){
   $setPoints(this);
   $setPost(this, 0, this.point1);
   $setPost(this, 1, this.point2);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_EngineBuildingBlockSupport$WorkerCrystal_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineBuildingBlockSupport/WorkerCrystal', 130);
+var Lcom_lushprojects_circuitjs1_client_EngineBuildingBlockSupport$WorkerCrystal_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineBuildingBlockSupport/WorkerCrystal', 131);
 function configure_1(old, fresh){
   var a, b, previous, previousVoltages, timer;
   old.flags = fresh.flags;
@@ -7644,19 +8174,19 @@ function configure_1(old, fresh){
   configure(old, fresh);
   configure_9(old, fresh);
   configure_11(old, fresh);
-  if (instanceOf(old, 20) && !instanceOf(old, 46)) {
+  if (instanceOf(old, 20) && !instanceOf(old, 47)) {
     a = castTo(old, 20);
     b = castTo(fresh, 20);
     a.frequency != b.frequency && (a.freqTimeZero = b.frequency == 0?0:sim.t - a.frequency * (sim.t - a.freqTimeZero) / b.frequency);
   }
-  if (instanceOf(old, 40)) {
-    a = castTo(old, 40);
-    b = castTo(fresh, 40);
-    a.resistance = b.resistance;
-  }
   if (instanceOf(old, 41)) {
     a = castTo(old, 41);
     b = castTo(fresh, 41);
+    a.resistance = b.resistance;
+  }
+  if (instanceOf(old, 42)) {
+    a = castTo(old, 42);
+    b = castTo(fresh, 42);
     a.capacitance = b.capacitance;
     a.initialVoltage = b.initialVoltage;
     if (a.seriesResistance != b.seriesResistance) {
@@ -7682,42 +8212,42 @@ function configure_1(old, fresh){
     a.dutyCycle = b.dutyCycle;
     a.riseTime = b.riseTime;
   }
-  if (instanceOf(old, 46)) {
-    a = castTo(old, 46);
-    b = castTo(fresh, 46);
+  if (instanceOf(old, 47)) {
+    a = castTo(old, 47);
+    b = castTo(fresh, 47);
     a.sliderText = b.sliderText;
   }
-  if (instanceOf(old, 49)) {
-    a = castTo(old, 49);
-    b = castTo(fresh, 49);
+  if (instanceOf(old, 50)) {
+    a = castTo(old, 50);
+    b = castTo(fresh, 50);
     a.currentValue = b.currentValue;
     a.maxVoltage = b.maxVoltage;
-  }
-  if (instanceOf(old, 55)) {
-    a = castTo(old, 55);
-    b = castTo(fresh, 55);
-    a.position = b.position;
-    a.maxResistance = b.maxResistance;
-    a.sliderText = b.sliderText;
-  }
-  if (instanceOf(old, 24)) {
-    a = castTo(old, 24);
-    b = castTo(fresh, 24);
-    a.position = b.position;
-    a.resistance = b.resistance;
-    a.momentary = b.momentary;
-    a.label_0 = b.label_0;
-    if (instanceOf(a, 44)) {
-      castTo(a, 44).throwCount = castTo(b, 44).throwCount;
-      castTo(a, 44).link_0 = castTo(b, 44).link_0;
-    }
-    instanceOf(a, 106) && (castTo(a, 106).poleCount = castTo(b, 106).poleCount);
-    instanceOf(a, 76) && (castTo(a, 76).link_0 = castTo(b, 76).link_0);
-    $allocNodes(a);
   }
   if (instanceOf(old, 57)) {
     a = castTo(old, 57);
     b = castTo(fresh, 57);
+    a.position = b.position;
+    a.maxResistance = b.maxResistance;
+    a.sliderText = b.sliderText;
+  }
+  if (instanceOf(old, 23)) {
+    a = castTo(old, 23);
+    b = castTo(fresh, 23);
+    a.position = b.position;
+    a.resistance = b.resistance;
+    a.momentary = b.momentary;
+    a.label_0 = b.label_0;
+    if (instanceOf(a, 45)) {
+      castTo(a, 45).throwCount = castTo(b, 45).throwCount;
+      castTo(a, 45).link_0 = castTo(b, 45).link_0;
+    }
+    instanceOf(a, 107) && (castTo(a, 107).poleCount = castTo(b, 107).poleCount);
+    instanceOf(a, 77) && (castTo(a, 77).link_0 = castTo(b, 77).link_0);
+    $allocNodes(a);
+  }
+  if (instanceOf(old, 59)) {
+    a = castTo(old, 59);
+    b = castTo(fresh, 59);
     a.hiV = b.hiV;
     a.loV = b.loV;
   }
@@ -7726,17 +8256,17 @@ function configure_1(old, fresh){
     b = castTo(fresh, 120);
     a.threshold = b.threshold;
   }
-  if (instanceOf(old, 77)) {
-    a = castTo(old, 77);
-    b = castTo(fresh, 77);
+  if (instanceOf(old, 78)) {
+    a = castTo(old, 78);
+    b = castTo(fresh, 78);
     a.maxOut = b.maxOut;
     a.minOut = b.minOut;
     a.gain = b.gain;
     a.gbw = b.gbw;
   }
-  if (instanceOf(old, 54)) {
-    a = castTo(old, 54);
-    b = castTo(fresh, 54);
+  if (instanceOf(old, 56)) {
+    a = castTo(old, 56);
+    b = castTo(fresh, 56);
     a.r_on = b.r_on;
     a.r_off = b.r_off;
     a.threshold = b.threshold;
@@ -7747,17 +8277,17 @@ function configure_1(old, fresh){
     a.beta_0 = b.beta_0;
     a.modelName = b.modelName;
   }
-  if (instanceOf(old, 45)) {
-    a = castTo(old, 45);
-    b = castTo(fresh, 45);
+  if (instanceOf(old, 46)) {
+    a = castTo(old, 46);
+    b = castTo(fresh, 46);
     a.vt = b.vt;
     a.beta_0 = b.beta_0;
     globalFlags = globalFlags;
     $allocNodes(a);
   }
-  if (instanceOf(old, 37)) {
-    a = castTo(old, 37);
-    b = castTo(fresh, 37);
+  if (instanceOf(old, 38)) {
+    a = castTo(old, 38);
+    b = castTo(fresh, 38);
     a.highVoltage = b.highVoltage;
     a.propagationDelay = b.propagationDelay;
     if (a.inputCount != b.inputCount) {
@@ -7772,22 +8302,22 @@ function configure_1(old, fresh){
     a.slewRate = b.slewRate;
     a.highVoltage = b.highVoltage;
   }
-  if (instanceOf(old, 9)) {
-    a = castTo(old, 9);
-    b = castTo(fresh, 9);
+  if (instanceOf(old, 10)) {
+    a = castTo(old, 10);
+    b = castTo(fresh, 10);
     a.highVoltage = b.highVoltage;
   }
   configure_4(old, fresh);
-  instanceOf(old, 80) && configure_10(castTo(old, 80), castTo(fresh, 80));
+  instanceOf(old, 81) && configure_10(castTo(old, 81), castTo(fresh, 81));
   instanceOf(old, 115) && (castTo(old, 115).gain = castTo(fresh, 115).gain);
   instanceOf(old, 33) && configure_2(castTo(old, 33), castTo(fresh, 33));
-  if (instanceOf(old, 144)) {
-    timer = castTo(old, 144);
+  if (instanceOf(old, 145)) {
+    timer = castTo(old, 145);
     previousVoltages = timer.volts;
     $allocNodes(timer);
     maskUndefined(timer.volts) !== maskUndefined(previousVoltages) && arraycopy(previousVoltages, 0, timer.volts, 0, $wnd.Math.min(previousVoltages.length, timer.volts.length));
   }
-  (instanceOf(old, 150) || instanceOf(old, 69) || instanceOf(old, 110)) && configure_3(castTo(old, 9), castTo(fresh, 9));
+  (instanceOf(old, 152) || instanceOf(old, 70) || instanceOf(old, 110)) && configure_3(castTo(old, 10), castTo(fresh, 10));
   if (instanceOf(old, 117)) {
     a = castTo(old, 117);
     b = castTo(fresh, 117);
@@ -7803,24 +8333,24 @@ function configure_1(old, fresh){
     a.ratio = b.ratio;
     a.couplingCoef = b.couplingCoef;
   }
-  if (instanceOf(old, 74)) {
-    a = castTo(old, 74);
-    b = castTo(fresh, 74);
+  if (instanceOf(old, 75)) {
+    a = castTo(old, 75);
+    b = castTo(fresh, 75);
     a.inductance = b.inductance;
     a.couplingCoef = b.couplingCoef;
     a.description = b.description;
   }
-  if (instanceOf(old, 81)) {
-    a = castTo(old, 81);
-    b = castTo(fresh, 81);
+  if (instanceOf(old, 82)) {
+    a = castTo(old, 82);
+    b = castTo(fresh, 82);
     a.nom_pow = b.nom_pow;
     a.nom_v = b.nom_v;
     a.warmTime = b.warmTime;
     a.coolTime = b.coolTime;
   }
-  if (instanceOf(old, 63)) {
-    a = castTo(old, 63);
-    b = castTo(fresh, 63);
+  if (instanceOf(old, 64)) {
+    a = castTo(old, 64);
+    b = castTo(fresh, 64);
     a.resistance = b.resistance;
     a.inductance = b.inductance;
     a.K = b.K;
@@ -7830,9 +8360,9 @@ function configure_1(old, fresh){
     a.gearRatio = b.gearRatio;
     a.tau = b.tau;
   }
-  if (instanceOf(old, 87)) {
-    a = castTo(old, 87);
-    b = castTo(fresh, 87);
+  if (instanceOf(old, 88)) {
+    a = castTo(old, 88);
+    b = castTo(fresh, 88);
     a.Rs = b.Rs;
     a.Rr = b.Rr;
     a.Ls = b.Ls;
@@ -7841,34 +8371,34 @@ function configure_1(old, fresh){
     a.b = b.b;
     a.J = b.J;
   }
-  if (instanceOf(old, 82)) {
-    a = castTo(old, 82);
-    b = castTo(fresh, 82);
-    a.meter = b.meter;
-    a.resistance = b.resistance;
-  }
   if (instanceOf(old, 83)) {
     a = castTo(old, 83);
     b = castTo(fresh, 83);
     a.meter = b.meter;
-    a.label_0 = b.label_0;
+    a.resistance = b.resistance;
   }
   if (instanceOf(old, 84)) {
     a = castTo(old, 84);
     b = castTo(fresh, 84);
     a.meter = b.meter;
+    a.label_0 = b.label_0;
   }
   if (instanceOf(old, 85)) {
     a = castTo(old, 85);
     b = castTo(fresh, 85);
     a.meter = b.meter;
   }
-  instanceOf(old, 86) && configure_5(castTo(old, 86), castTo(fresh, 86));
-  instanceOf(old, 90) && configure_7(castTo(old, 90), castTo(fresh, 90));
-  instanceOf(old, 91) && configure_6(castTo(old, 91), castTo(fresh, 91));
-  if (instanceOf(old, 66)) {
-    a = castTo(old, 66);
-    b = castTo(fresh, 66);
+  if (instanceOf(old, 86)) {
+    a = castTo(old, 86);
+    b = castTo(fresh, 86);
+    a.meter = b.meter;
+  }
+  instanceOf(old, 87) && configure_5(castTo(old, 87), castTo(fresh, 87));
+  instanceOf(old, 91) && configure_7(castTo(old, 91), castTo(fresh, 91));
+  instanceOf(old, 92) && configure_6(castTo(old, 92), castTo(fresh, 92));
+  if (instanceOf(old, 68)) {
+    a = castTo(old, 68);
+    b = castTo(fresh, 68);
     a.threshold = b.threshold;
     a.lookupText = b.lookupText;
     if (a.busWidth != b.busWidth) {
@@ -7877,35 +8407,35 @@ function configure_1(old, fresh){
     }
     $parseEntries(a);
   }
-  if (instanceOf(old, 50)) {
-    a = castTo(old, 50);
-    b = castTo(fresh, 50);
+  if (instanceOf(old, 51)) {
+    a = castTo(old, 51);
+    b = castTo(fresh, 51);
     a.triggerVoltage = b.triggerVoltage;
     a.delay = b.delay;
     a.type_0 = b.type_0;
   }
-  if (instanceOf(old, 107)) {
-    a = castTo(old, 107);
-    b = castTo(fresh, 107);
+  if (instanceOf(old, 108)) {
+    a = castTo(old, 108);
+    b = castTo(fresh, 108);
     a.maxBrightnessCurrent = b.maxBrightnessCurrent;
     a.colorR = b.colorR;
     a.colorG = b.colorG;
     a.colorB = b.colorB;
   }
-  if (instanceOf(old, 56)) {
-    a = castTo(old, 56);
-    b = castTo(fresh, 56);
+  if (instanceOf(old, 58)) {
+    a = castTo(old, 58);
+    b = castTo(fresh, 58);
     a.inductance = b.inductance;
     a.initialCurrent = b.initialCurrent;
     a.saturationCurrent = b.saturationCurrent;
     $setup_2(a.ind, a.inductance, a.current_1, a.flags, a.saturationCurrent);
   }
-  if (instanceOf(old, 63)) {
-    a = castTo(old, 63);
+  if (instanceOf(old, 64)) {
+    a = castTo(old, 64);
     $setup_1(a.ind, a.inductance, a.coilCurrent, 2);
     $setup_1(a.indInertia, a.J, a.inertiaCurrent, 2);
   }
-  instanceOf(old, 74) && $parseDescription(castTo(old, 74));
+  instanceOf(old, 75) && $parseDescription(castTo(old, 75));
   if (instanceOf(old, 35)) {
     a = castTo(old, 35);
     b = castTo(fresh, 35);
@@ -7918,28 +8448,23 @@ function configure_1(old, fresh){
     a.model.junctionCapBE == 0 && a.model.transitTimeF == 0 && (a.geqBE = a.ceqBE = a.capCurBE = 0);
     a.model.junctionCapBC == 0 && a.model.transitTimeR == 0 && (a.geqBC = a.ceqBC = a.capCurBC = 0);
   }
-  if (instanceOf(old, 75)) {
-    a = castTo(old, 75);
-    b = castTo(fresh, 75);
+  if (instanceOf(old, 76)) {
+    a = castTo(old, 76);
+    b = castTo(fresh, 76);
     if (a.delay != b.delay) {
       a.delay = b.delay;
-      $reset_10(a);
+      $reset_11(a);
     }
     a.imped = b.imped;
   }
-  if (instanceOf(old, 62)) {
-    a = castTo(old, 62);
-    b = castTo(fresh, 62);
-    if (a.dataCount != b.dataCount) {
-      a.dataCount = b.dataCount;
-      a.data_0 = b.data_0;
-      a.dataPtr = 0;
-      a.dataFull = false;
-    }
+  if (instanceOf(old, 54)) {
+    a = castTo(old, 54);
+    b = castTo(fresh, 54);
+    a.dataCount != b.dataCount && a.setDataCount(b.dataCount);
   }
-  if (instanceOf(old, 48)) {
-    a = castTo(old, 48);
-    b = castTo(fresh, 48);
+  if (instanceOf(old, 49)) {
+    a = castTo(old, 49);
+    b = castTo(fresh, 49);
     if (a.duration != b.duration || a.samplingRate != b.samplingRate) {
       a.duration = b.duration;
       a.samplingRate = b.samplingRate;
@@ -8001,7 +8526,7 @@ function validateExpression(expr){
   expr.type_0 == 22 && require(expr.children.arrayList.array.length >= 5 && expr.children.arrayList.array.length % 2 == 1, 'pwl requires an input and at least two coordinate pairs');
   if (expr.children)
     for (child$iterator = new ArrayList$1(expr.children.arrayList); child$iterator.i < child$iterator.this$01.array.length;) {
-      child = castTo($next_0(child$iterator), 15);
+      child = castTo($next_0(child$iterator), 16);
       validateExpression(child);
     }
 }
@@ -8012,11 +8537,12 @@ function configure_3(current, fresh){
   voltages = copyOf(current.volts, current.volts.length);
   index_0 = new HashMap;
   for (i0 = 0; i0 < previous.length; i0++)
-    $putStringValue(index_0, previous[i0].text_0, valueOf(i0));
+    $putStringValue(index_0, previous[i0].busWidth > 1?previous[i0].text_0 + previous[i0].busZ:previous[i0].text_0, valueOf(i0));
   current.bits = fresh.bits;
-  if (instanceOf(current, 69)) {
-    castTo(current, 69).invertreset = castTo(fresh, 69).invertreset;
-    castTo(current, 69).modulus = castTo(fresh, 69).modulus;
+  current.bitOrder = fresh.bitOrder;
+  if (instanceOf(current, 70)) {
+    castTo(current, 70).invertreset = castTo(fresh, 70).invertreset;
+    castTo(current, 70).modulus = castTo(fresh, 70).modulus;
   }
    else 
     instanceOf(current, 110) && (castTo(current, 110).modulus = castTo(fresh, 110).modulus);
@@ -8024,24 +8550,24 @@ function configure_3(current, fresh){
   $allocNodes(current);
   for (i = 0; i < current.pins.length; i++) {
     pin = current.pins[i];
-    old = castTo($getStringValue(index_0, pin.text_0), 19);
+    old = castTo($getStringValue(index_0, pin.busWidth > 1?pin.text_0 + pin.busZ:pin.text_0), 18);
     pin.value_0 = !!old && previous[old.value_0].value_0;
     current.volts[i] = !old?0:voltages[old.value_0];
   }
 }
 
 function construct_2(fields, x_0, y_0, x2, y2, flags){
-  var args, binary, bits, counter, custom, end, first, highVoltage, i, i0, mask, modulus, ring, value_0, values;
+  var args, binary, bits, counter, custom, end, first, highVoltage, i, i0, i1, mask, modulus, ring, value_0, values;
   ring = $equals_0(fields[0], '163');
   binary = $equals_0(fields[0], '164');
   if (!ring && !binary && !$equals_0(fields[0], '421'))
     return null;
-  mask = $intern_16 | (ring?6:binary?12:0);
+  mask = $intern_17 | (ring?6:binary?12:$intern_44);
   require(fields.length >= 7, 'Unsupported type or field count: ' + fields[0]);
   require((flags & ~mask) == 0, 'Unsupported chip flags');
   bits = __parseAndValidateInt(fields[6], 10);
   require(bits >= (binary?3:2) && bits <= 30, 'Invalid chip size, geometry or logic voltage');
-  custom = (flags & $intern_16) != 0;
+  custom = (flags & $intern_17) != 0;
   first = custom?8:7;
   end = first + bits;
   require(fields.length == end + (ring?0:binary?2:1) && y_0 == y2 && x2 - x_0 == 64, 'Invalid chip size, geometry or logic voltage');
@@ -8057,14 +8583,23 @@ function construct_2(fields, x_0, y_0, x2, y2, flags){
     require(modulus >= 0 && modulus <= 1 << bits, 'Invalid counter reset polarity or modulus');
   }
   values = new StringBuilder;
-  for (i = 6; i < fields.length; i++)
-    $append((values.string += '' + fields[i] , values));
+  for (i1 = 6; i1 < fields.length; i1++)
+    $append((values.string += '' + fields[i1] , values));
   args = new StringTokenizer(values.string);
   if (ring)
     return new RingCounterElm_0(x_0, y_0, x2, y2, flags, args);
   if (binary)
     return new CounterElm(x_0, y_0, x2, y2, flags, args);
-  counter = new Counter2Elm(x_0, y_0, x2, y2, flags, args);
+  counter = new Counter2Elm(x_0, y_0, x2, y2, flags & -16385, args);
+  if ((flags & $intern_44) != 0) {
+    counter.bitOrder = 2;
+    $setupPins_3(counter);
+    $allocNodes(counter);
+    for (i = 0; i < bits; i++) {
+      counter.volts[i] = number_0(fields, first + i);
+      counter.pins[i].value_0 = counter.volts[i] != 0;
+    }
+  }
   counter.pins[counter.clr].value_0 = true;
   counter.volts[counter.clr] = highVoltage;
   return counter;
@@ -8083,19 +8618,19 @@ function construct_3(f, x_0, y_0, x2, y2, flags){
   name_0 = f[6];
   createModelMap();
   if (custom) {
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 9]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 9]));
     sc = number_0(f, 7);
     rs = number_0(f, 8);
     n = number_0(f, 9);
     bv = number_0(f, 10);
-    require(rs >= 0 && bv >= 0 && (rs == 0 || !isNaN(1 / rs) && !(!isNaN(1 / rs) && !isFinite(1 / rs))) && !isNaN(1 / (n * $intern_38)) && !(!isNaN(1 / (n * $intern_38)) && !isFinite(1 / (n * $intern_38))) && finite_0($wnd.Math.log(1 / sc + 1) * n * $intern_38), 'Invalid custom diode model');
+    require(rs >= 0 && bv >= 0 && (rs == 0 || !isNaN(1 / rs) && !(!isNaN(1 / rs) && !isFinite(1 / rs))) && !isNaN(1 / (n * $intern_39)) && !(!isNaN(1 / (n * $intern_39)) && !isFinite(1 / (n * $intern_39))) && finite_0($wnd.Math.log(1 / sc + 1) * n * $intern_39), 'Invalid custom diode model');
     name_0 = '~react-diode:' + f[7] + ':' + f[8] + ':' + f[9] + ':' + f[10];
     model = new DiodeModel_0(sc, rs, n, bv);
     model.name_0 = name_0;
     $putStringValue(modelMap_0, name_0, model);
   }
    else {
-    model = castTo($getStringValue(modelMap_0, name_0), 23);
+    model = castTo($getStringValue(modelMap_0, name_0), 24);
     require(!!model && model.builtIn && !model.internal, 'Unknown diode model');
   }
   require(!$equals_0(type_0, 'z') || model.breakdownVoltage > 0, 'Zener requires breakdown voltage');
@@ -8106,7 +8641,7 @@ function construct_3(f, x_0, y_0, x2, y2, flags){
       require(color_0 >= 0 && color_0 <= 1, 'Invalid LED color');
       args += ' ' + f[i];
     }
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [end + 3]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [end + 3]));
     args += ' ' + f[end + 3];
   }
   tokens = new StringTokenizer(args);
@@ -8115,29 +8650,34 @@ function construct_3(f, x_0, y_0, x2, y2, flags){
 
 function configure_4(old, fresh){
   var current, next;
-  if (instanceOf(old, 140)) {
-    current = castTo(old, 140);
-    next = castTo(fresh, 140);
+  if (instanceOf(old, 142)) {
+    current = castTo(old, 142);
+    next = castTo(fresh, 142);
     current.selectBitCount = next.selectBitCount;
     current.r_on = next.r_on;
     current.r_off = next.r_off;
     current.threshold = next.threshold;
   }
-   else if (instanceOf(old, 141))
-    castTo(old, 141).selectBitCount = castTo(fresh, 141).selectBitCount;
-  else if (instanceOf(old, 142))
-    castTo(old, 142).selectBitCount = castTo(fresh, 142).selectBitCount;
-  else if (instanceOf(old, 143))
-    castTo(old, 143).segmentType = castTo(fresh, 143).segmentType;
-  else if (instanceOf(old, 165) || instanceOf(old, 166))
-    castTo(old, 9).bits = castTo(fresh, 9).bits;
+   else if (instanceOf(old, 141)) {
+    current = castTo(old, 141);
+    next = castTo(fresh, 141);
+    current.selectBitCount = next.selectBitCount;
+    current.inputMode = next.inputMode;
+    current.dataBusWidth = next.dataBusWidth;
+  }
+   else if (instanceOf(old, 143))
+    castTo(old, 143).selectBitCount = castTo(fresh, 143).selectBitCount;
+  else if (instanceOf(old, 144))
+    castTo(old, 144).segmentType = castTo(fresh, 144).segmentType;
+  else if (instanceOf(old, 168) || instanceOf(old, 169))
+    castTo(old, 10).bits = castTo(fresh, 10).bits;
   else 
     return;
-  castTo(old, 9).setupPins();
+  castTo(old, 10).setupPins();
 }
 
 function construct_4(fields, x_0, y_0, x2, y2, flags){
-  var adc, analog, args, bits, custom, dac, decoder, demux, expected, i, i0, i1, initial, length_0, mask, maximum, minimum, mono, mux, phase, piso, resistance, retrigger, sequence, shift_0, sipo, type_0, value_0, values, vco, words;
+  var adc, analog, args, bits, custom, dac, decoder, demux, expected, i, i0, i1, initial, length_0, mask, maximum, minimum, mono, mux, muxMode, part, phase, piso, resistance, retrigger, sequence, shift_0, sipo, type_0, value_0, values, vco, words;
   type_0 = fields[0];
   mux = $equals_0(type_0, '184');
   demux = $equals_0(type_0, '185');
@@ -8154,8 +8694,8 @@ function construct_4(fields, x_0, y_0, x2, y2, flags){
   shift_0 = sipo || piso;
   if (!(mux || demux || adc || dac || decoder || phase || vco || mono || analog || shift_0 || sequence))
     return null;
-  custom = (flags & $intern_16) != 0;
-  mask = (analog?0:$intern_16) | (mux || decoder?6:piso?2:sequence?14:0);
+  custom = (flags & $intern_17) != 0;
+  mask = (analog?0:$intern_17) | (mux?14:decoder?6:piso?2:sequence?14:0);
   require((flags & ~mask) == 0 && y_0 == y2 && x2 - x_0 == 64, 'Invalid discrete chip flags or geometry');
   expected = 6 + (custom?1:0) + (phase || vco?0:analog?4:mono || shift_0?2:1);
   words = 0;
@@ -8165,7 +8705,8 @@ function construct_4(fields, x_0, y_0, x2, y2, flags){
     require(length_0 >= 0 && length_0 <= 4096, 'Invalid sequence length');
     words = (length_0 + 31) / 32 | 0;
   }
-  require(fields.length == expected + words, 'Invalid discrete chip field count');
+  muxMode = mux && fields.length == expected + 2;
+  require(muxMode || fields.length == expected + words, 'Invalid discrete chip field count');
   for (i0 = expected; i0 < fields.length; i0++)
     __parseAndValidateInt(fields[i0], 10);
   custom && require(number_0(fields, adc || dac || shift_0?7:6) > 0, 'Logic voltage must be positive');
@@ -8208,8 +8749,16 @@ function construct_4(fields, x_0, y_0, x2, y2, flags){
     return new VCOElm(x_0, y_0, x2, y2, flags, args);
   if (mono)
     return new MonostableElm(x_0, y_0, x2, y2, flags, args);
-  if (mux)
-    return new MultiplexerElm(x_0, y_0, x2, y2, flags, args);
+  if (mux) {
+    part = new MultiplexerElm(x_0, y_0, x2, y2, flags, args);
+    if (muxMode) {
+      part.inputMode = integer_0(fields, expected, 1, 2);
+      part.dataBusWidth = integer_0(fields, expected + 1, 2, 32);
+      require(part.inputMode != 1 || part.selectBitCount <= 5, 'Bit selector requires at most 32 bits');
+      $setupPins_10(part);
+    }
+    return part;
+  }
   if (demux)
     return new DeMultiplexerElm(x_0, y_0, x2, y2, flags, args);
   if (adc)
@@ -8225,7 +8774,7 @@ function configure_5(current, fresh){
   current.displayMode = fresh.displayMode;
   if (current.bitCount != fresh.bitCount) {
     current.bitCount = fresh.bitCount;
-    $setupPins_5(current);
+    $setupPins_6(current);
   }
 }
 
@@ -8236,7 +8785,7 @@ function configure_6(current, fresh){
   current.sizeX = fresh.sizeX;
   current.sizeY = fresh.sizeY;
   $allocNodes(current);
-  $setupPins_7(current);
+  $setupPins_8(current);
 }
 
 function configure_7(current, fresh){
@@ -8250,36 +8799,30 @@ function configure_7(current, fresh){
 }
 
 function construct_5(fields, x_0, y_0, x2, y2, flags){
-  var args, customVoltage, decimal, first, i, matrix, segments, type_0, v, v0, values;
+  var args, customVoltage, decimal, first, i, matrix, segments, type_0, values;
   type_0 = fields[0];
   decimal = $equals_0(type_0, '419');
   matrix = $equals_0(type_0, '405');
   if (!decimal && !matrix && !$equals_0(type_0, '157'))
     return null;
-  customVoltage = (flags & $intern_16) != 0;
+  customVoltage = (flags & $intern_17) != 0;
   first = customVoltage?7:6;
-  require((flags == 0 || !matrix && flags == $intern_16) && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid display flags or geometry');
+  require((flags == 0 || !matrix && flags == $intern_17) && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid display flags or geometry');
   require(fields.length == first + (decimal || matrix?2:3), 'Invalid display field count');
   customVoltage && require(number_0(fields, 6) > 0, 'Invalid display logic voltage');
   if (decimal) {
-    v0 = __parseAndValidateInt(fields[first], 10);
-    require(v0 >= 1 && v0 <= 16, 'Invalid output integer parameter');
-    v = __parseAndValidateInt(fields[first + 1], 10);
-    require(v >= 0 && v <= 2, 'Invalid output integer parameter');
+    integer_0(fields, first, 1, 16);
+    integer_0(fields, first + 1, 0, 2);
   }
    else if (matrix) {
-    v0 = __parseAndValidateInt(fields[first], 10);
-    require(v0 >= 2 && v0 <= 16, 'Invalid output integer parameter');
-    v = __parseAndValidateInt(fields[first + 1], 10);
-    require(v >= 2 && v <= 16, 'Invalid output integer parameter');
+    integer_0(fields, first, 2, 16);
+    integer_0(fields, first + 1, 2, 16);
   }
    else {
     segments = __parseAndValidateInt(fields[first], 10);
     require(segments == 7 || segments == 14 || segments == 16, 'Invalid segment count');
-    v0 = __parseAndValidateInt(fields[first + 1], 10);
-    require(v0 >= 0 && v0 <= 2, 'Invalid output integer parameter');
-    v = __parseAndValidateInt(fields[first + 2], 10);
-    require(v >= -1 && v <= 1, 'Invalid output integer parameter');
+    integer_0(fields, first + 1, 0, 2);
+    integer_0(fields, first + 2, -1, 1);
   }
   values = new StringBuilder;
   for (i = 6; i < fields.length; i++)
@@ -8294,14 +8837,14 @@ function construct_5(fields, x_0, y_0, x2, y2, flags){
 
 function segmentLevels(display){
   var fraction, i, levels, pin;
-  levels = initUnidimensionalArray(D_classLit, $intern_10, 5, display.segmentCount, 15, 1);
+  levels = initUnidimensionalArray(D_classLit, $intern_11, 5, display.segmentCount, 15, 1);
   for (i = 0; i < levels.length; i++) {
     pin = display.pins[i];
     if (display.diodeDirection == 0)
-      levels[i] = pin.value_0?1:$intern_43;
+      levels[i] = pin.value_0?1:$intern_45;
     else {
-      fraction = -display.diodeDirection * pin.current_0 / $intern_30;
-      levels[i] = fraction > 0?$wnd.Math.max($intern_43, $wnd.Math.min(1, 1 + 0.2 * $wnd.Math.log(fraction))):$intern_43;
+      fraction = -display.diodeDirection * pin.current_0 / $intern_32;
+      levels[i] = fraction > 0?$wnd.Math.max($intern_45, $wnd.Math.min(1, 1 + 0.2 * $wnd.Math.log(fraction))):$intern_45;
     }
   }
   return levels;
@@ -8320,11 +8863,21 @@ function $checkStopped(this$static){
     throw toJs(new IllegalStateException(this$static.app.stopMessage));
 }
 
+function $configureTimeStep(this$static, max_0, min_0, reset_0){
+  this$static.app.sim.maxTimeStep = max_0;
+  this$static.app.sim.minTimeStep = min_0 == 0?max_0:min_0;
+  this$static.app.sim.adjustTimeStep = min_0 != 0;
+  if (reset_0 || min_0 == 0) {
+    this$static.app.sim.timeStep_0 = max_0;
+    this$static.app.sim.boundedGoodIterations = 100;
+  }
+}
+
 function $hasStopTrigger(this$static){
   var elm, elm$iterator;
   for (elm$iterator = new ArrayList$1(this$static.app.elmList.arrayList); elm$iterator.i < elm$iterator.this$01.array.length;) {
     elm = castTo($next_0(elm$iterator), 4);
-    if (instanceOf(elm, 50))
+    if (instanceOf(elm, 51))
       return true;
   }
   return false;
@@ -8338,28 +8891,28 @@ function $lambda$0(this$static, sample_1, hasTrigger_2, rail_3, completed_4, cou
   return true;
 }
 
-function $load(this$static, text_0, timeStep){
+function $load(this$static, text_0, timeStep, minTimeStep){
   var element, element$iterator, element$iterator0, elements;
   elements = $parse(text_0, timeStep);
   this$static.app.elmList = elements;
   $resetTime(this$static.app.sim);
   this$static.app.sim.matrices = null;
-  this$static.app.sim.maxTimeStep = this$static.app.sim.minTimeStep = this$static.app.sim.timeStep_0 = timeStep;
+  $configureTimeStep(this$static, timeStep, minTimeStep, true);
   for (element$iterator0 = new ArrayList$1(elements.arrayList); element$iterator0.i < element$iterator0.this$01.array.length;) {
     element = castTo($next_0(element$iterator0), 4);
-    instanceOf(element, 75) && element.reset_0();
+    instanceOf(element, 76) && element.reset_0();
   }
   for (element$iterator = new ArrayList$1(elements.arrayList); element$iterator.i < element$iterator.this$01.array.length;) {
     element = castTo($next_0(element$iterator), 4);
-    instanceOf(element, 58) && (castTo(element, 58).lasttime = sim.t);
+    instanceOf(element, 60) && (castTo(element, 60).lasttime = sim.t);
     initialize(element);
   }
-  this$static.app.sim.adjustTimeStep = false;
   this$static.app.sim.lastIterTime = 0;
   $analyzeCircuit(this$static.app.sim);
   $preStampAndStampCircuit(this$static.app.sim);
   this$static.loadedText = text_0;
   this$static.loadedTimeStep = timeStep;
+  this$static.loadedMinTimeStep = minTimeStep;
   $checkStopped(this$static);
 }
 
@@ -8396,7 +8949,7 @@ function $onModuleLoad(this$static){
 }
 
 function $parse(text_0, timeStep){
-  var a, a$index, a$max, analog, analogPart, b, b$index, b$max, base, block, capacitor, capacitorSeries, chip, chipFlags, controlled, conveyor, countOk, counter, delay, det, determinant, diodeModel, discrete, display, displayChip, e, elements, elm, esr, expected, extraVoltage, fet, fields, flags, gate, half, hv, i, i0, i1, impedance, k, l, l2, line, lines, memory, mutual, n, nextChip, nextChipFlags, output, parameters, passive, passiveModel, pos, product, q, qn, ratio, relay, relayPart, scale, semiconductor, signal, source, state, steps, switchModel, ternary, timer, tokens, transistorModel, turn, turn$index, turn$max, turns, type_0, value_0, voltage, winding, windingIndex, windings, x1, x2, y1, y2;
+  var a, a$index, a$max, adder, analog, analogPart, b, b$index, b$max, base, block, capacitor, capacitorSeries, chip, chipFlags, controlled, conveyor, countOk, counter, delay, det, determinant, diodeModel, discrete, display, displayChip, e, elements, elm, esr, expected, extraVoltage, fet, fields, flags, flipFlopFlags, gate, half, hv, i, i0, i1, impedance, k, l, l2, line, lines, memory, mutual, n, nextChip, nextChipFlags, output, parameters, passive, passiveModel, pos, product, q, qn, ratio, relay, relayPart, saturation, scale, secondarySaturation, semiconductor, signal, source, state, steps, switchModel, ternary, timer, tokens, transistorModel, turn, turn$index, turn$max, turns, type_0, value_0, voltage, winding, windingIndex, windings, x1, x2, y1, y2;
   if (text_0 == null || !(!isNaN(timeStep) && !(!isNaN(timeStep) && !isFinite(timeStep))) || timeStep <= 0)
     throw toJs(new IllegalArgumentException_0('Circuit text and a positive finite timestep are required'));
   elements = new Vector;
@@ -8540,15 +9093,16 @@ function $parse(text_0, timeStep){
       expected = analog?9:$equals_0(type_0, '209')?capacitorSeries?11:10:$equals_0(type_0, 'T')?12:$equals_0(type_0, 'S')?10:$equals_0(type_0, '429')?9:$equals_0(type_0, '162')?11:$equals_0(type_0, 'z')?8:gate?10:$equals_0(type_0, 't')?10:fet || $equals_0(type_0, 'I')?8:$equals_0(type_0, 'r')?7:$equals_0(type_0, 'c')?capacitorSeries?10:9:$equals_0(type_0, '174')?9:$equals_0(type_0, 'i')?8:$equals_0(type_0, 'l')?10:$equals_0(type_0, 's')?8:voltage || $equals_0(type_0, 'a')?12:$equals_0(type_0, 'w') || $equals_0(type_0, 'g') || $equals_0(type_0, 'd')?6:-1;
       passive = $equals_0(type_0, '169') || $equals_0(type_0, '406') || $equals_0(type_0, '171') || $equals_0(type_0, '416');
       nextChip = $equals_0(type_0, '168') || $equals_0(type_0, '195') || $equals_0(type_0, '196');
-      extraVoltage = (flags & $intern_16) != 0?1:0;
-      countOk = passive?fields.length == ($equals_0(type_0, '169')?12:$equals_0(type_0, '406')?13:$equals_0(type_0, '171')?10:9):nextChip?fields.length == ($equals_0(type_0, '168')?11:$equals_0(type_0, '195')?6:7) + extraVoltage:chip?fields.length == ((flags & $intern_16) != 0?9:8):display?$equals_0(type_0, 'L')?fields.length == 8 || fields.length == 10:fields.length == 6 || fields.length == 7:gate?fields.length == 9 || fields.length == 10:fields.length == expected;
+      extraVoltage = (flags & $intern_17) != 0?1:0;
+      countOk = passive?fields.length == ($equals_0(type_0, '169')?12:$equals_0(type_0, '406')?13:$equals_0(type_0, '171')?10:9):nextChip?fields.length == ($equals_0(type_0, '168')?11:$equals_0(type_0, '195')?6:7) + extraVoltage:chip?fields.length == ((flags & $intern_17) != 0?9:8):display?$equals_0(type_0, 'L')?fields.length == 8 || fields.length == 10:fields.length == 6 || fields.length == 7:gate?fields.length == 9 || fields.length == 10:fields.length == expected;
       if (!countOk)
         throw toJs(new IllegalArgumentException_0('Unsupported type or field count: ' + type_0));
       chipFlags = flags & -8193;
-      nextChipFlags = $equals_0(type_0, '168')?chipFlags == 2 || chipFlags == 6:$equals_0(type_0, '196')?chipFlags == 2:chipFlags == 0;
+      nextChipFlags = $equals_0(type_0, '168')?chipFlags == 2 || chipFlags == 6:$equals_0(type_0, '196')?chipFlags == 2 || chipFlags == 16386:chipFlags == 0;
       if (nextChip && !nextChipFlags)
         throw toJs(new IllegalArgumentException_0('Unsupported chip flags'));
-      if (flags != 0 && !(gate && (flags == 2 || flags == 4 || flags == 6)) && !(passive && ($equals_0(type_0, '169') || $equals_0(type_0, '406')) && flags == 2) && !(nextChip && nextChipFlags) && !(chip && ($equals_0(type_0, '156')?flags == 4 || flags == $intern_16 || flags == 8196:flags == $intern_16)) && !(analog && flags >= 0 && flags <= 3) && !(display && flags >= 0 && flags <= ($equals_0(type_0, 'M')?7:3)) && !(($equals_0(type_0, 'S') || $equals_0(type_0, '162') || $equals_0(type_0, 'z')) && flags == 1) && !($equals_0(type_0, 'T') && flags == 2) && !(fet && ($equals_0(type_0, 'f')?flags >= 0 && flags <= 255:flags == 1)) && !(capacitor && (flags & ~(capacitorSeries?6:2)) == 0) && !($equals_0(type_0, 'l') && flags == 2) && !($equals_0(type_0, 'a') && flags == 8) && !(voltage && flags == 4 && $equals_0(fields[6], '5')))
+      flipFlopFlags = (flags & ~(8198 | ($equals_0(type_0, '193')?0:8))) == 0;
+      if (flags != 0 && !(gate && (flags == 2 || flags == 4 || flags == 6)) && !(passive && ($equals_0(type_0, '169') || $equals_0(type_0, '406')) && flags == 2) && !(nextChip && nextChipFlags) && !(chip && flipFlopFlags) && !(analog && flags >= 0 && flags <= 3) && !(display && flags >= 0 && flags <= ($equals_0(type_0, 'M')?7:3)) && !(($equals_0(type_0, 'S') || $equals_0(type_0, '162') || $equals_0(type_0, 'z')) && flags == 1) && !($equals_0(type_0, 'T') && flags == 2) && !(fet && ($equals_0(type_0, 'f')?flags >= 0 && flags <= 255:flags == 1)) && !(capacitor && (flags & ~(capacitorSeries?6:2)) == 0) && !($equals_0(type_0, 'l') && flags == 2) && !($equals_0(type_0, 'a') && flags == 8) && !(voltage && flags == 4 && $equals_0(fields[6], '5')))
         throw toJs(new IllegalArgumentException_0('Unsupported flags'));
       for (i0 = 6; i0 < fields.length; i0++)
         if (!($equals_0(type_0, '406') && i0 == 8) && !($equals_0(type_0, '416') && i0 == 7) && !(($equals_0(type_0, 's') || $equals_0(type_0, 'S') || $equals_0(type_0, '429')) && i0 == 7) && !($equals_0(type_0, 'L') && i0 == 7) && !($equals_0(type_0, '174') && i0 == 8) && !finite(__parseAndValidateDouble(fields[i0])))
@@ -8571,7 +9125,7 @@ function $parse(text_0, timeStep){
           delay = __parseAndValidateDouble(fields[6]);
           impedance = __parseAndValidateDouble(fields[7]);
           steps = $wnd.Math.floor(delay / timeStep);
-          if (delay <= 0 || impedance <= 0 || !(!isNaN(1 / impedance) && !(!isNaN(1 / impedance) && !isFinite(1 / impedance))) || steps < 1 || steps > $intern_44 || !$equals_0(fields[8], '32') || __parseAndValidateDouble(fields[9]) != 0)
+          if (delay <= 0 || impedance <= 0 || !(!isNaN(1 / impedance) && !(!isNaN(1 / impedance) && !isFinite(1 / impedance))) || steps < 1 || steps > $intern_46 || !$equals_0(fields[8], '32') || __parseAndValidateDouble(fields[9]) != 0)
             throw toJs(new IllegalArgumentException_0('Invalid transmission line delay, impedance, width or losses'));
         }
         if ($equals_0(type_0, '169')) {
@@ -8591,7 +9145,7 @@ function $parse(text_0, timeStep){
           if (turns.length != 3 || $indexOf_0(fields[8], fromCodePoint(43)) >= 0 || $indexOf_0(fields[8], fromCodePoint(44)) < 0 || $indexOf_0(fields[8], fromCodePoint(58)) < $indexOf_0(fields[8], fromCodePoint(44)) || !$equals_0(fields[9], '3'))
             throw toJs(new IllegalArgumentException_0('Custom transformer requires two primary and one secondary winding'));
           product = 1;
-          windings = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
+          windings = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
           windingIndex = 0;
           for (turn$index = 0 , turn$max = turns.length; turn$index < turn$max; ++turn$index) {
             turn = turns[turn$index];
@@ -8630,8 +9184,8 @@ function $parse(text_0, timeStep){
           }
       }
       if (chip) {
-        base = (flags & $intern_16) != 0?7:6;
-        hv = (flags & $intern_16) != 0?__parseAndValidateDouble(fields[6]):5;
+        base = (flags & $intern_17) != 0?7:6;
+        hv = (flags & $intern_17) != 0?__parseAndValidateDouble(fields[6]):5;
         q = __parseAndValidateDouble(fields[base]);
         qn = __parseAndValidateDouble(fields[base + 1]);
         if (!(!isNaN(hv) && !(!isNaN(hv) && !isFinite(hv))) || hv <= 0 || y1 != y2 || x2 - x1 != 64 || !(q == 0 && qn == hv || q == hv && qn == 0))
@@ -8655,8 +9209,12 @@ function $parse(text_0, timeStep){
         l2 = l * ratio * ratio;
         mutual = k * $wnd.Math.sqrt(l * l2);
         determinant = l * l2 - mutual * mutual;
-        if (l <= 0 || ratio <= 0 || k <= 0 || k >= 1 || !(!isNaN(determinant) && !(!isNaN(determinant) && !isFinite(determinant))) || determinant <= 0 || !(!isNaN(1 / determinant) && !(!isNaN(1 / determinant) && !isFinite(1 / determinant))) || __parseAndValidateDouble(fields[8]) != 0 || __parseAndValidateDouble(fields[9]) != 0 || __parseAndValidateDouble(fields[11]) != 0 || x2 - x1 != 64 || y1 != 32 || y2 != 64)
+        saturation = __parseAndValidateDouble(fields[11]);
+        secondarySaturation = saturation * ratio;
+        if (l <= 0 || ratio <= 0 || k <= 0 || k >= 1 || !(!isNaN(determinant) && !(!isNaN(determinant) && !isFinite(determinant))) || determinant <= 0 || !(!isNaN(1 / determinant) && !(!isNaN(1 / determinant) && !isFinite(1 / determinant))) || __parseAndValidateDouble(fields[8]) != 0 || __parseAndValidateDouble(fields[9]) != 0 || x2 - x1 != 64 || y1 != 32 || y2 != 64)
           throw toJs(new IllegalArgumentException_0('Invalid linear transformer parameters or geometry'));
+        if (saturation < 0 || saturation > 0 && (!(!isNaN(1 / saturation) && !(!isNaN(1 / saturation) && !isFinite(1 / saturation))) || !(!isNaN(secondarySaturation) && !(!isNaN(secondarySaturation) && !isFinite(secondarySaturation))) || !(!isNaN(1 / secondarySaturation) && !(!isNaN(1 / secondarySaturation) && !isFinite(1 / secondarySaturation)))))
+          throw toJs(new IllegalArgumentException_0('Invalid transformer saturation current'));
       }
       if ((gate || $equals_0(type_0, 't') || fet) && (y1 != y2 || x2 - x1 != 64))
         throw toJs(new IllegalArgumentException_0('Model requires horizontal synthetic geometry'));
@@ -8678,8 +9236,11 @@ function $parse(text_0, timeStep){
         throw toJs(new IllegalArgumentException_0('Expected duty cycle between 0 and 1; pulse requires duty flag'));
       if (voltage && __parseAndValidateDouble(fields[7]) < 0)
         throw toJs(new IllegalArgumentException_0('Frequency must be nonnegative'));
-      if ($equals_0(type_0, 'l') && __parseAndValidateDouble(fields[9]) != 0)
-        throw toJs(new IllegalArgumentException_0('Saturating inductors are not supported yet'));
+      if ($equals_0(type_0, 'l')) {
+        saturation = __parseAndValidateDouble(fields[9]);
+        if (saturation < 0 || saturation > 0 && !(!isNaN(1 / saturation) && !(!isNaN(1 / saturation) && !isFinite(1 / saturation))))
+          throw toJs(new IllegalArgumentException_0('Invalid inductor saturation current'));
+      }
       if ($equals_0(type_0, 's') && (!($equals_0(fields[6], '0') || $equals_0(fields[6], '1')) || !($equals_0(fields[7], 'false') || $equals_0(fields[7], 'true'))))
         throw toJs(new IllegalArgumentException_0('Switch requires position 0/1 and boolean momentary'));
       if ($equals_0(type_0, 'O') && fields.length == 7) {
@@ -8718,9 +9279,73 @@ function $parse(text_0, timeStep){
         source.currentValue = __parseAndValidateDouble(fields[6]);
         elm = source;
       }
+       else if ($equals_0(type_0, 'T'))
+        elm = new TransformerElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'S'))
+        elm = new Switch2Elm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '429'))
+        elm = new DPDTSwitchElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '162'))
+        elm = new LEDElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'z'))
+        elm = new ZenerElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 't'))
+        elm = new TransistorElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'f'))
+        elm = new MosfetElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'j'))
+        elm = new JfetElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '150'))
+        elm = new AndGateElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '151'))
+        elm = new NandGateElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '152'))
+        elm = new OrGateElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '153'))
+        elm = new NorGateElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '154'))
+        elm = new XorGateElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '431'))
+        elm = new XnorGateElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'I'))
+        elm = new InverterElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '174'))
+        elm = new PotElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'l'))
+        elm = new InductorElm_0(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'd'))
+        elm = new DiodeElm_0(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 's'))
+        elm = new SwitchElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'O'))
+        elm = new OutputElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'M'))
+        elm = new LogicOutputElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, 'L'))
+        elm = new LogicInputElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '169'))
+        elm = new TappedTransformerElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '406'))
+        elm = new CustomTransformerElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '171'))
+        elm = new TransLineElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '416'))
+        elm = new MBBSwitchElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '168'))
+        elm = new LatchElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '195'))
+        elm = new HalfAdderElm(x1, y1, x2, y2, flags, tokens);
+      else if ($equals_0(type_0, '196')) {
+        adder = new FullAdderElm(x1, y1, x2, y2, flags & -16385, tokens);
+        if ((flags & $intern_44) != 0) {
+          adder.bitOrder = 2;
+          $setupPins_7(adder);
+        }
+        elm = adder;
+      }
        else 
-        $equals_0(type_0, 'T')?(elm = new TransformerElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'S')?(elm = new Switch2Elm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '429')?(elm = new DPDTSwitchElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '162')?(elm = new LEDElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'z')?(elm = new ZenerElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 't')?(elm = new TransistorElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'f')?(elm = new MosfetElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'j')?(elm = new JfetElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '150')?(elm = new AndGateElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '151')?(elm = new NandGateElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '152')?(elm = new OrGateElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '153')?(elm = new NorGateElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '154')?(elm = new XorGateElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '431')?(elm = new XnorGateElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'I')?(elm = new InverterElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '174')?(elm = new PotElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'l')?(elm = new InductorElm_0(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'd')?(elm = new DiodeElm_0(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 's')?(elm = new SwitchElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'O')?(elm = new OutputElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'M')?(elm = new LogicOutputElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'L')?(elm = new LogicInputElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '169')?(elm = new TappedTransformerElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '406')?(elm = new CustomTransformerElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '171')?(elm = new TransLineElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '416')?(elm = new MBBSwitchElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '168')?(elm = new LatchElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '195')?(elm = new HalfAdderElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '196')?(elm = new FullAdderElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '155')?(elm = new DFlipFlopElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '156')?(elm = new JKFlipFlopElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '193')?(elm = new TFlipFlopElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'a')?(elm = new OpAmpElm_0(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'w')?(elm = new WireElm(x1, y1, x2, y2, flags)):(elm = new GroundElm_0(x1, y1, x2, y2, flags, tokens));
-      gate && fields.length == 10 && (castTo(elm, 37).propagationDelay = __parseAndValidateDouble(fields[9]));
+        $equals_0(type_0, '155')?(elm = new DFlipFlopElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '156')?(elm = new JKFlipFlopElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, '193')?(elm = new TFlipFlopElm(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'a')?(elm = new OpAmpElm_0(x1, y1, x2, y2, flags, tokens)):$equals_0(type_0, 'w')?(elm = new WireElm(x1, y1, x2, y2, flags)):(elm = new GroundElm_0(x1, y1, x2, y2, flags, tokens));
+      gate && fields.length == 10 && (castTo(elm, 38).propagationDelay = __parseAndValidateDouble(fields[9]));
       elm.setPoints();
       $add(elements.arrayList, elm);
     }
@@ -8741,6 +9366,14 @@ function $parse(text_0, timeStep){
 
 function $publish(this$static){
   var that = this$static;
+  function minimumTimestep(min_0, max_0){
+    if (min_0 === undefined)
+      return 0;
+    if (!Number.isFinite(min_0) || min_0 <= 0 || min_0 > max_0)
+      throw new Error('Minimum timestep must be positive and no greater than the maximum timestep');
+    return min_0;
+  }
+
   $wnd.CircuitEngine = {readCapture:$entry(function(id_0){
     if (!Number.isInteger(id_0))
       throw new Error('Expected integer recorder ID');
@@ -8762,30 +9395,30 @@ function $publish(this$static){
       throw new Error('Invalid source frequency update');
     return that.setSourceFrequency_0(id_0, frequency);
   }
-  ), load:$entry(function(text_0, dt){
-    that.load_1(text_0, dt);
+  ), load:$entry(function(text_0, dt, min_0){
+    that.load_1(text_0, dt, minimumTimestep(min_0, dt));
     return that.snapshot_0();
   }
   ), step:$entry(function(count){
-    if (!Number.isInteger(count) || count < 1 || count > $intern_45)
+    if (!Number.isInteger(count) || count < 1 || count > $intern_47)
       throw new Error('Step count must be an integer between 1 and 10000');
     that.step_0(count);
     return that.snapshot_0();
   }
   ), stepSampled:$entry(function(count, targets, ramp){
-    if (!Number.isInteger(count) || count < 1 || count > $intern_45)
+    if (!Number.isInteger(count) || count < 1 || count > $intern_47)
       throw new Error('Step count must be an integer between 1 and 10000');
     return that.stepSampled_0(count, targets, ramp || null);
   }
-  ), supportsVoltageRamp:true, resetKeepingMemory:$entry(function(text_0, dt){
-    that.resetKeepingMemory_0(text_0, dt);
+  ), supportsVoltageRamp:true, resetKeepingMemory:$entry(function(text_0, dt, min_0){
+    that.resetKeepingMemory_0(text_0, dt, minimumTimestep(min_0, dt));
   }
   ), reset:$entry(function(){
     that.reset_0();
     return that.snapshot_0();
   }
-  ), updateCircuit:$entry(function(text_0, dt, retained){
-    that.updateCircuit_0(text_0, dt, retained);
+  ), updateCircuit:$entry(function(text_0, dt, retained, min_0){
+    that.updateCircuit_0(text_0, dt, retained, minimumTimestep(min_0, dt));
     return that.snapshot_0();
   }
   ), setContact:$entry(function(id_0, position){
@@ -8815,10 +9448,10 @@ function $sampleElement(this$static, index_0){
 
 function $setContact(this$static, id_0, position){
   var elm, max_0;
-  if (id_0 < 0 || id_0 >= this$static.app.elmList.arrayList.array.length || !instanceOf($get_2(this$static.app.elmList, id_0), 24))
+  if (id_0 < 0 || id_0 >= this$static.app.elmList.arrayList.array.length || !instanceOf($get_2(this$static.app.elmList, id_0), 23))
     throw toJs(new IllegalArgumentException_0('Expected switch/input element ID'));
-  elm = castTo($get_2(this$static.app.elmList, id_0), 24);
-  max_0 = instanceOf(elm, 76)?3:instanceOf(elm, 44)?$hasCenterOff(castTo(elm, 44))?2:castTo(elm, 44).throwCount - 1:instanceOf(elm, 57) && (castTo(elm, 57).flags & 1) != 0?2:1;
+  elm = castTo($get_2(this$static.app.elmList, id_0), 23);
+  max_0 = instanceOf(elm, 77)?3:instanceOf(elm, 45)?$hasCenterOff(castTo(elm, 45))?2:castTo(elm, 45).throwCount - 1:instanceOf(elm, 59) && (castTo(elm, 59).flags & 1) != 0?2:1;
   if (position < 0 || position > max_0)
     throw toJs(new IllegalArgumentException_0('Invalid contact position'));
   $checkStopped(this$static);
@@ -8832,9 +9465,9 @@ function $setContact(this$static, id_0, position){
 
 function $setVariableVoltage(this$static, id_0, voltage){
   var elm;
-  if (id_0 < 0 || id_0 >= this$static.app.elmList.arrayList.array.length || !instanceOf($get_2(this$static.app.elmList, id_0), 46))
+  if (id_0 < 0 || id_0 >= this$static.app.elmList.arrayList.array.length || !instanceOf($get_2(this$static.app.elmList, id_0), 47))
     throw toJs(new IllegalArgumentException_0('Expected variable source ID'));
-  elm = castTo($get_2(this$static.app.elmList, id_0), 46);
+  elm = castTo($get_2(this$static.app.elmList, id_0), 47);
   if (!(!isNaN(voltage) && !(!isNaN(voltage) && !isFinite(voltage))) || voltage < elm.bias || voltage > elm.maxVoltage)
     throw toJs(new IllegalArgumentException_0('Voltage outside source range'));
   $checkStopped(this$static);
@@ -8849,7 +9482,7 @@ function finite(value_0){
 }
 
 function initializeElement(element){
-  instanceOf(element, 58) && (castTo(element, 58).lasttime = sim.t);
+  instanceOf(element, 60) && (castTo(element, 60).lasttime = sim.t);
   initialize(element);
 }
 
@@ -8862,7 +9495,7 @@ function rampVoltage(from, target, step, count){
 }
 
 function retainedCount(a){
-  if (!Array.isArray(a) || a.length > $intern_44)
+  if (!Array.isArray(a) || a.length > $intern_46)
     throw new Error('Invalid retained elements');
   for (var i = 0; i < a.length; i++)
     if (!Array.isArray(a[i]) || a[i].length !== 3 || !Number.isInteger(a[i][0]) || !Number.isInteger(a[i][1]) || typeof a[i][2] !== 'boolean')
@@ -8870,16 +9503,16 @@ function retainedCount(a){
   return a.length;
 }
 
-defineClass(193, 1, {}, EngineEntryPoint);
+defineClass(195, 1, {}, EngineEntryPoint);
 _.advanceSampled = function advanceSampled(count, delayWireCurrents, sample, rampIndex, fromVoltage){
   var completed, hasTrigger, rail, targetVoltage;
   if (this.loadedText == null)
     throw toJs(new IllegalStateException('Load a circuit first'));
   $checkStopped(this);
   hasTrigger = $hasStopTrigger(this);
-  rail = rampIndex == -1?null:castTo($sampleElement(this, rampIndex), 46);
+  rail = rampIndex == -1?null:castTo($sampleElement(this, rampIndex), 47);
   targetVoltage = !rail?0:rail.frequency;
-  completed = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [0]);
+  completed = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [0]);
   !!rail && $setVariableVoltage(this, rampIndex, rampVoltage(fromVoltage, targetVoltage, 1, count));
   try {
     $stepSampled(this.app.sim, count, delayWireCurrents, new EngineEntryPoint$lambda$0$Type(this, sample, hasTrigger, rail, completed, count, fromVoltage, targetVoltage));
@@ -8890,8 +9523,8 @@ _.advanceSampled = function advanceSampled(count, delayWireCurrents, sample, ram
   $checkStopped(this);
 }
 ;
-_.load_1 = function load(text_0, timeStep){
-  $load(this, text_0, timeStep);
+_.load_1 = function load(text_0, timeStep, minTimeStep){
+  $load(this, text_0, timeStep, minTimeStep);
 }
 ;
 _.readCapture_0 = function readCapture(id_0){
@@ -8900,16 +9533,16 @@ _.readCapture_0 = function readCapture(id_0){
   return capture(castTo($get_2(this.app.elmList, id_0), 4), this.app.sim.t, this.app.sim.timeStep_0);
 }
 ;
-_.reset_0 = function reset_15(){
+_.reset_0 = function reset_16(){
   if (this.loadedText == null)
     throw toJs(new IllegalStateException('Load a circuit first'));
-  $load(this, this.loadedText, this.loadedTimeStep);
+  $load(this, this.loadedText, this.loadedTimeStep, this.loadedMinTimeStep);
 }
 ;
-_.resetKeepingMemory_0 = function resetKeepingMemory(text_0, timeStep){
+_.resetKeepingMemory_0 = function resetKeepingMemory(text_0, timeStep, minTimeStep){
   var previous;
   previous = this.app.elmList;
-  $load(this, text_0, timeStep);
+  $load(this, text_0, timeStep, minTimeStep);
   restoreRam(previous, this.app.elmList);
 }
 ;
@@ -8924,9 +9557,9 @@ _.setContact_0 = function setContact(id_0, position){
 _.setPotPosition_0 = function setPotPosition(id_0, position){
   var changedTopology, element, pot;
   element = $sampleElement(this, id_0);
-  if (!instanceOf(element, 55) || !(position >= 0 && position <= 1))
+  if (!instanceOf(element, 57) || !(position >= 0 && position <= 1))
     throw toJs(new IllegalArgumentException_0('Expected a potentiometer and a wiper position between 0 and 1'));
-  pot = castTo(element, 55);
+  pot = castTo(element, 57);
   $checkStopped(this);
   if (pot.position != position) {
     changedTopology = pot.position == 0 || pot.position == 1 || position == 0 || position == 1;
@@ -8951,7 +9584,7 @@ _.setSourceFrequency_0 = function setSourceFrequency(id_0, frequency){
   if (element.___clazz != Lcom_lushprojects_circuitjs1_client_VoltageElm_2_classLit && element.___clazz != Lcom_lushprojects_circuitjs1_client_RailElm_2_classLit)
     throw toJs(new IllegalArgumentException_0('Expected periodic voltage source ID'));
   source = castTo(element, 20);
-  if (source.waveform < 1 || source.waveform > 5 || frequency <= 0 || !(!isNaN($intern_18 * frequency) && !(!isNaN($intern_18 * frequency) && !isFinite($intern_18 * frequency))))
+  if (source.waveform < 1 || source.waveform > 5 || frequency <= 0 || !(!isNaN($intern_19 * frequency) && !(!isNaN($intern_19 * frequency) && !isFinite($intern_19 * frequency))))
     throw toJs(new IllegalArgumentException_0('Invalid periodic source frequency'));
   $checkStopped(this);
   if (source.frequency != frequency) {
@@ -8965,7 +9598,7 @@ _.setSourceFrequency_0 = function setSourceFrequency(id_0, frequency){
 }
 ;
 _.setSwitch_0 = function setSwitch(id_0, closed_0){
-  if (id_0 < 0 || id_0 >= this.app.elmList.arrayList.array.length || !instanceOf($get_2(this.app.elmList, id_0), 24))
+  if (id_0 < 0 || id_0 >= this.app.elmList.arrayList.array.length || !instanceOf($get_2(this.app.elmList, id_0), 23))
     throw toJs(new IllegalArgumentException_0('Expected a switch element ID'));
   $setContact(this, id_0, closed_0?0:1);
 }
@@ -8979,7 +9612,7 @@ _.snapshot_0 = function snapshot(){
   result = $newSnapshot(this.app.sim.t, this.app.sim.timeStep_0, this.app.stopMessage, true);
   for (i = 0; i < this.app.elmList.arrayList.array.length; i++) {
     elm = castTo($get_2(this.app.elmList, i), 4);
-    $appendElement(result, i, '' + charToString(elm.getDumpType() & $intern_14), elm.getCurrent(), elm.volts);
+    $appendElement(result, i, '' + charToString(elm.getDumpType() & $intern_15), elm.getCurrent(), elm.volts);
     $appendMeasurements(result, i, measurements(elm));
   }
   stopRequested(this.app.elmList) && (result['stopRequested'] = true , undefined);
@@ -9033,6 +9666,29 @@ _.stepSampled_0 = function stepSampled(count, targets, ramp){
 
   var read = targets.map(function(target){
     values.push([]);
+    if (target.measurement !== undefined) {
+      var measured = element(target.measurement), measurement = target.value;
+      if (measurement !== 2 && measurement !== 7 && measurement !== 8)
+        throw new Error('Invalid scope measurement');
+      measured.isWireEquivalent() && (delayWireCurrents = false);
+      return function(){
+        return measured.getScopeValue(measurement);
+      }
+      ;
+    }
+    if (target.currents !== undefined) {
+      var branches = target.currents.map(element), polarity = target.sign;
+      if (polarity !== 1 && polarity !== -1)
+        throw new Error('Invalid sample current sign');
+      branches.length && (delayWireCurrents = false);
+      return function(){
+        var current = 0;
+        for (var i = 0; i < branches.length; i++)
+          current += branches[i].getCurrent();
+        return polarity * current;
+      }
+      ;
+    }
     if (target.current !== undefined) {
       var elm = element(target.current), sign = target.sign;
       if (sign !== 1 && sign !== -1)
@@ -9057,7 +9713,7 @@ _.stepSampled_0 = function stepSampled(count, targets, ramp){
     for (var j = 0; j < read.length; j++) {
       var value_0 = read[j]();
       if (!isFinite(value_0))
-        throw new Error('Invalid scope sample voltage');
+        throw new Error('Invalid scope sample');
       values[j].push(value_0);
     }
   }
@@ -9066,15 +9722,15 @@ _.stepSampled_0 = function stepSampled(count, targets, ramp){
   return {raw:this.snapshot_0(), times:times, values:values};
 }
 ;
-_.updateCircuit_0 = function updateCircuit(text_0, timeStep, retained){
+_.updateCircuit_0 = function updateCircuit(text_0, timeStep, retained, minTimeStep){
   var count, elm, elm$iterator, fresh, i, i0, i1, n, next, o, old, previous, seenNew, seenOld;
   if (this.loadedText == null)
     throw toJs(new IllegalArgumentException_0('Load a circuit first'));
   next = $parse(text_0, timeStep);
   previous = this.app.elmList;
   count = retainedCount(retained);
-  seenNew = initUnidimensionalArray(Z_classLit, $intern_21, 5, next.arrayList.array.length, 16, 1);
-  seenOld = initUnidimensionalArray(Z_classLit, $intern_21, 5, previous.arrayList.array.length, 16, 1);
+  seenNew = initUnidimensionalArray(Z_classLit, $intern_22, 5, next.arrayList.array.length, 16, 1);
+  seenOld = initUnidimensionalArray(Z_classLit, $intern_22, 5, previous.arrayList.array.length, 16, 1);
   for (i0 = 0; i0 < count; i0++) {
     n = retained[i0][0];
     o = retained[i0][1];
@@ -9089,7 +9745,7 @@ _.updateCircuit_0 = function updateCircuit(text_0, timeStep, retained){
     old = (checkArrayElementIndex(o, previous.arrayList.array.length) , castTo($get_0(previous.arrayList, o), 4));
     fresh = (checkArrayElementIndex(n, next.arrayList.array.length) , castTo($get_0(next.arrayList, n), 4));
     retained[i1][2] && configure_1(old, fresh);
-    instanceOf(old, 78) && (castTo(old, 78).text_0 = castTo(fresh, 78).text_0);
+    instanceOf(old, 79) && (castTo(old, 79).text_0 = castTo(fresh, 79).text_0);
     old.x_0 = fresh.x_0;
     old.y_0 = fresh.y_0;
     old.x2 = fresh.x2;
@@ -9102,21 +9758,23 @@ _.updateCircuit_0 = function updateCircuit(text_0, timeStep, retained){
     seenNew[i] || initializeElement((checkArrayElementIndex(i, next.arrayList.array.length) , castTo($get_0(next.arrayList, i), 4)));
   this.app.elmList = next;
   resetContactPositions(next);
-  this.app.sim.maxTimeStep = this.app.sim.minTimeStep = this.app.sim.timeStep_0 = timeStep;
+  $configureTimeStep(this, timeStep, minTimeStep, timeStep != this.loadedTimeStep || minTimeStep != this.loadedMinTimeStep);
   if (timeStep != this.loadedTimeStep)
     for (elm$iterator = new ArrayList$1(next.arrayList); elm$iterator.i < elm$iterator.this$01.array.length;) {
       elm = castTo($next_0(elm$iterator), 4);
-      instanceOf(elm, 75) && elm.reset_0();
+      instanceOf(elm, 76) && elm.reset_0();
     }
   $analyzeCircuit(this.app.sim);
   $preStampAndStampCircuit(this.app.sim);
   this.loadedText = text_0;
   this.loadedTimeStep = timeStep;
+  this.loadedMinTimeStep = minTimeStep;
   $checkStopped(this);
 }
 ;
+_.loadedMinTimeStep = 0;
 _.loadedTimeStep = 0;
-var Lcom_lushprojects_circuitjs1_client_EngineEntryPoint_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineEntryPoint', 193);
+var Lcom_lushprojects_circuitjs1_client_EngineEntryPoint_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineEntryPoint', 195);
 function $afterStep(this$static, arg0, arg1){
   return $lambda$0(this$static.$$outer_0, this$static.sample_1, this$static.hasTrigger_2, this$static.rail_3, this$static.completed_4, this$static.count_5, this$static.fromVoltage_6, this$static.targetVoltage_8, arg0, arg1);
 }
@@ -9132,17 +9790,17 @@ function EngineEntryPoint$lambda$0$Type($$outer_0, sample_1, hasTrigger_2, rail_
   this.targetVoltage_8 = targetVoltage_8;
 }
 
-defineClass(208, 1, {}, EngineEntryPoint$lambda$0$Type);
+defineClass(210, 1, {}, EngineEntryPoint$lambda$0$Type);
 _.count_5 = 0;
 _.fromVoltage_6 = 0;
 _.hasTrigger_2 = false;
 _.targetVoltage_8 = 0;
-var Lcom_lushprojects_circuitjs1_client_EngineEntryPoint$lambda$0$Type_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineEntryPoint/lambda$0$Type', 208);
+var Lcom_lushprojects_circuitjs1_client_EngineEntryPoint$lambda$0$Type_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineEntryPoint/lambda$0$Type', 210);
 function configure_8(element, fresh){
   var a, b;
-  if (instanceOf(element, 125)) {
-    a = castTo(element, 125);
-    b = castTo(fresh, 125);
+  if (instanceOf(element, 126)) {
+    a = castTo(element, 126);
+    b = castTo(fresh, 126);
     a.inductance = b.inductance;
     a.coilR = b.coilR;
     a.onCurrent = b.onCurrent;
@@ -9152,25 +9810,25 @@ function configure_8(element, fresh){
     a.label_0 = b.label_0;
     $setup_1(a.ind, a.inductance, a.coilCurrent, 2);
   }
-   else if (instanceOf(element, 79)) {
-    a = castTo(element, 79);
-    b = castTo(fresh, 79);
+   else if (instanceOf(element, 80)) {
+    a = castTo(element, 80);
+    b = castTo(fresh, 80);
     a.r_on = b.r_on;
     a.r_off = b.r_off;
     a.label_0 = b.label_0;
     a.initialPosition = b.initialPosition;
   }
-   else if (instanceOf(element, 127)) {
-    a = castTo(element, 127);
-    b = castTo(fresh, 127);
+   else if (instanceOf(element, 128)) {
+    a = castTo(element, 128);
+    b = castTo(fresh, 128);
     a.onDelay = b.onDelay;
     a.offDelay = b.offDelay;
     a.onResistance = b.onResistance;
     a.offResistance = b.offResistance;
   }
-   else if (instanceOf(element, 129)) {
-    a = castTo(element, 129);
-    b = castTo(fresh, 129);
+   else if (instanceOf(element, 130)) {
+    a = castTo(element, 130);
+    b = castTo(fresh, 130);
     a.i2t = b.i2t;
     a.resistance = b.resistance;
     a.label_0 = b.label_0;
@@ -9182,7 +9840,7 @@ function construct_6(f, x_0, y_0, x2, y2, flags, dt){
   type_0 = f[0];
   if ($equals_0(type_0, '425')) {
     require(f.length == 16 && flags == 0 && x_0 == x2 && y_0 == 32 && y2 == 64, 'Invalid relay coil format');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 9, 10, 11]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 9, 10, 11]));
     inductance = number_0(f, 7);
     initial = number_0(f, 8);
     require(!isNaN(dt / inductance) && !(!isNaN(dt / inductance) && !isFinite(dt / inductance)) && !isNaN(dt * initial / inductance) && !(!isNaN(dt * initial / inductance) && !isFinite(dt * initial / inductance)), 'Invalid relay coil inductance or initial current');
@@ -9194,7 +9852,7 @@ function construct_6(f, x_0, y_0, x2, y2, flags, dt){
   }
   if ($equals_0(type_0, '426')) {
     require(f.length == 10 && (flags & -3) == 0 && x_0 == x2 && y_0 == 32 && y2 == 64, 'Invalid relay contact format');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 8]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 8]));
     initialPosition = integer_0(f, 9, 0, 1);
     return new EngineLinkedRelaySupport$WorkerContact(x_0, y_0, x2, y2, flags, new StringTokenizer(legacyLabel(f, 6) + ' ' + join_0(f, 7, f.length)), initialPosition);
   }
@@ -9202,12 +9860,12 @@ function construct_6(f, x_0, y_0, x2, y2, flags, dt){
     require(f.length == 10 && flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid time delay relay format');
     require(number_0(f, 6) >= 0, 'Relay delay must be nonnegative');
     require(number_0(f, 7) >= 0, 'Relay delay must be nonnegative');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [8, 9]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [8, 9]));
     return new EngineLinkedRelaySupport$WorkerTimeDelayRelay(x_0, y_0, x2, y2, new StringTokenizer(join_0(f, 6, f.length)));
   }
   if ($equals_0(type_0, '428')) {
     require(f.length == 10 && flags == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid motor protection switch format');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7]));
     require($equals_0(f[8], 'true') || $equals_0(f[8], 'false'), 'Invalid motor protection state');
     return new EngineLinkedRelaySupport$WorkerMotorProtection(x_0, y_0, x2, y2, new StringTokenizer(join_0(f, 6, 9) + ' ' + legacyLabel(f, 9)));
   }
@@ -9237,8 +9895,8 @@ function resetContactPositions(elements){
   var contact, element, element$iterator;
   for (element$iterator = new ArrayList$1(elements.arrayList); element$iterator.i < element$iterator.this$01.array.length;) {
     element = castTo($next_0(element$iterator), 4);
-    if (instanceOf(element, 79)) {
-      contact = castTo(element, 79);
+    if (instanceOf(element, 80)) {
+      contact = castTo(element, 80);
       contact.i_position = contact.initialPosition;
     }
   }
@@ -9248,8 +9906,8 @@ function $setSwitchPositions(this$static){
   var i, o, s2;
   for (i = 0; i != this$static.elmList.arrayList.array.length; i++) {
     o = $elementAt(this$static.elmList, i);
-    if (instanceOf(o, 61)) {
-      s2 = castTo(o, 61);
+    if (instanceOf(o, 63)) {
+      s2 = castTo(o, 63);
       $equals_0(s2.label_0, this$static.label_0) && $setPosition_0(s2, 1 - this$static.switchPosition);
     }
   }
@@ -9261,8 +9919,8 @@ function $setupPoles(this$static){
   this$static.nCoil3 = this$static.nCoil1 + 2;
 }
 
-defineClass(124, 4, {4:1, 7:1, 124:1});
-_.calculateCurrent = function calculateCurrent_12(){
+defineClass(125, 4, {4:1, 7:1, 125:1});
+_.calculateCurrent = function calculateCurrent_13(){
   var voltdiff;
   voltdiff = this.volts[this.nCoil1] - this.volts[this.nCoil3];
   this.coilCurrent = $calculateCurrent_1(this.ind, voltdiff);
@@ -9272,7 +9930,7 @@ _.doStep = function doStep_21(){
   $doStep_1(this.ind);
 }
 ;
-_.dumpXml = function dumpXml_28(doc, elem){
+_.dumpXml = function dumpXml_29(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_1(elem, 'lb', this.label_0);
@@ -9284,17 +9942,17 @@ _.dumpXml = function dumpXml_28(doc, elem){
   dumpAttr_0(elem, 'tp', this.type_0);
 }
 ;
-_.getConnection = function getConnection_15(n1, n2){
+_.getConnection = function getConnection_16(n1, n2){
   return true;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_9(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_11(n){
   if (n == 0)
     return -this.coilCurrent;
   return this.coilCurrent;
 }
 ;
-_.getDumpType = function getDumpType_37(){
+_.getDumpType = function getDumpType_39(){
   return 425;
 }
 ;
@@ -9302,17 +9960,17 @@ _.getInternalNodeCount = function getInternalNodeCount_8(){
   return 1;
 }
 ;
-_.getPost = function getPost_8(n){
+_.getPost = function getPost_9(n){
   return this.coilPosts[n];
 }
 ;
-_.getPostCount = function getPostCount_28(){
+_.getPostCount = function getPostCount_30(){
   return 2;
 }
 ;
-_.reset_0 = function reset_16(){
+_.reset_0 = function reset_17(){
   $reset(this);
-  $reset_5(this.ind);
+  $reset_6(this.ind);
   this.coilCurrent = 0;
   this.avgCurrent = 0;
 }
@@ -9321,7 +9979,7 @@ _.setParentList = function setParentList_2(list){
   this.elmList = list;
 }
 ;
-_.setPoints = function setPoints_25(){
+_.setPoints = function setPoints_26(){
   var boxWScale;
   $setPoints(this);
   $setupPoles(this);
@@ -9354,7 +10012,7 @@ _.setPoints = function setPoints_25(){
   }
 }
 ;
-_.stamp = function stamp_26(){
+_.stamp = function stamp_27(){
   $stamp_3(this.ind, this.nodes[this.nCoil1], this.nodes[this.nCoil3]);
   $stampResistor(this.nodes[this.nCoil3], this.nodes[this.nCoil2], this.coilR);
   if (this.type_0 == 1) {
@@ -9375,7 +10033,7 @@ _.startIteration = function startIteration_5(){
   var a, absCurrent, oldSwitchPosition;
   $startIteration_0(this.ind, this.volts[this.nCoil1] - this.volts[this.nCoil3]);
   absCurrent = $wnd.Math.abs(this.coilCurrent);
-  a = $wnd.Math.exp(-sim.timeStep_0 * $intern_46);
+  a = $wnd.Math.exp(-sim.timeStep_0 * $intern_48);
   this.avgCurrent = a * this.avgCurrent + (1 - a) * absCurrent;
   oldSwitchPosition = this.switchPosition;
   if (this.state == 0) {
@@ -9426,7 +10084,7 @@ _.switchingTime = 0;
 _.switchingTimeOff = 0;
 _.switchingTimeOn = 0;
 _.type_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_RelayCoilElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayCoilElm', 124);
+var Lcom_lushprojects_circuitjs1_client_RelayCoilElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayCoilElm', 125);
 function EngineLinkedRelaySupport$WorkerCoil(x_0, y_0, x2, y2, st){
   CircuitElm_0.call(this, x_0, y_0, x2, y2, 0);
   this.outline = $newPointArray(4);
@@ -9446,12 +10104,12 @@ function EngineLinkedRelaySupport$WorkerCoil(x_0, y_0, x2, y2, st){
   $allocNodes(this);
 }
 
-defineClass(125, 124, {4:1, 7:1, 125:1, 124:1}, EngineLinkedRelaySupport$WorkerCoil);
+defineClass(126, 125, {4:1, 7:1, 126:1, 125:1}, EngineLinkedRelaySupport$WorkerCoil);
 _.getCurrent = function getCurrent_1(){
   return this.coilCurrent;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerCoil_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerCoil', 125);
+var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerCoil_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerCoil', 126);
 function $setPosition_0(this$static, i_position_){
   this$static.i_position = (this$static.flags & 2) != 0?1 - i_position_:i_position_;
 }
@@ -9472,8 +10130,8 @@ function RelayContactElm(xa, ya, xb, yb, f, st){
   $allocNodes(this);
 }
 
-defineClass(61, 4, {4:1, 7:1, 61:1});
-_.calculateCurrent = function calculateCurrent_13(){
+defineClass(63, 4, {4:1, 7:1, 63:1});
+_.calculateCurrent = function calculateCurrent_14(){
   this.i_position == 1?(this.switchCurrent = 0):(this.switchCurrent = (this.volts[0] - this.volts[1 + this.i_position]) / this.r_on);
 }
 ;
@@ -9481,7 +10139,7 @@ _.doStep = function doStep_22(){
   $stampResistor(this.nodes[0], this.nodes[1], this.i_position == 0?this.r_on:this.r_off);
 }
 ;
-_.dumpXml = function dumpXml_29(doc, elem){
+_.dumpXml = function dumpXml_30(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_1(elem, 'lb', this.label_0);
@@ -9490,11 +10148,11 @@ _.dumpXml = function dumpXml_29(doc, elem){
   dumpAttr_0(elem, 'ip', this.i_position);
 }
 ;
-_.getConnection = function getConnection_16(n1, n2){
+_.getConnection = function getConnection_17(n1, n2){
   return true;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_10(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_12(n){
   if (n == 0)
     return -this.switchCurrent;
   if (n == 1 + this.i_position)
@@ -9502,15 +10160,15 @@ _.getCurrentIntoNode = function getCurrentIntoNode_10(n){
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_38(){
+_.getDumpType = function getDumpType_40(){
   return 426;
 }
 ;
-_.getPost = function getPost_9(n){
+_.getPost = function getPost_10(n){
   return this.swposts[n];
 }
 ;
-_.getPostCount = function getPostCount_29(){
+_.getPostCount = function getPostCount_31(){
   return 2;
 }
 ;
@@ -9518,20 +10176,20 @@ _.nonLinear_0 = function nonLinear_8(){
   return true;
 }
 ;
-_.reset_0 = function reset_17(){
+_.reset_0 = function reset_18(){
   $reset(this);
   this.switchCurrent = 0;
   this.i_position = 0;
 }
 ;
-_.setPoints = function setPoints_26(){
+_.setPoints = function setPoints_27(){
   var ds, j;
   $setPoints(this);
   $allocNodes(this);
   this.openhs = this.dsign * 16;
   $calcLeads(this, 32);
-  this.swposts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, 3, 0, 1);
-  this.swpoles = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, 3, 0, 1);
+  this.swposts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, 3, 0, 1);
+  this.swpoles = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, 3, 0, 1);
   for (j = 0; j != 3; j++) {
     this.swposts[j] = new Point;
     this.swpoles[j] = new Point;
@@ -9551,7 +10209,7 @@ _.setPoints = function setPoints_26(){
   }
 }
 ;
-_.stamp = function stamp_27(){
+_.stamp = function stamp_28(){
 }
 ;
 _.i_position = 0;
@@ -9559,30 +10217,30 @@ _.openhs = 0;
 _.r_off = 0;
 _.r_on = 0;
 _.switchCurrent = 0;
-var Lcom_lushprojects_circuitjs1_client_RelayContactElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayContactElm', 61);
+var Lcom_lushprojects_circuitjs1_client_RelayContactElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayContactElm', 63);
 function EngineLinkedRelaySupport$WorkerContact(x_0, y_0, x2, y2, flags, st, initialPosition){
   RelayContactElm.call(this, x_0, y_0, x2, y2, flags, st);
   this.initialPosition = initialPosition;
 }
 
-defineClass(79, 61, {4:1, 7:1, 79:1, 61:1}, EngineLinkedRelaySupport$WorkerContact);
+defineClass(80, 63, {4:1, 7:1, 80:1, 63:1}, EngineLinkedRelaySupport$WorkerContact);
 _.getCurrent = function getCurrent_2(){
   return (this.volts[0] - this.volts[1]) / (this.i_position == 0?this.r_on:this.r_off);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_11(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_13(n){
   return n == 0?-((this.volts[0] - this.volts[1]) / (this.i_position == 0?this.r_on:this.r_off)):(this.volts[0] - this.volts[1]) / (this.i_position == 0?this.r_on:this.r_off);
 }
 ;
 _.initialPosition = 0;
-var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerContact_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerContact', 79);
+var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerContact_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerContact', 80);
 function $setSwitchPositions_0(this$static){
   var i, o, s2, switchPosition;
   switchPosition = this$static.blown?0:1;
   for (i = 0; i != sim.elmList.arrayList.array.length; i++) {
     o = $elementAt(sim.elmList, i);
-    if (instanceOf(o, 61)) {
-      s2 = castTo(o, 61);
+    if (instanceOf(o, 63)) {
+      s2 = castTo(o, 63);
       $equals_0(s2.label_0, this$static.label_0) && (s2.i_position = (s2.flags & 2) != 0?1 - switchPosition:switchPosition);
     }
   }
@@ -9608,24 +10266,24 @@ function MotorProtectionSwitchElm(xa, ya, xb, yb, st){
     if (!instanceOf($e0, 13))
       throw toJs($e0);
   }
-  this.heats = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
+  this.heats = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
 }
 
-defineClass(128, 4, {4:1, 7:1, 128:1});
-_.calculateCurrent = function calculateCurrent_14(){
+defineClass(129, 4, {4:1, 7:1, 129:1});
+_.calculateCurrent = function calculateCurrent_15(){
   var i;
   for (i = 0; i != 3; i++)
-    this.currents[i] = (this.volts[i * 2] - this.volts[i * 2 + 1]) / (this.blown?$intern_47:this.resistance);
+    this.currents_0[i] = (this.volts[i * 2] - this.volts[i * 2 + 1]) / (this.blown?$intern_49:this.resistance);
 }
 ;
 _.doStep = function doStep_23(){
   var i;
   for (i = 0; i != 3; i++)
-    $stampResistor(this.nodes[i * 2], this.nodes[i * 2 + 1], this.blown?$intern_47:this.resistance);
+    $stampResistor(this.nodes[i * 2], this.nodes[i * 2 + 1], this.blown?$intern_49:this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_30(doc, elem){
+_.dumpXml = function dumpXml_31(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 're', this.resistance);
@@ -9634,25 +10292,25 @@ _.dumpXml = function dumpXml_30(doc, elem){
   dumpAttr_1(elem, 'la', this.label_0);
 }
 ;
-_.getConnection = function getConnection_17(n1, n2){
+_.getConnection = function getConnection_18(n1, n2){
   return (n1 / 2 | 0) == (n2 / 2 | 0);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_12(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_14(n){
   if (n % 2 == 1)
-    return this.currents[n / 2 | 0];
-  return -this.currents[n / 2 | 0];
+    return this.currents_0[n / 2 | 0];
+  return -this.currents_0[n / 2 | 0];
 }
 ;
-_.getDumpType = function getDumpType_39(){
+_.getDumpType = function getDumpType_41(){
   return 428;
 }
 ;
-_.getPost = function getPost_10(n){
+_.getPost = function getPost_11(n){
   return this.posts[n];
 }
 ;
-_.getPostCount = function getPostCount_30(){
+_.getPostCount = function getPostCount_32(){
   return 6;
 }
 ;
@@ -9660,19 +10318,19 @@ _.nonLinear_0 = function nonLinear_9(){
   return true;
 }
 ;
-_.reset_0 = function reset_18(){
+_.reset_0 = function reset_19(){
   $reset(this);
-  this.heats = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
+  this.heats = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
   this.blown = false;
   $setSwitchPositions_0(this);
 }
 ;
-_.setPoints = function setPoints_27(){
+_.setPoints = function setPoints_28(){
   var i;
   $setPoints(this);
-  this.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, 6, 0, 1);
-  this.leads = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, 6, 0, 1);
+  this.posts = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, 6, 0, 1);
+  this.leads = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, 6, 0, 1);
   for (i = 0; i != 3; i++) {
     this.posts[i * 2] = new Point_0(this.x_0 + i * 48, this.y_0);
     this.posts[i * 2 + 1] = new Point_0(this.x_0 + i * 48, this.y_0 + 192);
@@ -9681,7 +10339,7 @@ _.setPoints = function setPoints_27(){
   }
 }
 ;
-_.stamp = function stamp_28(){
+_.stamp = function stamp_29(){
   $stamp_2();
 }
 ;
@@ -9689,7 +10347,7 @@ _.startIteration = function startIteration_6(){
   var heat, i, j, wasBlown;
   wasBlown = this.blown;
   for (j = 0; j != 3; j++) {
-    i = this.currents[j];
+    i = this.currents_0[j];
     heat = this.heats[j];
     heat += i * i * sim.timeStep_0;
     heat -= sim.timeStep_0 * this.i2t / 3;
@@ -9703,26 +10361,26 @@ _.startIteration = function startIteration_6(){
 _.blown = false;
 _.i2t = 0;
 _.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_MotorProtectionSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MotorProtectionSwitchElm', 128);
+var Lcom_lushprojects_circuitjs1_client_MotorProtectionSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MotorProtectionSwitchElm', 129);
 function EngineLinkedRelaySupport$WorkerMotorProtection(x_0, y_0, x2, y2, st){
   MotorProtectionSwitchElm.call(this, x_0, y_0, x2, y2, st);
   $allocNodes(this);
 }
 
-defineClass(129, 128, {4:1, 7:1, 129:1, 128:1}, EngineLinkedRelaySupport$WorkerMotorProtection);
-_.stamp = function stamp_29(){
+defineClass(130, 129, {4:1, 7:1, 130:1, 129:1}, EngineLinkedRelaySupport$WorkerMotorProtection);
+_.stamp = function stamp_30(){
   $stamp_2();
   $setSwitchPositions_0(this);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerMotorProtection_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerMotorProtection', 129);
-defineClass(126, 9, {9:1, 4:1, 7:1, 126:1});
+var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerMotorProtection_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerMotorProtection', 130);
+defineClass(127, 10, {10:1, 4:1, 7:1, 127:1});
 _.doStep = function doStep_24(){
   this.resistance = this.onState?this.onResistance:this.offResistance;
   $stampResistor(this.nodes[2], this.nodes[3], this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_31(doc, elem){
+_.dumpXml = function dumpXml_32(doc, elem){
   $dumpXml(this, elem);
   dumpAttr(elem, 'ond', this.onDelay);
   dumpAttr(elem, 'ofd', this.offDelay);
@@ -9730,15 +10388,15 @@ _.dumpXml = function dumpXml_31(doc, elem){
   dumpAttr(elem, 'ofr', this.offResistance);
 }
 ;
-_.getDumpType = function getDumpType_40(){
+_.getDumpType = function getDumpType_42(){
   return 414;
 }
 ;
-_.getPostCount = function getPostCount_31(){
+_.getPostCount = function getPostCount_33(){
   return 4;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_23(){
+_.getVoltageSourceCount = function getVoltageSourceCount_25(){
   return 0;
 }
 ;
@@ -9746,24 +10404,24 @@ _.nonLinear_0 = function nonLinear_10(){
   return true;
 }
 ;
-_.reset_0 = function reset_19(){
+_.reset_0 = function reset_20(){
   this.lastTransition = 0;
   this.poweredState = this.onState = false;
 }
 ;
-_.setupPins = function setupPins_14(){
+_.setupPins = function setupPins_15(){
   this.sizeX = 2;
   this.sizeY = 2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 4, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 4, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 1, 2, 'Vin');
   this.pins[1] = new ChipElm$Pin(this, 1, 3, 'gnd');
   this.pins[2] = new ChipElm$Pin(this, 0, 2, 'in');
   this.pins[3] = new ChipElm$Pin(this, 0, 3, 'out');
 }
 ;
-_.stamp = function stamp_30(){
+_.stamp = function stamp_31(){
   this.resistance = this.onState?this.onResistance:this.offResistance;
-  $stampResistor(this.nodes[0], this.nodes[1], $intern_45);
+  $stampResistor(this.nodes[0], this.nodes[1], $intern_47);
 }
 ;
 _.stepFinished = function stepFinished_10(){
@@ -9782,7 +10440,7 @@ _.onResistance = 0;
 _.onState = false;
 _.poweredState = false;
 _.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_TimeDelayRelayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TimeDelayRelayElm', 126);
+var Lcom_lushprojects_circuitjs1_client_TimeDelayRelayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TimeDelayRelayElm', 127);
 function EngineLinkedRelaySupport$WorkerTimeDelayRelay(x_0, y_0, x2, y2, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, x_0, y_0, x2, y2, 0, st);
@@ -9793,12 +10451,12 @@ function EngineLinkedRelaySupport$WorkerTimeDelayRelay(x_0, y_0, x2, y2, st){
   $allocNodes(this);
 }
 
-defineClass(127, 126, {9:1, 4:1, 7:1, 127:1, 126:1}, EngineLinkedRelaySupport$WorkerTimeDelayRelay);
-_.getConnection = function getConnection_18(a, b){
+defineClass(128, 127, {10:1, 4:1, 7:1, 128:1, 127:1}, EngineLinkedRelaySupport$WorkerTimeDelayRelay);
+_.getConnection = function getConnection_19(a, b){
   return (a / 2 | 0) == (b / 2 | 0);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerTimeDelayRelay_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerTimeDelayRelay', 127);
+var Lcom_lushprojects_circuitjs1_client_EngineLinkedRelaySupport$WorkerTimeDelayRelay_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLinkedRelaySupport/WorkerTimeDelayRelay', 128);
 function construct_7(fields, x_0, y_0, x2, y2, flags){
   var addressBits, args, args0, contents, count, custom, dataBits, high, i, index_0, initial, inputs, logic, mask, memory, model, name_0, outputs, part, ram, rom, row, row$array, row$index, row$max, rule, rules_0, terms, transceiver, type_0, words;
   type_0 = fields[0];
@@ -9808,10 +10466,10 @@ function construct_7(fields, x_0, y_0, x2, y2, flags){
   transceiver = $equals_0(type_0, 'BusTransceiver');
   if (!(logic || ram || rom || transceiver))
     return null;
-  custom = (flags & $intern_16) != 0;
+  custom = (flags & $intern_17) != 0;
   index_0 = custom?7:6;
   count = logic?5:transceiver?1:3;
-  mask = $intern_16 | (ram || rom?6:0);
+  mask = $intern_17 | (ram || rom?6:0) | (rom?$intern_44:0);
   require(fields.length == index_0 + count && (flags & ~mask) == 0 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32, 'Invalid custom logic or memory record');
   high = custom?number_0(fields, 6):5;
   require(high > 0, 'Logic voltage must be positive');
@@ -9821,7 +10479,7 @@ function construct_7(fields, x_0, y_0, x2, y2, flags){
     outputs = labels_0(decode(fields[index_0 + 2]));
     rules_0 = decode(fields[index_0 + 3]);
     initial = decode(fields[index_0 + 4]);
-    require(name_0.length <= 400 && $trim(name_0).length != 0 && inputs.length <= 16 && outputs.length >= 1 && outputs.length <= 16 && rules_0.length <= $intern_16 && (initial.length == 0 || initial.length == outputs.length && (new RegExp('^([01]+)$')).test(initial)), 'Invalid custom logic pins or initial state');
+    require(name_0.length <= 400 && $trim(name_0).length != 0 && inputs.length <= 16 && outputs.length >= 1 && outputs.length <= 16 && rules_0.length <= $intern_17 && (initial.length == 0 || initial.length == outputs.length && (new RegExp('^([01]+)$')).test(initial)), 'Invalid custom logic pins or initial state');
     for (row$array = $split(rules_0, '\\r?\\n', 0) , row$index = 0 , row$max = row$array.length; row$index < row$max; ++row$index) {
       row = row$array[row$index];
       rule = $replace($trim(row), ' ', '').toLowerCase();
@@ -9864,7 +10522,11 @@ function construct_7(fields, x_0, y_0, x2, y2, flags){
   contents = decode(fields[index_0 + 2]);
   words = memoryWords(contents, addressBits, dataBits, (flags & 4) != 0);
   args = new StringTokenizer((custom?high + ' ':'') + addressBits + ' ' + dataBits + ' -2');
-  memory = ram?new SRAMElm(x_0, y_0, x2, y2, flags, args):new ROMElm(x_0, y_0, x2, y2, flags, args);
+  memory = ram?new SRAMElm(x_0, y_0, x2, y2, flags, args):new ROMElm(x_0, y_0, x2, y2, flags & -16385, args);
+  if (rom && (flags & $intern_44) != 0) {
+    memory.bitOrder = 2;
+    memory.setupPins();
+  }
   memory.map_0 = words;
   (flags & 2) != 0 && (memory.initialMap = new HashMap_1(words));
   return memory;
@@ -9880,7 +10542,7 @@ function labels_0(text_0){
     require(name_0.length <= 24, 'Pin label too long');
     name_0.length == 0 || (labels.array[labels.array.length] = name_0 , true);
   }
-  return castTo($toArray_0(labels, initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_34, 2, labels.array.length, 6, 1)), 73);
+  return castTo($toArray_0(labels, initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_36, 2, labels.array.length, 6, 1)), 74);
 }
 
 function memoryWords(contents, addressBits, dataBits, hex){
@@ -9909,7 +10571,7 @@ function restoreRam(previous, fresh){
   for (i = 0; i < previous.arrayList.array.length && i < fresh.arrayList.array.length; i++) {
     old = (checkArrayElementIndex(i, previous.arrayList.array.length) , castTo($get_0(previous.arrayList, i), 4));
     next = (checkArrayElementIndex(i, fresh.arrayList.array.length) , castTo($get_0(fresh.arrayList, i), 4));
-    instanceOf(old, 68) && !instanceOf(old, 149) && instanceOf(next, 68) && !instanceOf(next, 149) && (next.flags & 2) == 0 && (castTo(next, 68).map_0 = new HashMap_1(castTo(old, 68).map_0));
+    instanceOf(old, 69) && !instanceOf(old, 151) && instanceOf(next, 69) && !instanceOf(next, 151) && (next.flags & 2) == 0 && (castTo(next, 69).map_0 = new HashMap_1(castTo(old, 69).map_0));
   }
 }
 
@@ -9927,7 +10589,7 @@ function EngineLogicMemorySupport$WorkerLogic(x_0, y_0, x2, y2, flags, st){
   CustomLogicElm_0.call(this, x_0, y_0, x2, y2, flags, st);
 }
 
-defineClass(225, 182, $intern_17, EngineLogicMemorySupport$WorkerLogic);
+defineClass(227, 184, $intern_18, EngineLogicMemorySupport$WorkerLogic);
 _.getMatrixConnection = function getMatrixConnection_5(a, b){
   var i;
   if (!(!!this.model && this.model.triState))
@@ -9938,28 +10600,28 @@ _.getMatrixConnection = function getMatrixConnection_5(a, b){
   return false;
 }
 ;
-_.setVoltageSource = function setVoltageSource_10(j, source){
+_.setVoltageSource = function setVoltageSource_11(j, source){
   $setVoltageSource(this, j, source);
   !!this.model && this.model.triState && $setNodes(source, ground, this.nodes[this.postCount + j]);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_EngineLogicMemorySupport$WorkerLogic_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLogicMemorySupport/WorkerLogic', 225);
+var Lcom_lushprojects_circuitjs1_client_EngineLogicMemorySupport$WorkerLogic_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineLogicMemorySupport/WorkerLogic', 227);
 function array_0(obj, key, values){
   obj[key] = values?Array.prototype.slice.call(values):[];
 }
 
 function capture(elm, now_0, dt){
-  var count, data_0, e, i, ptr, result, start_0, step, values;
-  if (instanceOf(elm, 62)) {
-    e = castTo(elm, 62);
+  var count, data_0, e, i, i0, ptr, recorder, result, start_0, step, times, values;
+  if (instanceOf(elm, 54)) {
+    e = castTo(elm, 54);
     data_0 = e.data_0;
     ptr = e.dataFull?e.dataPtr:0;
     count = e.dataFull?e.dataCount:e.dataPtr;
     step = dt;
     start_0 = count == 0?now_0:now_0 - count * dt;
   }
-   else if (instanceOf(elm, 48)) {
-    e = castTo(elm, 48);
+   else if (instanceOf(elm, 49)) {
+    e = castTo(elm, 49);
     data_0 = e.data_0;
     ptr = e.dataFull?e.dataPtr:0;
     count = e.dataFull?e.dataCount:e.dataPtr;
@@ -9968,10 +10630,18 @@ function capture(elm, now_0, dt){
   }
    else 
     throw toJs(new IllegalArgumentException_0('Expected data/audio recorder'));
-  values = initUnidimensionalArray(D_classLit, $intern_10, 5, count, 15, 1);
-  for (i = 0; i < count; i++)
-    values[i] = data_0[(ptr + i) % data_0.length];
+  values = initUnidimensionalArray(D_classLit, $intern_11, 5, count, 15, 1);
+  for (i0 = 0; i0 < count; i0++)
+    values[i0] = data_0[(ptr + i0) % data_0.length];
   result = {};
+  if (instanceOf(elm, 124) && castTo(elm, 124).variableTiming && count > 0) {
+    recorder = castTo(elm, 124);
+    times = initUnidimensionalArray(D_classLit, $intern_11, 5, count, 15, 1);
+    for (i = 0; i < count; i++)
+      times[i] = recorder.times_0[(ptr + i) % data_0.length];
+    array_0(result, 'times', times);
+    start_0 = times[0];
+  }
   array_0(result, 'values', values);
   put(result, 'timeStep', step);
   put(result, 'startTime', start_0);
@@ -9979,9 +10649,9 @@ function capture(elm, now_0, dt){
 }
 
 function construct_8(f, dt){
-  var allowed, args, bits, count, det, duration, elm, flags, hi, i, label_0, lo, lookup, name_0, rate, st, threshold, type_0, v, x_0, x2, y_0, y2;
+  var allowed, args, bits, count, det, duration, elm, flags, hi, high, i, label_0, lo, lookup, low, name_0, rate, st, threshold, type_0, v, value_0, x_0, x2, y_0, y2;
   type_0 = f[0];
-  count = $equals_0(type_0, '172')?13:$equals_0(type_0, '181')?11:$equals_0(type_0, '207')?7:$equals_0(type_0, 'p')?9:$equals_0(type_0, '216') || $equals_0(type_0, '370') || $equals_0(type_0, '420') || $equals_0(type_0, '368') || $equals_0(type_0, 'instruction')?8:$equals_0(type_0, '210')?7:$equals_0(type_0, '211') || $equals_0(type_0, '408')?9:$equals_0(type_0, '415')?14:$equals_0(type_0, '427')?13:0;
+  count = $equals_0(type_0, '172')?13:$equals_0(type_0, '181')?11:$equals_0(type_0, '207')?7:$equals_0(type_0, 'p')?9:$equals_0(type_0, 'bli')?10:$equals_0(type_0, '433')?7:$equals_0(type_0, 'ins')?9:$equals_0(type_0, '216') || $equals_0(type_0, '370') || $equals_0(type_0, '420') || $equals_0(type_0, '368') || $equals_0(type_0, 'instruction')?8:$equals_0(type_0, '210')?7:$equals_0(type_0, '211') || $equals_0(type_0, '408')?9:$equals_0(type_0, '415')?14:$equals_0(type_0, '427')?13:0;
   if (count == 0)
     return null;
   require(f.length == count || $equals_0(type_0, 'instruction') && f.length == count + 1, 'Invalid output/source field count');
@@ -9997,6 +10667,27 @@ function construct_8(f, dt){
   for (i = 6; i < f.length; i++)
     args += f[i] + ' ';
   st = new StringTokenizer(args);
+  if ($equals_0(type_0, 'bli')) {
+    bits = integer_0(f, 6, 2, 32);
+    value_0 = __parseAndValidateLong(f[7]);
+    high = number_0(f, 8);
+    low = number_0(f, 9);
+    require(compare_0(value_0, 0) >= 0 && lt(value_0, createLongEmul(shl(isSmallLong0(1)?toBigLong(1):1, bits))) && !isNaN(high - low) && !(!isNaN(high - low) && !isFinite(high - low)), 'Invalid bus input value or levels');
+    elm = new BusLogicInputElm(x_0, y_0);
+    elm.x2 = x2;
+    elm.y2 = y2;
+    elm.busWidth = bits;
+    elm.value_0 = toInt(value_0);
+    elm.hiV = high;
+    elm.loV = low;
+    $allocNodes(elm);
+    return elm;
+  }
+  if ($equals_0(type_0, '433')) {
+    integer_0(f, 6, 2, 32);
+    require(y_0 == 32 && y2 == 32 && x2 - x_0 == 64, 'Invalid bus splitter geometry');
+    return new BusSplitterElm(x_0, y_0, x2, y2, st);
+  }
   if ($equals_0(type_0, '172')) {
     require($equals_0(f[6], '6') && $equals_0(f[10], '0') && $equals_0(f[11], '0.5'), 'Invalid variable source waveform');
     v = number_0(f, 7);
@@ -10010,8 +10701,8 @@ function construct_8(f, dt){
     return elm;
   }
   if ($equals_0(type_0, '181')) {
-    require(number_0(f, 6) >= 300 && number_0(f, 6) <= 5000, 'Invalid initial lamp temperature');
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 8, 9, 10]));
+    require(number_0(f, 6) >= 293 && number_0(f, 6) <= 5000, 'Invalid initial lamp temperature');
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 8, 9, 10]));
     return new LampElm(x_0, y_0, x2, y2, st);
   }
   if ($equals_0(type_0, '207')) {
@@ -10020,8 +10711,7 @@ function construct_8(f, dt){
     return new LabeledNodeElm(x_0, y_0, x2, y2, new StringTokenizer(escape_0(name_0)));
   }
   if ($equals_0(type_0, 'p')) {
-    v = __parseAndValidateInt(f[6], 10);
-    require(v >= 0 && v <= 5, 'Invalid output integer parameter');
+    integer_0(f, 6, 0, 5);
     require($equals_0(f[7], '0') && number_0(f, 8) >= 0 && (number_0(f, 8) == 0 || finite_0(1 / number_0(f, 8))), 'Invalid voltmeter resistance/scale');
     return new ProbeElm(x_0, y_0, x2, y2, st);
   }
@@ -10033,39 +10723,36 @@ function construct_8(f, dt){
     return elm;
   }
   if ($equals_0(type_0, '370')) {
-    v = __parseAndValidateInt(f[6], 10);
-    require(v >= 0 && v <= 1, 'Invalid output integer parameter');
+    integer_0(f, 6, 0, 1);
     require($equals_0(f[7], '0'), 'Invalid ammeter scale');
     return new AmmeterElm(x_0, y_0, x2, y2, st);
   }
   if ($equals_0(type_0, '420')) {
     require($equals_0(f[6], '32'), 'Invalid wattmeter width');
-    v = __parseAndValidateInt(f[7], 10);
-    require(v >= 0 && v <= 1, 'Invalid output integer parameter');
+    integer_0(f, 7, 0, 1);
     return new WattmeterElm(x_0, y_0, x2, y2, st);
   }
   if ($equals_0(type_0, '368')) {
-    v = __parseAndValidateInt(f[6], 10);
-    require(v >= 0 && v <= 5, 'Invalid output integer parameter');
+    integer_0(f, 6, 0, 5);
     label_0 = decode(f[7]);
     require(label_0.length <= 80, 'Test-point label too long');
     return new TestPointElm(x_0, y_0, x2, y2, new StringTokenizer(f[6] + ' ' + escape_0(label_0)));
   }
-  if ($equals_0(type_0, 'instruction')) {
+  if ($equals_0(type_0, 'instruction') || $equals_0(type_0, 'ins')) {
     threshold = number_0(f, 6);
     lookup = decode(f[7]);
     require(lookup.length <= 4096, 'Lookup too long');
     bits = f.length == 9?integer_0(f, 8, 1, 16):4;
-    return new EngineOutputSupport$EngineInstructionDisplay(x_0, y_0, x2, y2, threshold, lookup, bits);
+    return new EngineOutputSupport$EngineInstructionDisplay(x_0, y_0, x2, y2, threshold, lookup, bits, $equals_0(type_0, 'ins'));
   }
   if ($equals_0(type_0, '210')) {
-    integer_0(f, 6, 1, $intern_44);
-    return new DataRecorderElm(x_0, y_0, x2, y2, st);
+    integer_0(f, 6, 1, $intern_46);
+    return new EngineOutputSupport$EngineDataRecorder(x_0, y_0, x2, y2, st);
   }
   if ($equals_0(type_0, '211')) {
     duration = number_0(f, 6);
     rate = integer_0(f, 7, 8000, 48000);
-    require((rate == 8000 || rate == 11025 || rate == 16000 || rate == 22050 || rate == 44100 || rate == 48000) && duration >= $intern_27 && duration <= 10 && $wnd.Math.floor(rate * duration) >= 1 && rate * duration <= $intern_48 && dt <= 1 / rate && $equals_0(f[8], '1'), 'Invalid audio capture duration/rate/timestep');
+    require((rate == 8000 || rate == 11025 || rate == 16000 || rate == 22050 || rate == 44100 || rate == 48000) && duration >= $intern_28 && duration <= 10 && $wnd.Math.floor(rate * duration) >= 1 && rate * duration <= $intern_50 && dt <= 1 / rate && $equals_0(f[8], '1'), 'Invalid audio capture duration/rate/timestep');
     return new AudioOutputElm(x_0, y_0, x2, y2, st);
   }
   if ($equals_0(type_0, '408')) {
@@ -10075,12 +10762,12 @@ function construct_8(f, dt){
     return new StopTriggerElm(x_0, y_0, x2, y2, st);
   }
   if ($equals_0(type_0, '415')) {
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7, 10, 11, 12]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7, 10, 11, 12]));
     require(number_0(f, 8) >= 0 && number_0(f, 9) >= 0, 'Invalid motor constant');
     number_0(f, 13);
     return new DCMotorElm(x_0, y_0, x2, y2, st);
   }
-  positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7, 8, 9, 10, 12]));
+  positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7, 8, 9, 10, 12]));
   require(number_0(f, 11) >= 0, 'Invalid motor friction');
   det = number_0(f, 8) * number_0(f, 9) - number_0(f, 10) * number_0(f, 10);
   require(!isNaN(det) && !(!isNaN(det) && !isFinite(det)) && det > 0 && !isNaN(1 / det) && !(!isNaN(1 / det) && !isFinite(1 / det)), 'Invalid motor inductance matrix');
@@ -10097,8 +10784,8 @@ function finite_0(v){
 
 function initialize(elm){
   var e;
-  if (instanceOf(elm, 48)) {
-    e = castTo(elm, 48);
+  if (instanceOf(elm, 49)) {
+    e = castTo(elm, 49);
     e.dataStart = sim.t;
     e.nextDataSample = e.dataStart + e.sampleStep;
     e.dataSampleCount = 0;
@@ -10116,112 +10803,112 @@ function integer_0(f, i, min_0, max_0){
 function measurements(elm){
   var display, e, i, relay, result, value_0;
   result = {};
-  if (instanceOf(elm, 46))
-    put(result, 'voltage', castTo(elm, 46).frequency);
-  else if (instanceOf(elm, 80)) {
-    relay = castTo(elm, 80);
+  if (instanceOf(elm, 47))
+    put(result, 'voltage', castTo(elm, 47).frequency);
+  else if (instanceOf(elm, 81)) {
+    relay = castTo(elm, 81);
     put(result, 'coilCurrent', relay.coilCurrent);
     put(result, 'position', relay.i_position);
     put(result, 'travel', relay.d_position);
   }
-   else if (instanceOf(elm, 124)) {
-    result['energized'] = castTo(elm, 124).switchPosition == 1;
+   else if (instanceOf(elm, 125)) {
+    result['energized'] = castTo(elm, 125).switchPosition == 1;
   }
-   else if (instanceOf(elm, 61)) {
-    result['closed'] = castTo(elm, 61).i_position == 0;
+   else if (instanceOf(elm, 63)) {
+    result['closed'] = castTo(elm, 63).i_position == 0;
   }
-   else if (instanceOf(elm, 126)) {
-    result['closed'] = castTo(elm, 126).onState;
+   else if (instanceOf(elm, 127)) {
+    result['closed'] = castTo(elm, 127).onState;
   }
-   else if (instanceOf(elm, 128)) {
-    result['blown'] = castTo(elm, 128).blown;
+   else if (instanceOf(elm, 129)) {
+    result['blown'] = castTo(elm, 129).blown;
   }
-   else if (instanceOf(elm, 81)) {
-    e = castTo(elm, 81);
+   else if (instanceOf(elm, 82)) {
+    e = castTo(elm, 82);
     put(result, 'temperature', e.temp);
     put(result, 'resistance', e.resistance);
     put(result, 'power', (e.volts[0] - e.volts[1]) * e.current_1);
   }
-   else if (instanceOf(elm, 82)) {
-    e = castTo(elm, 82);
-    put(result, 'value', meter(e.meter, e.volts[0] - e.volts[1], e.rmsV, e.lastMaxV, e.lastMinV, e.binaryLevel));
-  }
    else if (instanceOf(elm, 83)) {
     e = castTo(elm, 83);
-    put(result, 'value', meter(e.meter, e.volts[0], e.rmsV, e.lastMaxV, e.lastMinV, e.binaryLevel));
-  }
-   else if (instanceOf(elm, 160)) {
-    put(result, 'value', elm.getCurrent() == 0?NaN:elm.getVoltageDiff() / elm.getCurrent());
+    put(result, 'value', meter(e.meter, e.volts[0] - e.volts[1], e.rmsV, e.lastMaxV, e.lastMinV, e.binaryLevel));
   }
    else if (instanceOf(elm, 84)) {
     e = castTo(elm, 84);
-    put(result, 'value', e.meter == 0?e.current_1:e.rmsI);
+    put(result, 'value', meter(e.meter, e.volts[0], e.rmsV, e.lastMaxV, e.lastMinV, e.binaryLevel));
+  }
+   else if (instanceOf(elm, 163)) {
+    put(result, 'value', elm.getCurrent() == 0?NaN:elm.getVoltageDiff() / elm.getCurrent());
   }
    else if (instanceOf(elm, 85)) {
     e = castTo(elm, 85);
-    put(result, 'value', e.meter == 0?(e.volts[2] - e.volts[0]) * e.currents[1]:e.avgPower);
-    put(result, 'voltage', e.volts[2] - e.volts[0]);
-    put(result, 'current', e.currents[1]);
+    put(result, 'value', e.meter == 0?e.current_1:e.rmsI);
   }
    else if (instanceOf(elm, 86)) {
-    display = castTo(elm, 86);
+    e = castTo(elm, 86);
+    put(result, 'value', e.meter == 0?(e.volts[2] - e.volts[0]) * e.currents_0[1]:e.avgPower);
+    put(result, 'voltage', e.volts[2] - e.volts[0]);
+    put(result, 'current', e.currents_0[1]);
+  }
+   else if (instanceOf(elm, 87)) {
+    display = castTo(elm, 87);
     value_0 = 0;
     for (i = 0; i < display.bitCount; i++)
       display.pins[i].value_0 && (value_0 |= 1 << i);
     put(result, 'value', value_0);
     result['text'] = toString_16(value_0, display.displayMode == 1?16:display.displayMode == 2?8:10).toUpperCase();
   }
-   else if (instanceOf(elm, 90))
-    array_0(result, 'segments', segmentLevels(castTo(elm, 90)));
-  else if (instanceOf(elm, 66)) {
-    result['text'] = $getDisplayText(castTo(elm, 66));
-  }
    else if (instanceOf(elm, 91))
-    array_0(result, 'currents', castTo(elm, 91).currents);
-  else if (instanceOf(elm, 62)) {
-    e = castTo(elm, 62);
+    array_0(result, 'segments', segmentLevels(castTo(elm, 91)));
+  else if (instanceOf(elm, 68)) {
+    result['text'] = $getDisplayText(castTo(elm, 68));
+  }
+   else if (instanceOf(elm, 92))
+    array_0(result, 'currents', castTo(elm, 92).currents_0);
+  else if (instanceOf(elm, 54)) {
+    e = castTo(elm, 54);
     put(result, 'samples', e.dataFull?e.dataCount:e.dataPtr);
   }
-   else if (instanceOf(elm, 48)) {
-    e = castTo(elm, 48);
+   else if (instanceOf(elm, 49)) {
+    e = castTo(elm, 49);
     put(result, 'samples', e.dataFull?e.dataCount:e.dataPtr);
   }
-   else if (instanceOf(elm, 50)) {
-    result['stopped'] = castTo(elm, 50).stopped;
+   else if (instanceOf(elm, 51)) {
+    result['stopped'] = castTo(elm, 51).stopped;
   }
-   else if (instanceOf(elm, 63)) {
-    e = castTo(elm, 63);
+   else if (instanceOf(elm, 64)) {
+    e = castTo(elm, 64);
     put(result, 'speed', e.speed);
     put(result, 'angle', e.angle);
     put(result, 'current', e.coilCurrent);
   }
-   else if (instanceOf(elm, 87)) {
-    e = castTo(elm, 87);
+   else if (instanceOf(elm, 88)) {
+    e = castTo(elm, 88);
     put(result, 'speed', e.speed);
     put(result, 'angle', e.angle);
   }
-   else if (instanceOf(elm, 92))
-    put(result, 'frequency', castTo(elm, 92).frequency);
-  else if (instanceOf(elm, 93)) {
-    result['conducting'] = castTo(elm, 93).state;
+   else if (instanceOf(elm, 93))
+    put(result, 'frequency', castTo(elm, 93).frequency);
+  else if (instanceOf(elm, 94)) {
+    result['conducting'] = castTo(elm, 94).state;
   }
-   else if (instanceOf(elm, 94)) {
-    result['blown'] = castTo(elm, 94).blown;
+   else if (instanceOf(elm, 95)) {
+    result['blown'] = castTo(elm, 95).blown;
   }
-   else if (instanceOf(elm, 95))
-    put(result, 'resistance', castTo(elm, 95).resistance);
-  else if (instanceOf(elm, 88)) {
-    e = castTo(elm, 88);
+   else if (instanceOf(elm, 96))
+    put(result, 'resistance', castTo(elm, 96).resistance);
+  else if (instanceOf(elm, 89)) {
+    e = castTo(elm, 89);
     put(result, 'lux', e.lux);
     put(result, 'resistance', e.resistance);
   }
-   else if (instanceOf(elm, 89)) {
-    e = castTo(elm, 89);
+   else if (instanceOf(elm, 90)) {
+    e = castTo(elm, 90);
     put(result, 'temperature', e.temperature);
     put(result, 'resistance', e.resistance);
   }
    else 
-    instanceOf(elm, 96)?put(result, 'anodeCurrent', castTo(elm, 96).ia):instanceOf(elm, 97)?(result['conducting'] = castTo(elm, 97).state , undefined):instanceOf(elm, 99)?(result['conducting'] = castTo(elm, 99).state , undefined):instanceOf(elm, 100) && put(result, 'capacitance', castTo(elm, 100).capacitance);
+    instanceOf(elm, 97)?put(result, 'anodeCurrent', castTo(elm, 97).ia):instanceOf(elm, 98)?(result['conducting'] = castTo(elm, 98).state , undefined):instanceOf(elm, 100)?(result['conducting'] = castTo(elm, 100).state , undefined):instanceOf(elm, 101) && put(result, 'capacitance', castTo(elm, 101).capacitance);
   return result;
 }
 
@@ -10257,17 +10944,44 @@ function stopRequested(elements){
   var elm, elm$iterator;
   for (elm$iterator = new ArrayList$1(elements.arrayList); elm$iterator.i < elm$iterator.this$01.array.length;) {
     elm = castTo($next_0(elm$iterator), 4);
-    if (instanceOf(elm, 50) && castTo(elm, 50).stopped)
+    if (instanceOf(elm, 51) && castTo(elm, 51).stopped)
       return true;
   }
   return false;
 }
 
+function EngineOutputSupport$EngineDataRecorder(x_0, y_0, x2, y2, st){
+  CircuitElm_0.call(this, x_0, y_0, x2, y2, 0);
+  this.setDataCount(__parseAndValidateInt($nextToken(st), 10));
+}
+
+defineClass(124, 54, {4:1, 54:1, 7:1, 124:1}, EngineOutputSupport$EngineDataRecorder);
+_.reset_0 = function reset_21(){
+  $reset_3(this);
+  this.variableTiming = false;
+}
+;
+_.setDataCount = function setDataCount_0(count){
+  $setDataCount(this, count);
+  this.times_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, count, 15, 1);
+  this.variableTiming = false;
+}
+;
+_.stepFinished = function stepFinished_11(){
+  if (this.lastTimeStepCount != sim.timeStepCount) {
+    this.times_0[this.dataPtr] = $wnd.Math.max(0, sim.t - sim.timeStep_0);
+    this.variableTiming = this.variableTiming | sim.adjustTimeStep;
+  }
+  $stepFinished(this);
+}
+;
+_.variableTiming = false;
+var Lcom_lushprojects_circuitjs1_client_EngineOutputSupport$EngineDataRecorder_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineOutputSupport/EngineDataRecorder', 124);
 function $getDisplayText(this$static){
   var entry, i, value_0;
   value_0 = $readInputValue(this$static);
   for (i = 0; i != this$static.entries_0.arrayList.array.length; i++) {
-    entry = castTo($get_2(this$static.entries_0, i), 147);
+    entry = castTo($get_2(this$static.entries_0, i), 149);
     if (value_0 >= entry.lo && value_0 <= entry.hi)
       return $getText(entry, value_0);
   }
@@ -10327,8 +11041,8 @@ function $readInputValue(this$static){
   return value_0;
 }
 
-defineClass(66, 4, $intern_49);
-_.dumpXml = function dumpXml_32(doc, elem){
+defineClass(68, 4, $intern_51);
+_.dumpXml = function dumpXml_33(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'bw', this.busWidth);
@@ -10336,19 +11050,19 @@ _.dumpXml = function dumpXml_32(doc, elem){
   this.lookupText != null && this.lookupText.length > 0 && $appendChild(elem, $createTextNode(doc, this.lookupText));
 }
 ;
-_.getConnection = function getConnection_19(n1, n2){
+_.getConnection = function getConnection_20(n1, n2){
   return false;
 }
 ;
-_.getPost = function getPost_11(n){
+_.getPost = function getPost_12(n){
   return new Point_1(this.x_0, this.y_0, n);
 }
 ;
-_.getPostCount = function getPostCount_32(){
+_.getPostCount = function getPostCount_34(){
   return this.busWidth;
 }
 ;
-_.getPostWidth = function getPostWidth_2(n){
+_.getPostWidth = function getPostWidth_3(n){
   return this.busWidth;
 }
 ;
@@ -10356,23 +11070,23 @@ _.getVoltageDiff = function getVoltageDiff_8(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_24(){
+_.getVoltageSourceCount = function getVoltageSourceCount_26(){
   return 0;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_12(){
+_.getXmlDumpType = function getXmlDumpType_14(){
   return 'ins';
 }
 ;
-_.setPoints = function setPoints_28(){
+_.setPoints = function setPoints_29(){
   $setPoints(this);
   this.lead1 = new Point;
 }
 ;
 _.busWidth = 0;
 _.threshold = 0;
-var Lcom_lushprojects_circuitjs1_client_InstructionDisplayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InstructionDisplayElm', 66);
-function EngineOutputSupport$EngineInstructionDisplay(x_0, y_0, x2, y2, threshold, lookup, bits){
+var Lcom_lushprojects_circuitjs1_client_InstructionDisplayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InstructionDisplayElm', 68);
+function EngineOutputSupport$EngineInstructionDisplay(x_0, y_0, x2, y2, threshold, lookup, bits, grouped){
   CircuitElm.call(this, x_0, y_0);
   this.busWidth = 4;
   this.threshold = 2.5;
@@ -10384,51 +11098,53 @@ function EngineOutputSupport$EngineInstructionDisplay(x_0, y_0, x2, y2, threshol
   this.threshold = threshold;
   this.lookupText = lookup;
   this.busWidth = bits;
+  this.grouped = grouped;
   $parseEntries(this);
   $allocNodes(this);
 }
 
-defineClass(224, 66, $intern_49, EngineOutputSupport$EngineInstructionDisplay);
-_.getPost = function getPost_12(n){
-  return new Point_0(this.x_0, this.y_0 + 32 * (this.busWidth - 1 - n));
+defineClass(226, 68, $intern_51, EngineOutputSupport$EngineInstructionDisplay);
+_.getPost = function getPost_13(n){
+  return this.grouped?new Point_1(this.x_0, this.y_0, n):new Point_0(this.x_0, this.y_0 + 32 * (this.busWidth - 1 - n));
 }
 ;
-_.getPostWidth = function getPostWidth_3(n){
-  return 1;
+_.getPostWidth = function getPostWidth_4(n){
+  return this.grouped?this.busWidth:1;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_EngineOutputSupport$EngineInstructionDisplay_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineOutputSupport/EngineInstructionDisplay', 224);
+_.grouped = false;
+var Lcom_lushprojects_circuitjs1_client_EngineOutputSupport$EngineInstructionDisplay_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'EngineOutputSupport/EngineInstructionDisplay', 226);
 function configure_9(old, fresh){
   var a, b;
-  if (instanceOf(old, 93)) {
-    a = castTo(old, 93);
-    b = castTo(fresh, 93);
+  if (instanceOf(old, 94)) {
+    a = castTo(old, 94);
+    b = castTo(fresh, 94);
     a.onresistance = b.onresistance;
     a.offresistance = b.offresistance;
     a.breakdown = b.breakdown;
     a.holdcurrent = b.holdcurrent;
   }
-   else if (instanceOf(old, 95)) {
-    a = castTo(old, 95);
-    b = castTo(fresh, 95);
+   else if (instanceOf(old, 96)) {
+    a = castTo(old, 96);
+    b = castTo(fresh, 96);
     a.r_on = b.r_on;
     a.r_off = b.r_off;
     a.totalWidth = b.totalWidth;
     a.mobility = b.mobility;
     a.dopeWidth = $wnd.Math.min(a.dopeWidth, a.totalWidth);
   }
-   else if (instanceOf(old, 94)) {
-    a = castTo(old, 94);
-    b = castTo(fresh, 94);
+   else if (instanceOf(old, 95)) {
+    a = castTo(old, 95);
+    b = castTo(fresh, 95);
     a.resistance = b.resistance;
     a.i2t = b.i2t;
   }
-   else if (instanceOf(old, 88)) {
-    castTo(old, 88).position = castTo(fresh, 88).position;
-  }
    else if (instanceOf(old, 89)) {
-    a = castTo(old, 89);
-    b = castTo(fresh, 89);
+    castTo(old, 89).position = castTo(fresh, 89).position;
+  }
+   else if (instanceOf(old, 90)) {
+    a = castTo(old, 90);
+    b = castTo(fresh, 90);
     a.r25 = b.r25;
     a.r50 = b.r50;
     a.minTempr = b.minTempr;
@@ -10629,7 +11345,7 @@ function construct_10(fields, x_0, y_0, x2, y2, flags, dt){
   poles = __parseAndValidateInt(fields[6], 10);
   position = __parseAndValidateInt(fields[15], 10);
   require(poles >= 1 && poles <= 4 && position >= 0 && position <= 2, 'Invalid relay pole count or position');
-  positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 9, 10, 11, 12, 13]));
+  positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 9, 10, 11, 12, 13]));
   model = new RelayModel;
   model.poleCount = poles;
   model.inductance = number_0(fields, 7);
@@ -10660,34 +11376,34 @@ function construct_10(fields, x_0, y_0, x2, y2, flags, dt){
 
 function configure_11(old, fresh){
   var a, b;
-  if (instanceOf(old, 96)) {
-    a = castTo(old, 96);
-    b = castTo(fresh, 96);
+  if (instanceOf(old, 97)) {
+    a = castTo(old, 97);
+    b = castTo(fresh, 97);
     a.triggerI = b.triggerI;
     a.holdingI = b.holdingI;
     a.gresistance = b.gresistance;
   }
-   else if (instanceOf(old, 97)) {
-    a = castTo(old, 97);
-    b = castTo(fresh, 97);
+   else if (instanceOf(old, 98)) {
+    a = castTo(old, 98);
+    b = castTo(fresh, 98);
     a.onresistance = b.onresistance;
     a.offresistance = b.offresistance;
     a.breakdown = b.breakdown;
     a.holdcurrent = b.holdcurrent;
   }
-   else if (instanceOf(old, 99)) {
-    a = castTo(old, 99);
-    b = castTo(fresh, 99);
+   else if (instanceOf(old, 100)) {
+    a = castTo(old, 100);
+    b = castTo(fresh, 100);
     a.triggerI = b.triggerI;
     a.holdingI = b.holdingI;
     a.cresistance = b.cresistance;
   }
-   else if (instanceOf(old, 100)) {
-    castTo(old, 100).baseCapacitance = castTo(fresh, 100).baseCapacitance;
+   else if (instanceOf(old, 101)) {
+    castTo(old, 101).baseCapacitance = castTo(fresh, 101).baseCapacitance;
   }
-   else if (instanceOf(old, 138)) {
-    a = castTo(old, 138);
-    b = castTo(fresh, 138);
+   else if (instanceOf(old, 139)) {
+    a = castTo(old, 139);
+    b = castTo(fresh, 139);
     a.mu = b.mu;
     a.kg1 = b.kg1;
   }
@@ -10712,58 +11428,58 @@ function construct_11(fields, x_0, y_0, x2, y2, flags, dt){
   tokens = new StringTokenizer(args);
   if (scr) {
     require($equals_0(fields[6], '0') && $equals_0(fields[7], '0'), 'Invalid initial SCR state');
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [8, 9, 10]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [8, 9, 10]));
     return new SCRElm(x_0, y_0, x2, y2, flags, tokens);
   }
   if (diac) {
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7, 8]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7, 8]));
     require(number_0(fields, 7) >= number_0(fields, 6) && number_0(fields, 9) >= 0, 'Invalid DIAC resistance or holding current');
     return new DiacElm(x_0, y_0, x2, y2, flags, tokens);
   }
   if (triac) {
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7, 8]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7, 8]));
     require($equals_0(fields[9], 'false'), 'Invalid initial TRIAC state');
     return new TriacElm(x_0, y_0, x2, y2, flags, tokens);
   }
   if (varactor) {
     require($equals_0(fields[6], '0'), 'Invalid initial varactor bias');
-    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7]));
+    positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7]));
     require(finite_0(dt / number_0(fields, 7)), 'Invalid varactor companion resistance');
     return new VaractorElm(x_0, y_0, x2, y2, flags, tokens);
   }
-  positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 7]));
+  positive_0(fields, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 7]));
   return new TriodeElm(x_0, y_0, x2, y2, flags, tokens);
 }
 
 function configure_12(old, fresh){
   var a, b;
-  if (instanceOf(old, 92)) {
-    a = castTo(old, 92);
-    b = castTo(fresh, 92);
+  if (instanceOf(old, 93)) {
+    a = castTo(old, 93);
+    b = castTo(fresh, 93);
     a.minF = b.minF;
     a.maxF = b.maxF;
     a.maxV = b.maxV;
     a.sweepTime = b.sweepTime;
     a.savedTimeStep = NaN;
   }
-   else if (instanceOf(old, 137)) {
-    a = castTo(old, 137);
-    b = castTo(fresh, 137);
+   else if (instanceOf(old, 138)) {
+    a = castTo(old, 138);
+    b = castTo(fresh, 138);
     a.carrierfreq = b.carrierfreq;
     a.signalfreq = b.signalfreq;
     a.maxVoltage = b.maxVoltage;
   }
-   else if (instanceOf(old, 58)) {
-    a = castTo(old, 58);
-    b = castTo(fresh, 58);
+   else if (instanceOf(old, 60)) {
+    a = castTo(old, 60);
+    b = castTo(fresh, 60);
     a.carrierfreq = b.carrierfreq;
     a.signalfreq = b.signalfreq;
     a.maxVoltage = b.maxVoltage;
     a.deviation = b.deviation;
   }
-   else if (instanceOf(old, 102)) {
-    a = castTo(old, 102);
-    b = castTo(fresh, 102);
+   else if (instanceOf(old, 103)) {
+    a = castTo(old, 103);
+    b = castTo(fresh, 103);
     a.slewRate = b.slewRate;
     a.lowerTrigger = b.lowerTrigger;
     a.upperTrigger = b.upperTrigger;
@@ -10811,8 +11527,8 @@ function construct_12(fields, x_0, y_0, x2, y2, flags, dt){
   first = number_2(fields, 6);
   second = number_2(fields, 7);
   peak = number_2(fields, 8);
-  require_1(first >= 0 && !isNaN($intern_18 * first) && !(!isNaN($intern_18 * first) && !isFinite($intern_18 * first)), 'Invalid signal frequency');
-  require_1(second >= 0 && !isNaN($intern_18 * second) && !(!isNaN($intern_18 * second) && !isFinite($intern_18 * second)), 'Invalid signal frequency');
+  require_1(first >= 0 && !isNaN($intern_19 * first) && !(!isNaN($intern_19 * first) && !isFinite($intern_19 * first)), 'Invalid signal frequency');
+  require_1(second >= 0 && !isNaN($intern_19 * second) && !(!isNaN($intern_19 * second) && !isFinite($intern_19 * second)), 'Invalid signal frequency');
   require_1(peak >= 0, 'Expected nonnegative peak voltage');
   parameters = fields[6] + ' ' + fields[7] + ' ' + fields[8];
   if (am)
@@ -10821,7 +11537,7 @@ function construct_12(fields, x_0, y_0, x2, y2, flags, dt){
   tokens = new StringTokenizer(parameters + ' ' + fields[9]);
   if (fm) {
     require_1(fourth >= 0, 'Expected nonnegative frequency deviation');
-    require_1(first + fourth >= 0 && !isNaN($intern_18 * (first + fourth)) && !(!isNaN($intern_18 * (first + fourth)) && !isFinite($intern_18 * (first + fourth))), 'Invalid signal frequency');
+    require_1(first + fourth >= 0 && !isNaN($intern_19 * (first + fourth)) && !(!isNaN($intern_19 * (first + fourth)) && !isFinite($intern_19 * (first + fourth))), 'Invalid signal frequency');
     return new FMElm(x_0, y_0, x2, y2, flags, tokens);
   }
   require_1(first > 0 && second >= first && fourth >= dt, 'Invalid sweep range or duration');
@@ -10870,12 +11586,12 @@ function construct_13(f, x_0, y_0, x2, y2, flags){
   count = 2;
   group = 0;
   if (spdt) {
-    group = integer_0(f, 10, 0, $intern_46);
+    group = integer_0(f, 10, 0, $intern_48);
     count = integer_0(f, 11, 2, 10);
     require(pos < ((flags & 1) != 0 && count == 2?3:count) && !(count > 2 && $equals_0(f[7], 'true')), 'Invalid switch throws or position');
   }
   dpdt && (count = integer_0(f, 10, 1, 8));
-  mbb && (group = integer_0(f, 10, 0, $intern_46));
+  mbb && (group = integer_0(f, 10, 0, $intern_48));
   args = f[6] + ' ' + f[7] + (label_0.length == 0?'':' ' + escape_0(label_0));
   label_0.length > 0 && (flags |= 4);
   spdt && (args += ' ' + group + ' ' + count);
@@ -10894,7 +11610,7 @@ function construct_14(f, x_0, y_0, x2, y2, flags){
     return null;
   require(f.length == 11 || f.length == 31, 'Invalid transistor model format');
   require(flags >= 0 && flags <= 3 && x2 - x_0 == 64 && y_0 == 32 && y2 == 32 && ($equals_0(f[6], '1') || $equals_0(f[6], '-1')) && $equals_0(f[7], '0') && $equals_0(f[8], '0'), 'Invalid transistor format');
-  positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [9]));
+  positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [9]));
   createModelMap_1();
   name_0 = f[10];
   if ($equals_0(name_0, 'custom')) {
@@ -10903,7 +11619,7 @@ function construct_14(f, x_0, y_0, x2, y2, flags){
       value_0 = number_0(f, i0);
       require(value_0 >= 0 && (value_0 == 0 || !isNaN(1 / value_0) && !(!isNaN(1 / value_0) && !isFinite(1 / value_0))), 'Invalid transistor model value');
     }
-    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [11, 12, 17, 18, 20, 22, 24, 25, 27, 28]));
+    positive_0(f, stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [11, 12, 17, 18, 20, 22, 24, 25, 27, 28]));
     values = '';
     for (i = 11; i < 31; i++)
       values += ':' + f[i];
@@ -10941,8 +11657,8 @@ function $eval(this$static, es){
   left = null;
   right = null;
   if (!!this$static.children && this$static.children.arrayList.array.length > 0) {
-    left = castTo($firstElement(this$static.children), 15);
-    this$static.children.arrayList.array.length == 2 && (right = castTo($lastElement(this$static.children), 15));
+    left = castTo($firstElement(this$static.children), 16);
+    this$static.children.arrayList.array.length == 2 && (right = castTo($lastElement(this$static.children), 16));
   }
   switch (this$static.type_0) {
     case 1:
@@ -10972,7 +11688,7 @@ function $eval(this$static, es){
     case 39:
       return $eval(left, es) > $eval(right, es)?1:0;
     case 32:
-      return $eval(castTo($get_2(this$static.children, $eval(left, es) != 0?1:2), 15), es);
+      return $eval(castTo($get_2(this$static.children, $eval(left, es) != 0?1:2), 16), es);
     case 10:
       return -$eval(left, es);
     case 41:
@@ -11021,7 +11737,7 @@ function $eval(this$static, es){
       {
         x_0 = $eval(left, es);
         for (i = 1; i < this$static.children.arrayList.array.length; i++)
-          x_0 = $wnd.Math.min(x_0, $eval(castTo($get_2(this$static.children, i), 15), es));
+          x_0 = $wnd.Math.min(x_0, $eval(castTo($get_2(this$static.children, i), 16), es));
         return x_0;
       }
 
@@ -11029,12 +11745,12 @@ function $eval(this$static, es){
       {
         x_0 = $eval(left, es);
         for (i = 1; i < this$static.children.arrayList.array.length; i++)
-          x_0 = $wnd.Math.max(x_0, $eval(castTo($get_2(this$static.children, i), 15), es));
+          x_0 = $wnd.Math.max(x_0, $eval(castTo($get_2(this$static.children, i), 16), es));
         return x_0;
       }
 
     case 21:
-      return $wnd.Math.min($wnd.Math.max($eval(left, es), $eval(castTo($get_2(this$static.children, 1), 15), es)), $eval(castTo($get_2(this$static.children, 2), 15), es));
+      return $wnd.Math.min($wnd.Math.max($eval(left, es), $eval(castTo($get_2(this$static.children, 1), 16), es)), $eval(castTo($get_2(this$static.children, 2), 16), es));
     case 26:
       {
         x_0 = $eval(left, es);
@@ -11046,18 +11762,18 @@ function $eval(this$static, es){
     case 27:
       {
         x_0 = $eval(left, es);
-        return $eval(castTo($get_2(this$static.children, x_0 > 0?2:1), 15), es);
+        return $eval(castTo($get_2(this$static.children, x_0 > 0?2:1), 16), es);
       }
 
     case 23:
       {
-        x_0 = $posmod($eval(left, es)) / $intern_23;
+        x_0 = $posmod($eval(left, es)) / $intern_24;
         return x_0 < 1?-1 + x_0 * 2:3 - x_0 * 2;
       }
 
     case 24:
       {
-        x_0 = $posmod($eval(left, es)) / $intern_23;
+        x_0 = $posmod($eval(left, es)) / $intern_24;
         return x_0 - 1;
       }
 
@@ -11091,19 +11807,19 @@ function $eval(this$static, es){
 }
 
 function $posmod(x_0){
-  x_0 %= $intern_18;
-  return x_0 >= 0?x_0:x_0 + $intern_18;
+  x_0 %= $intern_19;
+  return x_0 >= 0?x_0:x_0 + $intern_19;
 }
 
 function $pwl(es, args){
   var i, x_0, x0, x1, y0, y1;
-  x_0 = $eval((checkArrayElementIndex(0, args.arrayList.array.length) , castTo($get_0(args.arrayList, 0), 15)), es);
-  x0 = $eval((checkArrayElementIndex(1, args.arrayList.array.length) , castTo($get_0(args.arrayList, 1), 15)), es);
-  y0 = $eval((checkArrayElementIndex(2, args.arrayList.array.length) , castTo($get_0(args.arrayList, 2), 15)), es);
+  x_0 = $eval((checkArrayElementIndex(0, args.arrayList.array.length) , castTo($get_0(args.arrayList, 0), 16)), es);
+  x0 = $eval((checkArrayElementIndex(1, args.arrayList.array.length) , castTo($get_0(args.arrayList, 1), 16)), es);
+  y0 = $eval((checkArrayElementIndex(2, args.arrayList.array.length) , castTo($get_0(args.arrayList, 2), 16)), es);
   if (x_0 < x0)
     return y0;
-  x1 = $eval((checkArrayElementIndex(3, args.arrayList.array.length) , castTo($get_0(args.arrayList, 3), 15)), es);
-  y1 = $eval((checkArrayElementIndex(4, args.arrayList.array.length) , castTo($get_0(args.arrayList, 4), 15)), es);
+  x1 = $eval((checkArrayElementIndex(3, args.arrayList.array.length) , castTo($get_0(args.arrayList, 3), 16)), es);
+  y1 = $eval((checkArrayElementIndex(4, args.arrayList.array.length) , castTo($get_0(args.arrayList, 4), 16)), es);
   i = 5;
   while (true) {
     if (x_0 < x1)
@@ -11112,8 +11828,8 @@ function $pwl(es, args){
       break;
     x0 = x1;
     y0 = y1;
-    x1 = $eval((checkArrayElementIndex(i, args.arrayList.array.length) , castTo($get_0(args.arrayList, i), 15)), es);
-    y1 = $eval((checkArrayElementIndex(i + 1, args.arrayList.array.length) , castTo($get_0(args.arrayList, i + 1), 15)), es);
+    x1 = $eval((checkArrayElementIndex(i, args.arrayList.array.length) , castTo($get_0(args.arrayList, i), 16)), es);
+    y1 = $eval((checkArrayElementIndex(i + 1, args.arrayList.array.length) , castTo($get_0(args.arrayList, i + 1), 16)), es);
     i += 2;
   }
   return y1;
@@ -11135,10 +11851,10 @@ function Expr_1(e1, e2, v){
   this.type_0 = v;
 }
 
-defineClass(15, 1, {15:1}, Expr, Expr_0, Expr_1);
+defineClass(16, 1, {16:1}, Expr, Expr_0, Expr_1);
 _.type_0 = 0;
 _.value_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_Expr_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Expr', 15);
+var Lcom_lushprojects_circuitjs1_client_Expr_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Expr', 16);
 function $getToken(this$static){
   var c, i;
   while (this$static.pos < this$static.tlen && $charAt(this$static.text_0, this$static.pos) == 32)
@@ -11364,7 +12080,7 @@ function $parseTerm(this$static){
   if ($skip(this$static, 'timestep'))
     return new Expr(31);
   if ($skip(this$static, 'pi'))
-    return new Expr_0($intern_23);
+    return new Expr_0($intern_24);
   if ($skip(this$static, 'sin'))
     return $parseFunc(this$static, 11);
   if ($skip(this$static, 'cos'))
@@ -11400,11 +12116,11 @@ function $parseTerm(this$static){
   if ($skip(this$static, 'ceil'))
     return $parseFunc(this$static, 43);
   if ($skip(this$static, 'min'))
-    return $parseFuncMulti(this$static, 20, 2, $intern_46);
+    return $parseFuncMulti(this$static, 20, 2, $intern_48);
   if ($skip(this$static, 'max'))
-    return $parseFuncMulti(this$static, 19, 2, $intern_46);
+    return $parseFuncMulti(this$static, 19, 2, $intern_48);
   if ($skip(this$static, 'pwl'))
-    return $parseFuncMulti(this$static, 22, 2, $intern_46);
+    return $parseFuncMulti(this$static, 22, 2, $intern_48);
   if ($skip(this$static, 'mod'))
     return $parseFuncMulti(this$static, 25, 2, 2);
   if ($skip(this$static, 'step'))
@@ -11461,11 +12177,11 @@ function ExprParser(s){
   $getToken(this);
 }
 
-defineClass(162, 1, {}, ExprParser);
+defineClass(165, 1, {}, ExprParser);
 _.pos = 0;
 _.tlen = 0;
-var Lcom_lushprojects_circuitjs1_client_ExprParser_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ExprParser', 162);
-function $reset_4(this$static){
+var Lcom_lushprojects_circuitjs1_client_ExprParser_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ExprParser', 165);
+function $reset_5(this$static){
   var i;
   for (i = 0; i != this$static.values_0.length; i++)
     this$static.lastValues[i] = 0;
@@ -11480,15 +12196,15 @@ function $updateLastValues(this$static, lastOut){
 }
 
 function ExprState(){
-  this.values_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, 9, 15, 1);
-  this.lastValues = initUnidimensionalArray(D_classLit, $intern_10, 5, 9, 15, 1);
+  this.values_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 9, 15, 1);
+  this.lastValues = initUnidimensionalArray(D_classLit, $intern_11, 5, 9, 15, 1);
   this.values_0[4] = 2.718281828459045;
 }
 
-defineClass(139, 1, {}, ExprState);
+defineClass(140, 1, {}, ExprState);
 _.lastOutput = 0;
 _.t = 0;
-var Lcom_lushprojects_circuitjs1_client_ExprState_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ExprState', 139);
+var Lcom_lushprojects_circuitjs1_client_ExprState_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ExprState', 140);
 function $$init_0(this$static){
 }
 
@@ -11507,13 +12223,13 @@ function ExtListEntry_0(s, n, p, sd){
   this.side = sd;
 }
 
-defineClass(72, 1, {72:1}, ExtListEntry, ExtListEntry_0);
+defineClass(73, 1, {73:1}, ExtListEntry, ExtListEntry_0);
 _.busWidth = 1;
 _.busZ = 0;
 _.node = 0;
 _.pos = 0;
 _.side = 0;
-var Lcom_lushprojects_circuitjs1_client_ExtListEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ExtListEntry', 72);
+var Lcom_lushprojects_circuitjs1_client_ExtListEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ExtListEntry', 73);
 function FMElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.lasttime = 0;
@@ -11526,13 +12242,13 @@ function FMElm(xa, ya, xb, yb, f, st){
   this.freqTimeZero = 0;
 }
 
-defineClass(58, 4, {4:1, 7:1, 58:1}, FMElm);
+defineClass(60, 4, {4:1, 7:1, 60:1}, FMElm);
 _.doStep = function doStep_25(){
   var deltaT, signalamplitude, w;
-  $updateVoltageSource(this.voltSource_0, (deltaT = sim.t - this.lasttime , this.lasttime = sim.t , signalamplitude = $wnd.Math.sin($intern_18 * (sim.t - this.freqTimeZero) * this.signalfreq) , this.funcx += deltaT * (this.carrierfreq + signalamplitude * this.deviation) , w = $intern_18 * this.funcx , $wnd.Math.sin(w) * this.maxVoltage));
+  $updateVoltageSource(this.voltSource_0, (deltaT = sim.t - this.lasttime , this.lasttime = sim.t , signalamplitude = $wnd.Math.sin($intern_19 * (sim.t - this.freqTimeZero) * this.signalfreq) , this.funcx += deltaT * (this.carrierfreq + signalamplitude * this.deviation) , w = $intern_19 * this.funcx , $wnd.Math.sin(w) * this.maxVoltage));
 }
 ;
-_.dumpXml = function dumpXml_33(doc, elem){
+_.dumpXml = function dumpXml_34(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'cf', this.carrierfreq);
@@ -11541,36 +12257,40 @@ _.dumpXml = function dumpXml_33(doc, elem){
   dumpAttr(elem, 'dv', this.deviation);
 }
 ;
-_.getDumpType = function getDumpType_41(){
+_.getDumpType = function getDumpType_43(){
   return 201;
 }
 ;
-_.getPostCount = function getPostCount_33(){
+_.getPostCount = function getPostCount_35(){
   return 1;
+}
+;
+_.getPower = function getPower_5(){
+  return -this.volts[0] * this.current_1;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_9(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_25(){
+_.getVoltageSourceCount = function getVoltageSourceCount_27(){
   return 1;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_9(n1){
+_.hasGroundConnection = function hasGroundConnection_10(n1){
   return true;
 }
 ;
-_.reset_0 = function reset_20(){
+_.reset_0 = function reset_22(){
   this.freqTimeZero = 0;
 }
 ;
-_.setPoints = function setPoints_29(){
+_.setPoints = function setPoints_30(){
   $setPoints(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 17 / this.dn);
 }
 ;
-_.stamp = function stamp_31(){
+_.stamp = function stamp_32(){
   $stampVoltageSource(ground, this.nodes[0], this.voltSource_0);
 }
 ;
@@ -11585,17 +12305,17 @@ _.funcx = 0;
 _.lasttime = 0;
 _.maxVoltage = 0;
 _.signalfreq = 0;
-var Lcom_lushprojects_circuitjs1_client_FMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FMElm', 58);
+var Lcom_lushprojects_circuitjs1_client_FMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FMElm', 60);
 function $checkElm(this$static, n1, ce){
   var c, j, j0, k;
   if (ce == this$static.firstElm)
     return false;
   if (this$static.type_0 == 1) {
-    if (instanceOf(ce, 49))
+    if (instanceOf(ce, 50))
       return false;
   }
   if (this$static.type_0 == 2) {
-    if (!(ce.isWireEquivalent() || instanceOf(ce, 20) || instanceOf(ce, 42)))
+    if (!(ce.isWireEquivalent() || instanceOf(ce, 20) || instanceOf(ce, 43)))
       return false;
   }
   if (this$static.type_0 == 3 && !ce.isWireEquivalent())
@@ -11613,7 +12333,7 @@ function $checkElm(this$static, n1, ce){
     if (ce.nodes[j] == n1) {
       if (ce.hasGroundConnection(j) && $findPath(this$static, ground))
         return true;
-      if (this$static.type_0 == 1 && instanceOf(ce, 56)) {
+      if (this$static.type_0 == 1 && instanceOf(ce, 58)) {
         c = ce.getCurrent();
         j == 0 && (c = -c);
         if ($wnd.Math.abs(c - this$static.firstElm.getCurrent()) > 1.0E-10)
@@ -11657,23 +12377,23 @@ function FindPathInfo(type_, elm_, dest_, sim_){
   this.type_0 = type_;
   this.firstElm = elm_;
   this.sim = sim_;
-  this.visited = initUnidimensionalArray(Z_classLit, $intern_21, 5, this.sim.nodeList.arrayList.array.length, 16, 1);
+  this.visited = initUnidimensionalArray(Z_classLit, $intern_22, 5, this.sim.nodeList.arrayList.array.length, 16, 1);
 }
 
-defineClass(39, 1, {}, FindPathInfo);
+defineClass(40, 1, {}, FindPathInfo);
 _.type_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_FindPathInfo_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FindPathInfo', 39);
+var Lcom_lushprojects_circuitjs1_client_FindPathInfo_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FindPathInfo', 40);
 function Font(){
 }
 
-defineClass(167, 1, {}, Font);
-var Lcom_lushprojects_circuitjs1_client_Font_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Font', 167);
-function $setupPins_6(this$static){
+defineClass(154, 1, {}, Font);
+var Lcom_lushprojects_circuitjs1_client_Font_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Font', 154);
+function $setupPins_7(this$static){
   var bitsY;
   this$static.sizeX = 2;
   bitsY = this$static.bitOrder == 2?1:this$static.bits;
   this$static.sizeY = bitsY * 2 + 1;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.bits * 3 + 2, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.bits * 3 + 2, 0, 1);
   $makeBitPins(this$static, this$static.bits, 0, 2, 0, 'A', false, false, false);
   $makeBitPins(this$static, this$static.bits, bitsY, 2, this$static.bits, 'B', false, false, false);
   $makeBitPins(this$static, this$static.bits, 2, 3, this$static.bits * 2, 'S', true, false, false);
@@ -11689,10 +12409,10 @@ function FullAdderElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   (this.flags & 2) != 0 || (this.bits = 1);
-  $setupPins_6(this);
+  $setupPins_7(this);
 }
 
-defineClass(204, 9, $intern_17, FullAdderElm);
+defineClass(206, 10, $intern_18, FullAdderElm);
 _.execute_0 = function execute_6(){
   var c, i, v;
   c = this.pins[this.carryIn].value_0?1:0;
@@ -11704,29 +12424,29 @@ _.execute_0 = function execute_6(){
   $writeOutput(this, this.carryOut, c == 1);
 }
 ;
-_.getDumpType = function getDumpType_42(){
+_.getDumpType = function getDumpType_44(){
   return 196;
 }
 ;
-_.getPostCount = function getPostCount_34(){
+_.getPostCount = function getPostCount_36(){
   return this.bits * 3 + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_26(){
+_.getVoltageSourceCount = function getVoltageSourceCount_28(){
   return this.bits + 1;
 }
 ;
-_.needsBits = function needsBits_5(){
+_.needsBits = function needsBits_6(){
   return (this.flags & 2) != 0;
 }
 ;
-_.setupPins = function setupPins_15(){
-  $setupPins_6(this);
+_.setupPins = function setupPins_16(){
+  $setupPins_7(this);
 }
 ;
 _.carryIn = 0;
 _.carryOut = 0;
-var Lcom_lushprojects_circuitjs1_client_FullAdderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FullAdderElm', 204);
+var Lcom_lushprojects_circuitjs1_client_FullAdderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FullAdderElm', 206);
 function FuseElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.resistance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -11735,16 +12455,16 @@ function FuseElm(xa, ya, xb, yb, f, st){
   this.blown = $booleanValue(($clinit_Boolean() , $equalsIgnoreCase($nextToken(st))));
 }
 
-defineClass(94, 4, {4:1, 7:1, 94:1}, FuseElm);
-_.calculateCurrent = function calculateCurrent_15(){
-  this.current_1 = (this.volts[0] - this.volts[1]) / (this.blown?$intern_47:this.resistance);
+defineClass(95, 4, {4:1, 7:1, 95:1}, FuseElm);
+_.calculateCurrent = function calculateCurrent_16(){
+  this.current_1 = (this.volts[0] - this.volts[1]) / (this.blown?$intern_49:this.resistance);
 }
 ;
 _.doStep = function doStep_26(){
-  $stampResistor(this.nodes[0], this.nodes[1], this.blown?$intern_47:this.resistance);
+  $stampResistor(this.nodes[0], this.nodes[1], this.blown?$intern_49:this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_34(doc, elem){
+_.dumpXml = function dumpXml_35(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 're', this.resistance);
@@ -11753,7 +12473,7 @@ _.dumpXml = function dumpXml_34(doc, elem){
   dumpAttr_2(elem, 'bl', this.blown);
 }
 ;
-_.getDumpType = function getDumpType_43(){
+_.getDumpType = function getDumpType_45(){
   return 404;
 }
 ;
@@ -11761,20 +12481,20 @@ _.nonLinear_0 = function nonLinear_11(){
   return true;
 }
 ;
-_.reset_0 = function reset_21(){
+_.reset_0 = function reset_23(){
   $reset(this);
   this.heat = 0;
   this.blown = false;
 }
 ;
-_.setPoints = function setPoints_30(){
+_.setPoints = function setPoints_31(){
   var llen;
   $setPoints(this);
   llen = (this.flags & 1) != 0?32:16;
   $calcLeads(this, llen);
 }
 ;
-_.stamp = function stamp_32(){
+_.stamp = function stamp_33(){
 }
 ;
 _.startIteration = function startIteration_7(){
@@ -11790,7 +12510,7 @@ _.blown = false;
 _.heat = 0;
 _.i2t = 0;
 _.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_FuseElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FuseElm', 94);
+var Lcom_lushprojects_circuitjs1_client_FuseElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'FuseElm', 95);
 function GroundElm(){
   CircuitElm.call(this, 0, 0);
   this.symbolType = 0;
@@ -11810,29 +12530,29 @@ function GroundElm_0(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(42, 4, {4:1, 7:1, 42:1}, GroundElm, GroundElm_0);
-_.dumpXml = function dumpXml_35(doc, elem){
+defineClass(43, 4, {4:1, 7:1, 43:1}, GroundElm, GroundElm_0);
+_.dumpXml = function dumpXml_36(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   this.symbolType != 0 && dumpAttr_0(elem, 'sy', this.symbolType);
 }
 ;
-_.getConnectedPost = function getConnectedPost_1(){
+_.getConnectedPost = function getConnectedPost_2(){
   if (firstGround)
     return firstGround;
   firstGround = this.point1;
   return null;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_13(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_15(n){
   return -this.current_1;
 }
 ;
-_.getDumpType = function getDumpType_44(){
+_.getDumpType = function getDumpType_46(){
   return 103;
 }
 ;
-_.getPostCount = function getPostCount_35(){
+_.getPostCount = function getPostCount_37(){
   return 1;
 }
 ;
@@ -11840,43 +12560,43 @@ _.getVoltageDiff = function getVoltageDiff_10(){
   return 0;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_27(){
+_.getVoltageSourceCount = function getVoltageSourceCount_29(){
   return (this.flags & 1) != 0?1:0;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_10(n1){
+_.hasGroundConnection = function hasGroundConnection_11(n1){
   return true;
 }
 ;
-_.isRemovableWire = function isRemovableWire_3(){
+_.isRemovableWire = function isRemovableWire_5(){
   return true;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_4(){
+_.isWireEquivalent = function isWireEquivalent_6(){
   return true;
 }
 ;
-_.setCurrent = function setCurrent_6(vs, c){
+_.setCurrent = function setCurrent_7(vs, c){
   this.current_1 = (this.flags & 1) != 0?-c:c;
 }
 ;
-_.stamp = function stamp_33(){
+_.stamp = function stamp_34(){
   (this.flags & 1) != 0 && $stampVoltageSource_0(ground, this.nodes[0], this.voltSource_0, 0);
 }
 ;
 _.symbolType = 0;
 var firstGround;
-var Lcom_lushprojects_circuitjs1_client_GroundElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'GroundElm', 42);
+var Lcom_lushprojects_circuitjs1_client_GroundElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'GroundElm', 43);
 function GyratorElm(xx, yy){
   CircuitElm.call(this, xx, yy);
-  this.gyrResistance = $intern_46;
+  this.gyrResistance = $intern_48;
   this.width_0 = 32;
-  this.current_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
-  this.curcount = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
+  this.current_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
+  this.curcount = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
 }
 
-defineClass(134, 4, {4:1, 7:1, 134:1}, GyratorElm);
-_.calculateCurrent = function calculateCurrent_16(){
+defineClass(135, 4, {4:1, 7:1, 135:1}, GyratorElm);
+_.calculateCurrent = function calculateCurrent_17(){
   var g, v1, v2;
   g = 1 / this.gyrResistance;
   v1 = this.volts[0] - this.volts[2];
@@ -11885,7 +12605,7 @@ _.calculateCurrent = function calculateCurrent_16(){
   this.current_0[1] = -g * v1;
 }
 ;
-_.getConnection = function getConnection_20(n1, n2){
+_.getConnection = function getConnection_21(n1, n2){
   if (n1 == 0 && n2 == 2 || n1 == 2 && n2 == 0)
     return true;
   if (n1 == 1 && n2 == 3 || n1 == 3 && n2 == 1)
@@ -11897,7 +12617,7 @@ _.getCurrent = function getCurrent_3(){
   return this.current_0[0];
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_14(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_16(n){
   if (n < 2)
     return -this.current_0[n];
   return this.current_0[n - 2];
@@ -11907,20 +12627,20 @@ _.getMatrixConnection = function getMatrixConnection_6(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_13(n){
+_.getPost = function getPost_14(n){
   return this.ptEnds[n];
 }
 ;
-_.getPostCount = function getPostCount_36(){
+_.getPostCount = function getPostCount_38(){
   return 4;
 }
 ;
-_.reset_0 = function reset_22(){
+_.reset_0 = function reset_24(){
   this.current_0[0] = this.current_0[1] = this.volts[0] = this.volts[1] = this.volts[2] = this.volts[3] = 0;
   this.curcount[0] = this.curcount[1] = 0;
 }
 ;
-_.setPoints = function setPoints_31(){
+_.setPoints = function setPoints_32(){
   var cs, cx, cy, i;
   $setPoints(this);
   (this.flags & 8) != 0?(this.point2.x_0 = this.point1.x_0):(this.point2.y_0 = this.point1.y_0);
@@ -11951,7 +12671,7 @@ _.setPoints = function setPoints_31(){
   $calcArrow(this.arrowTail, this.arrowHead, 4, 3);
 }
 ;
-_.stamp = function stamp_34(){
+_.stamp = function stamp_35(){
   var g;
   g = 1 / this.gyrResistance;
   $stampVCCurrentSource(this.nodes[0], this.nodes[2], this.nodes[1], this.nodes[3], g);
@@ -11961,34 +12681,34 @@ _.stamp = function stamp_34(){
 _.flip = 0;
 _.gyrResistance = 0;
 _.width_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_GyratorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'GyratorElm', 134);
+var Lcom_lushprojects_circuitjs1_client_GyratorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'GyratorElm', 135);
 function HalfAdderElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(203, 9, $intern_17, HalfAdderElm);
+defineClass(205, 10, $intern_18, HalfAdderElm);
 _.execute_0 = function execute_7(){
   this.pins[0].value_0 = this.pins[2].value_0 ^ this.pins[3].value_0;
   this.pins[1].value_0 = this.pins[2].value_0 && this.pins[3].value_0;
 }
 ;
-_.getDumpType = function getDumpType_45(){
+_.getDumpType = function getDumpType_47(){
   return 195;
 }
 ;
-_.getPostCount = function getPostCount_37(){
+_.getPostCount = function getPostCount_39(){
   return 4;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_28(){
+_.getVoltageSourceCount = function getVoltageSourceCount_30(){
   return 2;
 }
 ;
-_.setupPins = function setupPins_16(){
+_.setupPins = function setupPins_17(){
   this.sizeX = 2;
   this.sizeY = 2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 4, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 4, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 3, 'S');
   this.pins[0].output = true;
   this.pins[1] = new ChipElm$Pin(this, 1, 3, 'C');
@@ -11997,7 +12717,7 @@ _.setupPins = function setupPins_16(){
   this.pins[3] = new ChipElm$Pin(this, 1, 2, 'B');
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_HalfAdderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'HalfAdderElm', 203);
+var Lcom_lushprojects_circuitjs1_client_HalfAdderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'HalfAdderElm', 205);
 function $calcEffectiveInductance(this$static, i){
   var ratio;
   if (this$static.saturationCurrent <= 0)
@@ -12016,7 +12736,7 @@ function $doStep_1(this$static){
   $stampCurrentSource(this$static.nodes[0], this$static.nodes[1], this$static.curSourceValue);
 }
 
-function $reset_5(this$static){
+function $reset_6(this$static){
   this$static.curSourceValue = this$static.current_0 = 0;
 }
 
@@ -12057,18 +12777,18 @@ function $startIteration_0(this$static, voltdiff){
 
 function Inductor(s){
   this.sim = s;
-  this.nodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitNode_2_classLit, $intern_9, 27, 2, 0, 1);
+  this.nodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitNode_2_classLit, $intern_10, 27, 2, 0, 1);
 }
 
-defineClass(101, 1, {}, Inductor);
+defineClass(102, 1, {}, Inductor);
 _.compResistance = 0;
 _.curSourceValue = 0;
 _.current_0 = 0;
 _.flags = 0;
 _.inductance = 0;
 _.saturationCurrent = 0;
-var Lcom_lushprojects_circuitjs1_client_Inductor_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Inductor', 101);
-function $reset_6(this$static){
+var Lcom_lushprojects_circuitjs1_client_Inductor_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Inductor', 102);
+function $reset_7(this$static){
   this$static.volts[0] = this$static.volts[1] = 0;
   this$static.current_1 = this$static.initialCurrent;
   $resetTo(this$static.ind, this$static.initialCurrent);
@@ -12103,8 +12823,8 @@ function InductorElm_0(xa, ya, xb, yb, f, st){
   $setup_2(this.ind, this.inductance, this.current_1, this.flags, this.saturationCurrent);
 }
 
-defineClass(56, 4, {4:1, 7:1, 56:1}, InductorElm, InductorElm_0);
-_.calculateCurrent = function calculateCurrent_17(){
+defineClass(58, 4, {4:1, 7:1, 58:1}, InductorElm, InductorElm_0);
+_.calculateCurrent = function calculateCurrent_18(){
   var voltdiff;
   voltdiff = this.volts[0] - this.volts[1];
   this.current_1 = $calculateCurrent_1(this.ind, voltdiff);
@@ -12114,7 +12834,7 @@ _.doStep = function doStep_27(){
   $doStep_1(this.ind);
 }
 ;
-_.dumpXml = function dumpXml_36(doc, elem){
+_.dumpXml = function dumpXml_37(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'l', this.inductance);
@@ -12122,7 +12842,7 @@ _.dumpXml = function dumpXml_36(doc, elem){
   this.saturationCurrent != 0 && dumpAttr(elem, 'isat', this.saturationCurrent);
 }
 ;
-_.getDumpType = function getDumpType_46(){
+_.getDumpType = function getDumpType_48(){
   return 108;
 }
 ;
@@ -12130,16 +12850,16 @@ _.nonLinear_0 = function nonLinear_12(){
   return this.ind.saturationCurrent > 0;
 }
 ;
-_.reset_0 = function reset_23(){
-  $reset_6(this);
+_.reset_0 = function reset_25(){
+  $reset_7(this);
 }
 ;
-_.setPoints = function setPoints_32(){
+_.setPoints = function setPoints_33(){
   $setPoints(this);
   $calcLeads(this, 32);
 }
 ;
-_.stamp = function stamp_35(){
+_.stamp = function stamp_36(){
   $stamp_3(this.ind, this.nodes[0], this.nodes[1]);
 }
 ;
@@ -12150,14 +12870,14 @@ _.startIteration = function startIteration_8(){
 _.validate = function validate_11(){
   var fpi;
   fpi = new FindPathInfo(1, this, this.nodes[1], sim);
-  $findPath(fpi, this.nodes[0]) || $reset_6(this);
+  $findPath(fpi, this.nodes[0]) || $reset_7(this);
   return true;
 }
 ;
 _.inductance = 0;
 _.initialCurrent = 0;
 _.saturationCurrent = 0;
-var Lcom_lushprojects_circuitjs1_client_InductorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InductorElm', 56);
+var Lcom_lushprojects_circuitjs1_client_InductorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InductorElm', 58);
 function $getText(this$static, value_0){
   var close_0, ep, es, expr, exprStr, intResult, open_0, pos, result, sb;
   sb = new StringBuilder;
@@ -12209,10 +12929,10 @@ function InstructionDisplayElm$LookupEntry(lo, hi, template){
   this.template = template;
 }
 
-defineClass(147, 1, {147:1}, InstructionDisplayElm$LookupEntry);
+defineClass(149, 1, {149:1}, InstructionDisplayElm$LookupEntry);
 _.hi = 0;
 _.lo = 0;
-var Lcom_lushprojects_circuitjs1_client_InstructionDisplayElm$LookupEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InstructionDisplayElm/LookupEntry', 147);
+var Lcom_lushprojects_circuitjs1_client_InstructionDisplayElm$LookupEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InstructionDisplayElm/LookupEntry', 149);
 function InverterElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.slewRate = 0.5;
@@ -12232,29 +12952,29 @@ defineClass(119, 4, {4:1, 7:1, 119:1}, InverterElm);
 _.doStep = function doStep_28(){
   var maxStep, out;
   out = this.volts[0] > this.highVoltage * 0.5?0:this.highVoltage;
-  maxStep = this.slewRate * sim.timeStep_0 * $intern_47;
+  maxStep = this.slewRate * sim.timeStep_0 * $intern_49;
   out = $wnd.Math.max($wnd.Math.min(this.lastOutputVoltage + maxStep, out), this.lastOutputVoltage - maxStep);
   $updateVoltageSource(this.voltSource_0, out);
 }
 ;
-_.dumpXml = function dumpXml_37(doc, elem){
+_.dumpXml = function dumpXml_38(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'sl', this.slewRate);
   dumpAttr(elem, 'hi', this.highVoltage);
 }
 ;
-_.getConnection = function getConnection_21(n1, n2){
+_.getConnection = function getConnection_22(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_15(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_17(n){
   if (n == 1)
     return this.current_1;
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_47(){
+_.getDumpType = function getDumpType_49(){
   return 73;
 }
 ;
@@ -12262,11 +12982,11 @@ _.getVoltageDiff = function getVoltageDiff_11(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_29(){
+_.getVoltageSourceCount = function getVoltageSourceCount_31(){
   return 1;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_11(n1){
+_.hasGroundConnection = function hasGroundConnection_12(n1){
   return n1 == 1;
 }
 ;
@@ -12274,7 +12994,7 @@ _.setHighVoltage = function setHighVoltage_4(hv){
   this.highVoltage = hv;
 }
 ;
-_.setPoints = function setPoints_33(){
+_.setPoints = function setPoints_34(){
   var triPoints, ww;
   $setPoints(this);
   ww = 16;
@@ -12289,7 +13009,7 @@ _.setPoints = function setPoints_33(){
   $setBbox_0(this, this.point1, this.point2, 16);
 }
 ;
-_.stamp = function stamp_36(){
+_.stamp = function stamp_37(){
   $stampVoltageSource(ground, this.nodes[1], this.voltSource_0);
 }
 ;
@@ -12342,7 +13062,7 @@ function InvertingSchmittElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(102, 4, $intern_50, InvertingSchmittElm);
+defineClass(103, 4, $intern_52, InvertingSchmittElm);
 _.doStep = function doStep_29(){
   var maxStep, out, v0;
   v0 = this.volts[1];
@@ -12364,12 +13084,12 @@ _.doStep = function doStep_29(){
       out = this.logicOffLevel;
     }
   }
-  maxStep = this.slewRate * sim.timeStep_0 * $intern_47;
+  maxStep = this.slewRate * sim.timeStep_0 * $intern_49;
   out = $wnd.Math.max($wnd.Math.min(v0 + maxStep, out), v0 - maxStep);
   $updateVoltageSource(this.voltSource_0, out);
 }
 ;
-_.dumpXml = function dumpXml_38(doc, elem){
+_.dumpXml = function dumpXml_39(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'slr', this.slewRate);
@@ -12379,17 +13099,17 @@ _.dumpXml = function dumpXml_38(doc, elem){
   dumpAttr(elem, 'loff', this.logicOffLevel);
 }
 ;
-_.getConnection = function getConnection_22(n1, n2){
+_.getConnection = function getConnection_23(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_16(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_18(n){
   if (n == 1)
     return this.current_1;
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_48(){
+_.getDumpType = function getDumpType_50(){
   return 183;
 }
 ;
@@ -12397,19 +13117,19 @@ _.getVoltageDiff = function getVoltageDiff_12(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_30(){
+_.getVoltageSourceCount = function getVoltageSourceCount_32(){
   return 1;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_12(n1){
+_.hasGroundConnection = function hasGroundConnection_13(n1){
   return n1 == 1;
 }
 ;
-_.setPoints = function setPoints_34(){
+_.setPoints = function setPoints_35(){
   $setPoints_9(this);
 }
 ;
-_.stamp = function stamp_37(){
+_.stamp = function stamp_38(){
   $stampVoltageSource(ground, this.nodes[1], this.voltSource_0);
 }
 ;
@@ -12419,7 +13139,7 @@ _.lowerTrigger = 0;
 _.slewRate = 0;
 _.state = false;
 _.upperTrigger = 0;
-var Lcom_lushprojects_circuitjs1_client_InvertingSchmittElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InvertingSchmittElm', 102);
+var Lcom_lushprojects_circuitjs1_client_InvertingSchmittElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'InvertingSchmittElm', 103);
 function JKFlipFlopElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
@@ -12427,7 +13147,7 @@ function JKFlipFlopElm(xa, ya, xb, yb, f, st){
   this.justLoaded = true;
 }
 
-defineClass(206, 9, $intern_17, JKFlipFlopElm);
+defineClass(208, 10, $intern_18, JKFlipFlopElm);
 _.execute_0 = function execute_8(){
   var q, transition;
   if (this.justLoaded) {
@@ -12446,22 +13166,22 @@ _.execute_0 = function execute_8(){
   $writeOutput(this, 4, !this.pins[3].value_0);
 }
 ;
-_.getDumpType = function getDumpType_49(){
+_.getDumpType = function getDumpType_51(){
   return 156;
 }
 ;
-_.getPostCount = function getPostCount_38(){
+_.getPostCount = function getPostCount_40(){
   return 5 + ((this.flags & 2) != 0?1:0);
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_31(){
+_.getVoltageSourceCount = function getVoltageSourceCount_33(){
   return 2;
 }
 ;
-_.setupPins = function setupPins_17(){
+_.setupPins = function setupPins_18(){
   this.sizeX = 2;
   this.sizeY = 3;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 5 + ((this.flags & 2) != 0?1:0), 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 5 + ((this.flags & 2) != 0?1:0), 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'J');
   this.pins[1] = new ChipElm$Pin(this, 1, 2, '');
   this.pins[1].clock = true;
@@ -12474,7 +13194,7 @@ _.setupPins = function setupPins_17(){
 }
 ;
 _.justLoaded = false;
-var Lcom_lushprojects_circuitjs1_client_JKFlipFlopElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'JKFlipFlopElm', 206);
+var Lcom_lushprojects_circuitjs1_client_JKFlipFlopElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'JKFlipFlopElm', 208);
 function $$init_1(this$static){
   this$static.FLAG_PNP = 1;
   this$static.FLAG_DIGITAL = 4;
@@ -12492,7 +13212,7 @@ function $calculate(this$static, finished){
   if (finished)
     vs = this$static.volts;
   else {
-    vs = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
+    vs = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
     vs[0] = this$static.volts[0];
     vs[1] = this$static.volts[1];
     vs[2] = this$static.volts[2];
@@ -12520,8 +13240,8 @@ function $calculate(this$static, finished){
   this$static.ids = 0;
   this$static.gm = 0;
   if (vgs < this$static.vt) {
-    Gds = $intern_42;
-    this$static.ids = vds * $intern_42;
+    Gds = $intern_43;
+    this$static.ids = vds * $intern_43;
   }
    else if (vds < vgs - this$static.vt) {
     this$static.ids = this$static.beta_0 * ((vgs - this$static.vt) * vds - vds * vds * 0.5);
@@ -12530,8 +13250,8 @@ function $calculate(this$static, finished){
   }
    else {
     this$static.gm = this$static.beta_0 * (vgs - this$static.vt);
-    Gds = $intern_42;
-    this$static.ids = 0.5 * this$static.beta_0 * (vgs - this$static.vt) * (vgs - this$static.vt) + (vds - (vgs - this$static.vt)) * $intern_42;
+    Gds = $intern_43;
+    this$static.ids = 0.5 * this$static.beta_0 * (vgs - this$static.vt) * (vgs - this$static.vt) + (vds - (vgs - this$static.vt)) * $intern_43;
   }
   if ((this$static.flags & this$static.FLAG_BODY_DIODE) != 0 && this$static.showBulk()) {
     $doStep_0(this$static.diodeB1, this$static.pnp * (this$static.volts[this$static.bodyTerminal] - this$static.volts[1]));
@@ -12560,16 +13280,16 @@ function $nonConvergence(this$static, last, now_0){
   var diff;
   diff = $wnd.Math.abs(last - now_0);
   this$static.beta_0 > 1 && (diff *= 100);
-  if (diff < $intern_30)
+  if (diff < $intern_32)
     return false;
-  if (sim.subIterations > 10 && diff < $wnd.Math.abs(now_0) * $intern_27)
+  if (sim.subIterations > 10 && diff < $wnd.Math.abs(now_0) * $intern_28)
     return false;
-  if (sim.subIterations > 100 && diff < $intern_30 + (sim.subIterations - 100) * $intern_51)
+  if (sim.subIterations > 100 && diff < $intern_32 + (sim.subIterations - 100) * $intern_53)
     return false;
   return true;
 }
 
-function $reset_7(this$static){
+function $reset_8(this$static){
   this$static.lastv1 = this$static.lastv2 = this$static.volts[0] = this$static.volts[1] = this$static.volts[2] = 0;
   this$static.diodeB1.lastvoltdiff = 0;
   this$static.diodeB2.lastvoltdiff = 0;
@@ -12695,12 +13415,12 @@ function MosfetElm_0(){
   this.vt = this.getDefaultThreshold();
 }
 
-defineClass(45, 4, $intern_52, MosfetElm);
+defineClass(46, 4, $intern_54, MosfetElm);
 _.doStep = function doStep_30(){
   $calculate(this, false);
 }
 ;
-_.dumpXml = function dumpXml_39(doc, elem){
+_.dumpXml = function dumpXml_40(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'vt', this.vt);
@@ -12711,7 +13431,7 @@ _.getBackwardCompatibilityBeta = function getBackwardCompatibilityBeta(){
   return 0.02;
 }
 ;
-_.getConnection = function getConnection_23(n1, n2){
+_.getConnection = function getConnection_24(n1, n2){
   return !(n1 == 0 || n2 == 0);
 }
 ;
@@ -12719,7 +13439,7 @@ _.getCurrent = function getCurrent_4(){
   return this.ids;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_17(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_19(n){
   if (n == 0)
     return 0;
   if (n == 3)
@@ -12737,7 +13457,7 @@ _.getDefaultThreshold = function getDefaultThreshold(){
   return 1.5;
 }
 ;
-_.getDumpType = function getDumpType_50(){
+_.getDumpType = function getDumpType_52(){
   return 102;
 }
 ;
@@ -12745,12 +13465,16 @@ _.getMatrixConnection = function getMatrixConnection_7(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_14(n){
+_.getPost = function getPost_15(n){
   return n == 0?this.point1:n == 1?this.src_0[0]:n == 2?this.drn[0]:this.body_0[0];
 }
 ;
-_.getPostCount = function getPostCount_39(){
+_.getPostCount = function getPostCount_41(){
   return (this.flags & this.FLAG_BODY_TERMINAL) != 0 && (this.flags & this.FLAG_BODY_DIODE) != 0 && this.showBulk()?4:3;
+}
+;
+_.getPower = function getPower_6(){
+  return this.ids * (this.volts[2] - this.volts[1]) - this.diodeCurrent1 * (this.volts[1] - this.volts[this.bodyTerminal]) - this.diodeCurrent2 * (this.volts[2] - this.volts[this.bodyTerminal]);
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_13(){
@@ -12761,11 +13485,11 @@ _.nonLinear_0 = function nonLinear_13(){
   return true;
 }
 ;
-_.reset_0 = function reset_24(){
-  $reset_7(this);
+_.reset_0 = function reset_26(){
+  $reset_8(this);
 }
 ;
-_.setPoints = function setPoints_35(){
+_.setPoints = function setPoints_36(){
   $setPoints_10(this);
 }
 ;
@@ -12773,11 +13497,11 @@ _.showBulk = function showBulk(){
   return (this.flags & (this.FLAG_DIGITAL | this.FLAG_HIDE_BULK)) == 0;
 }
 ;
-_.stamp = function stamp_38(){
+_.stamp = function stamp_39(){
   $stamp_4(this);
 }
 ;
-_.stepFinished = function stepFinished_11(){
+_.stepFinished = function stepFinished_12(){
   $calculate(this, true);
   this.bodyTerminal == 1 && (this.diodeCurrent1 = -this.diodeCurrent2);
   this.bodyTerminal == 2 && (this.diodeCurrent2 = -this.diodeCurrent1);
@@ -12803,15 +13527,15 @@ _.lastv2 = 0;
 _.pnp = 0;
 _.vt = 0;
 var globalFlags = 0, lastBeta = 0;
-var Lcom_lushprojects_circuitjs1_client_MosfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MosfetElm', 45);
+var Lcom_lushprojects_circuitjs1_client_MosfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MosfetElm', 46);
 function JfetElm(xa, ya, xb, yb, f, st){
   MosfetElm.call(this, xa, ya, xb, yb, f, st);
   this.diode = new Diode(sim);
   $setup(this.diode, getModelWithName_1('default'));
 }
 
-defineClass(173, 45, $intern_52, JfetElm);
-_.calculateCurrent = function calculateCurrent_18(){
+defineClass(175, 46, $intern_54, JfetElm);
+_.calculateCurrent = function calculateCurrent_19(){
   this.gateCurrent = this.pnp * $calculateCurrent_0(this.diode, this.pnp * (this.volts[0] - this.volts[1]));
 }
 ;
@@ -12824,11 +13548,11 @@ _.getBackwardCompatibilityBeta = function getBackwardCompatibilityBeta_0(){
   return 0.00125;
 }
 ;
-_.getConnection = function getConnection_24(n1, n2){
+_.getConnection = function getConnection_25(n1, n2){
   return true;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_18(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_20(n){
   if (n == 0)
     return -this.gateCurrent;
   if (n == 1)
@@ -12844,16 +13568,16 @@ _.getDefaultThreshold = function getDefaultThreshold_0(){
   return -4;
 }
 ;
-_.getDumpType = function getDumpType_51(){
+_.getDumpType = function getDumpType_53(){
   return 106;
 }
 ;
-_.reset_0 = function reset_25(){
-  $reset_7(this);
+_.reset_0 = function reset_27(){
+  $reset_8(this);
   this.diode.lastvoltdiff = 0;
 }
 ;
-_.setPoints = function setPoints_36(){
+_.setPoints = function setPoints_37(){
   var hs2, ra, x_0;
   $setPoints_10(this);
   hs2 = 16 * this.dsign;
@@ -12879,13 +13603,13 @@ _.showBulk = function showBulk_0(){
   return false;
 }
 ;
-_.stamp = function stamp_39(){
+_.stamp = function stamp_40(){
   $stamp_4(this);
   this.pnp < 0?$stamp_0(this.diode, this.nodes[1], this.nodes[0]):$stamp_0(this.diode, this.nodes[0], this.nodes[1]);
 }
 ;
 _.gateCurrent = 0;
-var Lcom_lushprojects_circuitjs1_client_JfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'JfetElm', 173);
+var Lcom_lushprojects_circuitjs1_client_JfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'JfetElm', 175);
 function $calcResistance(this$static, lux){
   var r;
   r = (this$static.maxLux - lux + 1) * 10;
@@ -12905,19 +13629,19 @@ function $setPoints_11(this$static){
 function LDRElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.minLux = 0.1;
-  this.maxLux = $intern_45;
+  this.maxLux = $intern_47;
   this.position = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.lux = this.maxLux * this.position + this.minLux;
   this.resistance = $calcResistance(this, this.lux);
   this.sliderText = unescape_0($nextToken(st));
 }
 
-defineClass(88, 4, {4:1, 7:1, 88:1}, LDRElm);
-_.calculateCurrent = function calculateCurrent_19(){
+defineClass(89, 4, {4:1, 7:1, 89:1}, LDRElm);
+_.calculateCurrent = function calculateCurrent_20(){
   this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance;
 }
 ;
-_.dumpXml = function dumpXml_40(doc, elem){
+_.dumpXml = function dumpXml_41(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ps', this.position);
@@ -12928,19 +13652,19 @@ _.execute = function execute_9(){
   $setPoints_11(this);
 }
 ;
-_.getDumpType = function getDumpType_52(){
+_.getDumpType = function getDumpType_54(){
   return 374;
 }
 ;
-_.getPostCount = function getPostCount_40(){
+_.getPostCount = function getPostCount_42(){
   return 2;
 }
 ;
-_.setPoints = function setPoints_37(){
+_.setPoints = function setPoints_38(){
   $setPoints_11(this);
 }
 ;
-_.stamp = function stamp_40(){
+_.stamp = function stamp_41(){
   this.lux = this.maxLux * this.position + this.minLux;
   this.resistance = $calcResistance(this, this.lux);
   $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
@@ -12951,14 +13675,14 @@ _.maxLux = 0;
 _.minLux = 0;
 _.position = 0;
 _.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_LDRElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LDRElm', 88);
-function $setupPins_7(this$static){
+var Lcom_lushprojects_circuitjs1_client_LDRElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LDRElm', 89);
+function $setupPins_8(this$static){
   var i;
   if (this$static.sizeX == 0 || this$static.sizeY == 0) {
     this$static.sizeX = this$static.sizeY = 8;
     $allocNodes(this$static);
   }
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.sizeX + this$static.sizeY, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.sizeX + this$static.sizeY, 0, 1);
   for (i = 0; i != this$static.sizeX; i++)
     this$static.pins[i] = new ChipElm$Pin(this$static, i, 1, '');
   for (i = 0; i != this$static.sizeY; i++)
@@ -12978,12 +13702,12 @@ function LEDArrayElm(xa, ya, xb, yb, f, st){
       throw toJs($e0);
   }
   $allocNodes(this);
-  $setupPins_7(this);
+  $setupPins_8(this);
   $setPoints_0(this);
 }
 
-defineClass(91, 9, {9:1, 4:1, 7:1, 91:1}, LEDArrayElm);
-_.calculateCurrent = function calculateCurrent_20(){
+defineClass(92, 10, {10:1, 4:1, 7:1, 92:1}, LEDArrayElm);
+_.calculateCurrent = function calculateCurrent_21(){
   var cur, i, ix, iy;
   i = 0;
   for (ix = 0; ix != this.sizeX; ix++)
@@ -12993,9 +13717,9 @@ _.calculateCurrent = function calculateCurrent_20(){
   for (iy = 0; iy != this.sizeY; iy++) {
     cur = 0;
     for (ix = 0; ix != this.sizeX; ++ix , i++) {
-      this.currents[i] = $calculateCurrent_0(this.diodes[i], this.volts[this.sizeX + iy] - this.volts[ix]);
-      cur += this.currents[i];
-      this.pins[ix].current_0 += this.currents[i];
+      this.currents_0[i] = $calculateCurrent_0(this.diodes[i], this.volts[this.sizeX + iy] - this.volts[ix]);
+      cur += this.currents_0[i];
+      this.pins[ix].current_0 += this.currents_0[i];
     }
     this.pins[iy + this.sizeX].current_0 = -cur;
   }
@@ -13010,13 +13734,13 @@ _.doStep = function doStep_32(){
       $doStep_0(this.diodes[i], this.volts[this.sizeX + iy] - this.volts[ix]);
 }
 ;
-_.dumpXml = function dumpXml_41(doc, elem){
+_.dumpXml = function dumpXml_42(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'sx', this.sizeX);
   dumpAttr_0(elem, 'sy', this.sizeY);
 }
 ;
-_.getDumpType = function getDumpType_53(){
+_.getDumpType = function getDumpType_55(){
   return 405;
 }
 ;
@@ -13024,11 +13748,11 @@ _.getMatrixConnection = function getMatrixConnection_8(n1, n2){
   return true;
 }
 ;
-_.getPostCount = function getPostCount_41(){
+_.getPostCount = function getPostCount_43(){
   return this.sizeX + this.sizeY;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_32(){
+_.getVoltageSourceCount = function getVoltageSourceCount_34(){
   return 0;
 }
 ;
@@ -13036,33 +13760,33 @@ _.nonLinear_0 = function nonLinear_14(){
   return true;
 }
 ;
-_.reset_0 = function reset_26(){
+_.reset_0 = function reset_28(){
 }
 ;
-_.setupPins = function setupPins_18(){
-  $setupPins_7(this);
+_.setupPins = function setupPins_19(){
+  $setupPins_8(this);
 }
 ;
-_.stamp = function stamp_41(){
+_.stamp = function stamp_42(){
   var i, model;
   $stamp(this);
-  this.diodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Diode_2_classLit, $intern_9, 32, this.sizeX * this.sizeY, 0, 1);
+  this.diodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Diode_2_classLit, $intern_10, 32, this.sizeX * this.sizeY, 0, 1);
   model = getModelWithName_1('default-led');
   for (i = 0; i != this.diodes.length; i++) {
     this.diodes[i] = new Diode(sim);
     $setup(this.diodes[i], model);
     $stamp_0(this.diodes[i], this.nodes[this.sizeX + (i / this.sizeX | 0)], this.nodes[i % this.sizeX]);
   }
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, this.diodes.length, 15, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, this.diodes.length, 15, 1);
 }
 ;
-_.stepFinished = function stepFinished_12(){
+_.stepFinished = function stepFinished_13(){
   var i;
-  for (i = 0; i != this.currents.length; i++)
-    $wnd.Math.abs(this.currents[i]) > $intern_40 && $stop(sim, 'max current exceeded');
+  for (i = 0; i != this.currents_0.length; i++)
+    $wnd.Math.abs(this.currents_0[i]) > $intern_41 && $stop(sim, 'max current exceeded');
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_LEDArrayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LEDArrayElm', 91);
+var Lcom_lushprojects_circuitjs1_client_LEDArrayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LEDArrayElm', 92);
 function LEDElm(xa, ya, xb, yb, f, st){
   DiodeElm_0.call(this, xa, ya, xb, yb, f, st);
   if ((f & 3) == 0) {
@@ -13074,7 +13798,7 @@ function LEDElm(xa, ya, xb, yb, f, st){
   this.colorR = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.colorG = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.colorB = $doubleValue(__parseAndValidateDouble($nextToken(st)));
-  this.maxBrightnessCurrent = $intern_30;
+  this.maxBrightnessCurrent = $intern_32;
   try {
     this.maxBrightnessCurrent = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   }
@@ -13085,8 +13809,8 @@ function LEDElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(107, 35, {4:1, 35:1, 7:1, 107:1}, LEDElm);
-_.dumpXml = function dumpXml_42(doc, elem){
+defineClass(108, 35, {4:1, 35:1, 7:1, 108:1}, LEDElm);
+_.dumpXml = function dumpXml_43(doc, elem){
   $dumpXml_5(this, doc, elem);
   dumpAttr(elem, 'cr', this.colorR);
   dumpAttr(elem, 'cg', this.colorG);
@@ -13094,11 +13818,11 @@ _.dumpXml = function dumpXml_42(doc, elem){
   dumpAttr(elem, 'mbc', this.maxBrightnessCurrent);
 }
 ;
-_.getDumpType = function getDumpType_54(){
+_.getDumpType = function getDumpType_56(){
   return 162;
 }
 ;
-_.setPoints = function setPoints_38(){
+_.setPoints = function setPoints_39(){
   $setPoints_8(this);
   $interpPoint(this.point1, this.point2, 0.5 - 12 / this.dn);
   $interpPoint(this.point1, this.point2, 0.5 + 12 / this.dn);
@@ -13109,12 +13833,12 @@ _.colorB = 0;
 _.colorG = 0;
 _.colorR = 0;
 _.maxBrightnessCurrent = 0;
-var Lcom_lushprojects_circuitjs1_client_LEDElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LEDElm', 107);
+var Lcom_lushprojects_circuitjs1_client_LEDElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LEDElm', 108);
 function $getConnectedPost(this$static, n){
   var key, le, myPost;
   key = this$static.busWidth > 1?this$static.text_0 + ':' + n:this$static.text_0;
   myPost = $getPost_1(this$static, n);
-  le = castTo($getStringValue(labelList, key), 148);
+  le = castTo($getStringValue(labelList, key), 150);
   if (le)
     return le.point;
   le = new LabeledNodeElm$LabelEntry;
@@ -13142,48 +13866,48 @@ function LabeledNodeElm(xa, ya, xb, yb, st){
   }
 }
 
-defineClass(78, 4, {4:1, 7:1, 78:1}, LabeledNodeElm);
-_.dumpXml = function dumpXml_43(doc, elem){
+defineClass(79, 4, {4:1, 7:1, 79:1}, LabeledNodeElm);
+_.dumpXml = function dumpXml_44(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_1(elem, 'te', this.text_0);
 }
 ;
-_.getBusWidth = function getBusWidth_0(){
+_.getBusWidth = function getBusWidth_1(){
   return this.busWidth;
 }
 ;
-_.getConnectedPost = function getConnectedPost_2(){
+_.getConnectedPost = function getConnectedPost_3(){
   return $getConnectedPost(this, 0);
 }
 ;
-_.getConnectedPost_0 = function getConnectedPost_3(n){
+_.getConnectedPost_0 = function getConnectedPost_4(n){
   return $getConnectedPost(this, n);
 }
 ;
-_.getConnection = function getConnection_25(n1, n2){
+_.getConnection = function getConnection_26(n1, n2){
   return n1 == n2;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_19(n){
-  if (this.currents != null)
-    return -this.currents[n];
+_.getCurrentIntoNode = function getCurrentIntoNode_21(n){
+  if (this.currents_0 != null)
+    return -this.currents_0[n];
   return -this.current_1;
 }
 ;
-_.getDumpType = function getDumpType_55(){
+_.getDumpType = function getDumpType_57(){
   return 207;
 }
 ;
-_.getPost = function getPost_15(n){
+_.getPost = function getPost_16(n){
   return $getPost_1(this, n);
 }
 ;
-_.getPostCount = function getPostCount_42(){
+_.getPostCount = function getPostCount_44(){
   return this.busWidth;
 }
 ;
-_.getPostWidth = function getPostWidth_4(n){
+_.getPostWidth = function getPostWidth_5(n){
   return this.busWidth;
 }
 ;
@@ -13200,19 +13924,19 @@ _.getWireSegments = function getWireSegments_0(list){
   }
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_13(){
+_.getXmlDumpType = function getXmlDumpType_15(){
   return 'ln';
 }
 ;
-_.isRemovableWire = function isRemovableWire_4(){
+_.isRemovableWire = function isRemovableWire_6(){
   return true;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_5(){
+_.isWireEquivalent = function isWireEquivalent_7(){
   return true;
 }
 ;
-_.setCurrent = function setCurrent_7(vs, c){
+_.setCurrent = function setCurrent_8(vs, c){
   this.current_1 = c;
 }
 ;
@@ -13220,26 +13944,26 @@ _.setNode = function setNode_1(p, n){
   var key;
   this.nodes[p] = n;
   key = this.busWidth > 1?this.text_0 + ':' + p:this.text_0;
-  castTo($getStringValue(labelList, key), 148);
+  castTo($getStringValue(labelList, key), 150);
 }
 ;
-_.setPoints = function setPoints_39(){
+_.setPoints = function setPoints_40(){
   $setPoints(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 17 / this.dn);
 }
 ;
-_.setWireCurrent = function setWireCurrent_0(bit, c){
-  this.currents != null?(this.currents[bit] = c):(this.current_1 = c);
+_.setWireCurrent = function setWireCurrent_1(bit, c){
+  this.currents_0 != null?(this.currents_0[bit] = c):(this.current_1 = c);
 }
 ;
 _.busWidth = 0;
 var labelList;
-var Lcom_lushprojects_circuitjs1_client_LabeledNodeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LabeledNodeElm', 78);
+var Lcom_lushprojects_circuitjs1_client_LabeledNodeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LabeledNodeElm', 79);
 function LabeledNodeElm$LabelEntry(){
 }
 
-defineClass(148, 1, {148:1}, LabeledNodeElm$LabelEntry);
-var Lcom_lushprojects_circuitjs1_client_LabeledNodeElm$LabelEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LabeledNodeElm/LabelEntry', 148);
+defineClass(150, 1, {150:1}, LabeledNodeElm$LabelEntry);
+var Lcom_lushprojects_circuitjs1_client_LabeledNodeElm$LabelEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LabeledNodeElm/LabelEntry', 150);
 function $startIteration_1(this$static){
   var cap, capc, capw, cr, nom_r, tp;
   nom_r = this$static.nom_v * this$static.nom_v / this$static.nom_pow;
@@ -13264,8 +13988,8 @@ function LampElm(xa, ya, xb, yb, st){
   $startIteration_1(this);
 }
 
-defineClass(81, 4, {4:1, 7:1, 81:1}, LampElm);
-_.calculateCurrent = function calculateCurrent_21(){
+defineClass(82, 4, {4:1, 7:1, 82:1}, LampElm);
+_.calculateCurrent = function calculateCurrent_22(){
   this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance;
   this.resistance == 0 && (this.current_1 = 0);
 }
@@ -13274,7 +13998,7 @@ _.doStep = function doStep_33(){
   $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_44(doc, elem){
+_.dumpXml = function dumpXml_45(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'te', this.temp);
@@ -13284,21 +14008,25 @@ _.dumpXml = function dumpXml_44(doc, elem){
   dumpAttr(elem, 'co', this.coolTime);
 }
 ;
-_.getDumpType = function getDumpType_56(){
+_.getDumpType = function getDumpType_58(){
   return 181;
+}
+;
+_.getScopeValue = function getScopeValue_1(x_0){
+  return x_0 == 2?this.resistance:x_0 == 3?this.current_1:x_0 == 7?(this.volts[0] - this.volts[1]) * this.current_1:this.volts[0] - this.volts[1];
 }
 ;
 _.nonLinear_0 = function nonLinear_15(){
   return true;
 }
 ;
-_.reset_0 = function reset_27(){
+_.reset_0 = function reset_29(){
   $reset(this);
   this.temp = 300;
   $startIteration_1(this);
 }
 ;
-_.setPoints = function setPoints_40(){
+_.setPoints = function setPoints_41(){
   var br;
   $setPoints(this);
   $calcLeads(this, 16);
@@ -13313,7 +14041,7 @@ _.setPoints = function setPoints_40(){
   $interpPoint(this.filament[0], this.filament[1], 0.5);
 }
 ;
-_.stamp = function stamp_42(){
+_.stamp = function stamp_43(){
 }
 ;
 _.startIteration = function startIteration_10(){
@@ -13327,7 +14055,7 @@ _.nom_v = 0;
 _.resistance = 0;
 _.temp = 0;
 _.warmTime = 0;
-var Lcom_lushprojects_circuitjs1_client_LampElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LampElm', 81);
+var Lcom_lushprojects_circuitjs1_client_LampElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LampElm', 82);
 function $doLoad(this$static){
   var i, i0, inputEnabled;
   if ((this$static.flags & 16) != 0 && this$static.pins[this$static.setPin].value_0) {
@@ -13353,12 +14081,12 @@ function $doLoad(this$static){
 
 function $restoreOutputValues(this$static){
   var i, ov;
-  ov = (this$static.outputValues == null && (this$static.outputValues = initUnidimensionalArray(Z_classLit, $intern_21, 5, this$static.bits, 16, 1)) , this$static.outputValues);
+  ov = (this$static.outputValues == null && (this$static.outputValues = initUnidimensionalArray(Z_classLit, $intern_22, 5, this$static.bits, 16, 1)) , this$static.outputValues);
   for (i = 0; i != this$static.bits; i++)
     ov[i] = this$static.pins[i + this$static.bits].value_0;
 }
 
-function $setupPins_8(this$static){
+function $setupPins_9(this$static){
   var bitsY, extraLeftPins, ieCount, leftPos, oeCount, pinIndex, rightPos;
   this$static.sizeX = 2;
   ieCount = (this$static.flags & 96) >> 5;
@@ -13366,7 +14094,7 @@ function $setupPins_8(this$static){
   extraLeftPins = ((this$static.flags & 8) != 0?1:0) + ((this$static.flags & 16) != 0?1:0) + ieCount;
   bitsY = this$static.bitOrder == 2?1:this$static.bits;
   this$static.sizeY = bitsY + 1 + extraLeftPins > bitsY + oeCount?bitsY + 1 + extraLeftPins:bitsY + oeCount;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.bits * 2 + 1 + ((this$static.flags & 8) != 0?1:0) + ((this$static.flags & 16) != 0?1:0) + ((this$static.flags & 96) >> 5) + ((this$static.flags & 96) >> 5), 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.bits * 2 + 1 + ((this$static.flags & 8) != 0?1:0) + ((this$static.flags & 16) != 0?1:0) + ((this$static.flags & 96) >> 5) + ((this$static.flags & 96) >> 5), 0, 1);
   $makeBitPins(this$static, this$static.bits, 0, 2, 0, 'I', false, false, false);
   $makeBitPins(this$static, this$static.bits, 0, 3, this$static.bits, 'O', (this$static.flags & 96) >> 5 <= 0, (this$static.flags & 2) != 0, false);
   pinIndex = this$static.bits * 2;
@@ -13390,12 +14118,12 @@ function LatchElm(xa, ya, xb, yb, f, st){
   this.lastLoad = false;
   if ((this.flags & 2) == 0) {
     this.flags |= 2;
-    $setupPins_8(this);
+    $setupPins_9(this);
   }
   $restoreOutputValues(this);
 }
 
-defineClass(202, 9, $intern_17, LatchElm);
+defineClass(204, 10, $intern_18, LatchElm);
 _.doStep = function doStep_34(){
   var i, outputEnabled, v;
   if ((this.flags & 96) >> 5 <= 0) {
@@ -13406,9 +14134,9 @@ _.doStep = function doStep_34(){
   (this.flags & 96) >> 5 >= 1 && this.pins[this.oe1Pin].value_0 && (outputEnabled = false);
   (this.flags & 96) >> 5 >= 2 && this.pins[this.oe2Pin].value_0 && (outputEnabled = false);
   for (i = 0; i < this.bits; i++) {
-    v = (this.outputValues == null && (this.outputValues = initUnidimensionalArray(Z_classLit, $intern_21, 5, this.bits, 16, 1)) , this.outputValues)[i]?this.highVoltage:0;
+    v = (this.outputValues == null && (this.outputValues = initUnidimensionalArray(Z_classLit, $intern_22, 5, this.bits, 16, 1)) , this.outputValues)[i]?this.highVoltage:0;
     $updateVoltageSource(this.vSources[i], v);
-    outputEnabled?$stampResistor(this.nodes[this.intNodes + i], this.nodes[this.bits + i], 1):$stampResistor(this.nodes[this.bits + i], ground, $intern_29);
+    outputEnabled?$stampResistor(this.nodes[this.intNodes + i], this.nodes[this.bits + i], 1):$stampResistor(this.nodes[this.bits + i], ground, $intern_31);
   }
 }
 ;
@@ -13416,14 +14144,14 @@ _.execute_0 = function execute_10(){
   var i;
   $doLoad(this);
   for (i = 0; i != this.bits; i++)
-    this.pins[i + this.bits].value_0 = (this.outputValues == null && (this.outputValues = initUnidimensionalArray(Z_classLit, $intern_21, 5, this.bits, 16, 1)) , this.outputValues)[i];
+    this.pins[i + this.bits].value_0 = (this.outputValues == null && (this.outputValues = initUnidimensionalArray(Z_classLit, $intern_22, 5, this.bits, 16, 1)) , this.outputValues)[i];
 }
 ;
-_.getConnection = function getConnection_26(n1, n2){
+_.getConnection = function getConnection_27(n1, n2){
   return false;
 }
 ;
-_.getDumpType = function getDumpType_57(){
+_.getDumpType = function getDumpType_59(){
   return 168;
 }
 ;
@@ -13441,21 +14169,21 @@ _.getMatrixConnection = function getMatrixConnection_9(n1, n2){
   return false;
 }
 ;
-_.getPostCount = function getPostCount_43(){
+_.getPostCount = function getPostCount_45(){
   return this.bits * 2 + 1 + ((this.flags & 8) != 0?1:0) + ((this.flags & 16) != 0?1:0) + ((this.flags & 96) >> 5) + ((this.flags & 96) >> 5);
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_33(){
+_.getVoltageSourceCount = function getVoltageSourceCount_35(){
   return this.bits;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_13(n1){
+_.hasGroundConnection = function hasGroundConnection_14(n1){
   if ((this.flags & 96) >> 5 > 0)
     return n1 >= this.bits && n1 < this.bits * 2;
   return this.pins[n1].output;
 }
 ;
-_.needsBits = function needsBits_6(){
+_.needsBits = function needsBits_7(){
   return true;
 }
 ;
@@ -13463,14 +14191,14 @@ _.nonLinear_0 = function nonLinear_16(){
   return (this.flags & 96) >> 5 > 0;
 }
 ;
-_.reset_0 = function reset_28(){
+_.reset_0 = function reset_30(){
   $reset_0(this);
   this.outputValues = null;
 }
 ;
-_.setVoltageSource = function setVoltageSource_11(j, vs){
+_.setVoltageSource = function setVoltageSource_12(j, vs){
   if ((this.flags & 96) >> 5 > 0) {
-    (this.vSources == null || this.vSources.length != this.bits) && (this.vSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, this.bits, 0, 1));
+    (this.vSources == null || this.vSources.length != this.bits) && (this.vSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, this.bits, 0, 1));
     this.vSources[j] = vs;
     $setNodes(vs, ground, this.nodes[this.intNodes + j]);
   }
@@ -13479,11 +14207,11 @@ _.setVoltageSource = function setVoltageSource_11(j, vs){
   }
 }
 ;
-_.setupPins = function setupPins_19(){
-  $setupPins_8(this);
+_.setupPins = function setupPins_20(){
+  $setupPins_9(this);
 }
 ;
-_.stamp = function stamp_43(){
+_.stamp = function stamp_44(){
   var i;
   if ((this.flags & 96) >> 5 <= 0) {
     $stamp(this);
@@ -13516,7 +14244,7 @@ _.oe1Pin = 0;
 _.oe2Pin = 0;
 _.resetPin = 0;
 _.setPin = 0;
-var Lcom_lushprojects_circuitjs1_client_LatchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LatchElm', 202);
+var Lcom_lushprojects_circuitjs1_client_LatchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LatchElm', 204);
 function LogicInputElm(xa, ya, xb, yb, f, st){
   SwitchElm.call(this, xa, ya, xb, yb, f, st);
   try {
@@ -13534,8 +14262,8 @@ function LogicInputElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(57, 24, {4:1, 7:1, 57:1, 24:1}, LogicInputElm);
-_.calculateCurrent = function calculateCurrent_22(){
+defineClass(59, 23, {4:1, 7:1, 59:1, 23:1}, LogicInputElm);
+_.calculateCurrent = function calculateCurrent_23(){
 }
 ;
 _.doStep = function doStep_35(){
@@ -13545,21 +14273,21 @@ _.doStep = function doStep_35(){
   $updateVoltageSource(this.voltSource_0, v);
 }
 ;
-_.dumpXml = function dumpXml_45(doc, elem){
-  $dumpXml_2(this, elem);
+_.dumpXml = function dumpXml_46(doc, elem){
+  $dumpXml_1(this, elem);
   this.hiV != 5 && dumpAttr(elem, 'hi', this.hiV);
   this.loV != 0 && dumpAttr(elem, 'lo', this.loV);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_20(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_22(n){
   return this.current_1;
 }
 ;
-_.getDumpType = function getDumpType_58(){
+_.getDumpType = function getDumpType_60(){
   return 76;
 }
 ;
-_.getPostCount = function getPostCount_44(){
+_.getPostCount = function getPostCount_46(){
   return 1;
 }
 ;
@@ -13567,32 +14295,32 @@ _.getVoltageDiff = function getVoltageDiff_15(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_34(){
+_.getVoltageSourceCount = function getVoltageSourceCount_36(){
   return 1;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_14(n1){
+_.hasGroundConnection = function hasGroundConnection_15(n1){
   return true;
 }
 ;
-_.isRemovableWire = function isRemovableWire_5(){
+_.isRemovableWire = function isRemovableWire_7(){
   return false;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_6(){
+_.isWireEquivalent = function isWireEquivalent_8(){
   return false;
 }
 ;
-_.setCurrent = function setCurrent_8(vs, c){
+_.setCurrent = function setCurrent_9(vs, c){
   this.current_1 = c;
 }
 ;
-_.setPoints = function setPoints_41(){
-  $setPoints_4(this);
+_.setPoints = function setPoints_42(){
+  $setPoints_3(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 12 / this.dn);
 }
 ;
-_.stamp = function stamp_44(){
+_.stamp = function stamp_45(){
   $stampVoltageSource(ground, this.nodes[0], this.voltSource_0);
 }
 ;
@@ -13602,7 +14330,7 @@ _.validate = function validate_13(){
 ;
 _.hiV = 0;
 _.loV = 0;
-var Lcom_lushprojects_circuitjs1_client_LogicInputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LogicInputElm', 57);
+var Lcom_lushprojects_circuitjs1_client_LogicInputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'LogicInputElm', 59);
 function LogicOutputElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   try {
@@ -13619,17 +14347,17 @@ function LogicOutputElm(xa, ya, xb, yb, f, st){
 }
 
 defineClass(120, 4, {4:1, 7:1, 120:1}, LogicOutputElm);
-_.dumpXml = function dumpXml_46(doc, elem){
+_.dumpXml = function dumpXml_47(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   this.threshold != 2.5 && dumpAttr(elem, 'th', this.threshold);
 }
 ;
-_.getDumpType = function getDumpType_59(){
+_.getDumpType = function getDumpType_61(){
   return 77;
 }
 ;
-_.getPostCount = function getPostCount_45(){
+_.getPostCount = function getPostCount_47(){
   return 1;
 }
 ;
@@ -13637,17 +14365,17 @@ _.getVoltageDiff = function getVoltageDiff_16(){
   return this.volts[0];
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_15(n1){
+_.hasGroundConnection = function hasGroundConnection_16(n1){
   return (this.flags & 4) != 0;
 }
 ;
-_.setPoints = function setPoints_42(){
+_.setPoints = function setPoints_43(){
   $setPoints(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 12 / this.dn);
 }
 ;
-_.stamp = function stamp_45(){
-  (this.flags & 4) != 0 && $stampResistor(this.nodes[0], ground, $intern_48);
+_.stamp = function stamp_46(){
+  (this.flags & 4) != 0 && $stampResistor(this.nodes[0], ground, $intern_50);
 }
 ;
 _.threshold = 0;
@@ -13655,71 +14383,71 @@ var Lcom_lushprojects_circuitjs1_client_LogicOutputElm_2_classLit = createForCla
 function MBBSwitchElm(xa, ya, xb, yb, f, st){
   SwitchElm.call(this, xa, ya, xb, yb, f, st);
   this.link_0 = (new Integer_0($nextToken(st))).value_0;
-  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, 2, 0, 1);
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
+  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, 2, 0, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
 }
 
-defineClass(76, 24, {4:1, 7:1, 76:1, 24:1}, MBBSwitchElm);
-_.calculateCurrent = function calculateCurrent_23(){
+defineClass(77, 23, {4:1, 7:1, 77:1, 23:1}, MBBSwitchElm);
+_.calculateCurrent = function calculateCurrent_24(){
   if (this.resistance > 0) {
-    this.currents[0] = this.both || this.position == 0?(this.volts[0] - this.volts[1]) / this.resistance:0;
-    this.currents[1] = this.both || this.position == 2?(this.volts[0] - this.volts[2]) / this.resistance:0;
+    this.currents_0[0] = this.both || this.position == 0?(this.volts[0] - this.volts[1]) / this.resistance:0;
+    this.currents_0[1] = this.both || this.position == 2?(this.volts[0] - this.volts[2]) / this.resistance:0;
     return;
   }
-  this.both || (this.currents[1 - (this.position / 2 | 0)] = 0);
+  this.both || (this.currents_0[1 - (this.position / 2 | 0)] = 0);
 }
 ;
-_.dumpXml = function dumpXml_47(doc, elem){
-  $dumpXml_2(this, elem);
+_.dumpXml = function dumpXml_48(doc, elem){
+  $dumpXml_1(this, elem);
   dumpAttr_0(elem, 'li', this.link_0);
 }
 ;
-_.getConnection = function getConnection_27(n1, n2){
+_.getConnection = function getConnection_28(n1, n2){
   if (this.both)
     return true;
   return $comparePair(n1, n2, 0, 1 + (this.position / 2 | 0));
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_21(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_23(n){
   if (n == 0)
-    return -this.currents[0] - this.currents[1];
-  return this.currents[n - 1];
+    return -this.currents_0[0] - this.currents_0[1];
+  return this.currents_0[n - 1];
 }
 ;
-_.getDumpType = function getDumpType_60(){
+_.getDumpType = function getDumpType_62(){
   return 416;
 }
 ;
-_.getPost = function getPost_16(n){
+_.getPost = function getPost_17(n){
   return n == 0?this.point1:this.swposts[n - 1];
 }
 ;
-_.getPostCount = function getPostCount_46(){
+_.getPostCount = function getPostCount_48(){
   return 3;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_35(){
+_.getVoltageSourceCount = function getVoltageSourceCount_37(){
   this.both = this.position == 1 || this.position == 3;
   if (this.resistance > 0)
     return 0;
   return this.both?2:1;
 }
 ;
-_.isRemovableWire = function isRemovableWire_6(){
+_.isRemovableWire = function isRemovableWire_8(){
   return false;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_7(){
+_.isWireEquivalent = function isWireEquivalent_9(){
   return this.resistance == 0;
 }
 ;
-_.setCurrent = function setCurrent_9(vs, c){
-  vs == this.voltSources[0]?(this.currents[this.both?0:this.position / 2 | 0] = c):vs == this.voltSources[1] && (this.currents[1] = c);
+_.setCurrent = function setCurrent_10(vs, c){
+  vs == this.voltSources[0]?(this.currents_0[this.both?0:this.position / 2 | 0] = c):vs == this.voltSources[1] && (this.currents_0[1] = c);
 }
 ;
-_.setPoints = function setPoints_43(){
+_.setPoints = function setPoints_44(){
   var hs, i;
-  $setPoints_4(this);
+  $setPoints_3(this);
   $calcLeads(this, 32);
   this.swposts = $newPointArray(2);
   this.swpoles = $newPointArray(4);
@@ -13731,12 +14459,12 @@ _.setPoints = function setPoints_43(){
   }
 }
 ;
-_.setVoltageSource = function setVoltageSource_12(n, v){
+_.setVoltageSource = function setVoltageSource_13(n, v){
   this.voltSources[n] = v;
   this.both?$setNodes(v, this.nodes[0], this.nodes[n + 1]):this.position == 0?$setNodes(v, this.nodes[0], this.nodes[1]):$setNodes(v, this.nodes[0], this.nodes[2]);
 }
 ;
-_.stamp = function stamp_46(){
+_.stamp = function stamp_47(){
   var vs;
   if (this.resistance > 0) {
     (this.both || this.position == 0) && $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
@@ -13756,14 +14484,14 @@ _.validate = function validate_14(){
   if (b || this.position == 0) {
     fpi = new FindPathInfo(2, this, this.nodes[0], sim);
     if ($findPath(fpi, this.nodes[1])) {
-      this.resistance = $intern_27;
+      this.resistance = $intern_28;
       return false;
     }
   }
   if (b || this.position == 2) {
     fpi = new FindPathInfo(2, this, this.nodes[0], sim);
     if ($findPath(fpi, this.nodes[2])) {
-      this.resistance = $intern_27;
+      this.resistance = $intern_28;
       return false;
     }
   }
@@ -13772,7 +14500,7 @@ _.validate = function validate_14(){
 ;
 _.both = false;
 _.link_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_MBBSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MBBSwitchElm', 76);
+var Lcom_lushprojects_circuitjs1_client_MBBSwitchElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MBBSwitchElm', 77);
 function MemristorElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.r_on = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -13791,8 +14519,8 @@ function MemristorElm(xa, ya, xb, yb, f, st){
   this.resistance = 100;
 }
 
-defineClass(95, 4, {4:1, 7:1, 95:1}, MemristorElm);
-_.calculateCurrent = function calculateCurrent_24(){
+defineClass(96, 4, {4:1, 7:1, 96:1}, MemristorElm);
+_.calculateCurrent = function calculateCurrent_25(){
   this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance;
 }
 ;
@@ -13800,7 +14528,7 @@ _.doStep = function doStep_36(){
   $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_48(doc, elem){
+_.dumpXml = function dumpXml_49(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ron', this.r_on);
@@ -13810,26 +14538,30 @@ _.dumpXml = function dumpXml_48(doc, elem){
   dumpAttr(elem, 'mo', this.mobility);
 }
 ;
-_.getDumpType = function getDumpType_61(){
+_.getDumpType = function getDumpType_63(){
   return 109;
+}
+;
+_.getScopeValue = function getScopeValue_2(x_0){
+  return x_0 == 2?this.resistance:x_0 == 3?this.current_1:x_0 == 7?(this.volts[0] - this.volts[1]) * this.current_1:this.volts[0] - this.volts[1];
 }
 ;
 _.nonLinear_0 = function nonLinear_17(){
   return true;
 }
 ;
-_.reset_0 = function reset_29(){
+_.reset_0 = function reset_31(){
   this.dopeWidth = 0;
 }
 ;
-_.setPoints = function setPoints_44(){
+_.setPoints = function setPoints_45(){
   $setPoints(this);
   $calcLeads(this, 32);
   new Point;
   new Point;
 }
 ;
-_.stamp = function stamp_47(){
+_.stamp = function stamp_48(){
 }
 ;
 _.startIteration = function startIteration_12(){
@@ -13847,8 +14579,8 @@ _.r_off = 0;
 _.r_on = 0;
 _.resistance = 0;
 _.totalWidth = 0;
-var Lcom_lushprojects_circuitjs1_client_MemristorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MemristorElm', 95);
-function $reset_8(this$static){
+var Lcom_lushprojects_circuitjs1_client_MemristorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MemristorElm', 96);
+function $reset_9(this$static){
   $reset_0(this$static);
   this$static.pins[2].value_0 = true;
   this$static.triggered = this$static.prevInputValue = false;
@@ -13861,14 +14593,14 @@ function MonostableElm(xa, ya, xb, yb, f, st){
   this.retriggerable = false;
   this.triggered = false;
   this.lastRisingEdge = 0;
-  this.delay = $intern_30;
+  this.delay = $intern_32;
   this.retriggerable = $booleanValue(($clinit_Boolean() , $equalsIgnoreCase($nextToken(st))));
   this.delay = $doubleValue(__parseAndValidateDouble($nextToken(st)));
-  $reset_8(this);
+  $reset_9(this);
 }
 
-defineClass(240, 9, $intern_17, MonostableElm);
-_.dumpXml = function dumpXml_49(doc, elem){
+defineClass(244, 10, $intern_18, MonostableElm);
+_.dumpXml = function dumpXml_50(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_2(elem, 'rt', this.retriggerable);
   dumpAttr(elem, 'dl', this.delay);
@@ -13889,26 +14621,26 @@ _.execute_0 = function execute_11(){
   this.prevInputValue = this.pins[0].value_0;
 }
 ;
-_.getDumpType = function getDumpType_62(){
+_.getDumpType = function getDumpType_64(){
   return 194;
 }
 ;
-_.getPostCount = function getPostCount_47(){
+_.getPostCount = function getPostCount_49(){
   return 3;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_36(){
+_.getVoltageSourceCount = function getVoltageSourceCount_38(){
   return 2;
 }
 ;
-_.reset_0 = function reset_30(){
-  $reset_8(this);
+_.reset_0 = function reset_32(){
+  $reset_9(this);
 }
 ;
-_.setupPins = function setupPins_20(){
+_.setupPins = function setupPins_21(){
   this.sizeX = 2;
   this.sizeY = 2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 3, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 3, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, '');
   this.pins[0].clock = true;
   this.pins[1] = new ChipElm$Pin(this, 0, 3, 'Q');
@@ -13922,7 +14654,7 @@ _.lastRisingEdge = 0;
 _.prevInputValue = false;
 _.retriggerable = false;
 _.triggered = false;
-var Lcom_lushprojects_circuitjs1_client_MonostableElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MonostableElm', 240);
+var Lcom_lushprojects_circuitjs1_client_MonostableElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'MonostableElm', 244);
 function $readSelectValue_0(this$static){
   var i, sel;
   sel = 0;
@@ -13931,7 +14663,7 @@ function $readSelectValue_0(this$static){
   return sel;
 }
 
-function $setupPins_9(this$static){
+function $setupPins_10(this$static){
   var g, i, inputPinCount, invertedCount, n, outputPinCount, strobeCount;
   this$static.outputCount = 1 << this$static.selectBitCount;
   if (this$static.inputMode == 2) {
@@ -13941,7 +14673,7 @@ function $setupPins_9(this$static){
     strobeCount = (this$static.flags & 4) != 0?1:0;
     this$static.sizeX = this$static.selectBitCount + 1;
     this$static.sizeY = this$static.outputCount + 1;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, inputPinCount + this$static.selectBitCount + outputPinCount + invertedCount + strobeCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, inputPinCount + this$static.selectBitCount + outputPinCount + invertedCount + strobeCount, 0, 1);
     for (g = 0; g < this$static.outputCount; g++) {
       for (i = 0; i < this$static.dataBusWidth; i++) {
         n = g * this$static.dataBusWidth + i;
@@ -13992,7 +14724,7 @@ function $setupPins_9(this$static){
     this$static.sizeY = 3;
     strobeCount = (this$static.flags & 4) != 0?1:0;
     invertedCount = (this$static.flags & 2) != 0?1:0;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.outputCount + this$static.selectBitCount + 1 + invertedCount + strobeCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.outputCount + this$static.selectBitCount + 1 + invertedCount + strobeCount, 0, 1);
     for (i = 0; i < this$static.outputCount; i++) {
       this$static.pins[i] = new ChipElm$Pin(this$static, 0, 2, 'I');
       this$static.pins[i].busWidth = this$static.outputCount;
@@ -14032,7 +14764,7 @@ function $setupPins_9(this$static){
     this$static.sizeY = this$static.outputCount + 1;
     strobeCount = (this$static.flags & 4) != 0?1:0;
     invertedCount = (this$static.flags & 2) != 0?1:0;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.outputCount + this$static.selectBitCount + 1 + invertedCount + strobeCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.outputCount + this$static.selectBitCount + 1 + invertedCount + strobeCount, 0, 1);
     for (i = 0; i < this$static.outputCount; i++)
       this$static.pins[i] = new ChipElm$Pin(this$static, i, 2, 'I' + i);
     this$static.selectPin = this$static.outputCount;
@@ -14080,11 +14812,11 @@ function MultiplexerElm(xa, ya, xb, yb, f, st){
     if (!instanceOf($e0, 13))
       throw toJs($e0);
   }
-  $setupPins_9(this);
+  $setupPins_10(this);
 }
 
-defineClass(141, 9, {9:1, 4:1, 7:1, 141:1}, MultiplexerElm);
-_.dumpXml = function dumpXml_50(doc, elem){
+defineClass(141, 10, {10:1, 4:1, 7:1, 141:1}, MultiplexerElm);
+_.dumpXml = function dumpXml_51(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'se', this.selectBitCount);
   this.inputMode != 0 && dumpAttr_0(elem, 'im', this.inputMode);
@@ -14113,11 +14845,11 @@ _.execute_0 = function execute_12(){
   }
 }
 ;
-_.getDumpType = function getDumpType_63(){
+_.getDumpType = function getDumpType_65(){
   return 184;
 }
 ;
-_.getPostCount = function getPostCount_48(){
+_.getPostCount = function getPostCount_50(){
   var invertedCount, strobeCount;
   if (this.inputMode == 2) {
     invertedCount = (this.flags & 2) != 0?this.dataBusWidth:0;
@@ -14129,7 +14861,7 @@ _.getPostCount = function getPostCount_48(){
   return this.outputCount + this.selectBitCount + 1 + invertedCount + strobeCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_37(){
+_.getVoltageSourceCount = function getVoltageSourceCount_39(){
   var count;
   if (this.inputMode == 2) {
     count = this.dataBusWidth;
@@ -14139,12 +14871,12 @@ _.getVoltageSourceCount = function getVoltageSourceCount_37(){
   return (this.flags & 2) != 0?2:1;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_14(){
+_.getXmlDumpType = function getXmlDumpType_16(){
   return 'mux';
 }
 ;
-_.setupPins = function setupPins_21(){
-  $setupPins_9(this);
+_.setupPins = function setupPins_22(){
+  $setupPins_10(this);
 }
 ;
 _.dataBusWidth = 0;
@@ -14160,22 +14892,22 @@ function NDarlingtonElm(xx, yy){
   DarlingtonElm.call(this, xx, yy, false);
 }
 
-defineClass(185, 71, $intern_36, NDarlingtonElm);
-var Lcom_lushprojects_circuitjs1_client_NDarlingtonElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NDarlingtonElm', 185);
+defineClass(187, 72, $intern_37, NDarlingtonElm);
+var Lcom_lushprojects_circuitjs1_client_NDarlingtonElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NDarlingtonElm', 187);
 function NJfetElm(){
   MosfetElm_0.call(this);
   this.diode = new Diode(sim);
   $setup(this.diode, getModelWithName_1('default'));
 }
 
-defineClass(245, 173, $intern_52, NJfetElm);
-var Lcom_lushprojects_circuitjs1_client_NJfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NJfetElm', 245);
+defineClass(249, 175, $intern_54, NJfetElm);
+var Lcom_lushprojects_circuitjs1_client_NJfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NJfetElm', 249);
 function NMosfetElm(){
   MosfetElm_0.call(this);
 }
 
-defineClass(244, 45, $intern_52, NMosfetElm);
-var Lcom_lushprojects_circuitjs1_client_NMosfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NMosfetElm', 244);
+defineClass(248, 46, $intern_54, NMosfetElm);
+var Lcom_lushprojects_circuitjs1_client_NMosfetElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NMosfetElm', 248);
 function $getPost_2(this$static, n){
   return n == 0?this$static.point1:n == 1?this$static.coll[0]:this$static.emit[0];
 }
@@ -14184,11 +14916,11 @@ function $limitStep_0(this$static, vnew, vold){
   var arg;
   if (vnew > this$static.vcrit && $wnd.Math.abs(vnew - vold) > 0.05173) {
     if (vold > 0) {
-      arg = 1 + (vnew - vold) / $intern_38;
-      arg > 0?(vnew = vold + $intern_38 * $wnd.Math.log(arg)):(vnew = this$static.vcrit);
+      arg = 1 + (vnew - vold) / $intern_39;
+      arg > 0?(vnew = vold + $intern_39 * $wnd.Math.log(arg)):(vnew = this$static.vcrit);
     }
      else {
-      vnew = $intern_38 * $wnd.Math.log(vnew / $intern_38);
+      vnew = $intern_39 * $wnd.Math.log(vnew / $intern_39);
     }
     sim.converged = false;
   }
@@ -14233,7 +14965,7 @@ function $setPoints_12(this$static){
 function $setup_3(this$static){
   this$static.model = getModelWithNameOrCopy_1(this$static.modelName, this$static.model);
   this$static.modelName = this$static.model.name_0;
-  this$static.vcrit = $intern_38 * $wnd.Math.log($intern_38 / ($wnd.Math.sqrt(2) * this$static.model.satCur));
+  this$static.vcrit = $intern_39 * $wnd.Math.log($intern_39 / ($wnd.Math.sqrt(2) * this$static.model.satCur));
 }
 
 function TransistorElm(xa, ya, xb, yb, f, st){
@@ -14275,12 +15007,12 @@ function calcJunctionCap(vj, cj0, vj0, mj){
   return vj < 0.5 * vj0?cj0 / $wnd.Math.pow(1 - vj / vj0, mj):cj0 / $wnd.Math.pow(0.5, 1 + mj) * (1 - 0.5 * (1 + mj) + mj * vj / vj0);
 }
 
-defineClass(21, 4, $intern_53, TransistorElm);
+defineClass(21, 4, $intern_55, TransistorElm);
 _.doStep = function doStep_37(){
   var arg, c2, c4, cb, cbc, cbcn, cbe, cben, cc, ceqbc, ceqbe, csat, dqbdvc, dqbdve, evbc, evbcn, evbe, evben, gbc, gbcn, gbe, gben, gm, gmu, go, gpi, notConverged, oik, oikr, q1, q2, qb, sqarg, vbc, vbe, vtc, vte, vtn;
   vbc = this.pnp * (this.volts[0] - this.volts[1]);
   vbe = this.pnp * (this.volts[0] - this.volts[2]);
-  notConverged = $wnd.Math.abs(vbc - this.lastvbc) > $intern_30 || $wnd.Math.abs(vbe - this.lastvbe) > $intern_30;
+  notConverged = $wnd.Math.abs(vbc - this.lastvbc) > $intern_32 || $wnd.Math.abs(vbe - this.lastvbe) > $intern_32;
   notConverged && (sim.converged = false);
   notConverged?++this.localSubIters:(this.localSubIters = 0);
   this.gmin = 1.0E-12;
@@ -14295,11 +15027,11 @@ _.doStep = function doStep_37(){
   csat = this.model.satCur;
   oik = this.model.invRollOffF;
   c2 = this.model.BEleakCur;
-  vte = this.model.leakBEemissionCoeff * $intern_38;
+  vte = this.model.leakBEemissionCoeff * $intern_39;
   oikr = this.model.invRollOffR;
   c4 = this.model.BCleakCur;
-  vtc = this.model.leakBCemissionCoeff * $intern_38;
-  vtn = $intern_38 * this.model.emissionCoeffF;
+  vtc = this.model.leakBCemissionCoeff * $intern_39;
+  vtn = $intern_39 * this.model.emissionCoeffF;
   if (vbe > -5 * vtn) {
     evbe = $wnd.Math.exp(vbe / vtn);
     cbe = csat * (evbe - 1) + this.gmin * vbe;
@@ -14320,7 +15052,7 @@ _.doStep = function doStep_37(){
     gben = -c2 / vbe;
     cben = gben * vbe;
   }
-  vtn = $intern_38 * this.model.emissionCoeffR;
+  vtn = $intern_39 * this.model.emissionCoeffR;
   if (vbc > -5 * vtn) {
     evbc = $wnd.Math.exp(vbc / vtn);
     cbc = csat * (evbc - 1) + this.gmin * vbc;
@@ -14399,7 +15131,7 @@ _.doStep = function doStep_37(){
   }
 }
 ;
-_.dumpXml = function dumpXml_51(doc, elem){
+_.dumpXml = function dumpXml_52(doc, elem){
   this.model.builtIn || this.model.dumped || $dumpXml_8(this.model, doc);
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
@@ -14412,7 +15144,7 @@ _.dumpXmlModel = function dumpXmlModel_2(doc){
   this.model.builtIn || this.model.dumped || $dumpXml_8(this.model, doc);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_22(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_24(n){
   if (n == 0)
     return -this.ib;
   if (n == 1)
@@ -14420,23 +15152,47 @@ _.getCurrentIntoNode = function getCurrentIntoNode_22(n){
   return -this.ie;
 }
 ;
-_.getDumpType = function getDumpType_64(){
+_.getDumpType = function getDumpType_66(){
   return 116;
 }
 ;
-_.getPost = function getPost_17(n){
+_.getPost = function getPost_18(n){
   return $getPost_2(this, n);
 }
 ;
-_.getPostCount = function getPostCount_49(){
+_.getPostCount = function getPostCount_51(){
   return 3;
+}
+;
+_.getPower = function getPower_7(){
+  return (this.volts[0] - this.volts[2]) * this.ib + (this.volts[1] - this.volts[2]) * this.ic;
+}
+;
+_.getScopeValue = function getScopeValue_3(x_0){
+  switch (x_0) {
+    case 1:
+      return this.ib;
+    case 2:
+      return this.ic;
+    case 3:
+      return this.ie;
+    case 4:
+      return this.volts[0] - this.volts[2];
+    case 5:
+      return this.volts[0] - this.volts[1];
+    case 6:
+      return this.volts[1] - this.volts[2];
+    case 7:
+      return (this.volts[0] - this.volts[2]) * this.ib + (this.volts[1] - this.volts[2]) * this.ic;
+  }
+  return 0;
 }
 ;
 _.nonLinear_0 = function nonLinear_18(){
   return true;
 }
 ;
-_.reset_0 = function reset_31(){
+_.reset_0 = function reset_33(){
   this.volts[0] = this.volts[1] = this.volts[2] = 0;
   this.lastvbc = this.lastvbe = 0;
   this.capVoltBE = this.capVoltBC = this.capCurBE = this.capCurBC = 0;
@@ -14445,11 +15201,11 @@ _.reset_0 = function reset_31(){
   this.localSubIters = 0;
 }
 ;
-_.setPoints = function setPoints_45(){
+_.setPoints = function setPoints_46(){
   $setPoints_12(this);
 }
 ;
-_.stamp = function stamp_48(){
+_.stamp = function stamp_49(){
 }
 ;
 _.startIteration = function startIteration_13(){
@@ -14460,7 +15216,7 @@ _.startIteration = function startIteration_13(){
     vjBE = this.pnp * this.capVoltBE;
     cje = calcJunctionCap(vjBE, this.model.junctionCapBE, this.model.junctionPotBE, this.model.junctionExpBE);
     if (this.model.transitTimeF > 0 && vjBE > 0) {
-      vtn = $intern_38 * this.model.emissionCoeffF;
+      vtn = $intern_39 * this.model.emissionCoeffF;
       cje += this.model.transitTimeF * this.model.satCur * $wnd.Math.exp(vjBE / vtn) / vtn;
     }
     this.geqBE = 2 * cje / sim.timeStep_0;
@@ -14469,15 +15225,15 @@ _.startIteration = function startIteration_13(){
   if (hasBCcap && sim.timeStep_0 > 0) {
     vjBC = this.pnp * this.capVoltBC;
     cjc = calcJunctionCap(vjBC, this.model.junctionCapBC, this.model.junctionPotBC, this.model.junctionExpBC);
-    this.model.transitTimeR > 0 && vjBC > 0 && (cjc += this.model.transitTimeR * this.model.satCur * $wnd.Math.exp(vjBC / ($intern_38 * this.model.emissionCoeffR)) / ($intern_38 * this.model.emissionCoeffR));
+    this.model.transitTimeR > 0 && vjBC > 0 && (cjc += this.model.transitTimeR * this.model.satCur * $wnd.Math.exp(vjBC / ($intern_39 * this.model.emissionCoeffR)) / ($intern_39 * this.model.emissionCoeffR));
     this.geqBC = 2 * cjc / sim.timeStep_0;
     this.geqBC < 1.0E-20?(this.geqBC = this.ceqBC = this.capCurBC = 0):(this.ceqBC = -this.geqBC * this.capVoltBC - this.capCurBC);
   }
 }
 ;
-_.stepFinished = function stepFinished_13(){
+_.stepFinished = function stepFinished_14(){
   var icapBC, icapBE;
-  ($wnd.Math.abs(this.ic) > $intern_40 || $wnd.Math.abs(this.ib) > $intern_40) && $stop(sim, 'max current exceeded');
+  ($wnd.Math.abs(this.ic) > $intern_41 || $wnd.Math.abs(this.ib) > $intern_41) && $stop(sim, 'max current exceeded');
   this.localSubIters > 100?++this.badIters:(this.badIters = 0);
   if (this.geqBE > 0) {
     this.capVoltBE = this.volts[0] - this.volts[2];
@@ -14525,14 +15281,14 @@ function NTransistorElm(){
   TransistorElm_0.call(this, false);
 }
 
-defineClass(188, 21, $intern_53, NTransistorElm);
-var Lcom_lushprojects_circuitjs1_client_NTransistorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NTransistorElm', 188);
+defineClass(190, 21, $intern_55, NTransistorElm);
+var Lcom_lushprojects_circuitjs1_client_NTransistorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NTransistorElm', 190);
 function NandGateElm(xa, ya, xb, yb, f, st){
   AndGateElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(198, 174, $intern_22, NandGateElm);
-_.getDumpType = function getDumpType_65(){
+defineClass(200, 176, $intern_23, NandGateElm);
+_.getDumpType = function getDumpType_67(){
   return 151;
 }
 ;
@@ -14540,19 +15296,19 @@ _.isInverting = function isInverting_0(){
   return true;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_NandGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NandGateElm', 198);
+var Lcom_lushprojects_circuitjs1_client_NandGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NandGateElm', 200);
 function NoiseElm(xa, ya, xb, yb, f, st){
   RailElm_0.call(this, xa, ya, xb, yb, f, st);
   this.waveform = 6;
 }
 
-defineClass(186, 34, $intern_28, NoiseElm);
-var Lcom_lushprojects_circuitjs1_client_NoiseElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NoiseElm', 186);
+defineClass(188, 34, $intern_29, NoiseElm);
+var Lcom_lushprojects_circuitjs1_client_NoiseElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NoiseElm', 188);
 function OrGateElm(xa, ya, xb, yb, f, st){
   GateElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(155, 37, $intern_22, OrGateElm);
+defineClass(158, 38, $intern_23, OrGateElm);
 _.calcFunction = function calcFunction_0(){
   var f, i;
   f = false;
@@ -14561,7 +15317,7 @@ _.calcFunction = function calcFunction_0(){
   return f;
 }
 ;
-_.getDumpType = function getDumpType_66(){
+_.getDumpType = function getDumpType_68(){
   return 152;
 }
 ;
@@ -14575,7 +15331,7 @@ _.getLeadAdjustment = function getLeadAdjustment_0(ix){
   return 0;
 }
 ;
-_.setPoints = function setPoints_46(){
+_.setPoints = function setPoints_47(){
   var triPoints, ww2;
   $setPoints_2(this);
   triPoints = $newPointArray(11);
@@ -14596,13 +15352,13 @@ _.setPoints = function setPoints_46(){
   }
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_OrGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OrGateElm', 155);
+var Lcom_lushprojects_circuitjs1_client_OrGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OrGateElm', 158);
 function NorGateElm(xa, ya, xb, yb, f, st){
   OrGateElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(199, 155, $intern_22, NorGateElm);
-_.getDumpType = function getDumpType_67(){
+defineClass(201, 158, $intern_23, NorGateElm);
+_.getDumpType = function getDumpType_69(){
   return 153;
 }
 ;
@@ -14610,34 +15366,95 @@ _.isInverting = function isInverting_1(){
   return true;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_NorGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NorGateElm', 199);
+var Lcom_lushprojects_circuitjs1_client_NorGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NorGateElm', 201);
+function $clinit_NortonAmpElm(){
+  $clinit_NortonAmpElm = emptyMethod;
+  modelExternalNodes_1 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [3, 1, 4]);
+}
+
+function NortonAmpElm(x_0, y_0, x2, y2, state){
+  $clinit_NortonAmpElm();
+  CompositeElm_0.call(this, x_0, y_0, x2, y2, state, modelExternalNodes_1);
+  this.flags &= -2;
+  this.opheight = 16;
+  this.opwidth = 26;
+  this.flags = this.flags & -3 | 0;
+}
+
+defineClass(232, 65, $intern_14, NortonAmpElm);
+_.dumpXml = function dumpXml_53(doc, elem){
+  dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
+  dumpAttr_0(elem, 'f', this.flags);
+}
+;
+_.getXmlDumpType = function getXmlDumpType_17(){
+  return 'nor';
+}
+;
+_.reset_1 = function reset_34(){
+  $reset_2(this);
+}
+;
+_.setPoints = function setPoints_48(){
+  var hs, innerBase, innerTip, tris, ww;
+  $setPoints(this);
+  ww = this.opwidth;
+  ww > this.dn / 2 && (ww = round_int(this.dn / 2));
+  $calcLeads(this, ww * 2);
+  hs = this.opheight * this.dsign;
+  (this.flags & 1) != 0 && (hs = -hs);
+  this.in1p = $newPointArray(2);
+  this.in2p = $newPointArray(2);
+  this.textp = $newPointArray(2);
+  $interpPoint2(this.point1, this.point2, this.in1p[0], this.in2p[0], 0, hs);
+  $interpPoint2(this.lead1, this.lead2, this.in1p[1], this.in2p[1], 0, hs);
+  $interpPoint2(this.lead1, this.lead2, this.textp[0], this.textp[1], 0.2, hs);
+  tris = $newPointArray(2);
+  $interpPoint2(this.lead1, this.lead2, tris[0], tris[1], 0, hs * 2);
+  $createPolygon(tris[0], tris[1], this.lead2);
+  new Font;
+  new Point_0(this.lead1.x_0, this.lead1.y_0);
+  innerTip = new Point;
+  innerBase = $newPointArray(2);
+  $interpPoint_1(this.in1p[1], this.in2p[1], innerTip, 0.39999999999999997);
+  $interpPoint2(this.in1p[1], this.in2p[1], innerBase[0], innerBase[1], 0.6, this.opheight * 0.3);
+  $createPolygon(innerTip, innerBase[0], innerBase[1]);
+  $setPost(this, 0, this.in1p[0]);
+  $setPost(this, 1, this.in2p[0]);
+  $setPost(this, 2, this.point2);
+}
+;
+_.opheight = 0;
+_.opwidth = 0;
+var modelExternalNodes_1;
+var Lcom_lushprojects_circuitjs1_client_NortonAmpElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'NortonAmpElm', 232);
 function $clinit_OTAElm(){
   $clinit_OTAElm = emptyMethod;
-  modelExternalNodes_1 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [7, 5, 15, 1, 13]);
+  modelExternalNodes_2 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [7, 5, 15, 1, 13]);
 }
 
 function OTAElm(xx, yy){
   $clinit_OTAElm();
-  CompositeElm_0.call(this, xx, yy, modelString_1, modelExternalNodes_1);
+  CompositeElm_1.call(this, xx, yy, modelString_1, modelExternalNodes_2);
   this.posVolt = 9;
   this.negVolt = -9;
   castTo($get_2(this.compElmList, 0), 34).maxVoltage = this.negVolt;
   castTo($get_2(this.compElmList, 1), 34).maxVoltage = this.posVolt;
 }
 
-defineClass(132, 67, {4:1, 7:1, 132:1}, OTAElm);
-_.dumpXml = function dumpXml_52(doc, elem){
+defineClass(133, 65, {4:1, 7:1, 133:1}, OTAElm);
+_.dumpXml = function dumpXml_54(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'pv', this.posVolt);
   dumpAttr(elem, 'nv', this.negVolt);
 }
 ;
-_.getConnection_0 = function getConnection_28(n1, n2){
+_.getConnection_0 = function getConnection_29(n1, n2){
   return false;
 }
 ;
-_.getDumpType_0 = function getDumpType_68(){
+_.getDumpType_0 = function getDumpType_70(){
   return 402;
 }
 ;
@@ -14645,11 +15462,11 @@ _.getDumpType = function(){
   return this.getDumpType_0();
 }
 ;
-_.reset_1 = function reset_32(){
+_.reset_1 = function reset_35(){
   $reset_2(this);
 }
 ;
-_.setPoints = function setPoints_47(){
+_.setPoints = function setPoints_49(){
   var d1, d2, hs, tris;
   $setPoints(this);
   if (this.dn > 94) {
@@ -14676,8 +15493,8 @@ _.setPoints = function setPoints_47(){
   $interpPoint2(this.lead1, this.lead2, this.textp[0], this.textp[1], 0.1, hs);
   this.in3p[0] = this.point1;
   this.in3p[1] = this.lead1;
-  this.in4p[0] = $interpPoint_0(this.lead1, this.lead2, $intern_54, 32);
-  this.in4p[1] = $interpPoint_0(this.lead1, this.lead2, $intern_54, 8);
+  this.in4p[0] = $interpPoint_0(this.lead1, this.lead2, $intern_56, 32);
+  this.in4p[1] = $interpPoint_0(this.lead1, this.lead2, $intern_56, 8);
   tris = $newPointArray(3);
   $interpPoint2(this.lead1, this.lead2, tris[0], tris[1], 0, 3 * hs / 2 | 0);
   tris[2] = $interpPoint(this.lead1, this.lead2, 0.6808510638297872);
@@ -14702,27 +15519,31 @@ _.setPoints = function setPoints_47(){
 ;
 _.negVolt = 0;
 _.posVolt = 0;
-var modelExternalNodes_1, modelString_1 = 'RailElm 4\rRailElm 10\rNTransistorElm 1 2 3\rNTransistorElm 3 1 4\rNTransistorElm 3 3 4\rNTransistorElm 5 6 2\rNTransistorElm 7 8 2\rPTransistorElm 9 6 10\rPTransistorElm 9 9 10\rPTransistorElm 6 12 9\rPTransistorElm 11 8 10\rPTransistorElm 11 11 10\rPTransistorElm 8 13 11\rNTransistorElm 14 14 4\rNTransistorElm 14 12 4\rNTransistorElm 12 13 14\rNTransistorElm 15 15 5\rNTransistorElm 15 15 7';
-var Lcom_lushprojects_circuitjs1_client_OTAElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OTAElm', 132);
+var modelExternalNodes_2, modelString_1 = 'RailElm 4\rRailElm 10\rNTransistorElm 1 2 3\rNTransistorElm 3 1 4\rNTransistorElm 3 3 4\rNTransistorElm 5 6 2\rNTransistorElm 7 8 2\rPTransistorElm 9 6 10\rPTransistorElm 9 9 10\rPTransistorElm 6 12 9\rPTransistorElm 11 8 10\rPTransistorElm 11 11 10\rPTransistorElm 8 13 11\rNTransistorElm 14 14 4\rNTransistorElm 14 12 4\rNTransistorElm 12 13 14\rNTransistorElm 15 15 5\rNTransistorElm 15 15 7';
+var Lcom_lushprojects_circuitjs1_client_OTAElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OTAElm', 133);
 function OhmMeterElm(xa, ya, xb, yb, st){
   CurrentElm_0.call(this, xa, ya, xb, yb, 0, st);
 }
 
-defineClass(160, 49, {4:1, 49:1, 7:1, 160:1}, OhmMeterElm);
-_.getDumpType = function getDumpType_69(){
+defineClass(163, 50, {4:1, 50:1, 7:1, 163:1}, OhmMeterElm);
+_.getDumpType = function getDumpType_71(){
   return 216;
 }
 ;
-_.setPoints = function setPoints_48(){
+_.getScopeValue = function getScopeValue_4(x_0){
+  return x_0 == 2?(this.volts[1] - this.volts[0]) / this.current_1:x_0 == 3?this.current_1:x_0 == 7?-(this.volts[1] - this.volts[0]) * this.current_1:this.volts[1] - this.volts[0];
+}
+;
+_.setPoints = function setPoints_50(){
   $setPoints_5(this);
   $calcLeads(this, 26);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_OhmMeterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OhmMeterElm', 160);
+var Lcom_lushprojects_circuitjs1_client_OhmMeterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OhmMeterElm', 163);
 function $setGain(this$static){
   if ((this$static.flags & 8) != 0)
     return;
-  this$static.gain = (this$static.flags & 4) != 0?$intern_46:$intern_44;
+  this$static.gain = (this$static.flags & 4) != 0?$intern_48:$intern_46;
 }
 
 function $setSize_1(this$static, s){
@@ -14735,9 +15556,9 @@ function OpAmpElm(){
   CircuitElm.call(this, 0, 0);
   this.maxOut = 15;
   this.minOut = -15;
-  this.gbw = $intern_48;
+  this.gbw = $intern_50;
   this.flags = 8;
-  this.gain = $intern_44;
+  this.gain = $intern_46;
   $setSize_1(this, app.gridSize == 8?1:2);
 }
 
@@ -14745,7 +15566,7 @@ function OpAmpElm_0(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.maxOut = 15;
   this.minOut = -15;
-  this.gbw = $intern_48;
+  this.gbw = $intern_50;
   try {
     this.maxOut = $doubleValue(__parseAndValidateDouble($nextToken(st)));
     this.minOut = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -14763,7 +15584,7 @@ function OpAmpElm_0(xa, ya, xb, yb, f, st){
   $setGain(this);
 }
 
-defineClass(77, 4, {4:1, 7:1, 77:1}, OpAmpElm, OpAmpElm_0);
+defineClass(78, 4, {4:1, 7:1, 78:1}, OpAmpElm, OpAmpElm_0);
 _.doStep = function doStep_38(){
   var dx, maxAdj, midpoint, minAdj, vd, x_0;
   vd = this.volts[1] - this.volts[0];
@@ -14772,12 +15593,12 @@ _.doStep = function doStep_38(){
   maxAdj = this.maxOut - midpoint;
   minAdj = this.minOut - midpoint;
   if (vd >= maxAdj / this.gain && (this.lastvd >= 0 || $getrand(app, 4) == 1)) {
-    dx = $intern_51;
-    x_0 = this.maxOut - $intern_51 * maxAdj / this.gain;
+    dx = $intern_53;
+    x_0 = this.maxOut - $intern_53 * maxAdj / this.gain;
   }
    else if (vd <= minAdj / this.gain && (this.lastvd <= 0 || $getrand(app, 4) == 1)) {
-    dx = $intern_51;
-    x_0 = this.minOut - $intern_51 * minAdj / this.gain;
+    dx = $intern_53;
+    x_0 = this.minOut - $intern_53 * minAdj / this.gain;
   }
    else {
     dx = this.gain;
@@ -14790,7 +15611,7 @@ _.doStep = function doStep_38(){
   this.lastvd = vd;
 }
 ;
-_.dumpXml = function dumpXml_53(doc, elem){
+_.dumpXml = function dumpXml_55(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ma', this.maxOut);
@@ -14798,17 +15619,17 @@ _.dumpXml = function dumpXml_53(doc, elem){
   dumpAttr(elem, 'ga', this.gain);
 }
 ;
-_.getConnection = function getConnection_29(n1, n2){
+_.getConnection = function getConnection_30(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_23(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_25(n){
   if (n == 2)
     return -this.current_1;
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_70(){
+_.getDumpType = function getDumpType_72(){
   return 97;
 }
 ;
@@ -14816,23 +15637,27 @@ _.getMatrixConnection = function getMatrixConnection_10(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_18(n){
+_.getPost = function getPost_19(n){
   return n == 0?this.in1p[0]:n == 1?this.in2p[0]:this.point2;
 }
 ;
-_.getPostCount = function getPostCount_50(){
+_.getPostCount = function getPostCount_52(){
   return 3;
+}
+;
+_.getPower = function getPower_8(){
+  return this.volts[2] * this.current_1;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_17(){
   return this.volts[2] - this.volts[1];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_38(){
+_.getVoltageSourceCount = function getVoltageSourceCount_40(){
   return 1;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_16(n1){
+_.hasGroundConnection = function hasGroundConnection_17(n1){
   return n1 == 2;
 }
 ;
@@ -14840,7 +15665,7 @@ _.nonLinear_0 = function nonLinear_19(){
   return true;
 }
 ;
-_.setPoints = function setPoints_49(){
+_.setPoints = function setPoints_51(){
   var hs, tris, ww;
   $setPoints(this);
   ww = this.opwidth;
@@ -14859,7 +15684,7 @@ _.setPoints = function setPoints_49(){
   $createPolygon(tris[0], tris[1], this.lead2);
 }
 ;
-_.stamp = function stamp_49(){
+_.stamp = function stamp_50(){
   $stampMatrix_0(this.nodes[2], this.voltSource_0, 1);
 }
 ;
@@ -14874,19 +15699,19 @@ _.maxOut = 0;
 _.minOut = 0;
 _.opheight = 0;
 _.opwidth = 0;
-var Lcom_lushprojects_circuitjs1_client_OpAmpElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OpAmpElm', 77);
+var Lcom_lushprojects_circuitjs1_client_OpAmpElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OpAmpElm', 78);
 function $clinit_OpAmpRealElm(){
   $clinit_OpAmpRealElm = emptyMethod;
-  model741ExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [2, 3, 6, 7, 4]);
-  lm324ExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [1, 13, 12, 4, 5]);
-  lm324v2ExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [2, 1, 5, 3, 4]);
-  model741resistances = stampJavaTypeInfo(getClassLiteralForArray(D_classLit, 1), $intern_10, 5, 15, [50, 25, $intern_46, 50000, $intern_46, 5000, 50000, 50, 39000, 7500, 4500]);
+  model741ExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [2, 3, 6, 7, 4]);
+  lm324ExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [1, 13, 12, 4, 5]);
+  lm324v2ExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [2, 1, 5, 3, 4]);
+  model741resistances = stampJavaTypeInfo(getClassLiteralForArray(D_classLit, 1), $intern_11, 5, 15, [50, 25, $intern_48, 50000, $intern_48, 5000, 50000, 50, 39000, 7500, 4500]);
 }
 
 function $getCapacitor(this$static){
   if (this$static.modelType == 2)
     return null;
-  return castTo($get_2(this$static.compElmList, this$static.modelType == 0?20:4), 41);
+  return castTo($get_2(this$static.compElmList, this$static.modelType == 0?20:4), 42);
 }
 
 function $init741(this$static){
@@ -14895,10 +15720,10 @@ function $init741(this$static){
   $getCapacitor(this$static).capacitance = 3.0E-11 / (this$static.slewRate / 0.6);
   $getCapacitor(this$static).voltdiff = this$static.capValue;
   for (i = 0; i != 11; i++)
-    castTo($get_2(this$static.compElmList, 21 + i), 40).resistance = model741resistances[i];
+    castTo($get_2(this$static.compElmList, 21 + i), 41).resistance = model741resistances[i];
   currentMult = this$static.currentLimit / 0.0231;
-  castTo($get_2(this$static.compElmList, 21), 40).resistance /= currentMult;
-  castTo($get_2(this$static.compElmList, 22), 40).resistance /= currentMult;
+  castTo($get_2(this$static.compElmList, 21), 41).resistance /= currentMult;
+  castTo($get_2(this$static.compElmList, 22), 41).resistance /= currentMult;
   $setBeta(castTo($get_2(this$static.compElmList, 13), 21), currentMult * 100);
   $setBeta(castTo($get_2(this$static.compElmList, 18), 21), currentMult * 100);
 }
@@ -14916,7 +15741,7 @@ function $initModel(this$static){
       $getCapacitor(this$static).capacitance = 1.0E-11 / (this$static.slewRate / 0.55);
       $getCapacitor(this$static).voltdiff = this$static.capValue;
       currentMult = this$static.currentLimit / 0.0231;
-      castTo($get_2(this$static.compElmList, 11), 40).resistance /= currentMult;
+      castTo($get_2(this$static.compElmList, 11), 41).resistance /= currentMult;
       $setBeta(castTo($get_2(this$static.compElmList, 9), 21), currentMult * 100);
       $setBeta(castTo($get_2(this$static.compElmList, 10), 21), currentMult * 100);
       $setBeta(castTo($get_2(this$static.compElmList, 12), 21), currentMult * 100);
@@ -14979,8 +15804,8 @@ function OpAmpRealElm(xa, ya, xb, yb, f, st){
   $initModel(this);
 }
 
-defineClass(230, 67, $intern_13, OpAmpRealElm);
-_.dumpXml = function dumpXml_54(doc, elem){
+defineClass(233, 65, $intern_14, OpAmpRealElm);
+_.dumpXml = function dumpXml_56(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'slr', this.slewRate);
@@ -14988,11 +15813,11 @@ _.dumpXml = function dumpXml_54(doc, elem){
   dumpAttr_0(elem, 'mt', this.modelType);
 }
 ;
-_.getConnection_0 = function getConnection_30(n1, n2){
+_.getConnection_0 = function getConnection_31(n1, n2){
   return true;
 }
 ;
-_.getDumpType_0 = function getDumpType_71(){
+_.getDumpType_0 = function getDumpType_73(){
   return 409;
 }
 ;
@@ -15000,11 +15825,11 @@ _.getDumpType = function(){
   return this.getDumpType_0();
 }
 ;
-_.reset_1 = function reset_33(){
+_.reset_1 = function reset_36(){
   $reset_2(this);
 }
 ;
-_.setPoints = function setPoints_50(){
+_.setPoints = function setPoints_52(){
   $setPoints_13(this);
 }
 ;
@@ -15013,10 +15838,10 @@ _.currentLimit = 0;
 _.modelType = 0;
 _.slewRate = 0;
 var lm324ExternalNodes, lm324ModelDump = '0 -1 -0 0 10000/0 0.000006/0 1 0 0 100/0 1 0 0 100/0 1e-11 0/0 0.000004/0 0.0001/0 1 0 0 100/0 1 0 0 100/0 1 0 0 100/0 1 0 0 100/0 25/0 -1 0 0 100/0 0.00005/0 -1 0 0 100/0 10000/0 1 0 0 100/0 -1 0 0 10000', lm324ModelString = 'TransistorElm 1 2 3\rCurrentElm 4 3\rTransistorElm 2 2 5\rTransistorElm 2 6 5\rCapacitorElm 6 7\rCurrentElm 4 8\rCurrentElm 4 7\rTransistorElm 8 4 9\rTransistorElm 7 4 10\rTransistorElm 10 4 11\rTransistorElm 11 7 12\rResistorElm 11 12\rTransistorElm 7 5 12\rCurrentElm 12 5\rTransistorElm 6 5 8\rResistorElm 9 5\rTransistorElm 9 7 5\rTransistorElm 13 6 3', lm324v2ExternalNodes, lm324v2ModelDump = '0 40000/0 5e-7/0 380/0 1700/0 5/0 -1 0 0 306 xlm324v2-qpi/0 380/0 1700/0 5/0 -1 0 0 300 xlm324v2-qpa/0 380/0 1700/0 5/0 -1 0 0 306 xlm324v2-qpi/0 380/0 1700/0 5/0 -1 0 0 306 xlm324v2-qpi/0 25/0 1 0 0 100 xlm324v2-qnq/0 25/0 1 0 0 100 xlm324v2-qnq/0 300/0 -1 0 0 100 xlm324v2-qpq/0 25/0 1 0 0 100 xlm324v2-qnq/0 25/0 1 0 0 100 xlm324v2-qnq/0 25/0 1 0 0 100 xlm324v2-qnq/0 25/0 1 0 0 100 xlm324v2-qnq/0 40000/0 18/0 300/0 -1 0 0 100 xlm324v2-qpq/0 25/0 1 0 0 100 xlm324v2-qnq/0 1.2e-7/0 6e-8/0 0.000001/0 300/0 -1 0 0 100 xlm324v2-qpq/0 300/0 -1 0 0 100 xlm324v2-qpq/0 25/0 1 0 0 100 xlm324v2-qnq/0 300/0 -1 0 0 100 xlm324v2-qpq/2 4.8e-12 0 0/0 3/0 3000000000/0 2 -0.00001*(a-b)/0 0 0 -0.00156/0 0.000005/0 450000/0 300/0 -1 0 0 100 xlm324v2-qpq/0 300/0 -1 0 0 100 xlm324v2-qpq/2 8e-12 0 0/2 1e-12 0 0/2 1e-13 0 0/0 300000/2 2.3e-13 0 0/2 7.9e-13 0 0/2 7.9e-13 0 0/0 2 2*(a-b)/2 5e-14 0 0/0 25/0 1 0 0 100 xlm324v2-qnq/0 2 0.0003*(a-b)/0 0.001/0 0 0 -0.25/0 1000000/0 2 1*(a-b)/0 1000000/0 0 0 -0.55/0 1000000', lm324v2ModelString = 'ResistorElm 4 6\rCurrentElm 4 7\rResistorElm 4 29\rResistorElm 8 30\rResistorElm 9 31\rTransistorElm 30 29 31 \rResistorElm 4 32\rResistorElm 2 33\rResistorElm 10 34\rTransistorElm 33 32 34 \rResistorElm 9 35\rResistorElm 9 36\rResistorElm 11 37\rTransistorElm 36 35 37 \rResistorElm 10 38\rResistorElm 10 39\rResistorElm 11 40\rTransistorElm 39 38 40 \rResistorElm 12 41\rTransistorElm 13 41 4 \rResistorElm 13 42\rTransistorElm 13 42 4 \rResistorElm 4 43\rTransistorElm 12 43 14 \rResistorElm 3 44\rTransistorElm 14 44 6 \rResistorElm 15 45\rTransistorElm 6 45 4 \rResistorElm 3 46\rTransistorElm 15 46 16 \rResistorElm 3 47\rTransistorElm 16 47 17 \rResistorElm 17 16\rResistorElm 5 17\rResistorElm 4 48\rTransistorElm 15 48 5 \rResistorElm 15 49\rTransistorElm 17 49 5 \rCurrentElm 18 3\rCurrentElm 19 3\rCurrentElm 20 3\rResistorElm 11 50\rTransistorElm 18 50 3 \rResistorElm 14 51\rTransistorElm 19 51 3 \rResistorElm 5 52\rTransistorElm 7 52 4 \rResistorElm 15 53\rTransistorElm 20 53 3 \rCapacitorElm 21 22\rResistorElm 12 21\rResistorElm 12 15\rVCVSElm 3 0 23 8\rVoltageElm 23 1\rCurrentElm 3 4\rResistorElm 4 3\rResistorElm 12 54\rTransistorElm 9 54 11 \rResistorElm 13 55\rTransistorElm 10 55 11 \rCapacitorElm 12 13\rCapacitorElm 6 15\rCapacitorElm 3 24\rResistorElm 11 24\rCapacitorElm 1 2\rCapacitorElm 2 0\rCapacitorElm 1 0\rVCVSElm 15 0 22 0\rCapacitorElm 5 0\rResistorElm 25 56\rTransistorElm 25 56 0 \rVCCSElm 27 0 4 3\rCurrentElm 0 25\rVoltageElm 25 26\rResistorElm 0 26\rVCVSElm 28 26 27 0\rResistorElm 0 27\rVoltageElm 28 0\rResistorElm 0 28', model741ExternalNodes, model741String = 'NTransistorElm 3 8 9\rNTransistorElm 2 8 10\rPTransistorElm 11 12 9\rPTransistorElm 11 13 10\rNTransistorElm 14 12 1\rNTransistorElm 14 13 5\rNTransistorElm 12 7 14\rPTransistorElm 8 8 7\rPTransistorElm 8 11 7\rNTransistorElm 17 11 16\rNTransistorElm 17 17 4\rPTransistorElm 18 18 7\rPTransistorElm 18 20 7\rNTransistorElm 20 7 25\rNTransistorElm 13 22 24\rNTransistorElm 21 20 22\rNTransistorElm 25 20 6\rNTransistorElm 24 22 23\rPTransistorElm 22 4 15\rNTransistorElm 23 13 4\rCapacitorElm 13 20\rResistorElm 15 6\rResistorElm 6 25\rResistorElm 4 1\rResistorElm 4 14\rResistorElm 4 5\rResistorElm 4 16\rResistorElm 4 24\rResistorElm 4 23\rResistorElm 17 18\rResistorElm 22 21\rResistorElm 21 20\r', model741resistances;
-var Lcom_lushprojects_circuitjs1_client_OpAmpRealElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OpAmpRealElm', 230);
+var Lcom_lushprojects_circuitjs1_client_OpAmpRealElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OpAmpRealElm', 233);
 function $clinit_OptocouplerElm(){
   $clinit_OptocouplerElm = emptyMethod;
-  modelExternalNodes_2 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 2, 4, 5]);
+  modelExternalNodes_3 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 2, 4, 5]);
 }
 
 function $setPin_0(this$static, n, px, py, dx, dy, dax, day, sx, sy){
@@ -15043,7 +15868,7 @@ function $setPin_0(this$static, n, px, py, dx, dy, dax, day, sx, sy){
 function OptocouplerElm(xx, yy){
   var cccs;
   $clinit_OptocouplerElm();
-  CompositeElm_0.call(this, xx, yy, modelString_2, modelExternalNodes_2);
+  CompositeElm_1.call(this, xx, yy, modelString_2, modelExternalNodes_3);
   this.ctr = 1;
   this.cspc = 16;
   this.cspc2 = this.cspc * 2;
@@ -15056,8 +15881,8 @@ function OptocouplerElm(xx, yy){
   $setup_0(this.diode);
 }
 
-defineClass(133, 67, {4:1, 7:1, 133:1}, OptocouplerElm);
-_.dumpXml = function dumpXml_55(doc, elem){
+defineClass(134, 65, {4:1, 7:1, 134:1}, OptocouplerElm);
+_.dumpXml = function dumpXml_57(doc, elem){
   var model;
   model = this.diode.model;
   model.builtIn || model.dumped || $dumpXml_6(model, doc);
@@ -15073,11 +15898,11 @@ _.dumpXmlModel = function dumpXmlModel_3(doc){
   model.builtIn || model.dumped || $dumpXml_6(model, doc);
 }
 ;
-_.getConnection_0 = function getConnection_31(n1, n2){
+_.getConnection_0 = function getConnection_32(n1, n2){
   return (n1 / 2 | 0) == (n2 / 2 | 0);
 }
 ;
-_.getDumpType_0 = function getDumpType_72(){
+_.getDumpType_0 = function getDumpType_74(){
   return 407;
 }
 ;
@@ -15085,11 +15910,11 @@ _.getDumpType = function(){
   return this.getDumpType_0();
 }
 ;
-_.reset_1 = function reset_34(){
+_.reset_1 = function reset_37(){
   $reset_2(this);
 }
 ;
-_.setPoints = function setPoints_51(){
+_.setPoints = function setPoints_53(){
   var dx, midp, x0, xr, xs, y0, yr, ys;
   $setPoints(this);
   x0 = this.x_0 + this.cspc2;
@@ -15098,10 +15923,10 @@ _.setPoints = function setPoints_51(){
   yr = y0 - (this.cspc / 2 | 0);
   xs = 2 * this.cspc2;
   ys = 2 * this.cspc2 - this.cspc;
-  this.rectPointsX = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [xr, xr + xs, xr + xs, xr]);
-  this.rectPointsY = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [yr, yr, yr + ys, yr + ys]);
+  this.rectPointsX = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [xr, xr + xs, xr + xs, xr]);
+  this.rectPointsY = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [yr, yr, yr + ys, yr + ys]);
   $setBbox(this, xr, yr, this.rectPointsX[2], this.rectPointsY[2]);
-  this.stubs = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, 4, 0, 1);
+  this.stubs = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, 4, 0, 1);
   $setPin_0(this, 0, x0, y0, 0, 1, -1, 0, 0, 0);
   $setPin_0(this, 1, x0, y0, 0, 1, -1, 0, 0, 0);
   $setPin_0(this, 2, x0, y0, 0, 1, 1, 0, xs - this.cspc2, 0);
@@ -15120,8 +15945,8 @@ _.setPoints = function setPoints_51(){
 _.cspc = 0;
 _.cspc2 = 0;
 _.ctr = 0;
-var modelExternalNodes_2, modelString_2 = 'DiodeElm 6 1\rCCCSElm 1 2 3 4\rNTransistorElm 3 4 5';
-var Lcom_lushprojects_circuitjs1_client_OptocouplerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OptocouplerElm', 133);
+var modelExternalNodes_3, modelString_2 = 'DiodeElm 6 1\rCCCSElm 1 2 3 4\rNTransistorElm 3 4 5';
+var Lcom_lushprojects_circuitjs1_client_OptocouplerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OptocouplerElm', 134);
 function OutputElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.scale = 0;
@@ -15135,18 +15960,18 @@ function OutputElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(201, 4, $intern_13, OutputElm);
-_.dumpXml = function dumpXml_56(doc, elem){
+defineClass(203, 4, $intern_14, OutputElm);
+_.dumpXml = function dumpXml_58(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'sc', this.scale);
 }
 ;
-_.getDumpType = function getDumpType_73(){
+_.getDumpType = function getDumpType_75(){
   return 79;
 }
 ;
-_.getPostCount = function getPostCount_51(){
+_.getPostCount = function getPostCount_53(){
   return 1;
 }
 ;
@@ -15154,39 +15979,39 @@ _.getVoltageDiff = function getVoltageDiff_18(){
   return this.volts[0];
 }
 ;
-_.setPoints = function setPoints_52(){
+_.setPoints = function setPoints_54(){
   $setPoints(this);
   this.lead1 = new Point;
 }
 ;
 _.scale = 0;
-var Lcom_lushprojects_circuitjs1_client_OutputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OutputElm', 201);
+var Lcom_lushprojects_circuitjs1_client_OutputElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'OutputElm', 203);
 function PDarlingtonElm(xx, yy){
   $clinit_DarlingtonElm();
   DarlingtonElm.call(this, xx, yy, true);
 }
 
-defineClass(229, 71, $intern_36, PDarlingtonElm);
-var Lcom_lushprojects_circuitjs1_client_PDarlingtonElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PDarlingtonElm', 229);
+defineClass(231, 72, $intern_37, PDarlingtonElm);
+var Lcom_lushprojects_circuitjs1_client_PDarlingtonElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PDarlingtonElm', 231);
 function PTransistorElm(){
   TransistorElm_0.call(this, true);
 }
 
-defineClass(246, 21, $intern_53, PTransistorElm);
-var Lcom_lushprojects_circuitjs1_client_PTransistorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PTransistorElm', 246);
+defineClass(250, 21, $intern_55, PTransistorElm);
+var Lcom_lushprojects_circuitjs1_client_PTransistorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PTransistorElm', 250);
 function PhaseCompElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(241, 9, $intern_17, PhaseCompElm);
+defineClass(245, 10, $intern_18, PhaseCompElm);
 _.doStep = function doStep_39(){
   var out;
   out = this.ff1?this.highVoltage:this.ff2?0:-1;
   out != -1?$stampVoltageSource_0(ground, this.nodes[2], this.pins[2].voltSource, out):$stampMatrix_2(this.pins[2].voltSource, this.pins[2].voltSource, 1);
 }
 ;
-_.getDumpType = function getDumpType_74(){
+_.getDumpType = function getDumpType_76(){
   return 161;
 }
 ;
@@ -15194,11 +16019,11 @@ _.getMatrixConnection = function getMatrixConnection_11(n1, n2){
   return true;
 }
 ;
-_.getPostCount = function getPostCount_52(){
+_.getPostCount = function getPostCount_54(){
   return 3;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_39(){
+_.getVoltageSourceCount = function getVoltageSourceCount_41(){
   return 1;
 }
 ;
@@ -15206,17 +16031,17 @@ _.nonLinear_0 = function nonLinear_20(){
   return true;
 }
 ;
-_.setupPins = function setupPins_22(){
+_.setupPins = function setupPins_23(){
   this.sizeX = 2;
   this.sizeY = 2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 3, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 3, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'I1');
   this.pins[1] = new ChipElm$Pin(this, 1, 2, 'I2');
   this.pins[2] = new ChipElm$Pin(this, 0, 3, 'O');
   this.pins[2].output = true;
 }
 ;
-_.stamp = function stamp_50(){
+_.stamp = function stamp_51(){
 }
 ;
 _.startIteration = function startIteration_14(){
@@ -15232,12 +16057,12 @@ _.startIteration = function startIteration_14(){
 ;
 _.ff1 = false;
 _.ff2 = false;
-var Lcom_lushprojects_circuitjs1_client_PhaseCompElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PhaseCompElm', 241);
-function $setupPins_10(this$static){
+var Lcom_lushprojects_circuitjs1_client_PhaseCompElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PhaseCompElm', 245);
+function $setupPins_11(this$static){
   var i;
   this$static.sizeX = this$static.bits + 2;
   this$static.sizeY = 3;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, ((this$static.flags & 2) != 0?4:3) + this$static.bits, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, ((this$static.flags & 2) != 0?4:3) + this$static.bits, 0, 1);
   this$static.pins[0] = new ChipElm$Pin(this$static, 1, 2, 'LD');
   this$static.pins[1] = new ChipElm$Pin(this$static, 2, 2, '');
   this$static.pins[1].clock = true;
@@ -15259,21 +16084,21 @@ function $setupPins_10(this$static){
 function PisoShiftElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
-  this.data_0 = initUnidimensionalArray(Z_classLit, $intern_21, 5, 0, 16, 1);
+  this.data_0 = initUnidimensionalArray(Z_classLit, $intern_22, 5, 0, 16, 1);
   this.dataIndex = 0;
   this.clockState = false;
   this.loadState = false;
-  this.data_0 = initUnidimensionalArray(Z_classLit, $intern_21, 5, this.bits, 16, 1);
+  this.data_0 = initUnidimensionalArray(Z_classLit, $intern_22, 5, this.bits, 16, 1);
   readBits(st, this.data_0);
-  $setupPins_10(this);
+  $setupPins_11(this);
 }
 
-defineClass(237, 9, $intern_17, PisoShiftElm);
+defineClass(241, 10, $intern_18, PisoShiftElm);
 _.defaultBitCount = function defaultBitCount_1(){
   return 8;
 }
 ;
-_.dumpXml = function dumpXml_57(doc, elem){
+_.dumpXml = function dumpXml_59(doc, elem){
   $dumpXml(this, elem);
 }
 ;
@@ -15304,41 +16129,41 @@ _.execute_0 = function execute_13(){
   }
 }
 ;
-_.getDumpType = function getDumpType_75(){
+_.getDumpType = function getDumpType_77(){
   return 186;
 }
 ;
-_.getPostCount = function getPostCount_53(){
+_.getPostCount = function getPostCount_55(){
   return ((this.flags & 2) != 0?4:3) + this.bits;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_40(){
+_.getVoltageSourceCount = function getVoltageSourceCount_42(){
   return 1;
 }
 ;
-_.needsBits = function needsBits_7(){
+_.needsBits = function needsBits_8(){
   return true;
 }
 ;
-_.reset_0 = function reset_35(){
+_.reset_0 = function reset_38(){
   $reset_0(this);
-  this.data_0 = initUnidimensionalArray(Z_classLit, $intern_21, 5, this.bits, 16, 1);
+  this.data_0 = initUnidimensionalArray(Z_classLit, $intern_22, 5, this.bits, 16, 1);
 }
 ;
-_.setupPins = function setupPins_23(){
-  $setupPins_10(this);
+_.setupPins = function setupPins_24(){
+  $setupPins_11(this);
 }
 ;
 _.clockState = false;
 _.dataIndex = 0;
 _.dataPinIndex = 0;
 _.loadState = false;
-var Lcom_lushprojects_circuitjs1_client_PisoShiftElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PisoShiftElm', 237);
+var Lcom_lushprojects_circuitjs1_client_PisoShiftElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PisoShiftElm', 241);
 function $equals(this$static, other){
   var result, that;
   result = false;
-  if (instanceOf(other, 10)) {
-    that = castTo(other, 10);
+  if (instanceOf(other, 9)) {
+    that = castTo(other, 9);
     result = this$static.x_0 == that.x_0 && this$static.y_0 == that.y_0 && this$static.z_0 == that.z_0;
   }
   return result;
@@ -15365,7 +16190,7 @@ function Point_1(i, j, k){
   this.z_0 = k;
 }
 
-defineClass(10, 1, {10:1}, Point, Point_0, Point_1);
+defineClass(9, 1, {9:1}, Point, Point_0, Point_1);
 _.equals_0 = function equals_1(other){
   return $equals(this, other);
 }
@@ -15383,29 +16208,29 @@ _.toString_0 = function toString_11(){
 _.x_0 = 0;
 _.y_0 = 0;
 _.z_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_Point_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Point', 10);
+var Lcom_lushprojects_circuitjs1_client_Point_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Point', 9);
 function PolarCapacitorElm(xa, ya, xb, yb, f, st){
   CapacitorElm_0.call(this, xa, ya, xb, yb, f, st);
   this.maxNegativeVoltage = $doubleValue(__parseAndValidateDouble($nextToken(st)));
 }
 
-defineClass(116, 41, {41:1, 4:1, 7:1, 116:1}, PolarCapacitorElm);
-_.dumpXml = function dumpXml_58(doc, elem){
-  $dumpXml_1(this, elem);
+defineClass(116, 42, {42:1, 4:1, 7:1, 116:1}, PolarCapacitorElm);
+_.dumpXml = function dumpXml_60(doc, elem){
+  $dumpXml_2(this, elem);
   dumpAttr(elem, 'mv', this.maxNegativeVoltage);
 }
 ;
-_.getDumpType = function getDumpType_76(){
+_.getDumpType = function getDumpType_78(){
   return 209;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_15(){
+_.getXmlDumpType = function getXmlDumpType_18(){
   return 'pc';
 }
 ;
-_.setPoints = function setPoints_53(){
+_.setPoints = function setPoints_55(){
   var f, i, maxI, midI, q;
-  $setPoints_3(this);
+  $setPoints_4(this);
   f = (this.dn / 2 - 4) / this.dn;
   this.platePoints = $newPointArray(14);
   maxI = this.platePoints.length - 1;
@@ -15419,7 +16244,7 @@ _.setPoints = function setPoints_53(){
   this.y_0 > this.y2 && (this.plusPoint.y_0 += 3);
 }
 ;
-_.stepFinished = function stepFinished_14(){
+_.stepFinished = function stepFinished_15(){
   this.volts[0] - this.volts[1] < 0 && this.volts[0] - this.volts[1] < -this.maxNegativeVoltage && $stop(sim, 'capacitor exceeded max reverse voltage');
   this.voltdiff = this.volts[0] - this.volts[this.capNode2];
   $calculateCurrent(this);
@@ -15442,20 +16267,20 @@ function $addPoint(this$static, x_0, y_0){
 
 function $expand(in_0, newlen){
   var i, out;
-  out = initUnidimensionalArray(I_classLit, $intern_15, 5, newlen, 15, 1);
+  out = initUnidimensionalArray(I_classLit, $intern_16, 5, newlen, 15, 1);
   for (i = 0; i < in_0.length; i++)
     out[i] = in_0[i];
   return out;
 }
 
 function Polygon(){
-  this.xpoints = initUnidimensionalArray(I_classLit, $intern_15, 5, 4, 15, 1);
-  this.ypoints = initUnidimensionalArray(I_classLit, $intern_15, 5, 4, 15, 1);
+  this.xpoints = initUnidimensionalArray(I_classLit, $intern_16, 5, 4, 15, 1);
+  this.ypoints = initUnidimensionalArray(I_classLit, $intern_16, 5, 4, 15, 1);
 }
 
-defineClass(98, 1, {98:1}, Polygon);
+defineClass(99, 1, {99:1}, Polygon);
 _.npoints = 0;
-var Lcom_lushprojects_circuitjs1_client_Polygon_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Polygon', 98);
+var Lcom_lushprojects_circuitjs1_client_Polygon_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Polygon', 99);
 function $setPoints_14(this$static){
   var clen, myLen, offset, soff;
   $setPoints(this$static);
@@ -15499,14 +16324,14 @@ function PotElm(xa, ya, xb, yb, f, st){
     this.sliderText += ' ' + $nextToken(st);
 }
 
-defineClass(55, 4, {4:1, 7:1, 55:1}, PotElm);
-_.calculateCurrent = function calculateCurrent_25(){
+defineClass(57, 4, {4:1, 7:1, 57:1}, PotElm);
+_.calculateCurrent = function calculateCurrent_26(){
   this.current1 = this.resistance1 == 0?0:(this.volts[0] - this.volts[2]) / this.resistance1;
   this.current2 = this.resistance2 == 0?0:(this.volts[1] - this.volts[2]) / this.resistance2;
   this.current3 = -this.current1 - this.current2;
 }
 ;
-_.dumpXml = function dumpXml_59(doc, elem){
+_.dumpXml = function dumpXml_61(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ma', this.maxResistance);
@@ -15521,15 +16346,15 @@ _.execute = function execute_14(){
   if (this.link_0 != 0) {
     for (ce$iterator = new ArrayList$1(app.elmList.arrayList); ce$iterator.i < ce$iterator.this$01.array.length;) {
       ce = castTo($next_0(ce$iterator), 4);
-      if (instanceOf(ce, 55) && ce != this) {
-        pe = castTo(ce, 55);
+      if (instanceOf(ce, 57) && ce != this) {
+        pe = castTo(ce, 57);
         pe.link_0 == this.link_0 && $setPoints_14(pe);
       }
     }
   }
 }
 ;
-_.getConnection = function getConnection_32(n1, n2){
+_.getConnection = function getConnection_33(n1, n2){
   if (this.position == 0)
     return n1 == 0 && n2 == 2 || n1 == 2 && n2 == 0;
   if (this.position == 1)
@@ -15537,7 +16362,7 @@ _.getConnection = function getConnection_32(n1, n2){
   return true;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_24(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_26(n){
   if (n == 0)
     return -this.current1;
   if (n == 1)
@@ -15545,35 +16370,35 @@ _.getCurrentIntoNode = function getCurrentIntoNode_24(n){
   return -this.current3;
 }
 ;
-_.getDumpType = function getDumpType_77(){
+_.getDumpType = function getDumpType_79(){
   return 174;
 }
 ;
-_.getPost = function getPost_19(n){
+_.getPost = function getPost_20(n){
   return n == 0?this.point1:n == 1?this.point2:this.post3;
 }
 ;
-_.getPostCount = function getPostCount_54(){
+_.getPostCount = function getPostCount_56(){
   return 3;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_41(){
+_.getVoltageSourceCount = function getVoltageSourceCount_43(){
   return this.position == 0 || this.position == 1?1:0;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_16(){
+_.getXmlDumpType = function getXmlDumpType_19(){
   return 'pt';
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_8(){
+_.isWireEquivalent = function isWireEquivalent_10(){
   return this.position == 0 || this.position == 1;
 }
 ;
-_.reset_0 = function reset_36(){
+_.reset_0 = function reset_39(){
   $reset(this);
 }
 ;
-_.setCurrent = function setCurrent_10(vs, c){
+_.setCurrent = function setCurrent_11(vs, c){
   if (this.position == 0) {
     this.current1 = c;
     this.current2 = 0;
@@ -15585,16 +16410,16 @@ _.setCurrent = function setCurrent_10(vs, c){
   this.current3 = -this.current1 - this.current2;
 }
 ;
-_.setPoints = function setPoints_54(){
+_.setPoints = function setPoints_56(){
   $setPoints_14(this);
 }
 ;
-_.setVoltageSource = function setVoltageSource_13(n, v){
+_.setVoltageSource = function setVoltageSource_14(n, v){
   this.voltSource = v;
   this.position == 0?$setNodes(v, this.nodes[0], this.nodes[2]):$setNodes(v, this.nodes[1], this.nodes[2]);
 }
 ;
-_.stamp = function stamp_51(){
+_.stamp = function stamp_52(){
   this.resistance1 = this.maxResistance * this.position;
   this.resistance2 = this.maxResistance * (1 - this.position);
   this.resistance1 > 0 && $stampResistor(this.nodes[0], this.nodes[2], this.resistance1);
@@ -15610,7 +16435,7 @@ _.maxResistance = 0;
 _.position = 0;
 _.resistance1 = 0;
 _.resistance2 = 0;
-var Lcom_lushprojects_circuitjs1_client_PotElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PotElm', 55);
+var Lcom_lushprojects_circuitjs1_client_PotElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'PotElm', 57);
 function ProbeElm(xa, ya, xb, yb, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, 3);
   this.rmsV = 0;
@@ -15635,12 +16460,12 @@ function ProbeElm(xa, ya, xb, yb, st){
   }
 }
 
-defineClass(82, 4, {4:1, 7:1, 82:1}, ProbeElm);
-_.calculateCurrent = function calculateCurrent_26(){
+defineClass(83, 4, {4:1, 7:1, 83:1}, ProbeElm);
+_.calculateCurrent = function calculateCurrent_27(){
   this.current_1 = this.resistance == 0?0:(this.volts[0] - this.volts[1]) / this.resistance;
 }
 ;
-_.dumpXml = function dumpXml_60(doc, elem){
+_.dumpXml = function dumpXml_62(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'me', this.meter);
@@ -15648,24 +16473,24 @@ _.dumpXml = function dumpXml_60(doc, elem){
   dumpAttr(elem, 're', this.resistance);
 }
 ;
-_.getConnection = function getConnection_33(n1, n2){
+_.getConnection = function getConnection_34(n1, n2){
   return this.resistance != 0;
 }
 ;
-_.getDumpType = function getDumpType_78(){
+_.getDumpType = function getDumpType_80(){
   return 112;
 }
 ;
-_.setPoints = function setPoints_55(){
+_.setPoints = function setPoints_57(){
   $setPoints(this);
   $interpPoint(this.point1, this.point2, 0.5);
 }
 ;
-_.stamp = function stamp_52(){
+_.stamp = function stamp_53(){
   this.resistance != 0 && $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
 }
 ;
-_.stepFinished = function stepFinished_15(){
+_.stepFinished = function stepFinished_16(){
   var v;
   ++this.count;
   v = this.volts[0] - this.volts[1];
@@ -15737,7 +16562,7 @@ _.rmsV = 0;
 _.scale = 0;
 _.total = 0;
 _.zerocount = 0;
-var Lcom_lushprojects_circuitjs1_client_ProbeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ProbeElm', 82);
+var Lcom_lushprojects_circuitjs1_client_ProbeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ProbeElm', 83);
 function SRAMElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   var a, v;
@@ -15769,7 +16594,7 @@ function SRAMElm(xa, ya, xb, yb, f, st){
   (this.flags & 2) != 0 && (this.initialMap = new HashMap_1(this.map_0));
 }
 
-defineClass(68, 9, {9:1, 4:1, 7:1, 68:1}, SRAMElm);
+defineClass(69, 10, {10:1, 4:1, 7:1, 69:1}, SRAMElm);
 _.doStep = function doStep_40(){
   var data_0, dataObj, i, outputEnabled, p, writeEnabled;
   writeEnabled = this.volts[0] < this.highVoltage / 2;
@@ -15778,22 +16603,22 @@ _.doStep = function doStep_40(){
   for (i = 0; i != this.addressBits; i++) {
     this.address |= this.volts[this.addressNodes + i] > this.highVoltage / 2?1 << this.addressBits - 1 - i:0;
   }
-  dataObj = castTo($get(this.map_0, valueOf(this.address)), 19);
+  dataObj = castTo($get(this.map_0, valueOf(this.address)), 18);
   data_0 = !dataObj?0:dataObj.value_0;
   for (i = 0; i != this.dataBits; i++) {
     p = this.pins[i + this.dataNodes];
     $updateVoltageSource(p.voltSource, (data_0 & 1 << this.dataBits - 1 - i) == 0?0:this.highVoltage);
-    outputEnabled?$stampResistor(this.nodes[this.internalNodes + i], this.nodes[this.dataNodes + i], 1):$stampResistor(this.nodes[this.dataNodes + i], ground, $intern_29);
+    outputEnabled?$stampResistor(this.nodes[this.internalNodes + i], this.nodes[this.dataNodes + i], 1):$stampResistor(this.nodes[this.dataNodes + i], ground, $intern_31);
   }
 }
 ;
-_.dumpXml = function dumpXml_61(doc, elem){
+_.dumpXml = function dumpXml_63(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'ab', this.addressBits);
   dumpAttr_0(elem, 'db', this.dataBits);
 }
 ;
-_.getDumpType = function getDumpType_79(){
+_.getDumpType = function getDumpType_81(){
   return 413;
 }
 ;
@@ -15809,11 +16634,11 @@ _.getMatrixConnection = function getMatrixConnection_12(n1, n2){
   return false;
 }
 ;
-_.getPostCount = function getPostCount_55(){
+_.getPostCount = function getPostCount_57(){
   return 2 + this.addressBits + this.dataBits;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_42(){
+_.getVoltageSourceCount = function getVoltageSourceCount_44(){
   return this.dataBits;
 }
 ;
@@ -15821,24 +16646,24 @@ _.nonLinear_0 = function nonLinear_21(){
   return true;
 }
 ;
-_.reset_0 = function reset_37(){
+_.reset_0 = function reset_40(){
   $reset_0(this);
   (this.flags & 2) != 0 && !!this.initialMap && (this.map_0 = new HashMap_1(this.initialMap));
 }
 ;
-_.setVoltageSource = function setVoltageSource_14(j, vs){
+_.setVoltageSource = function setVoltageSource_15(j, vs){
   $setVoltageSource(this, j, vs);
   $setNodes(vs, ground, this.nodes[this.internalNodes + j]);
 }
 ;
-_.setupPins = function setupPins_24(){
+_.setupPins = function setupPins_25(){
   var addrY, dataY;
   this.sizeX = 2;
   addrY = this.bitOrder == 2?1:this.addressBits;
   dataY = this.bitOrder == 2?1:this.dataBits;
   this.sizeY = (addrY > dataY?addrY:dataY) + 1;
   this.bits = this.addressBits;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this.getPostCount(), 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this.getPostCount(), 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'WE');
   this.pins[1] = new ChipElm$Pin(this, 0, 3, 'OE');
   this.addressNodes = 2;
@@ -15849,7 +16674,7 @@ _.setupPins = function setupPins_24(){
   $allocNodes(this);
 }
 ;
-_.stamp = function stamp_53(){
+_.stamp = function stamp_54(){
   var i, p;
   for (i = 0; i != this.dataBits; i++) {
     p = this.pins[i + this.dataNodes];
@@ -15857,7 +16682,7 @@ _.stamp = function stamp_53(){
   }
 }
 ;
-_.stepFinished = function stepFinished_16(){
+_.stepFinished = function stepFinished_17(){
   var data_0, i, writeEnabled;
   data_0 = 0;
   writeEnabled = this.volts[0] < this.highVoltage / 2;
@@ -15875,37 +16700,37 @@ _.addressNodes = 0;
 _.dataBits = 0;
 _.dataNodes = 0;
 _.internalNodes = 0;
-var Lcom_lushprojects_circuitjs1_client_SRAMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SRAMElm', 68);
+var Lcom_lushprojects_circuitjs1_client_SRAMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SRAMElm', 69);
 function ROMElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   SRAMElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(149, 68, {9:1, 4:1, 7:1, 149:1, 68:1}, ROMElm);
+defineClass(151, 69, {10:1, 4:1, 7:1, 151:1, 69:1}, ROMElm);
 _.doStep = function doStep_41(){
   var data_0, dataObj, i, outputEnabled, p;
   outputEnabled = this.volts[0] < this.highVoltage / 2;
   this.address = 0;
   for (i = 0; i != this.addressBits; i++)
     this.address |= this.volts[this.addressNodes + i] > this.highVoltage / 2?1 << this.addressBits - 1 - i:0;
-  dataObj = castTo($get(this.map_0, valueOf(this.address)), 19);
+  dataObj = castTo($get(this.map_0, valueOf(this.address)), 18);
   data_0 = !dataObj?0:dataObj.value_0;
   for (i = 0; i != this.dataBits; i++) {
     p = this.pins[i + this.dataNodes];
     $updateVoltageSource(p.voltSource, (data_0 & 1 << this.dataBits - 1 - i) == 0?0:this.highVoltage);
-    outputEnabled?$stampResistor(this.nodes[this.internalNodes + i], this.nodes[this.dataNodes + i], 1):$stampResistor(this.nodes[this.dataNodes + i], ground, $intern_29);
+    outputEnabled?$stampResistor(this.nodes[this.internalNodes + i], this.nodes[this.dataNodes + i], 1):$stampResistor(this.nodes[this.dataNodes + i], ground, $intern_31);
   }
 }
 ;
-_.getDumpType = function getDumpType_80(){
+_.getDumpType = function getDumpType_82(){
   return 436;
 }
 ;
-_.getPostCount = function getPostCount_56(){
+_.getPostCount = function getPostCount_58(){
   return 1 + this.addressBits + this.dataBits;
 }
 ;
-_.setupPins = function setupPins_25(){
+_.setupPins = function setupPins_26(){
   var addrY, dataY;
   this.addressBits == 0 && (this.addressBits = this.dataBits = 4);
   this.sizeX = 2;
@@ -15913,7 +16738,7 @@ _.setupPins = function setupPins_25(){
   dataY = this.bitOrder == 2?1:this.dataBits;
   this.sizeY = (addrY > dataY?addrY:dataY) + 1;
   this.bits = this.addressBits;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 1 + this.addressBits + this.dataBits, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 1 + this.addressBits + this.dataBits, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'OE');
   this.addressNodes = 1;
   this.dataNodes = 1 + this.addressBits;
@@ -15923,10 +16748,10 @@ _.setupPins = function setupPins_25(){
   $allocNodes(this);
 }
 ;
-_.stepFinished = function stepFinished_17(){
+_.stepFinished = function stepFinished_18(){
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_ROMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ROMElm', 149);
+var Lcom_lushprojects_circuitjs1_client_ROMElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ROMElm', 151);
 function $setBounds(this$static, x_0, y_0, width_0, height){
   this$static.x_0 = x_0;
   this$static.y_0 = y_0;
@@ -15941,11 +16766,11 @@ function Rectangle(){
   this.height = 0;
 }
 
-defineClass(131, 1, {131:1}, Rectangle);
+defineClass(132, 1, {132:1}, Rectangle);
 _.equals_0 = function equals_2(obj){
   var r;
-  if (instanceOf(obj, 131)) {
-    r = castTo(obj, 131);
+  if (instanceOf(obj, 132)) {
+    r = castTo(obj, 132);
     return this.x_0 == r.x_0 && this.y_0 == r.y_0 && this.width_0 == r.width_0 && this.height == r.height;
   }
   return this === obj;
@@ -15959,7 +16784,7 @@ _.height = 0;
 _.width_0 = 0;
 _.x_0 = 0;
 _.y_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_Rectangle_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Rectangle', 131);
+var Lcom_lushprojects_circuitjs1_client_Rectangle_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Rectangle', 132);
 function $setPoints_15(this$static){
   var boxSize, boxWScale, i, j, x_0;
   $setPoints(this$static);
@@ -15968,8 +16793,8 @@ function $setPoints_15(this$static){
   this$static.dflip = (this$static.flags & 8) != 0?-this$static.dsign:this$static.dsign;
   this$static.openhs = -this$static.dflip * 16;
   $calcLeads(this$static, 32);
-  this$static.swposts = initMultidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, [$intern_9, $intern_12], [26, 10], 0, [!this$static.model?1:this$static.model.poleCount, 3], 2);
-  this$static.swpoles = initMultidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, [$intern_9, $intern_12], [26, 10], 0, [!this$static.model?1:this$static.model.poleCount, 3], 2);
+  this$static.swposts = initMultidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, [$intern_10, $intern_13], [26, 9], 0, [!this$static.model?1:this$static.model.poleCount, 3], 2);
+  this$static.swpoles = initMultidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, [$intern_10, $intern_13], [26, 9], 0, [!this$static.model?1:this$static.model.poleCount, 3], 2);
   for (i = 0; i != (!this$static.model?1:this$static.model.poleCount); i++) {
     for (j = 0; j != 3; j++) {
       setCheck(this$static.swposts[i], j, new Point);
@@ -16015,8 +16840,8 @@ function $setupPoles_0(this$static){
   this$static.nCoil2 = this$static.nCoil1 + 1;
   this$static.nCoil3 = this$static.nCoil1 + 2;
   if (this$static.switchCurrent == null || this$static.switchCurrent.length != (!this$static.model?1:this$static.model.poleCount)) {
-    this$static.switchCurrent = initUnidimensionalArray(D_classLit, $intern_10, 5, !this$static.model?1:this$static.model.poleCount, 15, 1);
-    this$static.switchCurCount = initUnidimensionalArray(D_classLit, $intern_10, 5, !this$static.model?1:this$static.model.poleCount, 15, 1);
+    this$static.switchCurrent = initUnidimensionalArray(D_classLit, $intern_11, 5, !this$static.model?1:this$static.model.poleCount, 15, 1);
+    this$static.switchCurCount = initUnidimensionalArray(D_classLit, $intern_11, 5, !this$static.model?1:this$static.model.poleCount, 15, 1);
   }
 }
 
@@ -16031,8 +16856,8 @@ function RelayElm(xx, yy){
   $setupPoles_0(this);
 }
 
-defineClass(80, 4, {4:1, 7:1, 80:1}, RelayElm);
-_.calculateCurrent = function calculateCurrent_27(){
+defineClass(81, 4, {4:1, 7:1, 81:1}, RelayElm);
+_.calculateCurrent = function calculateCurrent_28(){
   var p, voltdiff;
   voltdiff = this.volts[this.nCoil1] - this.volts[this.nCoil3];
   this.coilCurrent = $calculateCurrent_1(this.ind, voltdiff);
@@ -16060,7 +16885,7 @@ _.doStep = function doStep_42(){
   }
 }
 ;
-_.dumpXml = function dumpXml_62(doc, elem){
+_.dumpXml = function dumpXml_64(doc, elem){
   this.model.builtIn || this.model.dumped || $dumpXml_7(this.model, doc);
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
@@ -16071,13 +16896,13 @@ _.dumpXmlModel = function dumpXmlModel_4(doc){
   this.model.builtIn || this.model.dumped || $dumpXml_7(this.model, doc);
 }
 ;
-_.getConnection = function getConnection_34(n1, n2){
+_.getConnection = function getConnection_35(n1, n2){
   if ((n1 / 3 | 0) != (n2 / 3 | 0))
     return false;
   return true;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_25(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_27(n){
   var k, p;
   if (n < 3 * (!this.model?1:this.model.poleCount)) {
     p = n / 3 | 0;
@@ -16093,7 +16918,7 @@ _.getCurrentIntoNode = function getCurrentIntoNode_25(n){
   return this.coilCurrent;
 }
 ;
-_.getDumpType = function getDumpType_81(){
+_.getDumpType = function getDumpType_83(){
   return 178;
 }
 ;
@@ -16101,21 +16926,21 @@ _.getInternalNodeCount = function getInternalNodeCount_11(){
   return 1;
 }
 ;
-_.getPost = function getPost_20(n){
+_.getPost = function getPost_21(n){
   if (n < 3 * (!this.model?1:this.model.poleCount))
     return this.swposts[n / 3 | 0][n % 3];
   return this.coilPosts[n - 3 * (!this.model?1:this.model.poleCount)];
 }
 ;
-_.getPostCount = function getPostCount_57(){
+_.getPostCount = function getPostCount_59(){
   return 2 + (!this.model?1:this.model.poleCount) * 3;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_17(){
+_.getXmlDumpType = function getXmlDumpType_20(){
   return 'rl';
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_17(n){
+_.hasGroundConnection = function hasGroundConnection_18(n){
   return !!this.model && this.model.pulldown && n < this.nCoil1;
 }
 ;
@@ -16123,21 +16948,21 @@ _.nonLinear_0 = function nonLinear_22(){
   return true;
 }
 ;
-_.reset_0 = function reset_38(){
+_.reset_0 = function reset_41(){
   var i;
   $reset(this);
-  $reset_5(this.ind);
+  $reset_6(this.ind);
   this.coilCurrent = 0;
   for (i = 0; i != (!this.model?1:this.model.poleCount); i++)
     this.switchCurrent[i] = this.switchCurCount[i] = 0;
   this.d_position = this.i_position = 0;
 }
 ;
-_.setPoints = function setPoints_56(){
+_.setPoints = function setPoints_58(){
   $setPoints_15(this);
 }
 ;
-_.stamp = function stamp_54(){
+_.stamp = function stamp_55(){
   var i;
   $stamp_3(this.ind, this.nodes[this.nCoil1], this.nodes[this.nCoil3]);
   $stampResistor(this.nodes[this.nCoil3], this.nodes[this.nCoil2], this.model.coilR);
@@ -16199,7 +17024,7 @@ _.nCoil3 = 0;
 _.onState = false;
 _.openhs = 0;
 var lastModelName_2 = 'default';
-var Lcom_lushprojects_circuitjs1_client_RelayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayElm', 80);
+var Lcom_lushprojects_circuitjs1_client_RelayElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayElm', 81);
 function $dumpXml_7(this$static, doc){
   var elem;
   this$static.dumped = true;
@@ -16217,13 +17042,13 @@ function $dumpXml_7(this$static, doc){
   this$static.poleCount != 1 && dumpAttr_0(elem, 'po', this$static.poleCount);
   this$static.showBox && (checkAttr(elem, 'sb') , $setAttribute(elem, 'sb', '1'));
   this$static.pulldown && (checkAttr(elem, 'pd') , $setAttribute(elem, 'pd', '1'));
-  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 53), elem);
+  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 55), elem);
 }
 
 function RelayModel(){
   this.inductance = 0.2;
   this.r_on = 0.05;
-  this.r_off = $intern_48;
+  this.r_off = $intern_50;
   this.onCurrent = 0.02;
   this.offCurrent = 0.015;
   this.coilR = 20;
@@ -16256,7 +17081,7 @@ function createModelMap_0(){
 function getModelWithName_2(name_0){
   var lm;
   createModelMap_0();
-  lm = castTo($getStringValue(modelMap_1, name_0), 103);
+  lm = castTo($getStringValue(modelMap_1, name_0), 104);
   if (lm)
     return lm;
   lm = new RelayModel;
@@ -16265,7 +17090,7 @@ function getModelWithName_2(name_0){
   return lm;
 }
 
-defineClass(103, 1, {7:1, 103:1, 105:1}, RelayModel);
+defineClass(104, 1, {7:1, 104:1, 106:1}, RelayModel);
 _.builtIn = false;
 _.coilR = 0;
 _.coilStyle = 0;
@@ -16281,14 +17106,14 @@ _.r_on = 0;
 _.showBox = false;
 _.switchingTime = 0;
 var modelMap_1;
-var Lcom_lushprojects_circuitjs1_client_RelayModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayModel', 103);
+var Lcom_lushprojects_circuitjs1_client_RelayModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RelayModel', 104);
 function $setResistance(this$static, r){
   this$static.resistance = r;
 }
 
 function ResistorElm(){
   CircuitElm.call(this, 0, 0);
-  this.resistance = $intern_46;
+  this.resistance = $intern_48;
 }
 
 function ResistorElm_0(xa, ya, xb, yb, f, st){
@@ -16296,39 +17121,39 @@ function ResistorElm_0(xa, ya, xb, yb, f, st){
   this.resistance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
 }
 
-defineClass(40, 4, {4:1, 7:1, 40:1}, ResistorElm, ResistorElm_0);
-_.calculateCurrent = function calculateCurrent_28(){
+defineClass(41, 4, {4:1, 7:1, 41:1}, ResistorElm, ResistorElm_0);
+_.calculateCurrent = function calculateCurrent_29(){
   this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance;
 }
 ;
-_.dumpXml = function dumpXml_63(doc, elem){
+_.dumpXml = function dumpXml_65(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'r', this.resistance);
 }
 ;
-_.getDumpType = function getDumpType_82(){
+_.getDumpType = function getDumpType_84(){
   return 114;
 }
 ;
-_.setPoints = function setPoints_57(){
+_.setPoints = function setPoints_59(){
   $setPoints(this);
   $calcLeads(this, 32);
   new Point;
   new Point;
 }
 ;
-_.stamp = function stamp_55(){
+_.stamp = function stamp_56(){
   $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
 }
 ;
 _.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_ResistorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ResistorElm', 40);
-function $setupPins_11(this$static){
+var Lcom_lushprojects_circuitjs1_client_ResistorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ResistorElm', 41);
+function $setupPins_12(this$static){
   var i, ii;
   this$static.sizeX = this$static.bits > 2?this$static.bits:2;
   this$static.sizeY = 2;
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, (this$static.flags & 2) != 0 && this$static.bits >= 3?this$static.bits + 3:this$static.bits + 2, 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, (this$static.flags & 2) != 0 && this$static.bits >= 3?this$static.bits + 3:this$static.bits + 2, 0, 1);
   this$static.pins[0] = new ChipElm$Pin(this$static, 1, 2, '');
   this$static.pins[0].clock = true;
   this$static.pins[1] = new ChipElm$Pin(this$static, this$static.sizeX - 1, 1, 'R');
@@ -16350,7 +17175,7 @@ function RingCounterElm(){
   $clinit_ChipElm();
   ChipElm.call(this, 0, 0);
   this.flags |= 2;
-  $setupPins_11(this);
+  $setupPins_12(this);
 }
 
 function RingCounterElm_0(xa, ya, xb, yb, f, st){
@@ -16359,7 +17184,7 @@ function RingCounterElm_0(xa, ya, xb, yb, f, st){
   this.justLoaded = true;
 }
 
-defineClass(150, 9, {9:1, 4:1, 7:1, 150:1}, RingCounterElm, RingCounterElm_0);
+defineClass(152, 10, {10:1, 4:1, 7:1, 152:1}, RingCounterElm, RingCounterElm_0);
 _.defaultBitCount = function defaultBitCount_2(){
   return 10;
 }
@@ -16388,34 +17213,34 @@ _.execute_0 = function execute_15(){
   this.lastClock = this.pins[0].value_0;
 }
 ;
-_.getDumpType = function getDumpType_83(){
+_.getDumpType = function getDumpType_85(){
   return 163;
 }
 ;
-_.getPostCount = function getPostCount_58(){
+_.getPostCount = function getPostCount_60(){
   return (this.flags & 2) != 0 && this.bits >= 3?this.bits + 3:this.bits + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_43(){
+_.getVoltageSourceCount = function getVoltageSourceCount_45(){
   return this.bits;
 }
 ;
-_.needsBits = function needsBits_8(){
+_.needsBits = function needsBits_9(){
   return true;
 }
 ;
-_.setupPins = function setupPins_26(){
-  $setupPins_11(this);
+_.setupPins = function setupPins_27(){
+  $setupPins_12(this);
 }
 ;
 _.clockInhibit = 0;
 _.justLoaded = false;
-var Lcom_lushprojects_circuitjs1_client_RingCounterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RingCounterElm', 150);
+var Lcom_lushprojects_circuitjs1_client_RingCounterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'RingCounterElm', 152);
 function SCRElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.gresistance = 50;
   this.holdingI = 0.0082;
-  this.triggerI = $intern_30;
+  this.triggerI = $intern_32;
   try {
     this.lastvac = $doubleValue(__parseAndValidateDouble($nextToken(st)));
     this.lastvag = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -16436,8 +17261,8 @@ function SCRElm(xa, ya, xb, yb, f, st){
   this.aresistance = 1;
 }
 
-defineClass(96, 4, {4:1, 7:1, 96:1}, SCRElm);
-_.calculateCurrent = function calculateCurrent_29(){
+defineClass(97, 4, {4:1, 7:1, 97:1}, SCRElm);
+_.calculateCurrent = function calculateCurrent_30(){
   this.ig = (this.volts[2] - this.volts[1]) / this.gresistance;
   this.ia = (this.volts[0] - this.volts[3]) / this.aresistance;
   this.ic = -this.ig - this.ia;
@@ -16447,17 +17272,17 @@ _.doStep = function doStep_43(){
   var iamult, icmult, vac, vag;
   vac = this.volts[0] - this.volts[1];
   vag = this.volts[0] - this.volts[2];
-  ($wnd.Math.abs(vac - this.lastvac) > $intern_30 || $wnd.Math.abs(vag - this.lastvag) > $intern_30) && (sim.converged = false);
+  ($wnd.Math.abs(vac - this.lastvac) > $intern_32 || $wnd.Math.abs(vag - this.lastvag) > $intern_32) && (sim.converged = false);
   this.lastvac = vac;
   this.lastvag = vag;
   $doStep_0(this.diode, this.volts[3] - this.volts[1]);
   icmult = 1 / this.triggerI;
   iamult = 1 / this.holdingI - icmult;
-  this.aresistance = -icmult * this.ic + this.ia * iamult > 1?0.0105:$intern_48;
+  this.aresistance = -icmult * this.ic + this.ia * iamult > 1?0.0105:$intern_50;
   $stampResistor(this.nodes[0], this.nodes[3], this.aresistance);
 }
 ;
-_.dumpXml = function dumpXml_64(doc, elem){
+_.dumpXml = function dumpXml_66(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'tr', this.triggerI);
@@ -16465,7 +17290,7 @@ _.dumpXml = function dumpXml_64(doc, elem){
   dumpAttr(elem, 'gr', this.gresistance);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_26(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_28(n){
   if (n == 0)
     return -this.ia;
   if (n == 1)
@@ -16473,7 +17298,7 @@ _.getCurrentIntoNode = function getCurrentIntoNode_26(n){
   return -this.ig;
 }
 ;
-_.getDumpType = function getDumpType_84(){
+_.getDumpType = function getDumpType_86(){
   return 177;
 }
 ;
@@ -16481,25 +17306,29 @@ _.getInternalNodeCount = function getInternalNodeCount_12(){
   return 1;
 }
 ;
-_.getPost = function getPost_21(n){
+_.getPost = function getPost_22(n){
   return n == 0?this.point1:n == 1?this.point2:this.gate[1];
 }
 ;
-_.getPostCount = function getPostCount_59(){
+_.getPostCount = function getPostCount_61(){
   return 3;
+}
+;
+_.getPower = function getPower_9(){
+  return (this.volts[0] - this.volts[2]) * this.ia + (this.volts[1] - this.volts[2]) * this.ic;
 }
 ;
 _.nonLinear_0 = function nonLinear_23(){
   return true;
 }
 ;
-_.reset_0 = function reset_39(){
+_.reset_0 = function reset_42(){
   this.volts[0] = this.volts[1] = this.volts[2] = 0;
   this.diode.lastvoltdiff = 0;
   this.lastvag = this.lastvac = 0;
 }
 ;
-_.setPoints = function setPoints_58(){
+_.setPoints = function setPoints_60(){
   var gatelen, leadlen, pa;
   $setPoints(this);
   this.dir_0 = 0;
@@ -16535,7 +17364,7 @@ _.setPoints = function setPoints_58(){
   this.gate[1].y_0 = $snapGrid(this.gate[1].y_0);
 }
 ;
-_.stamp = function stamp_56(){
+_.stamp = function stamp_57(){
   $stampResistor(this.nodes[2], this.nodes[1], this.gresistance);
   $stamp_0(this.diode, this.nodes[3], this.nodes[1]);
 }
@@ -16550,12 +17379,12 @@ _.ig = 0;
 _.lastvac = 0;
 _.lastvag = 0;
 _.triggerI = 0;
-var Lcom_lushprojects_circuitjs1_client_SCRElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SCRElm', 96);
+var Lcom_lushprojects_circuitjs1_client_SCRElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SCRElm', 97);
 function SchmittElm(xa, ya, xb, yb, f, st){
   InvertingSchmittElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(234, 102, $intern_50, SchmittElm);
+defineClass(237, 103, $intern_52, SchmittElm);
 _.doStep = function doStep_44(){
   var maxStep, out;
   if (this.state) {
@@ -16576,22 +17405,22 @@ _.doStep = function doStep_44(){
       out = this.logicOnLevel;
     }
   }
-  maxStep = this.slewRate * sim.timeStep_0 * $intern_47;
+  maxStep = this.slewRate * sim.timeStep_0 * $intern_49;
   out = $wnd.Math.max($wnd.Math.min(this.lastOutputVoltage + maxStep, out), this.lastOutputVoltage - maxStep);
   $updateVoltageSource(this.voltSource_0, out);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_27(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_29(n){
   if (n == 1)
     return this.current_1;
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_85(){
+_.getDumpType = function getDumpType_87(){
   return 182;
 }
 ;
-_.setPoints = function setPoints_59(){
+_.setPoints = function setPoints_61(){
   var triPoints, ww;
   $setPoints_9(this);
   ww = 16;
@@ -16609,7 +17438,7 @@ _.startIteration = function startIteration_16(){
 }
 ;
 _.lastOutputVoltage = 0;
-var Lcom_lushprojects_circuitjs1_client_SchmittElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SchmittElm', 234);
+var Lcom_lushprojects_circuitjs1_client_SchmittElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SchmittElm', 237);
 function $nextBit(this$static){
   if (this$static.data_0.length > 0 && this$static.bitCount > 0) {
     if (this$static.bitPosition >= this$static.bitCount) {
@@ -16642,25 +17471,25 @@ function SeqGenElm(xa, ya, xb, yb, f, st){
       for (i = 0; i < 32; i++)
         newData = (newData | oldData & (-2147483647 >> i != 0?1 << i:0)) << 24 >> 24;
       this.bitCount = 8;
-      this.data_0 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [newData]);
+      this.data_0 = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [newData]);
     }
      else {
       this.bitCount = __parseAndValidateInt($nextToken(st), 10);
-      this.data_0 = initUnidimensionalArray(I_classLit, $intern_15, 5, (this.bitCount / 32 | 0) + (this.bitCount % 32 != 0?1:0), 15, 1);
+      this.data_0 = initUnidimensionalArray(I_classLit, $intern_16, 5, (this.bitCount / 32 | 0) + (this.bitCount % 32 != 0?1:0), 15, 1);
       for (i = 0; i < this.data_0.length; i++)
         this.data_0[i] = __parseAndValidateInt($nextToken(st), 10);
     }
   }
    catch ($e0) {
     $e0 = toJava($e0);
-    if (!instanceOf($e0, 151))
+    if (!instanceOf($e0, 153))
       throw toJs($e0);
   }
   this.bitCount > this.data_0.length * 32 && (this.bitCount = this.data_0.length * 32);
 }
 
-defineClass(238, 9, $intern_17, SeqGenElm);
-_.dumpXml = function dumpXml_65(doc, elem){
+defineClass(242, 10, $intern_18, SeqGenElm);
+_.dumpXml = function dumpXml_67(doc, elem){
   var i, s;
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'bc', this.bitCount);
@@ -16686,11 +17515,11 @@ _.execute_0 = function execute_16(){
   }
 }
 ;
-_.getDumpType = function getDumpType_86(){
+_.getDumpType = function getDumpType_88(){
   return 188;
 }
 ;
-_.getPostCount = function getPostCount_60(){
+_.getPostCount = function getPostCount_62(){
   return (this.flags & 8) != 0?3:2;
 }
 ;
@@ -16698,19 +17527,19 @@ _.getVoltageDiff = function getVoltageDiff_19(){
   return this.volts[1];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_44(){
+_.getVoltageSourceCount = function getVoltageSourceCount_46(){
   return 1;
 }
 ;
-_.reset_0 = function reset_40(){
+_.reset_0 = function reset_43(){
   $reset_0(this);
   this.bitPosition = 0;
 }
 ;
-_.setupPins = function setupPins_27(){
+_.setupPins = function setupPins_28(){
   this.sizeX = 2;
   this.sizeY = 2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, (this.flags & 8) != 0?3:2, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, (this.flags & 8) != 0?3:2, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, '');
   this.pins[0].clock = true;
   this.pins[1] = new ChipElm$Pin(this, 1, 3, 'Q');
@@ -16721,13 +17550,13 @@ _.setupPins = function setupPins_27(){
 _.bitCount = 0;
 _.bitPosition = 0;
 _.clockstate = false;
-var Lcom_lushprojects_circuitjs1_client_SeqGenElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SeqGenElm', 238);
+var Lcom_lushprojects_circuitjs1_client_SeqGenElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SeqGenElm', 242);
 function $clinit_SevenSegDecoderElm(){
   $clinit_SevenSegDecoderElm = emptyMethod;
   $clinit_ChipElm();
-  symbols = stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 2), $intern_9, 14, 0, [stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, true, true, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, true, true, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, true, true, false, false, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, true, true, false, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, true, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, false, false, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, false, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, false, true, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, true, true, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, true, true, true, true, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, false, true, true, true])]);
-  symbols14 = stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 2), $intern_9, 14, 0, [stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false, false, true, false, false, false, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, true, true, false, false, false, false, false, true, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, true, true, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, false, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, true, true, false, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, false, false, false, false, false, true, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, false, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, false, false, false, true, false, true, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, true, true, true, false, false, false, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, false, false, false, true, false, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, false, false, false, true, true, false, false, false, true, false, false, false, true])]);
-  symbols16 = stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 2), $intern_9, 14, 0, [stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, true, true, false, false, true, false, false, false, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, false, true, true, false, false, false, false, false, false, true, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, false, true, true, true, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [false, false, true, true, false, false, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, true, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, true, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, false, false, false, false, false, false, false, true, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, false, false, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false, false, false, true, false, true, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, false, true, true, true, true, false, false, false, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, true, true, true, true, false, false, false, true, false, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, false, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_21, 5, 16, [true, true, false, false, false, false, true, true, false, false, false, true, false, false, false, true])]);
+  symbols = stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 2), $intern_10, 14, 0, [stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, true, true, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, true, true, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, true, true, false, false, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, true, true, false, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, true, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, false, false, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, false, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, false, true, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, true, true, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, true, true, true, true, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, true, true, true, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, false, true, true, true])]);
+  symbols14 = stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 2), $intern_10, 14, 0, [stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false, false, true, false, false, false, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, true, true, false, false, false, false, false, true, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, true, true, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, false, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, true, true, false, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, false, false, false, false, false, true, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, false, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, false, false, false, true, false, true, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, true, true, true, false, false, false, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, false, false, false, true, false, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, false, false, false, true, true, false, false, false, true, false, false, false, true])]);
+  symbols16 = stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 2), $intern_10, 14, 0, [stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, true, true, false, false, true, false, false, false, true, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, false, true, true, false, false, false, false, false, false, true, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, false, true, true, true, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false, false, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [false, false, true, true, false, false, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, true, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, true, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, false, false, false, false, false, false, false, true, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, false, false, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false, false, false, true, false, true, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, false, true, true, true, true, false, false, false, false, false, false, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, true, true, true, true, false, false, false, true, false, false, false, true, false, false]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, false, true, true, true, true, false, false, false, true, false, false, false, true]), stampJavaTypeInfo(getClassLiteralForArray(Z_classLit, 1), $intern_22, 5, 16, [true, true, false, false, false, false, true, true, false, false, false, true, false, false, false, true])]);
 }
 
 function $getSegmentCount(this$static){
@@ -16738,7 +17567,7 @@ function $getSegmentCount(this$static){
   return 7;
 }
 
-function $setupPins_12(this$static){
+function $setupPins_13(this$static){
   var i, inputPinsY, outputPinsY, segCount, segCount0;
   segCount0 = $getSegmentCount(this$static);
   this$static.bits = 4;
@@ -16746,14 +17575,14 @@ function $setupPins_12(this$static){
   inputPinsY = this$static.bitOrder == 2?1:4;
   outputPinsY = this$static.bitOrder == 2?1:segCount0;
   this$static.sizeY = $wnd.Math.max(outputPinsY, inputPinsY + ((this$static.flags & 2) != 0?1:0));
-  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, (segCount = $getSegmentCount(this$static) , segCount + 4 + ((this$static.flags & 2) != 0?1:0)), 0, 1);
+  this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, (segCount = $getSegmentCount(this$static) , segCount + 4 + ((this$static.flags & 2) != 0?1:0)), 0, 1);
   $makeBitPins(this$static, 4, 0, 2, segCount0, 'I', false, false, true);
   if (this$static.bitOrder == 2) {
     $makeBitPins(this$static, segCount0, 0, 3, 0, 'seg', true, false, false);
   }
    else {
     for (i = 0; i < segCount0; i++) {
-      this$static.pins[i] = new ChipElm$Pin(this$static, i, 3, String.fromCharCode(97 + i & $intern_14));
+      this$static.pins[i] = new ChipElm$Pin(this$static, i, 3, String.fromCharCode(97 + i & $intern_15));
       this$static.pins[i].output = true;
     }
   }
@@ -16766,7 +17595,7 @@ function SevenSegDecoderElm(xa, ya, xb, yb, f, st){
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   try {
     this.segmentType = __parseAndValidateInt($nextToken(st), 10);
-    $setupPins_12(this);
+    $setupPins_13(this);
     $setPoints_0(this);
   }
    catch ($e0) {
@@ -16776,8 +17605,8 @@ function SevenSegDecoderElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(143, 9, {9:1, 4:1, 7:1, 143:1}, SevenSegDecoderElm);
-_.dumpXml = function dumpXml_66(doc, elem){
+defineClass(144, 10, {10:1, 4:1, 7:1, 144:1}, SevenSegDecoderElm);
+_.dumpXml = function dumpXml_68(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'sgt', this.segmentType);
 }
@@ -16805,30 +17634,30 @@ _.execute_0 = function execute_17(){
   }
 }
 ;
-_.getDumpType = function getDumpType_87(){
+_.getDumpType = function getDumpType_89(){
   return 197;
 }
 ;
-_.getPostCount = function getPostCount_61(){
+_.getPostCount = function getPostCount_63(){
   var segCount;
   return segCount = $getSegmentCount(this) , segCount + 4 + ((this.flags & 2) != 0?1:0);
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_45(){
+_.getVoltageSourceCount = function getVoltageSourceCount_47(){
   return $getSegmentCount(this);
 }
 ;
-_.needsBits = function needsBits_9(){
+_.needsBits = function needsBits_10(){
   return false;
 }
 ;
-_.setupPins = function setupPins_28(){
-  $setupPins_12(this);
+_.setupPins = function setupPins_29(){
+  $setupPins_13(this);
 }
 ;
 _.segmentType = 0;
 var symbols, symbols14, symbols16;
-var Lcom_lushprojects_circuitjs1_client_SevenSegDecoderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SevenSegDecoderElm', 143);
+var Lcom_lushprojects_circuitjs1_client_SevenSegDecoderElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SevenSegDecoderElm', 144);
 function $setPinCount(this$static){
   this$static.segmentCount = this$static.baseSegmentCount;
   this$static.extraSegment > 0 && ++this$static.segmentCount;
@@ -16841,11 +17670,11 @@ function $setPinCount(this$static){
     this$static.commonPin = this$static.pinCount - 1;
   }
   $allocNodes(this$static);
-  $setupPins_13(this$static);
+  $setupPins_14(this$static);
   $setPoints_0(this$static);
 }
 
-function $setupPins_13(this$static){
+function $setupPins_14(this$static){
   var backwardCompatibility, i, s, segmentPinsOnLeftSide, side;
   if (this$static.pinCount == 0)
     return;
@@ -16855,7 +17684,7 @@ function $setupPins_13(this$static){
   if (this$static.bitOrder == 2) {
     this$static.sizeX = this$static.baseSegmentCount == 7?4:5;
     this$static.sizeY = this$static.baseSegmentCount == 7?4:6;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.pinCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.pinCount, 0, 1);
     $makeBitPins(this$static, this$static.segmentCount, 0, 2, 0, 'I', false, false, false);
     this$static.commonPin > 0 && (this$static.pins[this$static.commonPin] = new ChipElm$Pin(this$static, 1, 2, this$static.diodeDirection == 1?'gnd':'Vcc'));
   }
@@ -16869,13 +17698,13 @@ function $setupPins_13(this$static){
      else 
       this$static.sizeX = 5;
     this$static.pinCount > this$static.sizeY * 2 && ++this$static.sizeY;
-    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this$static.pinCount, 0, 1);
+    this$static.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this$static.pinCount, 0, 1);
     for (i = 0; i != segmentPinsOnLeftSide; i++)
-      this$static.pins[i] = new ChipElm$Pin(this$static, i, 2, String.fromCharCode(97 + i & $intern_14));
+      this$static.pins[i] = new ChipElm$Pin(this$static, i, 2, String.fromCharCode(97 + i & $intern_15));
     backwardCompatibility = this$static.segmentCount == 7 && this$static.diodeDirection == 0 && this$static.extraSegment == 0;
     s = backwardCompatibility?1:0;
     for (; i != this$static.segmentCount; i++)
-      this$static.pins[i] = new ChipElm$Pin(this$static, s++, backwardCompatibility?1:3, String.fromCharCode(97 + i & $intern_14));
+      this$static.pins[i] = new ChipElm$Pin(this$static, s++, backwardCompatibility?1:3, String.fromCharCode(97 + i & $intern_15));
     this$static.extraSegment == 1 && (this$static.pins[this$static.segmentCount - 1].text_0 = 'dp');
     if (this$static.commonPin > 0) {
       side = 3;
@@ -16906,8 +17735,8 @@ function SevenSegElm(xa, ya, xb, yb, f, st){
   $setPinCount(this);
 }
 
-defineClass(90, 9, {9:1, 4:1, 7:1, 90:1}, SevenSegElm);
-_.calculateCurrent = function calculateCurrent_30(){
+defineClass(91, 10, {10:1, 4:1, 7:1, 91:1}, SevenSegElm);
+_.calculateCurrent = function calculateCurrent_31(){
   var i, i0;
   if (this.diodeDirection == 0 || this.diodes == null) {
     for (i0 = 0; i0 != this.pinCount; i0++)
@@ -16930,30 +17759,30 @@ _.doStep = function doStep_45(){
     $doStep_0(this.diodes[i], this.diodeDirection * (this.volts[i] - this.volts[this.commonPin]));
 }
 ;
-_.dumpXml = function dumpXml_67(doc, elem){
+_.dumpXml = function dumpXml_69(doc, elem){
   $dumpXml(this, elem);
   dumpAttr_0(elem, 'ba', this.baseSegmentCount);
   dumpAttr_0(elem, 'ex', this.extraSegment);
   dumpAttr_0(elem, 'di', this.diodeDirection);
 }
 ;
-_.getConnection = function getConnection_35(n1, n2){
+_.getConnection = function getConnection_36(n1, n2){
   return this.diodeDirection != 0;
 }
 ;
-_.getDumpType = function getDumpType_88(){
+_.getDumpType = function getDumpType_90(){
   return 157;
 }
 ;
-_.getPostCount = function getPostCount_62(){
+_.getPostCount = function getPostCount_64(){
   return this.pinCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_46(){
+_.getVoltageSourceCount = function getVoltageSourceCount_48(){
   return 0;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_18(){
+_.getXmlDumpType = function getXmlDumpType_21(){
   return 'ssd';
 }
 ;
@@ -16961,16 +17790,16 @@ _.nonLinear_0 = function nonLinear_24(){
   return this.diodeDirection != 0;
 }
 ;
-_.setupPins = function setupPins_29(){
-  $setupPins_13(this);
+_.setupPins = function setupPins_30(){
+  $setupPins_14(this);
 }
 ;
-_.stamp = function stamp_57(){
+_.stamp = function stamp_58(){
   var i, model;
   $stamp(this);
   if (this.diodeDirection == 0)
     return;
-  this.diodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Diode_2_classLit, $intern_9, 32, this.segmentCount, 0, 1);
+  this.diodes = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Diode_2_classLit, $intern_10, 32, this.segmentCount, 0, 1);
   model = getModelWithName_1('default-led');
   for (i = 0; i != this.segmentCount; i++) {
     this.diodes[i] = new Diode(sim);
@@ -16979,8 +17808,8 @@ _.stamp = function stamp_57(){
   }
 }
 ;
-_.stepFinished = function stepFinished_18(){
-  this.commonPin > 0 && $wnd.Math.abs(this.pins[this.commonPin].current_0) > $intern_40 && $stop(sim, 'max current exceeded');
+_.stepFinished = function stepFinished_19(){
+  this.commonPin > 0 && $wnd.Math.abs(this.pins[this.commonPin].current_0) > $intern_41 && $stop(sim, 'max current exceeded');
 }
 ;
 _.baseSegmentCount = 0;
@@ -16989,7 +17818,7 @@ _.diodeDirection = 0;
 _.extraSegment = 0;
 _.pinCount = 0;
 _.segmentCount = 0;
-var Lcom_lushprojects_circuitjs1_client_SevenSegElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SevenSegElm', 90);
+var Lcom_lushprojects_circuitjs1_client_SevenSegElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SevenSegElm', 91);
 function $addChildElms(this$static, list){
   var ce, ce$iterator, childList, cn, cnl, i, nodeCount;
   for (ce$iterator = new ArrayList$1(list.arrayList); ce$iterator.i < ce$iterator.this$01.array.length;) {
@@ -17035,7 +17864,7 @@ function $applySolvedRightSide(this$static, m){
     j < m.nodeCount && (m.nodeVoltages[j] = res);
   }
   for (j = 0; j != m.voltageSourceList.arrayList.array.length; j++) {
-    vs = castTo($get_2(m.voltageSourceList, j), 38);
+    vs = castTo($get_2(m.voltageSourceList, j), 37);
     res = m.rightSide[vs.row - 1];
     isNaN(res) || vs.elm.setCurrent(vs, res);
   }
@@ -17045,7 +17874,7 @@ function $applySolvedRightSide(this$static, m){
 function $calcWireCurrents(this$static){
   var ce, cur, i, j, p, ws;
   for (i = 0; i != this$static.wireInfoList.arrayList.array.length; i++) {
-    ws = castTo($get_2(this$static.wireInfoList, i), 52);
+    ws = castTo($get_2(this$static.wireInfoList, i), 53);
     cur = 0;
     if (ws.post_0 == 0) {
       p = ws.wire.getPost(ws.bit);
@@ -17058,7 +17887,7 @@ function $calcWireCurrents(this$static){
       if (ws.endpoint1 != null && $startsWith(ws.endpoint1, 'label:')) {
         if (ws.labelNeighbors)
           for (j = 0; j != ws.labelNeighbors.arrayList.array.length; j++)
-            cur += castTo($get_2(ws.labelNeighbors, j), 52).current_0;
+            cur += castTo($get_2(ws.labelNeighbors, j), 53).current_0;
       }
        else {
         p = ws.wire.getConnectedPost_0(ws.bit);
@@ -17080,7 +17909,7 @@ function $calcWireInfo(this$static){
   this$static.wireInfoResolved = new HashMap;
   labelMap = new HashMap;
   for (i = 0; i != this$static.wireInfoList.arrayList.array.length; i++) {
-    ws = castTo($get_2(this$static.wireInfoList, i), 52);
+    ws = castTo($get_2(this$static.wireInfoList, i), 53);
     if (ws.endpoint1 != null && $startsWith(ws.endpoint1, 'label:')) {
       list = castTo($getStringValue(labelMap, ws.endpoint1), 17);
       if (!list) {
@@ -17091,7 +17920,7 @@ function $calcWireInfo(this$static){
     }
   }
   for (i = 0; i != this$static.wireInfoList.arrayList.array.length; i++) {
-    ws = castTo($get_2(this$static.wireInfoList, i), 52);
+    ws = castTo($get_2(this$static.wireInfoList, i), 53);
     wire = ws.wire;
     cn1 = $getNode(wire, ws.bit);
     if (!cn1) {
@@ -17104,7 +17933,7 @@ function $calcWireInfo(this$static){
     neighbors1 = new Vector;
     labelNeighbors = new Vector;
     isReady0 = true;
-    isReady1 = !instanceOf(wire, 42);
+    isReady1 = !instanceOf(wire, 43);
     for (j = 0; j != cn1.links_0.arrayList.array.length; j++) {
       cnl = castTo($get_2(cn1.links_0, j), 31);
       ce = cnl.elm;
@@ -17119,7 +17948,7 @@ function $calcWireInfo(this$static){
         continue;
       ptKey = pt.x_0 + ',' + pt.y_0 + ',' + pt.z_0;
       neighborBit = cnl.num % ce.getBusWidth();
-      notReady = ce.isRemovableWire() && (bits = castTo($get(this$static.wireInfoResolved, ce), 108) , !(!!bits && $contains_0(bits, valueOf(neighborBit))));
+      notReady = ce.isRemovableWire() && (bits = castTo($get(this$static.wireInfoResolved, ce), 109) , !(!!bits && $contains_0(bits, valueOf(neighborBit))));
       if (ws.endpoint0 != null && $equals_0(ws.endpoint0, ptKey)) {
         $add(neighbors0.arrayList, ce);
         notReady && (isReady0 = false);
@@ -17133,7 +17962,7 @@ function $calcWireInfo(this$static){
       peers = castTo($getStringValue(labelMap, ws.endpoint1), 17);
       if (peers) {
         for (j = 0; j != peers.arrayList.array.length; j++) {
-          other = (checkArrayElementIndex(j, peers.arrayList.array.length) , castTo($get_0(peers.arrayList, j), 52));
+          other = (checkArrayElementIndex(j, peers.arrayList.array.length) , castTo($get_0(peers.arrayList, j), 53));
           if (other == ws)
             continue;
           notReady = !$isWireInfoResolved(this$static, other.wire, other.bit);
@@ -17148,7 +17977,7 @@ function $calcWireInfo(this$static){
       $setWireInfoResolved(this$static, wire, ws.bit);
       moved = 0;
     }
-     else if (isReady1 && (ws.endpoint1 != null || !instanceOf(wire, 42))) {
+     else if (isReady1 && (ws.endpoint1 != null || !instanceOf(wire, 43))) {
       ws.neighbors = neighbors1;
       ws.labelNeighbors = labelNeighbors;
       ws.post_0 = 1;
@@ -17156,14 +17985,14 @@ function $calcWireInfo(this$static){
       moved = 0;
     }
      else {
-      $add_2(this$static.wireInfoList, castTo($remove_3(this$static.wireInfoList, i--), 52));
+      $add_2(this$static.wireInfoList, castTo($remove_3(this$static.wireInfoList, i--), 53));
       ++moved;
       if (moved > this$static.wireInfoList.arrayList.array.length * 2) {
         console_1('wire loop detected, ' + this$static.wireInfoList.arrayList.array.length + ' wires total, unresolved:');
         for (k = i; k < this$static.wireInfoList.arrayList.array.length; k++) {
           if (k < 0)
             continue;
-          wk = castTo($get_2(this$static.wireInfoList, k), 52);
+          wk = castTo($get_2(this$static.wireInfoList, k), 53);
           console_1('  unresolved: ' + $getSimpleName(wk.wire.___clazz) + ' bit=' + wk.bit + ' ep0=' + wk.endpoint0 + ' ep1=' + wk.endpoint1 + ' resolved=' + $get(this$static.wireInfoResolved, wk.wire));
         }
         $stop(this$static, 'wire loop detected');
@@ -17177,7 +18006,7 @@ function $calcWireInfo(this$static){
 function $calculateClosures(this$static){
   var ce, ci, ci0, closureCount, closureIndex, cn, cnl, i, j, k, kn, m, n, nodeStr, post1, stack_0, totalNodes;
   totalNodes = this$static.nodeList.arrayList.array.length;
-  closureIndex = initUnidimensionalArray(I_classLit, $intern_15, 5, totalNodes, 15, 1);
+  closureIndex = initUnidimensionalArray(I_classLit, $intern_16, 5, totalNodes, 15, 1);
   for (i = 1; i != totalNodes; i++)
     closureIndex[i] = -1;
   closureCount = 0;
@@ -17188,7 +18017,7 @@ function $calculateClosures(this$static){
     $add_2(stack_0, valueOf(i));
     closureIndex[i] = closureCount;
     while (stack_0.arrayList.array.length != 0) {
-      n = castTo($remove_3(stack_0, stack_0.arrayList.array.length - 1), 19).value_0;
+      n = castTo($remove_3(stack_0, stack_0.arrayList.array.length - 1), 18).value_0;
       cn = $getCircuitNode(this$static, n);
       for (j = 0; j != cn.links_0.arrayList.array.length; j++) {
         cnl = castTo($get_2(cn.links_0, j), 31);
@@ -17212,7 +18041,7 @@ function $calculateClosures(this$static){
     ++closureCount;
   }
   closureCount == 0 && (closureCount = 1);
-  this$static.matrices = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitMatrix_2_classLit, $intern_9, 156, closureCount, 0, 1);
+  this$static.matrices = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitMatrix_2_classLit, $intern_10, 159, closureCount, 0, 1);
   for (i = 0; i != closureCount; i++)
     this$static.matrices[i] = new CircuitMatrix;
   for (i = 1; i != totalNodes; i++) {
@@ -17252,7 +18081,7 @@ function $calculateWireClosureForList(this$static, list){
     bw = ce.getBusWidth();
     for (j = 0; j < bw; j++) {
       p0 = ce.getPost(j);
-      cn = castTo(getEntryValueOrNull($getEntry(nm.hashCodeMap, p0)), 51);
+      cn = castTo(getEntryValueOrNull($getEntry(nm.hashCodeMap, p0)), 52);
       p1 = ce.getConnectedPost_0(j);
       if (!p1) {
         if (!cn) {
@@ -17261,7 +18090,7 @@ function $calculateWireClosureForList(this$static, list){
         }
         continue;
       }
-      cn2 = castTo(getEntryValueOrNull($getEntry(nm.hashCodeMap, p1)), 51);
+      cn2 = castTo(getEntryValueOrNull($getEntry(nm.hashCodeMap, p1)), 52);
       if (!!cn && !!cn2) {
         for (entry$iterator = new AbstractHashMap$EntrySetIterator((new AbstractHashMap$EntrySet(nm)).this$01); entry$iterator.hasNext;) {
           entry = $next(entry$iterator);
@@ -17287,13 +18116,13 @@ function $calculateWireClosureForList(this$static, list){
 function $connectUnconnectedNodes(this$static){
   var i, n;
   for (i = 0; i != this$static.unconnectedNodes.arrayList.array.length; i++) {
-    n = castTo($get_2(this$static.unconnectedNodes, i), 19).value_0;
-    $stampResistor(ground, castTo($get_2(this$static.nodeList, n), 27), $intern_29);
+    n = castTo($get_2(this$static.unconnectedNodes, i), 18).value_0;
+    $stampResistor(ground, castTo($get_2(this$static.nodeList, n), 27), $intern_31);
   }
 }
 
 function $detectBusWidths(this$static, list){
-  var bw, ce, changed, existing, i, i0, i1, j, key, labelWidthMap, ln, lw, propagated, pt, w, w1, w2, widthMap, wire;
+  var bs, bw, ce, changed, existing, i, i0, i1, j, key, labelWidthMap, ln, lw, p, propagated, pt, w, w1, w2, widthMap, wire;
   this$static.busMismatchList = new Vector;
   widthMap = new HashMap;
   for (i0 = 0; i0 < list.arrayList.array.length; i0++) {
@@ -17305,7 +18134,7 @@ function $detectBusWidths(this$static, list){
       if (w > 1) {
         pt = ce.getPost(j);
         key = new Point_0(pt.x_0, pt.y_0);
-        existing = castTo(getEntryValueOrNull($getEntry(widthMap.hashCodeMap, key)), 19);
+        existing = castTo(getEntryValueOrNull($getEntry(widthMap.hashCodeMap, key)), 18);
         !!existing && existing.value_0 != w && $add_2(this$static.busMismatchList, key);
         (!existing || w > existing.value_0) && $put(widthMap, key, valueOf(w));
       }
@@ -17317,16 +18146,16 @@ function $detectBusWidths(this$static, list){
     changed = false;
     for (i1 = 0; i1 < list.arrayList.array.length; i1++) {
       ce = (checkArrayElementIndex(i1, list.arrayList.array.length) , castTo($get_0(list.arrayList, i1), 4));
-      if (instanceOf(ce, 145)) {
-        wire = castTo(ce, 145);
-        w1 = castTo($get(widthMap, wire.point1), 19);
-        w2 = castTo($get(widthMap, wire.point2), 19);
+      if (instanceOf(ce, 146)) {
+        wire = castTo(ce, 146);
+        w1 = castTo($get(widthMap, wire.point1), 18);
+        w2 = castTo($get(widthMap, wire.point2), 18);
         w = 1;
         !!w1 && (w = w1.value_0);
         !!w2 && w2.value_0 > w && (w = w2.value_0);
         if (w != wire.busWidth) {
           wire.busWidth = w;
-          wire.currents = w > 1?initUnidimensionalArray(D_classLit, $intern_10, 5, w, 15, 1):null;
+          wire.currents_0 = w > 1?initUnidimensionalArray(D_classLit, $intern_11, 5, w, 15, 1):null;
           $allocNodes(wire);
           changed = true;
         }
@@ -17341,16 +18170,16 @@ function $detectBusWidths(this$static, list){
           }
         }
       }
-       else if (instanceOf(ce, 78)) {
-        ln = castTo(ce, 78);
-        w = castTo($get(widthMap, ln.point1), 19);
-        lw = castTo($getStringValue(labelWidthMap, ln.text_0), 19);
+       else if (instanceOf(ce, 79)) {
+        ln = castTo(ce, 79);
+        w = castTo($get(widthMap, ln.point1), 18);
+        lw = castTo($getStringValue(labelWidthMap, ln.text_0), 18);
         bw = 1;
         !!w && (bw = w.value_0);
         !!lw && lw.value_0 > bw && (bw = lw.value_0);
         if (bw != ln.busWidth) {
           ln.busWidth = bw;
-          ln.currents = bw > 1?initUnidimensionalArray(D_classLit, $intern_10, 5, bw, 15, 1):null;
+          ln.currents_0 = bw > 1?initUnidimensionalArray(D_classLit, $intern_11, 5, bw, 15, 1):null;
           $allocNodes(ln);
           changed = true;
         }
@@ -17365,6 +18194,17 @@ function $detectBusWidths(this$static, list){
           }
         }
       }
+       else if (instanceOf(ce, 147)) {
+        bs = castTo(ce, 147);
+        p = new Point_0(bs.pins[0].post_0.x_0, bs.pins[0].post_0.y_0);
+        bw = bs.bits;
+        w = castTo(getEntryValueOrNull($getEntry(widthMap.hashCodeMap, p)), 18);
+        !!w && w.value_0 != bw && $add_2(this$static.busMismatchList, p);
+        if (!w || w.value_0 < bw) {
+          $put(widthMap, p, valueOf(bw));
+          changed = true;
+        }
+      }
     }
   }
   for (i = 0; i < list.arrayList.array.length; i++) {
@@ -17376,7 +18216,7 @@ function $detectBusWidths(this$static, list){
       if (w > 1) {
         pt = ce.getPost(j);
         key = new Point_0(pt.x_0, pt.y_0);
-        propagated = castTo(getEntryValueOrNull($getEntry(widthMap.hashCodeMap, key)), 19);
+        propagated = castTo(getEntryValueOrNull($getEntry(widthMap.hashCodeMap, key)), 18);
         !!propagated && propagated.value_0 != w && $add_2(this$static.busMismatchList, key);
       }
     }
@@ -17386,7 +18226,7 @@ function $detectBusWidths(this$static, list){
 function $findUnconnectedNodes(this$static){
   var ce, closure, cn, cnl, found, hasGround, i, j, k, kn, n, post1, qHead, queue, s, scanFrom, totalNodes;
   totalNodes = this$static.nodeList.arrayList.array.length;
-  closure = initUnidimensionalArray(Z_classLit, $intern_21, 5, totalNodes, 16, 1);
+  closure = initUnidimensionalArray(Z_classLit, $intern_22, 5, totalNodes, 16, 1);
   this$static.unconnectedNodes = new Vector;
   this$static.nodesWithGroundConnection = new Vector;
   closure[0] = true;
@@ -17408,7 +18248,7 @@ function $findUnconnectedNodes(this$static){
   scanFrom = 1;
   for (;;) {
     if (qHead < queue.arrayList.array.length) {
-      n = castTo($get_2(queue, qHead++), 19).value_0;
+      n = castTo($get_2(queue, qHead++), 18).value_0;
       cn = $getCircuitNode(this$static, n);
       for (j = 0; j != cn.links_0.arrayList.array.length; j++) {
         cnl = castTo($get_2(cn.links_0, j), 31);
@@ -17462,7 +18302,7 @@ function $getElm(this$static, n){
 
 function $isWireInfoResolved(this$static, ce, bit){
   var bits;
-  bits = castTo($get(this$static.wireInfoResolved, ce), 108);
+  bits = castTo($get(this$static.wireInfoResolved, ce), 109);
   return !!bits && $contains_0(bits, valueOf(bit));
 }
 
@@ -17478,7 +18318,7 @@ function $makeNodeList(this$static){
     posts = ce.getPostCount();
     for (j = 0; j != posts; j++) {
       pt = ce.getPost(j);
-      cln = castTo($get(this$static.nodeMap, pt), 51);
+      cln = castTo($get(this$static.nodeMap, pt), 52);
       if (!cln || !cln.node) {
         cn = new CircuitNode;
         cn.index_0 = this$static.nodeList.arrayList.array.length;
@@ -17513,7 +18353,7 @@ function $makeNodeList(this$static){
     }
     vscount += ivs;
   }
-  this$static.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, vscount, 0, 1);
+  this$static.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, vscount, 0, 1);
 }
 
 function $preStampAndStampCircuit(this$static){
@@ -17577,7 +18417,7 @@ function $preStampCircuit(this$static){
   $calculateClosures(this$static);
   if (!$validateCircuit(this$static))
     return false;
-  vsPerMatrix = initUnidimensionalArray(I_classLit, $intern_15, 5, this$static.matrices.length, 15, 1);
+  vsPerMatrix = initUnidimensionalArray(I_classLit, $intern_16, 5, this$static.matrices.length, 15, 1);
   for (i = 0; i != this$static.voltageSourceCount; i++) {
     vs = this$static.voltageSources[i];
     !!vs.n1 && vs.n1 != ground && !!vs.n1.matrix?(vs.matrix = vs.n1.matrix):!!vs.n2 && vs.n2 != ground && !!vs.n2.matrix?(vs.matrix = vs.n2.matrix):(vs.matrix = $getNode(vs.elm, vs.elm.getPostCount() - 1).matrix);
@@ -17626,15 +18466,15 @@ function $runCircuit(this$static, didAnalyze, stepLimit, delayWireCurrents, obse
     this$static.lastIterTime = tm;
     return;
   }
-  if (!bounded && gte($intern_46, mul_0(steprate, sub_1(tm, this$static.lastIterTime))) && !didAnalyze)
+  if (!bounded && gte_0($intern_48, mul_0(steprate, sub_1(tm, this$static.lastIterTime))) && !didAnalyze)
     return;
   timeStepCountAtFrameStart = this$static.timeStepCount;
-  goodIterations = 100;
-  frameTimeLimit = round_int($intern_46 / this$static.app.minFrameRate);
+  goodIterations = bounded && this$static.adjustTimeStep?this$static.boundedGoodIterations:100;
+  frameTimeLimit = round_int($intern_48 / this$static.app.minFrameRate);
   for (iter = 1;; iter++) {
     if (goodIterations >= 3 && this$static.timeStep_0 < this$static.maxTimeStep) {
       this$static.timeStep_0 = $wnd.Math.min(this$static.timeStep_0 * 2, this$static.maxTimeStep);
-      console_1('timestep up = ' + this$static.timeStep_0 + ' at ' + this$static.t);
+      bounded || console_1('timestep up = ' + this$static.timeStep_0 + ' at ' + this$static.t);
       $stampCircuit(this$static);
       goodIterations = 0;
     }
@@ -17705,7 +18545,7 @@ function $runCircuit(this$static, didAnalyze, stepLimit, delayWireCurrents, obse
       goodIterations = 0;
       if (this$static.adjustTimeStep) {
         this$static.timeStep_0 /= 2;
-        console_1('timestep down to ' + this$static.timeStep_0 + ' at ' + this$static.t);
+        bounded || console_1('timestep down to ' + this$static.timeStep_0 + ' at ' + this$static.t);
       }
       if (this$static.timeStep_0 < this$static.minTimeStep || !this$static.adjustTimeStep) {
         console.log('convergence failed after ' + subiter + ' iterations');
@@ -17717,7 +18557,7 @@ function $runCircuit(this$static, didAnalyze, stepLimit, delayWireCurrents, obse
       $stampCircuit(this$static);
       continue;
     }
-    (subiter > 5 || this$static.timeStep_0 < this$static.maxTimeStep) && console_1('converged after ' + subiter + ' iterations, timeStep = ' + this$static.timeStep_0);
+    (!bounded || !this$static.adjustTimeStep) && (subiter > 5 || this$static.timeStep_0 < this$static.maxTimeStep) && console_1('converged after ' + subiter + ' iterations, timeStep = ' + this$static.timeStep_0);
     subiter < 3?++goodIterations:(goodIterations = 0);
     this$static.t += this$static.timeStep_0;
     this$static.timeStepAccum += this$static.timeStep_0;
@@ -17737,6 +18577,7 @@ function $runCircuit(this$static, didAnalyze, stepLimit, delayWireCurrents, obse
         m.lastNodeVoltages[i] = m.nodeVoltages[i];
     }
     if (bounded) {
+      this$static.adjustTimeStep && (this$static.boundedGoodIterations = goodIterations);
       keepGoing = !observer || $afterStep(observer, this$static.t, this$static.timeStep_0);
       if (++completedSteps >= stepLimit || !keepGoing)
         break;
@@ -17744,7 +18585,7 @@ function $runCircuit(this$static, didAnalyze, stepLimit, delayWireCurrents, obse
     }
     tm = fromDouble_0(Date.now());
     lit = tm;
-    if (gte((this$static.timeStepCount - timeStepCountAtFrameStart) * $intern_46, mul_0(steprate, sub_1(tm, this$static.lastIterTime))) || gt(sub_1(tm, null.$_nullField), frameTimeLimit))
+    if (gte_0((this$static.timeStepCount - timeStepCountAtFrameStart) * $intern_48, mul_0(steprate, sub_1(tm, this$static.lastIterTime))) || gt(sub_1(tm, null.$_nullField), frameTimeLimit))
       break;
     if (!this$static.app.simRunning)
       break;
@@ -17764,9 +18605,9 @@ function $setGroundNode(this$static, subcircuit){
   ground = cn;
   for (i = 0; i != this$static.elmList.arrayList.array.length; i++) {
     ce = $getElm(this$static, i);
-    if (instanceOf(ce, 42)) {
+    if (instanceOf(ce, 43)) {
       gotGround = true;
-      nme = castTo($get(this$static.nodeMap, ce.getPost(0)), 51);
+      nme = castTo($get(this$static.nodeMap, ce.getPost(0)), 52);
       nme.node = ground;
       break;
     }
@@ -17775,7 +18616,7 @@ function $setGroundNode(this$static, subcircuit){
   }
   if (!subcircuit && !gotGround && !!volt && !gotRail) {
     pt = volt.getPost(0);
-    cln = castTo($get(this$static.nodeMap, pt), 51);
+    cln = castTo($get(this$static.nodeMap, pt), 52);
     cln?(cln.node = ground):$put(this$static.nodeMap, pt, new SimulationManager$NodeMapEntry_0(ground));
   }
 }
@@ -17794,7 +18635,7 @@ function $setNodeVoltages(m, nv){
 
 function $setWireInfoResolved(this$static, ce, bit){
   var bits;
-  bits = castTo($get(this$static.wireInfoResolved, ce), 108);
+  bits = castTo($get(this$static.wireInfoResolved, ce), 109);
   if (!bits) {
     bits = new HashSet;
     $put(this$static.wireInfoResolved, ce, bits);
@@ -17812,13 +18653,13 @@ function $stampCircuit(this$static){
   for (i = 0; i != this$static.matrices.length; i++) {
     m = this$static.matrices[i];
     sz = m.size_0;
-    m.matrix = initMultidimensionalArray(D_classLit, [$intern_9, $intern_10], [11, 5], 15, [sz, sz], 2);
-    m.rightSide = initUnidimensionalArray(D_classLit, $intern_10, 5, sz, 15, 1);
-    m.origMatrix = initMultidimensionalArray(D_classLit, [$intern_9, $intern_10], [11, 5], 15, [sz, sz], 2);
-    m.origRightSide = initUnidimensionalArray(D_classLit, $intern_10, 5, sz, 15, 1);
-    m.permute = initUnidimensionalArray(I_classLit, $intern_15, 5, sz, 15, 1);
-    m.nodeVoltages = initUnidimensionalArray(D_classLit, $intern_10, 5, m.nodeCount, 15, 1);
-    (m.lastNodeVoltages == null || m.lastNodeVoltages.length != m.nodeCount) && (m.lastNodeVoltages = initUnidimensionalArray(D_classLit, $intern_10, 5, m.nodeCount, 15, 1));
+    m.matrix = initMultidimensionalArray(D_classLit, [$intern_10, $intern_11], [11, 5], 15, [sz, sz], 2);
+    m.rightSide = initUnidimensionalArray(D_classLit, $intern_11, 5, sz, 15, 1);
+    m.origMatrix = initMultidimensionalArray(D_classLit, [$intern_10, $intern_11], [11, 5], 15, [sz, sz], 2);
+    m.origRightSide = initUnidimensionalArray(D_classLit, $intern_11, 5, sz, 15, 1);
+    m.permute = initUnidimensionalArray(I_classLit, $intern_16, 5, sz, 15, 1);
+    m.nodeVoltages = initUnidimensionalArray(D_classLit, $intern_11, 5, m.nodeCount, 15, 1);
+    (m.lastNodeVoltages == null || m.lastNodeVoltages.length != m.nodeCount) && (m.lastNodeVoltages = initUnidimensionalArray(D_classLit, $intern_11, 5, m.nodeCount, 15, 1));
     m.nonLinear = false;
   }
   if (this$static.circuitNonLinear) {
@@ -17854,7 +18695,7 @@ function $stampCircuit(this$static){
       }
     }
   }
-  this$static.elmArr = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitElm_2_classLit, $intern_9, 4, this$static.elmList.arrayList.array.length, 0, 1);
+  this$static.elmArr = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_CircuitElm_2_classLit, $intern_10, 4, this$static.elmList.arrayList.array.length, 0, 1);
   for (i = 0; i != this$static.elmList.arrayList.array.length; i++) {
     this$static.elmArr[i] = castTo($get_2(this$static.elmList, i), 4);
   }
@@ -17959,13 +18800,13 @@ function $stampVoltageSource_1(vs){
 }
 
 function $stepCircuit(this$static, count){
-  if (count < 1 || count > $intern_45)
+  if (count < 1 || count > $intern_47)
     throw toJs(new IllegalArgumentException_0('Step count must be between 1 and 10000'));
   $runCircuit(this$static, false, count, false, null);
 }
 
 function $stepSampled(this$static, count, delayWireCurrents, observer){
-  if (count < 1 || count > $intern_45)
+  if (count < 1 || count > $intern_47)
     throw toJs(new IllegalArgumentException_0('Step count must be between 1 and 10000'));
   $runCircuit(this$static, false, count, delayWireCurrents, observer);
 }
@@ -18005,10 +18846,10 @@ function debugger_0(){
 
 function invertMatrix(a, n){
   var b, i, inva, ipvt, j;
-  ipvt = initUnidimensionalArray(I_classLit, $intern_15, 5, n, 15, 1);
+  ipvt = initUnidimensionalArray(I_classLit, $intern_16, 5, n, 15, 1);
   lu_factor_dense(a, n, ipvt);
-  b = initUnidimensionalArray(D_classLit, $intern_10, 5, n, 15, 1);
-  inva = initMultidimensionalArray(D_classLit, [$intern_9, $intern_10], [11, 5], 15, [n, n], 2);
+  b = initUnidimensionalArray(D_classLit, $intern_11, 5, n, 15, 1);
+  inva = initMultidimensionalArray(D_classLit, [$intern_10, $intern_11], [11, 5], 15, [n, n], 2);
   for (i = 0; i != n; i++) {
     for (j = 0; j != n; j++)
       b[j] = 0;
@@ -18046,7 +18887,7 @@ function lu_factor_dense(a, n, ipvt){
     if (row_all_zeros)
       return false;
   }
-  column = initUnidimensionalArray(D_classLit, $intern_10, 5, n, 15, 1);
+  column = initUnidimensionalArray(D_classLit, $intern_11, 5, n, 15, 1);
   for (j = 0; j != n; j++) {
     for (i = 0; i != j; i++) {
       row = a[i];
@@ -18133,8 +18974,9 @@ function pointKey(p){
   return p.x_0 + ',' + p.y_0 + ',' + p.z_0;
 }
 
-defineClass(210, 1, {}, SimulationManager);
+defineClass(212, 1, {}, SimulationManager);
 _.adjustTimeStep = false;
+_.boundedGoodIterations = 100;
 _.circuitNonLinear = false;
 _.converged = false;
 _.lastIterTime = 0;
@@ -18148,7 +18990,7 @@ _.timeStepCount = 0;
 _.usingSparse = false;
 _.voltageSourceCount = 0;
 var theSim;
-var Lcom_lushprojects_circuitjs1_client_SimulationManager_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SimulationManager', 210);
+var Lcom_lushprojects_circuitjs1_client_SimulationManager_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SimulationManager', 212);
 function SimulationManager$NodeMapEntry(){
   this.node = null;
 }
@@ -18157,8 +18999,8 @@ function SimulationManager$NodeMapEntry_0(n){
   this.node = n;
 }
 
-defineClass(51, 1, {51:1}, SimulationManager$NodeMapEntry, SimulationManager$NodeMapEntry_0);
-var Lcom_lushprojects_circuitjs1_client_SimulationManager$NodeMapEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SimulationManager/NodeMapEntry', 51);
+defineClass(52, 1, {52:1}, SimulationManager$NodeMapEntry, SimulationManager$NodeMapEntry_0);
+var Lcom_lushprojects_circuitjs1_client_SimulationManager$NodeMapEntry_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SimulationManager/NodeMapEntry', 52);
 function SimulationManager$WireSegment(w, b, ep0, ep1){
   this.wire = w;
   this.bit = b;
@@ -18166,28 +19008,28 @@ function SimulationManager$WireSegment(w, b, ep0, ep1){
   this.endpoint1 = ep1;
 }
 
-defineClass(52, 1, {52:1}, SimulationManager$WireSegment);
+defineClass(53, 1, {53:1}, SimulationManager$WireSegment);
 _.bit = 0;
 _.current_0 = 0;
 _.post_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_SimulationManager$WireSegment_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SimulationManager/WireSegment', 52);
+var Lcom_lushprojects_circuitjs1_client_SimulationManager$WireSegment_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SimulationManager/WireSegment', 53);
 function SipoShiftElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   var data_0, i;
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   this.clockstate = false;
-  data_0 = initUnidimensionalArray(Z_classLit, $intern_21, 5, this.bits, 16, 1);
+  data_0 = initUnidimensionalArray(Z_classLit, $intern_22, 5, this.bits, 16, 1);
   readBits(st, data_0);
   for (i = 0; i < this.bits; i++)
     this.pins[2 + i].value_0 = data_0[i];
 }
 
-defineClass(236, 9, $intern_17, SipoShiftElm);
+defineClass(240, 10, $intern_18, SipoShiftElm);
 _.defaultBitCount = function defaultBitCount_3(){
   return 8;
 }
 ;
-_.dumpXml = function dumpXml_68(doc, elem){
+_.dumpXml = function dumpXml_70(doc, elem){
   $dumpXml(this, elem);
 }
 ;
@@ -18203,27 +19045,27 @@ _.execute_0 = function execute_18(){
   }
 }
 ;
-_.getDumpType = function getDumpType_89(){
+_.getDumpType = function getDumpType_91(){
   return 189;
 }
 ;
-_.getPostCount = function getPostCount_63(){
+_.getPostCount = function getPostCount_65(){
   return 2 + this.bits;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_47(){
+_.getVoltageSourceCount = function getVoltageSourceCount_49(){
   return this.bits;
 }
 ;
-_.needsBits = function needsBits_10(){
+_.needsBits = function needsBits_11(){
   return true;
 }
 ;
-_.setupPins = function setupPins_30(){
+_.setupPins = function setupPins_31(){
   var i, pin, value_0;
   this.sizeX = this.bits + 1;
   this.sizeY = 3;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 2 + this.bits, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 2 + this.bits, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 1, 2, 'D');
   this.pins[1] = new ChipElm$Pin(this, 2, 2, '');
   this.pins[1].clock = true;
@@ -18237,7 +19079,7 @@ _.setupPins = function setupPins_30(){
 }
 ;
 _.clockstate = false;
-var Lcom_lushprojects_circuitjs1_client_SipoShiftElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SipoShiftElm', 236);
+var Lcom_lushprojects_circuitjs1_client_SipoShiftElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SipoShiftElm', 240);
 function SparkGapElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.onresistance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -18246,8 +19088,8 @@ function SparkGapElm(xa, ya, xb, yb, f, st){
   this.holdcurrent = $doubleValue(__parseAndValidateDouble($nextToken(st)));
 }
 
-defineClass(93, 4, {4:1, 7:1, 93:1}, SparkGapElm);
-_.calculateCurrent = function calculateCurrent_31(){
+defineClass(94, 4, {4:1, 7:1, 94:1}, SparkGapElm);
+_.calculateCurrent = function calculateCurrent_32(){
   var vd;
   vd = this.volts[0] - this.volts[1];
   this.current_1 = vd / this.resistance;
@@ -18258,7 +19100,7 @@ _.doStep = function doStep_46(){
   $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_69(doc, elem){
+_.dumpXml = function dumpXml_71(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'on', this.onresistance);
@@ -18267,7 +19109,7 @@ _.dumpXml = function dumpXml_69(doc, elem){
   dumpAttr(elem, 'ho', this.holdcurrent);
 }
 ;
-_.getDumpType = function getDumpType_90(){
+_.getDumpType = function getDumpType_92(){
   return 187;
 }
 ;
@@ -18275,12 +19117,12 @@ _.nonLinear_0 = function nonLinear_25(){
   return true;
 }
 ;
-_.reset_0 = function reset_41(){
+_.reset_0 = function reset_44(){
   $reset(this);
   this.state = false;
 }
 ;
-_.setPoints = function setPoints_60(){
+_.setPoints = function setPoints_62(){
   var p1;
   $setPoints(this);
   $calcLeads(this, 24);
@@ -18290,7 +19132,7 @@ _.setPoints = function setPoints_60(){
   $calcArrow(this.point2, p1, 8, 8);
 }
 ;
-_.stamp = function stamp_58(){
+_.stamp = function stamp_59(){
 }
 ;
 _.startIteration = function startIteration_17(){
@@ -18306,7 +19148,7 @@ _.offresistance = 0;
 _.onresistance = 0;
 _.resistance = 0;
 _.state = false;
-var Lcom_lushprojects_circuitjs1_client_SparkGapElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SparkGapElm', 93);
+var Lcom_lushprojects_circuitjs1_client_SparkGapElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SparkGapElm', 94);
 function StopTriggerElm(xa, ya, xb, yb, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, 0);
   this.triggerVoltage = __parseAndValidateDouble($nextToken(st));
@@ -18314,8 +19156,8 @@ function StopTriggerElm(xa, ya, xb, yb, st){
   this.delay = __parseAndValidateDouble($nextToken(st));
 }
 
-defineClass(50, 4, {4:1, 7:1, 50:1}, StopTriggerElm);
-_.dumpXml = function dumpXml_70(doc, elem){
+defineClass(51, 4, {4:1, 7:1, 51:1}, StopTriggerElm);
+_.dumpXml = function dumpXml_72(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'tv', this.triggerVoltage);
@@ -18323,11 +19165,11 @@ _.dumpXml = function dumpXml_70(doc, elem){
   dumpAttr(elem, 'dl', this.delay);
 }
 ;
-_.getDumpType = function getDumpType_91(){
+_.getDumpType = function getDumpType_93(){
   return 408;
 }
 ;
-_.getPostCount = function getPostCount_64(){
+_.getPostCount = function getPostCount_66(){
   return 1;
 }
 ;
@@ -18335,16 +19177,16 @@ _.getVoltageDiff = function getVoltageDiff_20(){
   return this.volts[0];
 }
 ;
-_.reset_0 = function reset_42(){
+_.reset_0 = function reset_45(){
   this.triggered = false;
 }
 ;
-_.setPoints = function setPoints_61(){
+_.setPoints = function setPoints_63(){
   $setPoints(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 8 / this.dn);
 }
 ;
-_.stepFinished = function stepFinished_19(){
+_.stepFinished = function stepFinished_20(){
   this.stopped = false;
   if (!this.triggered && (this.type_0 == 0 && this.volts[0] >= this.triggerVoltage || this.type_0 == 1 && this.volts[0] <= this.triggerVoltage)) {
     this.triggered = true;
@@ -18363,7 +19205,7 @@ _.triggerTime = 0;
 _.triggerVoltage = 0;
 _.triggered = false;
 _.type_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_StopTriggerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'StopTriggerElm', 50);
+var Lcom_lushprojects_circuitjs1_client_StopTriggerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'StopTriggerElm', 51);
 function $hasMoreTokens(this$static){
   if (!this$static.retDelims) {
     while (this$static.pos < this$static.len && $indexOf_0(this$static.delim, fromCodePoint($charAt(this$static.str, this$static.pos))) >= 0)
@@ -18405,12 +19247,12 @@ function StringTokenizer_1(str, delim, returnDelims){
   this.pos = 0;
 }
 
-defineClass(16, 1, {}, StringTokenizer, StringTokenizer_0, StringTokenizer_1);
+defineClass(15, 1, {}, StringTokenizer, StringTokenizer_0, StringTokenizer_1);
 _.len = 0;
 _.pos = 0;
 _.retDelims = false;
-var Lcom_lushprojects_circuitjs1_client_StringTokenizer_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'StringTokenizer', 16);
-function $reset_9(this$static){
+var Lcom_lushprojects_circuitjs1_client_StringTokenizer_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'StringTokenizer', 15);
+function $reset_10(this$static){
   this$static.frequency = this$static.minF;
   this$static.freqTime = 0;
   this$static.dir_0 = 1;
@@ -18441,15 +19283,15 @@ function SweepElm(xa, ya, xb, yb, f, st){
   this.maxF = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.maxV = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.sweepTime = $doubleValue(__parseAndValidateDouble($nextToken(st)));
-  $reset_9(this);
+  $reset_10(this);
 }
 
-defineClass(92, 4, {4:1, 7:1, 92:1}, SweepElm);
+defineClass(93, 4, {4:1, 7:1, 93:1}, SweepElm);
 _.doStep = function doStep_47(){
   $updateVoltageSource(this.voltSource_0, this.v);
 }
 ;
-_.dumpXml = function dumpXml_71(doc, elem){
+_.dumpXml = function dumpXml_73(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'mi', this.minF);
@@ -18458,47 +19300,51 @@ _.dumpXml = function dumpXml_71(doc, elem){
   dumpAttr(elem, 'sw', this.sweepTime);
 }
 ;
-_.getDumpType = function getDumpType_92(){
+_.getDumpType = function getDumpType_94(){
   return 170;
 }
 ;
-_.getPostCount = function getPostCount_65(){
+_.getPostCount = function getPostCount_67(){
   return 1;
+}
+;
+_.getPower = function getPower_10(){
+  return -this.volts[0] * this.current_1;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_21(){
   return this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_48(){
+_.getVoltageSourceCount = function getVoltageSourceCount_50(){
   return 1;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_19(){
+_.getXmlDumpType = function getXmlDumpType_22(){
   return 'sw';
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_18(n1){
+_.hasGroundConnection = function hasGroundConnection_19(n1){
   return true;
 }
 ;
-_.reset_0 = function reset_43(){
-  $reset_9(this);
+_.reset_0 = function reset_46(){
+  $reset_10(this);
 }
 ;
-_.setPoints = function setPoints_62(){
+_.setPoints = function setPoints_64(){
   $setPoints(this);
   this.lead1 = $interpPoint(this.point1, this.point2, 1 - 17 / this.dn);
 }
 ;
-_.stamp = function stamp_59(){
+_.stamp = function stamp_60(){
   $stampVoltageSource(ground, this.nodes[0], this.voltSource_0);
 }
 ;
 _.startIteration = function startIteration_18(){
   sim.timeStep_0 != this.savedTimeStep && $setParams(this);
   this.v = $wnd.Math.sin(this.freqTime) * this.maxV;
-  this.freqTime += this.frequency * 2 * $intern_23 * sim.timeStep_0;
+  this.freqTime += this.frequency * 2 * $intern_24 * sim.timeStep_0;
   this.frequency = this.frequency * this.fmul + this.fadd;
   if (this.frequency >= this.maxF && this.dir_0 == 1) {
     if ((this.flags & 2) != 0) {
@@ -18531,7 +19377,7 @@ _.minF = 0;
 _.savedTimeStep = 0;
 _.sweepTime = 0;
 _.v = 0;
-var Lcom_lushprojects_circuitjs1_client_SweepElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SweepElm', 92);
+var Lcom_lushprojects_circuitjs1_client_SweepElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'SweepElm', 93);
 function $hasCenterOff(this$static){
   return (this$static.flags & 1) != 0 && this$static.throwCount == 2;
 }
@@ -18550,24 +19396,24 @@ function Switch2Elm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(44, 24, {4:1, 7:1, 44:1, 24:1}, Switch2Elm);
-_.calculateCurrent = function calculateCurrent_32(){
+defineClass(45, 23, {4:1, 7:1, 45:1, 23:1}, Switch2Elm);
+_.calculateCurrent = function calculateCurrent_33(){
   this.position == 2 && (this.flags & 1) != 0 && this.throwCount == 2?(this.current_1 = 0):this.resistance > 0 && (this.current_1 = (this.volts[0] - this.volts[this.position + 1]) / this.resistance);
 }
 ;
-_.dumpXml = function dumpXml_72(doc, elem){
-  $dumpXml_2(this, elem);
+_.dumpXml = function dumpXml_74(doc, elem){
+  $dumpXml_1(this, elem);
   dumpAttr_0(elem, 'li', this.link_0);
   dumpAttr_0(elem, 'th', this.throwCount);
 }
 ;
-_.getConnection = function getConnection_36(n1, n2){
+_.getConnection = function getConnection_37(n1, n2){
   if (this.position == 2 && (this.flags & 1) != 0 && this.throwCount == 2)
     return false;
   return $comparePair(n1, n2, 0, 1 + this.position);
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_28(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_30(n){
   if (n == 0)
     return -this.current_1;
   if (n == this.position + 1)
@@ -18575,35 +19421,35 @@ _.getCurrentIntoNode = function getCurrentIntoNode_28(n){
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_93(){
+_.getDumpType = function getDumpType_95(){
   return 83;
 }
 ;
-_.getPost = function getPost_22(n){
+_.getPost = function getPost_23(n){
   return n == 0?this.point1:this.swposts[n - 1];
 }
 ;
-_.getPostCount = function getPostCount_66(){
+_.getPostCount = function getPostCount_68(){
   return 1 + this.throwCount;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_49(){
+_.getVoltageSourceCount = function getVoltageSourceCount_51(){
   if (this.position == 2 && (this.flags & 1) != 0 && this.throwCount == 2)
     return 0;
   return this.resistance > 0?0:1;
 }
 ;
-_.isRemovableWire = function isRemovableWire_7(){
+_.isRemovableWire = function isRemovableWire_9(){
   return false;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_9(){
+_.isWireEquivalent = function isWireEquivalent_11(){
   return this.resistance == 0;
 }
 ;
-_.setPoints = function setPoints_63(){
+_.setPoints = function setPoints_65(){
   var hs, i;
-  $setPoints_4(this);
+  $setPoints_3(this);
   $calcLeads(this, 32);
   this.swposts = $newPointArray(this.throwCount);
   this.swpoles = $newPointArray(2 + this.throwCount);
@@ -18616,12 +19462,12 @@ _.setPoints = function setPoints_63(){
   this.swpoles[i] = this.lead2;
 }
 ;
-_.setVoltageSource = function setVoltageSource_15(n, v){
+_.setVoltageSource = function setVoltageSource_16(n, v){
   this.voltSource_0 = v;
   $setNodes(v, this.nodes[0], this.nodes[this.position + 1]);
 }
 ;
-_.stamp = function stamp_60(){
+_.stamp = function stamp_61(){
   if (this.position == 2 && (this.flags & 1) != 0 && this.throwCount == 2)
     return;
   this.resistance > 0?$stampResistor(this.nodes[0], this.nodes[this.position + 1], this.resistance):$stampVoltageSource_0(this.nodes[0], this.nodes[this.position + 1], this.voltSource_0, 0);
@@ -18635,7 +19481,7 @@ _.validate = function validate_17(){
     return true;
   fpi = new FindPathInfo(2, this, this.nodes[0], sim);
   if ($findPath(fpi, $getNode(this, 1 + this.position))) {
-    this.resistance = $intern_27;
+    this.resistance = $intern_28;
     return false;
   }
   return true;
@@ -18643,14 +19489,14 @@ _.validate = function validate_17(){
 ;
 _.link_0 = 0;
 _.throwCount = 0;
-var Lcom_lushprojects_circuitjs1_client_Switch2Elm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Switch2Elm', 44);
+var Lcom_lushprojects_circuitjs1_client_Switch2Elm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'Switch2Elm', 45);
 function TFlipFlopElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
   this.pins[2].value_0 = !this.pins[1].value_0;
 }
 
-defineClass(207, 9, $intern_17, TFlipFlopElm);
+defineClass(209, 10, $intern_18, TFlipFlopElm);
 _.execute_0 = function execute_19(){
   this.pins[3].value_0 && !this.lastClock && this.pins[0].value_0 && (this.pins[1].value_0 = !this.pins[1].value_0);
   (this.flags & 4) != 0 && this.pins[5].value_0 && (this.pins[1].value_0 = true);
@@ -18659,28 +19505,28 @@ _.execute_0 = function execute_19(){
   this.lastClock = this.pins[3].value_0;
 }
 ;
-_.getDumpType = function getDumpType_94(){
+_.getDumpType = function getDumpType_96(){
   return 193;
 }
 ;
-_.getPostCount = function getPostCount_67(){
+_.getPostCount = function getPostCount_69(){
   return 4 + ((this.flags & 2) != 0 || (this.flags & 4) != 0?1:0) + ((this.flags & 4) != 0?1:0);
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_50(){
+_.getVoltageSourceCount = function getVoltageSourceCount_52(){
   return 2;
 }
 ;
-_.reset_0 = function reset_44(){
+_.reset_0 = function reset_47(){
   $reset_0(this);
   this.volts[2] = this.highVoltage;
   this.pins[2].value_0 = true;
 }
 ;
-_.setupPins = function setupPins_31(){
+_.setupPins = function setupPins_32(){
   this.sizeX = 2;
   this.sizeY = 3;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 4 + ((this.flags & 2) != 0 || (this.flags & 4) != 0?1:0) + ((this.flags & 4) != 0?1:0), 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 4 + ((this.flags & 2) != 0 || (this.flags & 4) != 0?1:0) + ((this.flags & 4) != 0?1:0), 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'T');
   this.pins[1] = new ChipElm$Pin(this, 0, 3, 'Q');
   this.pins[1].output = this.pins[1].state = true;
@@ -18697,13 +19543,13 @@ _.setupPins = function setupPins_31(){
   }
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_TFlipFlopElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TFlipFlopElm', 207);
+var Lcom_lushprojects_circuitjs1_client_TFlipFlopElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TFlipFlopElm', 209);
 function TappedTransformerElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.inductance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.ratio = $doubleValue(__parseAndValidateDouble($nextToken(st)));
-  this.current_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, 4, 15, 1);
-  this.curcount = initUnidimensionalArray(D_classLit, $intern_10, 5, 4, 15, 1);
+  this.current_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 4, 15, 1);
+  this.curcount = initUnidimensionalArray(D_classLit, $intern_11, 5, 4, 15, 1);
   this.current_0[0] = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.current_0[1] = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   try {
@@ -18723,13 +19569,13 @@ function TappedTransformerElm(xa, ya, xb, yb, f, st){
     if (!instanceOf($e1, 13))
       throw toJs($e1);
   }
-  this.voltdiff = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
-  this.curSourceValue = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
-  this.a = initUnidimensionalArray(D_classLit, $intern_10, 5, 9, 15, 1);
+  this.voltdiff = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
+  this.curSourceValue = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
+  this.a = initUnidimensionalArray(D_classLit, $intern_11, 5, 9, 15, 1);
 }
 
 defineClass(121, 4, {4:1, 7:1, 121:1}, TappedTransformerElm);
-_.calculateCurrent = function calculateCurrent_33(){
+_.calculateCurrent = function calculateCurrent_34(){
   var i, j;
   this.voltdiff[0] = this.volts[0] - this.volts[1];
   this.voltdiff[1] = this.volts[2] - this.volts[3];
@@ -18748,7 +19594,7 @@ _.doStep = function doStep_48(){
   $stampCurrentSource(this.nodes[3], this.nodes[4], this.curSourceValue[2]);
 }
 ;
-_.dumpXml = function dumpXml_73(doc, elem){
+_.dumpXml = function dumpXml_75(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'in', this.inductance);
@@ -18756,7 +19602,7 @@ _.dumpXml = function dumpXml_73(doc, elem){
   dumpAttr(elem, 'co', this.couplingCoef);
 }
 ;
-_.getConnection = function getConnection_37(n1, n2){
+_.getConnection = function getConnection_38(n1, n2){
   if (n1 == 0 && n2 == 1 || n1 == 1 && n2 == 0)
     return true;
   if (n1 == 2 && n2 == 3 || n1 == 3 && n2 == 2)
@@ -18768,7 +19614,7 @@ _.getConnection = function getConnection_37(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_29(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_31(n){
   if (n == 0)
     return -this.current_0[0];
   if (n == 1)
@@ -18780,7 +19626,7 @@ _.getCurrentIntoNode = function getCurrentIntoNode_29(n){
   return this.current_0[2];
 }
 ;
-_.getDumpType = function getDumpType_95(){
+_.getDumpType = function getDumpType_97(){
   return 169;
 }
 ;
@@ -18788,24 +19634,24 @@ _.getMatrixConnection = function getMatrixConnection_13(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_23(n){
+_.getPost = function getPost_24(n){
   return this.ptEnds[n];
 }
 ;
-_.getPostCount = function getPostCount_68(){
+_.getPostCount = function getPostCount_70(){
   return 5;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_20(){
+_.getXmlDumpType = function getXmlDumpType_23(){
   return 'tt';
 }
 ;
-_.reset_0 = function reset_45(){
+_.reset_0 = function reset_48(){
   this.current_0[0] = this.current_0[1] = this.current_0[2] = this.current_0[3] = this.volts[0] = this.volts[1] = this.volts[2] = this.volts[3] = this.volts[4] = this.curcount[0] = this.curcount[1] = this.curcount[2] = 0;
   this.curSourceValue[0] = this.curSourceValue[1] = this.curSourceValue[2] = 0;
 }
 ;
-_.setPoints = function setPoints_64(){
+_.setPoints = function setPoints_66(){
   var b, cd, ce, hs, i;
   $setPoints(this);
   this.flip = (this.flags & 1) != 0?-1:1;
@@ -18832,7 +19678,7 @@ _.setPoints = function setPoints_64(){
   }
 }
 ;
-_.stamp = function stamp_61(){
+_.stamp = function stamp_62(){
   var det, i, l1, l2, m1, m2;
   l1 = this.inductance;
   l2 = this.inductance * this.ratio * this.ratio / 4;
@@ -18882,39 +19728,48 @@ function TestPointElm(xa, ya, xb, yb, st){
   this.rmsV = 0;
   this.maxV = 0;
   this.minV = 0;
+  this.frequency = 0;
+  this.period = 0;
   this.binaryLevel = 0;
+  this.pulseWidth = 0;
+  this.dutyCycle = 0;
+  this.selectedValue = 0;
   this.increasingV = true;
   this.decreasingV = true;
   this.meter = (new Integer_0($nextToken(st))).value_0;
   (this.flags & 1) != 0?(this.label_0 = unescape_0($nextToken(st))):(this.label_0 = 'TP');
 }
 
-defineClass(83, 4, {4:1, 7:1, 83:1}, TestPointElm);
-_.dumpXml = function dumpXml_74(doc, elem){
+defineClass(84, 4, {4:1, 7:1, 84:1}, TestPointElm);
+_.dumpXml = function dumpXml_76(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'me', this.meter);
   $equals_0(this.label_0, 'TP') || dumpAttr_1(elem, 'lb', this.label_0);
 }
 ;
-_.getDumpType = function getDumpType_96(){
+_.getDumpType = function getDumpType_98(){
   return 368;
 }
 ;
-_.getPostCount = function getPostCount_69(){
+_.getPostCount = function getPostCount_71(){
   return 1;
+}
+;
+_.getScopeValue = function getScopeValue_5(x_0){
+  return this.selectedValue;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_22(){
   return this.volts[0];
 }
 ;
-_.setPoints = function setPoints_65(){
+_.setPoints = function setPoints_67(){
   $setPoints(this);
   this.lead1 = new Point;
 }
 ;
-_.stepFinished = function stepFinished_20(){
+_.stepFinished = function stepFinished_21(){
   if (sim.timeStepCount == this.lastStepCount)
     return;
   this.lastStepCount = sim.timeStepCount;
@@ -18928,9 +19783,11 @@ _.stepFinished = function stepFinished_20(){
   }
   if (this.volts[0] < this.maxV && this.increasingV) {
     this.lastMaxV = this.maxV;
-    sub_1(fromDouble_0(Date.now()), this.periodStart);
+    this.periodLength = sub_1(fromDouble_0(Date.now()), this.periodStart);
     this.periodStart = fromDouble_0(Date.now());
-    sub_1(fromDouble_0(Date.now()), this.pulseStart);
+    this.period = toDouble_0(this.periodLength);
+    this.pulseWidth = toDouble_0(sub_1(fromDouble_0(Date.now()), this.pulseStart));
+    this.dutyCycle = this.pulseWidth / toDouble_0(this.periodLength);
     this.minV = this.volts[0];
     this.increasingV = false;
     this.decreasingV = true;
@@ -18969,11 +19826,44 @@ _.stepFinished = function stepFinished_20(){
    else {
     this.zerocount = 0;
   }
+  switch (this.meter) {
+    case 0:
+      this.selectedValue = this.volts[0];
+      break;
+    case 1:
+      this.selectedValue = this.rmsV;
+      break;
+    case 2:
+      this.selectedValue = this.lastMaxV;
+      break;
+    case 3:
+      this.selectedValue = this.lastMinV;
+      break;
+    case 4:
+      this.selectedValue = this.lastMaxV - this.lastMinV;
+      break;
+    case 5:
+      this.selectedValue = this.binaryLevel;
+      break;
+    case 6:
+      this.selectedValue = this.frequency;
+      break;
+    case 7:
+      this.selectedValue = this.period;
+      break;
+    case 8:
+      this.selectedValue = this.pulseWidth;
+      break;
+    case 9:
+      this.selectedValue = this.dutyCycle;
+  }
 }
 ;
 _.binaryLevel = 0;
 _.count = 0;
 _.decreasingV = false;
+_.dutyCycle = 0;
+_.frequency = 0;
 _.increasingV = false;
 _.lastMaxV = 0;
 _.lastMinV = 0;
@@ -18981,12 +19871,16 @@ _.lastStepCount = 0;
 _.maxV = 0;
 _.meter = 0;
 _.minV = 0;
+_.period = 0;
+_.periodLength = 0;
 _.periodStart = 0;
 _.pulseStart = 0;
+_.pulseWidth = 0;
 _.rmsV = 0;
+_.selectedValue = 0;
 _.total = 0;
 _.zerocount = 0;
-var Lcom_lushprojects_circuitjs1_client_TestPointElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TestPointElm', 83);
+var Lcom_lushprojects_circuitjs1_client_TestPointElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TestPointElm', 84);
 function $calcResistance_0(this$static, tempr){
   return toDouble_0(fromDouble_0($wnd.Math.round(this$static.r25 * $wnd.Math.exp(this$static.b25100 * (1 / (tempr + this$static.t0) - 1 / this$static.t25)))));
 }
@@ -19017,12 +19911,12 @@ function ThermistorNTCElm(xa, ya, xb, yb, f, st){
   this.sliderText = unescape_0($nextToken(st));
 }
 
-defineClass(89, 4, {4:1, 7:1, 89:1}, ThermistorNTCElm);
-_.calculateCurrent = function calculateCurrent_34(){
+defineClass(90, 4, {4:1, 7:1, 90:1}, ThermistorNTCElm);
+_.calculateCurrent = function calculateCurrent_35(){
   this.current_1 = (this.volts[0] - this.volts[1]) / this.resistance;
 }
 ;
-_.dumpXml = function dumpXml_75(doc, elem){
+_.dumpXml = function dumpXml_77(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'r25', this.r25);
@@ -19037,19 +19931,19 @@ _.execute = function execute_20(){
   $setPoints_16(this);
 }
 ;
-_.getDumpType = function getDumpType_97(){
+_.getDumpType = function getDumpType_99(){
   return 350;
 }
 ;
-_.getPostCount = function getPostCount_70(){
+_.getPostCount = function getPostCount_72(){
   return 2;
 }
 ;
-_.setPoints = function setPoints_66(){
+_.setPoints = function setPoints_68(){
   $setPoints_16(this);
 }
 ;
-_.stamp = function stamp_62(){
+_.stamp = function stamp_63(){
   this.temperature = toDouble_0(fromDouble_0($wnd.Math.round(this.position * (this.maxTempr - this.minTempr) + this.minTempr)));
   this.resistance = $calcResistance_0(this, this.temperature);
   $stampResistor(this.nodes[0], this.nodes[1], this.resistance);
@@ -19066,11 +19960,11 @@ _.rneg40 = 0;
 _.t0 = 0;
 _.t25 = 0;
 _.temperature = 0;
-var Lcom_lushprojects_circuitjs1_client_ThermistorNTCElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ThermistorNTCElm', 89);
+var Lcom_lushprojects_circuitjs1_client_ThermistorNTCElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ThermistorNTCElm', 90);
 function ThreePhaseMotorElm(xa, ya, xb, yb, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, 0);
-  this.coilNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [6, 1, 8, 3, 10, 5, 7, 9, 11, 12]);
-  this.angle = $intern_25;
+  this.coilNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [6, 1, 8, 3, 10, 5, 7, 9, 11, 12]);
+  this.angle = $intern_26;
   this.speed = 0;
   this.Rs = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.Rr = $doubleValue(__parseAndValidateDouble($nextToken(st)));
@@ -19089,12 +19983,12 @@ function ThreePhaseMotorElm(xa, ya, xb, yb, st){
      else 
       throw toJs($e0);
   }
-  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, 2, 0, 1);
-  this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, 5, 15, 1);
+  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, 2, 0, 1);
+  this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, 5, 15, 1);
 }
 
-defineClass(87, 4, {4:1, 7:1, 87:1}, ThreePhaseMotorElm);
-_.calculateCurrent = function calculateCurrent_35(){
+defineClass(88, 4, {4:1, 7:1, 88:1}, ThreePhaseMotorElm);
+_.calculateCurrent = function calculateCurrent_36(){
   var i, j, n1, n2, ni, val, voltdiff;
   if (this.nodeCurrents == null)
     return;
@@ -19128,7 +20022,7 @@ _.doStep = function doStep_49(){
   $updateVoltageSource(this.voltSources[1], -this.vs2value);
 }
 ;
-_.dumpXml = function dumpXml_76(doc, elem){
+_.dumpXml = function dumpXml_78(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'rs', this.Rs);
@@ -19140,17 +20034,17 @@ _.dumpXml = function dumpXml_76(doc, elem){
   dumpAttr(elem, 'j', this.J);
 }
 ;
-_.getConnection = function getConnection_38(n1, n2){
+_.getConnection = function getConnection_39(n1, n2){
   return true;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_30(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_32(n){
   if (n % 2 == 1)
     return this.coilCurrents[n / 2 | 0];
   return -this.coilCurrents[n / 2 | 0];
 }
 ;
-_.getDumpType = function getDumpType_98(){
+_.getDumpType = function getDumpType_100(){
   return 427;
 }
 ;
@@ -19158,30 +20052,30 @@ _.getInternalNodeCount = function getInternalNodeCount_13(){
   return 7;
 }
 ;
-_.getPost = function getPost_24(n){
+_.getPost = function getPost_25(n){
   return this.posts[n];
 }
 ;
-_.getPostCount = function getPostCount_71(){
+_.getPostCount = function getPostCount_73(){
   return 6;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_51(){
+_.getVoltageSourceCount = function getVoltageSourceCount_53(){
   return 2;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_19(n1){
+_.hasGroundConnection = function hasGroundConnection_20(n1){
   return false;
 }
 ;
-_.reset_0 = function reset_46(){
+_.reset_0 = function reset_49(){
   $reset(this);
   this.speed = 0;
-  this.coilCurSourceValues = initUnidimensionalArray(D_classLit, $intern_10, 5, 5, 15, 1);
-  this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, 5, 15, 1);
+  this.coilCurSourceValues = initUnidimensionalArray(D_classLit, $intern_11, 5, 5, 15, 1);
+  this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, 5, 15, 1);
 }
 ;
-_.setPoints = function setPoints_67(){
+_.setPoints = function setPoints_69(){
   var i, q;
   $setPoints(this);
   this.posts = $newPointArray(6);
@@ -19197,12 +20091,12 @@ _.setPoints = function setPoints_67(){
   $allocNodes(this);
 }
 ;
-_.setVoltageSource = function setVoltageSource_16(n, v){
+_.setVoltageSource = function setVoltageSource_17(n, v){
   this.voltSources[n] = v;
   n == 0?$setNodes(v, this.nodes[7], ground):$setNodes(v, this.nodes[11], ground);
 }
 ;
-_.stamp = function stamp_63(){
+_.stamp = function stamp_64(){
   var Lr2, coilInductances, couplingCoefs, i, j, k0, n001, n002, n003, n004, n005, n006, n007, ni1_ind, ni2_ind, nj1_ind, nj2_ind, ts;
   n001 = this.nodes[6];
   n002 = this.nodes[7];
@@ -19217,9 +20111,9 @@ _.stamp = function stamp_63(){
   $stampResistor(n004, ground, 1.5 * this.Rr);
   $stampResistor(n007, ground, 1.5 * this.Rr);
   Lr2 = this.Lr * 1.5;
-  coilInductances = stampJavaTypeInfo(getClassLiteralForArray(D_classLit, 1), $intern_10, 5, 15, [this.Ls, this.Ls, this.Ls, Lr2, Lr2]);
-  couplingCoefs = initMultidimensionalArray(D_classLit, [$intern_9, $intern_10], [11, 5], 15, [5, 5], 2);
-  this.xformMatrix = initMultidimensionalArray(D_classLit, [$intern_9, $intern_10], [11, 5], 15, [5, 5], 2);
+  coilInductances = stampJavaTypeInfo(getClassLiteralForArray(D_classLit, 1), $intern_11, 5, 15, [this.Ls, this.Ls, this.Ls, Lr2, Lr2]);
+  couplingCoefs = initMultidimensionalArray(D_classLit, [$intern_10, $intern_11], [11, 5], 15, [5, 5], 2);
+  this.xformMatrix = initMultidimensionalArray(D_classLit, [$intern_10, $intern_11], [11, 5], 15, [5, 5], 2);
   for (i = 0; i != 5; i++)
     this.xformMatrix[i][i] = coilInductances[i];
   k0 = this.Lm / $wnd.Math.sqrt(this.Ls * Lr2);
@@ -19246,9 +20140,9 @@ _.stamp = function stamp_63(){
   ;
   $stampVoltageSource(n002, ground, this.voltSources[0]);
   $stampVoltageSource(n006, ground, this.voltSources[1]);
-  (this.coilCurSourceValues == null || this.coilCurSourceValues.length != 5) && (this.coilCurSourceValues = initUnidimensionalArray(D_classLit, $intern_10, 5, 5, 15, 1));
-  (this.coilCurrents == null || this.coilCurrents.length != 5) && (this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, 5, 15, 1));
-  (this.nodeCurrents == null || this.nodeCurrents.length != 13) && (this.nodeCurrents = initUnidimensionalArray(D_classLit, $intern_10, 5, 13, 15, 1));
+  (this.coilCurSourceValues == null || this.coilCurSourceValues.length != 5) && (this.coilCurSourceValues = initUnidimensionalArray(D_classLit, $intern_11, 5, 5, 15, 1));
+  (this.coilCurrents == null || this.coilCurrents.length != 5) && (this.coilCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, 5, 15, 1));
+  (this.nodeCurrents == null || this.nodeCurrents.length != 13) && (this.nodeCurrents = initUnidimensionalArray(D_classLit, $intern_11, 5, 13, 15, 1));
 }
 ;
 _.startIteration = function startIteration_20(){
@@ -19275,23 +20169,23 @@ _.b = 0;
 _.speed = 0;
 _.vs1value = 0;
 _.vs2value = 0;
-var Lcom_lushprojects_circuitjs1_client_ThreePhaseMotorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ThreePhaseMotorElm', 87);
+var Lcom_lushprojects_circuitjs1_client_ThreePhaseMotorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ThreePhaseMotorElm', 88);
 function TimerElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(144, 9, {9:1, 4:1, 7:1, 144:1}, TimerElm);
-_.calculateCurrent = function calculateCurrent_36(){
+defineClass(145, 10, {10:1, 4:1, 7:1, 145:1}, TimerElm);
+_.calculateCurrent = function calculateCurrent_37(){
   var groundVolts;
   this.pins[3].current_0 = (this.volts[4] - this.volts[3]) / 5000;
   groundVolts = (this.flags & 4) != 0?this.volts[7]:0;
-  this.pins[4].current_0 = -(this.volts[4] - groundVolts) / $intern_45 - this.pins[3].current_0;
+  this.pins[4].current_0 = -(this.volts[4] - groundVolts) / $intern_47 - this.pins[3].current_0;
   this.pins[0].current_0 = this.out?0:-(this.volts[0] - groundVolts) / 10;
   this.pins[5].current_0 = -(this.volts[5] - (this.out?this.volts[3]:groundVolts));
   this.out && (this.pins[3].current_0 -= this.pins[5].current_0);
   if ((this.flags & 4) != 0) {
-    this.pins[7].current_0 = (this.volts[4] - groundVolts) / $intern_45;
+    this.pins[7].current_0 = (this.volts[4] - groundVolts) / $intern_47;
     this.out || (this.pins[7].current_0 += (this.volts[0] - groundVolts) / 10 + (this.volts[5] - groundVolts));
   }
 }
@@ -19305,7 +20199,7 @@ _.getDefaultFlags = function getDefaultFlags_0(){
   return 6;
 }
 ;
-_.getDumpType = function getDumpType_99(){
+_.getDumpType = function getDumpType_101(){
   return 165;
 }
 ;
@@ -19313,11 +20207,11 @@ _.getMatrixConnection = function getMatrixConnection_14(n1, n2){
   return true;
 }
 ;
-_.getPostCount = function getPostCount_72(){
+_.getPostCount = function getPostCount_74(){
   return (this.flags & 4) != 0?8:(this.flags & 2) != 0 || (this.flags & 4) != 0?7:6;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_52(){
+_.getVoltageSourceCount = function getVoltageSourceCount_54(){
   return 0;
 }
 ;
@@ -19325,10 +20219,10 @@ _.nonLinear_0 = function nonLinear_26(){
   return true;
 }
 ;
-_.setupPins = function setupPins_32(){
+_.setupPins = function setupPins_33(){
   this.sizeX = 3;
   this.sizeY = 5;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 8, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 8, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 1, 2, (this.flags & 8) == 0?'dis':'7');
   this.pins[1] = new ChipElm$Pin(this, 3, 2, (this.flags & 8) == 0?'tr':'2');
   this.pins[2] = new ChipElm$Pin(this, 4, 2, (this.flags & 8) == 0?'th':'6');
@@ -19340,10 +20234,10 @@ _.setupPins = function setupPins_32(){
   this.pins[7] = new ChipElm$Pin(this, 2, 1, (this.flags & 8) == 0?'gnd':'1');
 }
 ;
-_.stamp = function stamp_64(){
+_.stamp = function stamp_65(){
   this.ground = (this.flags & 4) != 0?this.nodes[7]:ground;
   $stampResistor(this.nodes[3], this.nodes[4], 5000);
-  $stampResistor(this.nodes[4], this.ground, $intern_45);
+  $stampResistor(this.nodes[4], this.ground, $intern_47);
 }
 ;
 _.startIteration = function startIteration_21(){
@@ -19363,16 +20257,16 @@ _.startIteration = function startIteration_21(){
 ;
 _.out = false;
 _.triggerSuppressed = false;
-var Lcom_lushprojects_circuitjs1_client_TimerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TimerElm', 144);
-function $reset_10(this$static){
+var Lcom_lushprojects_circuitjs1_client_TimerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TimerElm', 145);
+function $reset_11(this$static){
   if (sim.maxTimeStep == 0)
     return;
   this$static.lenSteps = round_int(this$static.delay / sim.maxTimeStep);
-  if (this$static.lenSteps > $intern_44)
+  if (this$static.lenSteps > $intern_46)
     this$static.voltageL = this$static.voltageR = null;
   else {
-    this$static.voltageL = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.lenSteps, 15, 1);
-    this$static.voltageR = initUnidimensionalArray(D_classLit, $intern_10, 5, this$static.lenSteps, 15, 1);
+    this$static.voltageL = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.lenSteps, 15, 1);
+    this$static.voltageR = initUnidimensionalArray(D_classLit, $intern_11, 5, this$static.lenSteps, 15, 1);
   }
   this$static.ptr = 0;
   $reset(this$static);
@@ -19385,10 +20279,10 @@ function TransLineElm(xa, ya, xb, yb, f, st){
   this.imped = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.width_0 = (new Integer_0($nextToken(st))).value_0;
   $nextToken(st);
-  $reset_10(this);
+  $reset_11(this);
 }
 
-defineClass(75, 4, {4:1, 7:1, 75:1}, TransLineElm);
+defineClass(76, 4, {4:1, 7:1, 76:1}, TransLineElm);
 _.doStep = function doStep_51(){
   var nextPtr;
   if (this.voltageL == null) {
@@ -19404,7 +20298,7 @@ _.doStep = function doStep_51(){
   }
 }
 ;
-_.dumpXml = function dumpXml_77(doc, elem){
+_.dumpXml = function dumpXml_79(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'de', this.delay);
@@ -19412,11 +20306,11 @@ _.dumpXml = function dumpXml_77(doc, elem){
   dumpAttr_0(elem, 'wi', this.width_0);
 }
 ;
-_.getConnection = function getConnection_39(n1, n2){
+_.getConnection = function getConnection_40(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_31(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_33(n){
   if (n == 0)
     return this.current1;
   if (n == 2)
@@ -19426,7 +20320,7 @@ _.getCurrentIntoNode = function getCurrentIntoNode_31(n){
   return this.current2;
 }
 ;
-_.getDumpType = function getDumpType_100(){
+_.getDumpType = function getDumpType_102(){
   return 171;
 }
 ;
@@ -19438,35 +20332,35 @@ _.getMatrixConnection = function getMatrixConnection_15(n1, n2){
   return n1 % 2 == n2 % 2;
 }
 ;
-_.getPost = function getPost_25(n){
+_.getPost = function getPost_26(n){
   return this.posts[n];
 }
 ;
-_.getPostCount = function getPostCount_73(){
+_.getPostCount = function getPostCount_75(){
   return 4;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_53(){
+_.getVoltageSourceCount = function getVoltageSourceCount_55(){
   return 2;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_21(){
+_.getXmlDumpType = function getXmlDumpType_24(){
   return 'tl';
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_20(n1){
+_.hasGroundConnection = function hasGroundConnection_21(n1){
   return false;
 }
 ;
-_.reset_0 = function reset_47(){
-  $reset_10(this);
+_.reset_0 = function reset_50(){
+  $reset_11(this);
 }
 ;
-_.setCurrent = function setCurrent_11(vs, c){
+_.setCurrent = function setCurrent_12(vs, c){
   vs == this.voltSource1?(this.current1 = c):(this.current2 = c);
 }
 ;
-_.setPoints = function setPoints_68(){
+_.setPoints = function setPoints_70(){
   var ds, p3, p4, sep;
   $setPoints(this);
   ds = this.dy == 0?sign_0(this.dx):-sign_0(this.dy);
@@ -19477,10 +20371,10 @@ _.setPoints = function setPoints_68(){
   $interpPoint_0(this.point1, this.point2, 1, -((this.width_0 / 2 | 0) - sep) * ds);
   $interpPoint_0(this.point1, this.point2, 0, -((this.width_0 / 2 | 0) + sep) * ds);
   $interpPoint_0(this.point1, this.point2, 1, -((this.width_0 / 2 | 0) + sep) * ds);
-  this.posts = stampJavaTypeInfo(getClassLiteralForArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, 1), $intern_12, 10, 0, [p3, p4, this.point1, this.point2]);
+  this.posts = stampJavaTypeInfo(getClassLiteralForArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, 1), $intern_13, 9, 0, [p3, p4, this.point1, this.point2]);
 }
 ;
-_.setVoltageSource = function setVoltageSource_17(n, v){
+_.setVoltageSource = function setVoltageSource_18(n, v){
   if (n == 0) {
     this.voltSource1 = v;
     $setNodes(v, this.nodes[4], this.nodes[0]);
@@ -19491,7 +20385,7 @@ _.setVoltageSource = function setVoltageSource_17(n, v){
   }
 }
 ;
-_.stamp = function stamp_65(){
+_.stamp = function stamp_66(){
   $stampVoltageSource(this.nodes[4], this.nodes[0], this.voltSource1);
   $stampVoltageSource(this.nodes[5], this.nodes[1], this.voltSource2);
   $stampResistor(this.nodes[2], this.nodes[4], this.imped);
@@ -19507,7 +20401,7 @@ _.startIteration = function startIteration_22(){
   this.voltageR[this.ptr] = this.volts[3] - this.volts[1] + this.volts[3] - this.volts[5];
 }
 ;
-_.stepFinished = function stepFinished_21(){
+_.stepFinished = function stepFinished_22(){
   if (sim.timeStepCount == this.lastStepCount)
     return;
   this.lastStepCount = sim.timeStepCount;
@@ -19522,7 +20416,7 @@ _.lastStepCount = 0;
 _.lenSteps = 0;
 _.ptr = 0;
 _.width_0 = 0;
-var Lcom_lushprojects_circuitjs1_client_TransLineElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TransLineElm', 75);
+var Lcom_lushprojects_circuitjs1_client_TransLineElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TransLineElm', 76);
 function $calcEffectiveInductance_0(l0, i, isat){
   var ratio;
   if (isat <= 0)
@@ -19546,8 +20440,8 @@ function TransformerElm(xa, ya, xb, yb, f, st){
   (this.flags & 8) != 0?(this.width_0 = -(32 > (xb - xa < 0?-(xb - xa):xb - xa)?32:xb - xa < 0?-(xb - xa):xb - xa)):(this.width_0 = 32 > (yb - ya < 0?-(yb - ya):yb - ya)?32:yb - ya < 0?-(yb - ya):yb - ya);
   this.inductance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.ratio = $doubleValue(__parseAndValidateDouble($nextToken(st)));
-  this.current_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
-  this.curcount = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
+  this.current_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
+  this.curcount = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
   this.current_0[0] = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.current_0[1] = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.couplingCoef = 0.999;
@@ -19564,7 +20458,7 @@ function TransformerElm(xa, ya, xb, yb, f, st){
 }
 
 defineClass(117, 4, {4:1, 7:1, 117:1}, TransformerElm);
-_.calculateCurrent = function calculateCurrent_37(){
+_.calculateCurrent = function calculateCurrent_38(){
   var voltdiff1, voltdiff2;
   voltdiff1 = this.volts[0] - this.volts[2];
   voltdiff2 = this.volts[1] - this.volts[3];
@@ -19583,7 +20477,7 @@ _.doStep = function doStep_52(){
   $stampCurrentSource(this.nodes[1], this.nodes[3], this.curSourceValue2);
 }
 ;
-_.dumpXml = function dumpXml_78(doc, elem){
+_.dumpXml = function dumpXml_80(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'in', this.inductance);
@@ -19593,7 +20487,7 @@ _.dumpXml = function dumpXml_78(doc, elem){
   this.saturationCurrent != 0 && dumpAttr(elem, 'isat', this.saturationCurrent);
 }
 ;
-_.getConnection = function getConnection_40(n1, n2){
+_.getConnection = function getConnection_41(n1, n2){
   if (n1 == 0 && n2 == 2 || n1 == 2 && n2 == 0)
     return true;
   if (n1 == 1 && n2 == 3 || n1 == 3 && n2 == 1)
@@ -19601,13 +20495,13 @@ _.getConnection = function getConnection_40(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_32(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_34(n){
   if (n < 2)
     return -this.current_0[n];
   return this.current_0[n - 2];
 }
 ;
-_.getDumpType = function getDumpType_101(){
+_.getDumpType = function getDumpType_103(){
   return 84;
 }
 ;
@@ -19615,11 +20509,11 @@ _.getMatrixConnection = function getMatrixConnection_16(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_26(n){
+_.getPost = function getPost_27(n){
   return this.ptEnds[n];
 }
 ;
-_.getPostCount = function getPostCount_74(){
+_.getPostCount = function getPostCount_76(){
   return 4;
 }
 ;
@@ -19627,11 +20521,11 @@ _.nonLinear_0 = function nonLinear_27(){
   return this.saturationCurrent > 0;
 }
 ;
-_.reset_0 = function reset_48(){
+_.reset_0 = function reset_51(){
   this.current_0[0] = this.current_0[1] = this.volts[0] = this.volts[1] = this.volts[2] = this.volts[3] = this.curcount[0] = this.curcount[1] = this.curSourceValue1 = this.curSourceValue2 = 0;
 }
 ;
-_.setPoints = function setPoints_69(){
+_.setPoints = function setPoints_71(){
   var cd, ce, dotp, i, vsign, x_0;
   $setPoints(this);
   (this.flags & 8) != 0?(this.point2.x_0 = this.point1.x_0):(this.point2.y_0 = this.point1.y_0);
@@ -19653,7 +20547,7 @@ _.setPoints = function setPoints_69(){
   }
   if (this.polarity == -1) {
     vsign = (this.flags & 8) != 0?-1:1;
-    this.dots = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_12, 10, 2, 0, 1);
+    this.dots = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, $intern_13, 9, 2, 0, 1);
     dotp = $wnd.Math.abs(7 / this.width_0);
     this.dots[0] = $interpPoint_0(this.ptCoil[0], this.ptCoil[2], dotp, -7 * this.dsign * vsign * this.flip);
     this.dots[1] = $interpPoint_0(this.ptCoil[3], this.ptCoil[1], dotp, -7 * this.dsign * vsign * this.flip);
@@ -19668,7 +20562,7 @@ _.setPoints = function setPoints_69(){
     this.dots = null;
 }
 ;
-_.stamp = function stamp_66(){
+_.stamp = function stamp_67(){
   var l1, l2, m;
   l1 = this.inductance;
   l2 = this.inductance * this.ratio * this.ratio;
@@ -19751,7 +20645,7 @@ function $dumpXml_8(this$static, doc){
   }
   this$static.transitTimeF != 0 && dumpAttr(elem, 'tf', this$static.transitTimeF);
   this$static.transitTimeR != 0 && dumpAttr(elem, 'tr', this$static.transitTimeR);
-  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 53), elem);
+  $appendChild(castTo(build(getDocumentElement(doc.jsObject)), 55), elem);
 }
 
 function $undump_1(this$static, st){
@@ -19873,7 +20767,7 @@ function createModelMap_1(){
 function getModelWithName_3(name_0){
   var lm;
   createModelMap_1();
-  lm = castTo($getStringValue(modelMap_2, name_0), 70);
+  lm = castTo($getStringValue(modelMap_2, name_0), 71);
   if (lm)
     return lm;
   lm = new TransistorModel;
@@ -19885,7 +20779,7 @@ function getModelWithName_3(name_0){
 function getModelWithNameOrCopy_1(name_0, oldmodel){
   var lm;
   createModelMap_1();
-  lm = castTo($getStringValue(modelMap_2, name_0), 70);
+  lm = castTo($getStringValue(modelMap_2, name_0), 71);
   if (lm)
     return lm;
   if (!oldmodel) {
@@ -19905,7 +20799,7 @@ function loadInternalModel_0(s){
   tm.builtIn = true;
 }
 
-defineClass(70, 1, {7:1, 70:1, 105:1}, TransistorModel, TransistorModel_0, TransistorModel_1);
+defineClass(71, 1, {7:1, 71:1, 106:1}, TransistorModel, TransistorModel_0, TransistorModel_1);
 _.BCleakCur = 0;
 _.BEleakCur = 0;
 _.betaR = 0;
@@ -19930,12 +20824,12 @@ _.satCur = 0;
 _.transitTimeF = 0;
 _.transitTimeR = 0;
 var modelMap_2;
-var Lcom_lushprojects_circuitjs1_client_TransistorModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TransistorModel', 70);
+var Lcom_lushprojects_circuitjs1_client_TransistorModel_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TransistorModel', 71);
 function TriStateElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.busWidth = 1;
   this.r_on = 0.1;
-  this.r_off = $intern_19;
+  this.r_off = $intern_20;
   this.r_off_ground = 0;
   this.highVoltage = 5;
   try {
@@ -19951,8 +20845,8 @@ function TriStateElm(xa, ya, xb, yb, f, st){
   }
 }
 
-defineClass(136, 4, {4:1, 7:1, 136:1}, TriStateElm);
-_.calculateCurrent = function calculateCurrent_38(){
+defineClass(137, 4, {4:1, 7:1, 137:1}, TriStateElm);
+_.calculateCurrent = function calculateCurrent_39(){
   var current10, current31, i, intNode, outNode;
   this.current_1 = 0;
   for (i = 0; i < this.busWidth; i++) {
@@ -19977,7 +20871,7 @@ _.doStep = function doStep_53(){
   }
 }
 ;
-_.dumpXml = function dumpXml_79(doc, elem){
+_.dumpXml = function dumpXml_81(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ron', this.r_on);
@@ -19987,17 +20881,17 @@ _.dumpXml = function dumpXml_79(doc, elem){
   this.busWidth != 1 && dumpAttr_0(elem, 'bw', this.busWidth);
 }
 ;
-_.getConnection = function getConnection_41(n1, n2){
+_.getConnection = function getConnection_42(n1, n2){
   return false;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_33(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_35(n){
   if (n >= this.busWidth && n < 2 * this.busWidth)
     return this.current_1 / this.busWidth;
   return 0;
 }
 ;
-_.getDumpType = function getDumpType_102(){
+_.getDumpType = function getDumpType_104(){
   return 180;
 }
 ;
@@ -20013,7 +20907,7 @@ _.getMatrixConnection = function getMatrixConnection_17(n1, n2){
   return false;
 }
 ;
-_.getPost = function getPost_27(n){
+_.getPost = function getPost_28(n){
   if (n < this.busWidth)
     return this.busWidth > 1?new Point_1(this.point1.x_0, this.point1.y_0, n):this.point1;
   if (n < 2 * this.busWidth)
@@ -20021,25 +20915,25 @@ _.getPost = function getPost_27(n){
   return this.point3;
 }
 ;
-_.getPostCount = function getPostCount_75(){
+_.getPostCount = function getPostCount_77(){
   return 2 * this.busWidth + 1;
 }
 ;
-_.getPostWidth = function getPostWidth_5(n){
+_.getPostWidth = function getPostWidth_6(n){
   if (n < 2 * this.busWidth)
     return this.busWidth;
   return 1;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_54(){
+_.getVoltageSourceCount = function getVoltageSourceCount_56(){
   return this.busWidth;
 }
 ;
-_.getXmlDumpType = function getXmlDumpType_22(){
+_.getXmlDumpType = function getXmlDumpType_25(){
   return 'ts';
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_21(n1){
+_.hasGroundConnection = function hasGroundConnection_22(n1){
   return n1 >= this.busWidth && n1 < 2 * this.busWidth;
 }
 ;
@@ -20051,7 +20945,7 @@ _.setHighVoltage = function setHighVoltage_5(hv){
   this.highVoltage = hv;
 }
 ;
-_.setPoints = function setPoints_70(){
+_.setPoints = function setPoints_72(){
   var sign, triPoints, ww;
   $setPoints(this);
   $calcLeads(this, 32);
@@ -20069,13 +20963,13 @@ _.setPoints = function setPoints_70(){
   $interpPoint_0(this.lead1, this.lead2, 0.5, sign * 10);
 }
 ;
-_.setVoltageSource = function setVoltageSource_18(n, v){
-  (this.voltageSources == null || this.voltageSources.length != this.busWidth) && (this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, this.busWidth, 0, 1));
+_.setVoltageSource = function setVoltageSource_19(n, v){
+  (this.voltageSources == null || this.voltageSources.length != this.busWidth) && (this.voltageSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, this.busWidth, 0, 1));
   this.voltageSources[n] = v;
   $setNodes(v, ground, this.nodes[2 * this.busWidth + 1 + n]);
 }
 ;
-_.stamp = function stamp_67(){
+_.stamp = function stamp_68(){
   var i;
   for (i = 0; i < this.busWidth; i++) {
     $stampVoltageSource(ground, this.nodes[2 * this.busWidth + 1 + i], this.voltageSources[i]);
@@ -20089,11 +20983,11 @@ _.r_off = 0;
 _.r_off_ground = 0;
 _.r_on = 0;
 _.resistance = 0;
-var Lcom_lushprojects_circuitjs1_client_TriStateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TriStateElm', 136);
+var Lcom_lushprojects_circuitjs1_client_TriStateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TriStateElm', 137);
 function TriacElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.holdingI = 0.0082;
-  this.triggerI = $intern_30;
+  this.triggerI = $intern_32;
   this.cresistance = 100;
   this.triggerI = __parseAndValidateDouble($nextToken(st));
   this.holdingI = __parseAndValidateDouble($nextToken(st));
@@ -20105,8 +20999,8 @@ function TriacElm(xa, ya, xb, yb, f, st){
   $setup(this.diode30, getModelWithName_1('default'));
 }
 
-defineClass(99, 4, {4:1, 7:1, 99:1}, TriacElm);
-_.calculateCurrent = function calculateCurrent_39(){
+defineClass(100, 4, {4:1, 7:1, 100:1}, TriacElm);
+_.calculateCurrent = function calculateCurrent_40(){
   this.aresistance == 0?(this.i2 = 0):(this.i2 = (this.volts[3] - this.volts[1]) / this.aresistance);
   this.ig = -(this.volts[1] - this.volts[2]) / this.cresistance;
   this.i1 = -this.i2 - this.ig;
@@ -20118,7 +21012,7 @@ _.doStep = function doStep_54(){
   $stampResistor(this.nodes[3], this.nodes[1], this.aresistance);
 }
 ;
-_.dumpXml = function dumpXml_80(doc, elem){
+_.dumpXml = function dumpXml_82(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'ti', this.triggerI);
@@ -20130,7 +21024,7 @@ _.getCurrent = function getCurrent_5(){
   return this.i2;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_34(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_36(n){
   if (n == 0)
     return -this.i2;
   if (n == 1)
@@ -20138,7 +21032,7 @@ _.getCurrentIntoNode = function getCurrentIntoNode_34(n){
   return -this.ig;
 }
 ;
-_.getDumpType = function getDumpType_103(){
+_.getDumpType = function getDumpType_105(){
   return 206;
 }
 ;
@@ -20146,12 +21040,16 @@ _.getInternalNodeCount = function getInternalNodeCount_16(){
   return 1;
 }
 ;
-_.getPost = function getPost_28(n){
+_.getPost = function getPost_29(n){
   return n == 0?this.point1:n == 1?this.point2:this.gate[1];
 }
 ;
-_.getPostCount = function getPostCount_76(){
+_.getPostCount = function getPostCount_78(){
   return 3;
+}
+;
+_.getPower = function getPower_11(){
+  return (this.volts[0] - this.volts[1]) * this.i2 + (this.volts[2] - this.volts[1]) * this.ig;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_23(){
@@ -20162,13 +21060,13 @@ _.nonLinear_0 = function nonLinear_29(){
   return true;
 }
 ;
-_.reset_0 = function reset_49(){
+_.reset_0 = function reset_52(){
   this.volts[1] = this.volts[0] = this.volts[2] = 0;
   this.diode03.lastvoltdiff = 0;
   this.diode30.lastvoltdiff = 0;
 }
 ;
-_.setPoints = function setPoints_71(){
+_.setPoints = function setPoints_73(){
   var dir_0, gatelen, i, leadlen, p1, p2, p3, sgn;
   $setPoints(this);
   if (abs_0(this.dx) > abs_0(this.dy)) {
@@ -20188,7 +21086,7 @@ _.setPoints = function setPoints_71(){
   this.gate = $newPointArray(2);
   $interpPoint2(this.lead1, this.lead2, this.plate1[0], this.plate1[1], 0, 16);
   $interpPoint2(this.lead1, this.lead2, this.plate2[0], this.plate2[1], 1, 16);
-  this.arrows = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Polygon_2_classLit, $intern_9, 98, 2, 0, 1);
+  this.arrows = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_Polygon_2_classLit, $intern_10, 99, 2, 0, 1);
   for (i = 0; i != 2; i++) {
     sgn = -1 + i * 2;
     p1 = $interpPoint_0(this.lead1, this.lead2, i, 8 * sgn);
@@ -20208,7 +21106,7 @@ _.setPoints = function setPoints_71(){
   $interpPoint_2(this.lead2, this.point2, this.gate[1], gatelen / leadlen, app.gridSize * 2 * dir_0);
 }
 ;
-_.stamp = function stamp_68(){
+_.stamp = function stamp_69(){
   $stampResistor(this.nodes[2], this.nodes[1], this.cresistance);
   $stamp_0(this.diode03, this.nodes[0], this.nodes[3]);
   $stamp_0(this.diode30, this.nodes[3], this.nodes[0]);
@@ -20217,7 +21115,7 @@ _.stamp = function stamp_68(){
 _.startIteration = function startIteration_24(){
   $wnd.Math.abs(this.i2) < this.holdingI && (this.state = false);
   $wnd.Math.abs(this.ig) > this.triggerI && (this.state = true);
-  this.aresistance = this.state?$intern_30:$intern_48;
+  this.aresistance = this.state?$intern_32:$intern_50;
 }
 ;
 _.aresistance = 0;
@@ -20228,17 +21126,17 @@ _.i2 = 0;
 _.ig = 0;
 _.state = false;
 _.triggerI = 0;
-var Lcom_lushprojects_circuitjs1_client_TriacElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TriacElm', 99);
+var Lcom_lushprojects_circuitjs1_client_TriacElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TriacElm', 100);
 function TriodeElm(xa, ya, xb, yb, f, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
   this.mu = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.kg1 = $doubleValue(__parseAndValidateDouble($nextToken(st)));
 }
 
-defineClass(138, 4, {4:1, 7:1, 138:1}, TriodeElm);
+defineClass(139, 4, {4:1, 7:1, 139:1}, TriodeElm);
 _.doStep = function doStep_55(){
   var Gds, gm, ids, ival, q, rs, vgk, vpk, vs;
-  vs = initUnidimensionalArray(D_classLit, $intern_10, 5, 3, 15, 1);
+  vs = initUnidimensionalArray(D_classLit, $intern_11, 5, 3, 15, 1);
   vs[0] = this.volts[0];
   vs[1] = this.volts[1];
   vs[2] = this.volts[2];
@@ -20248,22 +21146,22 @@ _.doStep = function doStep_55(){
   vs[2] < this.lastv2 - 0.5 && (vs[2] = this.lastv2 - 0.5);
   vgk = vs[1] - vs[2];
   vpk = vs[0] - vs[2];
-  ($wnd.Math.abs(this.lastv0 - vs[0]) > $intern_30 || $wnd.Math.abs(this.lastv1 - vs[1]) > $intern_30 || $wnd.Math.abs(this.lastv2 - vs[2]) > $intern_30) && (sim.converged = false);
+  ($wnd.Math.abs(this.lastv0 - vs[0]) > $intern_32 || $wnd.Math.abs(this.lastv1 - vs[1]) > $intern_32 || $wnd.Math.abs(this.lastv2 - vs[2]) > $intern_32) && (sim.converged = false);
   this.lastv0 = vs[0];
   this.lastv1 = vs[1];
   this.lastv2 = vs[2];
   gm = 0;
   ival = vgk + vpk / this.mu;
   this.currentg = 0;
-  if (vgk > $intern_30) {
+  if (vgk > $intern_32) {
     $stampResistor(this.nodes[1], this.nodes[2], 6000);
     this.currentg = vgk / 6000;
   }
    else 
-    $stampResistor(this.nodes[1], this.nodes[2], $intern_29);
+    $stampResistor(this.nodes[1], this.nodes[2], $intern_31);
   if (ival < 0) {
-    Gds = $intern_42;
-    ids = vpk * $intern_42;
+    Gds = $intern_43;
+    ids = vpk * $intern_43;
   }
    else {
     ids = $wnd.Math.pow(ival, 1.5) / this.kg1;
@@ -20284,14 +21182,14 @@ _.doStep = function doStep_55(){
   $stampRightSide(this.nodes[2], -rs);
 }
 ;
-_.dumpXml = function dumpXml_81(doc, elem){
+_.dumpXml = function dumpXml_83(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr(elem, 'mu', this.mu);
   dumpAttr(elem, 'kg', this.kg1);
 }
 ;
-_.getConnection = function getConnection_42(n1, n2){
+_.getConnection = function getConnection_43(n1, n2){
   return !(n1 == 1 || n2 == 1);
 }
 ;
@@ -20299,7 +21197,7 @@ _.getCurrent = function getCurrent_6(){
   return this.currentc;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_35(n){
+_.getCurrentIntoNode = function getCurrentIntoNode_37(n){
   if (n == 2)
     return this.currentc;
   if (n == 0)
@@ -20307,7 +21205,7 @@ _.getCurrentIntoNode = function getCurrentIntoNode_35(n){
   return -this.currentg;
 }
 ;
-_.getDumpType = function getDumpType_104(){
+_.getDumpType = function getDumpType_106(){
   return 173;
 }
 ;
@@ -20315,12 +21213,16 @@ _.getMatrixConnection = function getMatrixConnection_18(n1, n2){
   return true;
 }
 ;
-_.getPost = function getPost_29(n){
+_.getPost = function getPost_30(n){
   return n == 0?this.plate[0]:n == 1?this.grid[0]:this.cath[0];
 }
 ;
-_.getPostCount = function getPostCount_77(){
+_.getPostCount = function getPostCount_79(){
   return 3;
+}
+;
+_.getPower = function getPower_12(){
+  return (this.volts[0] - this.volts[2]) * this.currentc + (this.volts[1] - this.volts[2]) * this.currentg;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_24(){
@@ -20331,11 +21233,11 @@ _.nonLinear_0 = function nonLinear_30(){
   return true;
 }
 ;
-_.reset_0 = function reset_50(){
+_.reset_0 = function reset_53(){
   this.volts[0] = this.volts[1] = this.volts[2] = 0;
 }
 ;
-_.setPoints = function setPoints_72(){
+_.setPoints = function setPoints_74(){
   var cathw, farw, i, nearw, s;
   $setPoints(this);
   s = (this.flags & 2) != 0?this.dsign:1;
@@ -20362,7 +21264,7 @@ _.setPoints = function setPoints_72(){
   $interpPoint_2(this.point2, this.plate[1], this.cath[0], -farw / nearw, cathw);
 }
 ;
-_.stamp = function stamp_69(){
+_.stamp = function stamp_70(){
 }
 ;
 _.circler = 0;
@@ -20374,7 +21276,7 @@ _.lastv0 = 0;
 _.lastv1 = 0;
 _.lastv2 = 0;
 _.mu = 0;
-var Lcom_lushprojects_circuitjs1_client_TriodeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TriodeElm', 138);
+var Lcom_lushprojects_circuitjs1_client_TriodeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TriodeElm', 139);
 function $limitStep_1(vnew, vold){
   if (vnew > vold + 1)
     return vold + 1;
@@ -20387,29 +21289,29 @@ function TunnelDiodeElm(xa, ya, xb, yb, f){
   CircuitElm_0.call(this, xa, ya, xb, yb, f);
 }
 
-defineClass(235, 4, $intern_13, TunnelDiodeElm);
-_.calculateCurrent = function calculateCurrent_40(){
+defineClass(238, 4, $intern_14, TunnelDiodeElm);
+_.calculateCurrent = function calculateCurrent_41(){
   var i0, voltdiff;
   voltdiff = this.volts[0] - this.volts[1];
-  i0 = $intern_55 * $wnd.Math.exp(-0.37);
-  this.current_1 = $intern_56 * $wnd.Math.exp($intern_57) * ($wnd.Math.exp(voltdiff / 0.026) - 1) + $intern_56 * (voltdiff / 0.1) * $wnd.Math.exp(1 - voltdiff / 0.1) + $intern_55 * $wnd.Math.exp(voltdiff - 0.37) - i0;
+  i0 = $intern_57 * $wnd.Math.exp(-0.37);
+  this.current_1 = $intern_58 * $wnd.Math.exp($intern_59) * ($wnd.Math.exp(voltdiff / 0.026) - 1) + $intern_58 * (voltdiff / 0.1) * $wnd.Math.exp(1 - voltdiff / 0.1) + $intern_57 * $wnd.Math.exp(voltdiff - 0.37) - i0;
 }
 ;
 _.doStep = function doStep_56(){
   var geq, i, i0, nc, voltdiff;
   voltdiff = this.volts[0] - this.volts[1];
-  $wnd.Math.abs(voltdiff - this.lastvoltdiff) > $intern_30 && (sim.converged = false);
+  $wnd.Math.abs(voltdiff - this.lastvoltdiff) > $intern_32 && (sim.converged = false);
   voltdiff = $limitStep_1(voltdiff, this.lastvoltdiff);
   this.lastvoltdiff = voltdiff;
-  i0 = $intern_55 * $wnd.Math.exp(-0.37);
-  i = $intern_56 * $wnd.Math.exp($intern_57) * ($wnd.Math.exp(voltdiff / 0.026) - 1) + $intern_56 * (voltdiff / 0.1) * $wnd.Math.exp(1 - voltdiff / 0.1) + $intern_55 * $wnd.Math.exp(voltdiff - 0.37) - i0;
-  geq = $intern_56 * $wnd.Math.exp($intern_57) * $wnd.Math.exp(voltdiff / 0.026) / 0.026 + $intern_56 * $wnd.Math.exp(1 - voltdiff / 0.1) / 0.1 - $wnd.Math.exp(1 - voltdiff / 0.1) * $intern_56 * voltdiff / 0.010000000000000002 + $wnd.Math.exp(voltdiff - 0.37) * $intern_55;
+  i0 = $intern_57 * $wnd.Math.exp(-0.37);
+  i = $intern_58 * $wnd.Math.exp($intern_59) * ($wnd.Math.exp(voltdiff / 0.026) - 1) + $intern_58 * (voltdiff / 0.1) * $wnd.Math.exp(1 - voltdiff / 0.1) + $intern_57 * $wnd.Math.exp(voltdiff - 0.37) - i0;
+  geq = $intern_58 * $wnd.Math.exp($intern_59) * $wnd.Math.exp(voltdiff / 0.026) / 0.026 + $intern_58 * $wnd.Math.exp(1 - voltdiff / 0.1) / 0.1 - $wnd.Math.exp(1 - voltdiff / 0.1) * $intern_58 * voltdiff / 0.010000000000000002 + $wnd.Math.exp(voltdiff - 0.37) * $intern_57;
   nc = i - geq * voltdiff;
   $stampConductance(this.nodes[0], this.nodes[1], geq);
   $stampCurrentSource(this.nodes[0], this.nodes[1], nc);
 }
 ;
-_.getDumpType = function getDumpType_105(){
+_.getDumpType = function getDumpType_107(){
   return 175;
 }
 ;
@@ -20417,11 +21319,11 @@ _.nonLinear_0 = function nonLinear_31(){
   return true;
 }
 ;
-_.reset_0 = function reset_51(){
+_.reset_0 = function reset_54(){
   this.lastvoltdiff = this.volts[0] = this.volts[1] = 0;
 }
 ;
-_.setPoints = function setPoints_73(){
+_.setPoints = function setPoints_75(){
   var pa;
   $setPoints(this);
   $calcLeads(this, 16);
@@ -20433,14 +21335,14 @@ _.setPoints = function setPoints_73(){
   $createPolygon(pa[0], pa[1], this.lead2);
 }
 ;
-_.stamp = function stamp_70(){
+_.stamp = function stamp_71(){
 }
 ;
 _.lastvoltdiff = 0;
-var Lcom_lushprojects_circuitjs1_client_TunnelDiodeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TunnelDiodeElm', 235);
+var Lcom_lushprojects_circuitjs1_client_TunnelDiodeElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'TunnelDiodeElm', 238);
 function $clinit_UnijunctionElm(){
   $clinit_UnijunctionElm = emptyMethod;
-  ujtExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_15, 5, 15, [1, 2, 3]);
+  ujtExternalNodes = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [1, 2, 3]);
 }
 
 function UnijunctionElm(xa, ya, xb, yb, f){
@@ -20453,24 +21355,24 @@ function UnijunctionElm(xa, ya, xb, yb, f){
   sim.adjustTimeStep = true;
 }
 
-defineClass(231, 67, $intern_13, UnijunctionElm);
-_.getDumpType = function getDumpType_106(){
+defineClass(234, 65, $intern_14, UnijunctionElm);
+_.getDumpType = function getDumpType_108(){
   return 417;
 }
 ;
-_.getPost = function getPost_30(n){
+_.getPost = function getPost_31(n){
   return n == 0?this.emitter[0]:n == 1?this.b1[0]:this.b2[0];
 }
 ;
-_.getPostCount = function getPostCount_78(){
+_.getPostCount = function getPostCount_80(){
   return 3;
 }
 ;
-_.reset_1 = function reset_52(){
+_.reset_1 = function reset_55(){
   $reset_2(this);
 }
 ;
-_.setPoints = function setPoints_74(){
+_.setPoints = function setPoints_76(){
   var flip, hs2, p1, p2, ra;
   $setPoints(this);
   flip = (this.flags & 2) != 0?-1:1;
@@ -20494,13 +21396,13 @@ _.setPoints = function setPoints_74(){
 }
 ;
 var ujtExternalNodes, ujtModelDump = '2 x2n2646-emitter/0 0 0 0 0 0 0/2 2 1000*a/0 1000000/0 5 0.00028*(a-b)\\p0.00575*(c-d)*e/2 3.5e-11 0 0/0 38.15/0 2518', ujtModelString = 'DiodeElm 1 4\rVoltageElm 4 5\rCCVSElm 4 5 6 0\rResistorElm 0 6\rVCCSElm 5 7 5 7 6 7 5\rCapacitorElm 5 7\rResistorElm 7 2\rResistorElm 3 5';
-var Lcom_lushprojects_circuitjs1_client_UnijunctionElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'UnijunctionElm', 231);
+var Lcom_lushprojects_circuitjs1_client_UnijunctionElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'UnijunctionElm', 234);
 function VCOElm(xa, ya, xb, yb, f, st){
   $clinit_ChipElm();
   ChipElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(239, 9, $intern_17, VCOElm);
+defineClass(243, 10, $intern_18, VCOElm);
 _.doStep = function doStep_57(){
   var dir_0, vc, vo;
   vc = this.volts[3] - this.volts[2];
@@ -20521,7 +21423,7 @@ _.doStep = function doStep_57(){
   $stampMatrix_0(this.nodes[3], this.pins[5].voltSource, -dir_0);
 }
 ;
-_.getDumpType = function getDumpType_107(){
+_.getDumpType = function getDumpType_109(){
   return 158;
 }
 ;
@@ -20529,11 +21431,11 @@ _.getMatrixConnection = function getMatrixConnection_19(n1, n2){
   return true;
 }
 ;
-_.getPostCount = function getPostCount_79(){
+_.getPostCount = function getPostCount_81(){
   return 6;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_55(){
+_.getVoltageSourceCount = function getVoltageSourceCount_57(){
   return 3;
 }
 ;
@@ -20541,10 +21443,10 @@ _.nonLinear_0 = function nonLinear_32(){
   return true;
 }
 ;
-_.setupPins = function setupPins_33(){
+_.setupPins = function setupPins_34(){
   this.sizeX = 2;
   this.sizeY = 4;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, 6, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, 6, 0, 1);
   this.pins[0] = new ChipElm$Pin(this, 0, 2, 'Vi');
   this.pins[1] = new ChipElm$Pin(this, 3, 2, 'Vo');
   this.pins[1].output = true;
@@ -20556,14 +21458,14 @@ _.setupPins = function setupPins_33(){
   this.pins[5].output = true;
 }
 ;
-_.stamp = function stamp_71(){
+_.stamp = function stamp_72(){
   $stampVoltageSource(ground, this.nodes[1], this.pins[1].voltSource);
   $stampVoltageSource_0(this.nodes[0], this.nodes[4], this.pins[4].voltSource, 0);
   $stampVoltageSource_0(ground, this.nodes[5], this.pins[5].voltSource, 5);
-  $stampResistor(this.nodes[2], this.nodes[3], $intern_48);
+  $stampResistor(this.nodes[2], this.nodes[3], $intern_50);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_VCOElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VCOElm', 239);
+var Lcom_lushprojects_circuitjs1_client_VCOElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VCOElm', 243);
 function VCVSElm(){
   $clinit_ChipElm();
   VCCSElm.call(this);
@@ -20574,7 +21476,7 @@ function VCVSElm_0(xa, ya, xb, yb, f, st){
   VCCSElm_0.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(163, 33, $intern_31, VCVSElm, VCVSElm_0);
+defineClass(166, 33, $intern_33, VCVSElm, VCVSElm_0);
 _.doStep = function doStep_58(){
   var convergeLimit, dv, dx, i, rs, v, v0, v2, vn;
   convergeLimit = $getConvergeLimit();
@@ -20587,17 +21489,17 @@ _.doStep = function doStep_58(){
       this.exprState.values_0[i] = this.volts[i];
     this.exprState.t = sim.t;
     v0 = $eval(this.expr, this.exprState);
-    $wnd.Math.abs(this.volts[this.inputCount] - this.volts[this.inputCount + 1] - v0) > $wnd.Math.abs(v0) * $intern_30 && sim.subIterations < 100 && (sim.converged = false);
+    $wnd.Math.abs(this.volts[this.inputCount] - this.volts[this.inputCount + 1] - v0) > $wnd.Math.abs(v0) * $intern_32 && sim.subIterations < 100 && (sim.converged = false);
     rs = v0;
     for (i = 0; i != this.inputCount; i++) {
       dv = this.volts[i] - this.lastVolts[i];
-      $wnd.Math.abs(dv) < $intern_32 && (dv = $intern_32);
+      $wnd.Math.abs(dv) < $intern_34 && (dv = $intern_34);
       this.exprState.values_0[i] = this.volts[i];
       v = $eval(this.expr, this.exprState);
       this.exprState.values_0[i] = this.volts[i] - dv;
       v2 = $eval(this.expr, this.exprState);
       dx = (v - v2) / dv;
-      $wnd.Math.abs(dx) < $intern_32 && (dx = dx > 0?$intern_32:$intern_33);
+      $wnd.Math.abs(dx) < $intern_34 && (dx = dx > 0?$intern_34:$intern_35);
       $stampMatrix_1(vn, this.nodes[i], -dx);
       rs -= dx * this.volts[i];
       this.exprState.values_0[i] = this.volts[i];
@@ -20608,15 +21510,15 @@ _.doStep = function doStep_58(){
     this.lastVolts[i] = this.volts[i];
 }
 ;
-_.getDumpType = function getDumpType_108(){
+_.getDumpType = function getDumpType_110(){
   return 212;
 }
 ;
-_.getPostCount = function getPostCount_80(){
+_.getPostCount = function getPostCount_82(){
   return this.inputCount + 2;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_56(){
+_.getVoltageSourceCount = function getVoltageSourceCount_58(){
   return 1;
 }
 ;
@@ -20624,42 +21526,42 @@ _.hasCurrentOutput = function hasCurrentOutput_2(){
   return false;
 }
 ;
-_.setCurrent = function setCurrent_12(vs, c){
+_.setCurrent = function setCurrent_13(vs, c){
   if (this.pins[this.inputCount].voltSource == vs) {
     this.pins[this.inputCount].current_0 = c;
     this.pins[this.inputCount + 1].current_0 = -c;
   }
 }
 ;
-_.setVoltageSource = function setVoltageSource_19(j, vs){
+_.setVoltageSource = function setVoltageSource_20(j, vs){
   $setVoltageSource(this, j, vs);
   $setNodes(vs, this.nodes[this.inputCount + 1], this.nodes[this.inputCount]);
 }
 ;
-_.setupPins = function setupPins_34(){
+_.setupPins = function setupPins_35(){
   var i;
   this.sizeX = 2;
   this.sizeY = this.inputCount > 2?this.inputCount:2;
-  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_9, 6, this.inputCount + 2, 0, 1);
+  this.pins = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_ChipElm$Pin_2_classLit, $intern_10, 6, this.inputCount + 2, 0, 1);
   for (i = 0; i != this.inputCount; i++)
-    this.pins[i] = new ChipElm$Pin(this, i, 2, String.fromCharCode(65 + i & $intern_14));
+    this.pins[i] = new ChipElm$Pin(this, i, 2, String.fromCharCode(65 + i & $intern_15));
   this.pins[this.inputCount] = new ChipElm$Pin(this, 0, 3, 'V+');
   this.pins[this.inputCount].output = true;
   this.pins[this.inputCount + 1] = new ChipElm$Pin(this, 1, 3, 'V-');
-  this.lastVolts = initUnidimensionalArray(D_classLit, $intern_10, 5, this.inputCount, 15, 1);
+  this.lastVolts = initUnidimensionalArray(D_classLit, $intern_11, 5, this.inputCount, 15, 1);
   this.exprState = new ExprState;
   $allocNodes(this);
 }
 ;
-_.stamp = function stamp_72(){
+_.stamp = function stamp_73(){
   $stampVoltageSource(this.nodes[this.inputCount + 1], this.nodes[this.inputCount], this.pins[this.inputCount].voltSource);
 }
 ;
-_.stepFinished = function stepFinished_22(){
+_.stepFinished = function stepFinished_23(){
   $updateLastValues(this.exprState, this.volts[this.inputCount] - this.volts[this.inputCount + 1]);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_VCVSElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VCVSElm', 163);
+var Lcom_lushprojects_circuitjs1_client_VCVSElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VCVSElm', 166);
 function VarRailElm(xa, ya, xb, yb, st){
   RailElm_0.call(this, xa, ya, xb, yb, 0, st);
   this.sliderText = $nextToken(st);
@@ -20669,13 +21571,13 @@ function VarRailElm(xa, ya, xb, yb, st){
   this.waveform = 7;
 }
 
-defineClass(46, 34, {4:1, 7:1, 34:1, 46:1, 20:1}, VarRailElm);
-_.dumpXml = function dumpXml_82(doc, elem){
+defineClass(47, 34, {4:1, 7:1, 34:1, 47:1, 20:1}, VarRailElm);
+_.dumpXml = function dumpXml_84(doc, elem){
   $dumpXml_0(this, elem);
   dumpAttr_1(elem, 'st', this.sliderText);
 }
 ;
-_.getDumpType = function getDumpType_109(){
+_.getDumpType = function getDumpType_111(){
   return 172;
 }
 ;
@@ -20683,15 +21585,15 @@ _.getVoltage = function getVoltage_1(){
   return this.frequency;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_VarRailElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VarRailElm', 46);
+var Lcom_lushprojects_circuitjs1_client_VarRailElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VarRailElm', 47);
 function VaractorElm(xa, ya, xb, yb, f, st){
   DiodeElm_0.call(this, xa, ya, xb, yb, f, st);
   this.capvoltdiff = $doubleValue(__parseAndValidateDouble($nextToken(st)));
   this.baseCapacitance = $doubleValue(__parseAndValidateDouble($nextToken(st)));
 }
 
-defineClass(100, 35, {4:1, 35:1, 7:1, 100:1}, VaractorElm);
-_.calculateCurrent = function calculateCurrent_41(){
+defineClass(101, 35, {4:1, 35:1, 7:1, 101:1}, VaractorElm);
+_.calculateCurrent = function calculateCurrent_42(){
   this.current_1 = $calculateCurrent_0(this.diode, this.volts[0] - this.volts[this.diodeEndNode]);
   this.current_1 += this.capCurrent;
 }
@@ -20702,13 +21604,13 @@ _.doStep = function doStep_59(){
   $updateVoltageSource(this.voltSource_0, this.voltSourceValue);
 }
 ;
-_.dumpXml = function dumpXml_83(doc, elem){
+_.dumpXml = function dumpXml_85(doc, elem){
   $dumpXml_5(this, doc, elem);
   dumpAttr(elem, 'ca', this.capvoltdiff);
   dumpAttr(elem, 'ba', this.baseCapacitance);
 }
 ;
-_.getDumpType = function getDumpType_110(){
+_.getDumpType = function getDumpType_112(){
   return 176;
 }
 ;
@@ -20716,20 +21618,20 @@ _.getInternalNodeCount = function getInternalNodeCount_17(){
   return 1;
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_57(){
+_.getVoltageSourceCount = function getVoltageSourceCount_59(){
   return 1;
 }
 ;
-_.reset_0 = function reset_53(){
-  $reset_3(this);
+_.reset_0 = function reset_56(){
+  $reset_4(this);
   this.capvoltdiff = 0;
 }
 ;
-_.setCurrent = function setCurrent_13(vs, c){
+_.setCurrent = function setCurrent_14(vs, c){
   this.capCurrent = c;
 }
 ;
-_.setPoints = function setPoints_75(){
+_.setPoints = function setPoints_77(){
   var arrowPoint, pa;
   $setPoints_8(this);
   pa = $newPointArray(2);
@@ -20743,12 +21645,12 @@ _.setPoints = function setPoints_75(){
   $interpPoint2(this.lead1, this.lead2, this.plate2[0], this.plate2[1], 1, 8);
 }
 ;
-_.setVoltageSource = function setVoltageSource_20(n, v){
+_.setVoltageSource = function setVoltageSource_21(n, v){
   this.voltSource_0 = v;
   $setNodes(v, this.nodes[0], this.nodes[2]);
 }
 ;
-_.stamp = function stamp_73(){
+_.stamp = function stamp_74(){
   $stamp_1(this);
   $stampVoltageSource(this.nodes[0], this.nodes[2], this.voltSource_0);
 }
@@ -20761,7 +21663,7 @@ _.startIteration = function startIteration_25(){
   this.voltSourceValue = -this.capvoltdiff - this.capCurrent * this.compResistance;
 }
 ;
-_.stepFinished = function stepFinished_23(){
+_.stepFinished = function stepFinished_24(){
   this.capvoltdiff = this.volts[0] - this.volts[1];
 }
 ;
@@ -20771,7 +21673,7 @@ _.capacitance = 0;
 _.capvoltdiff = 0;
 _.compResistance = 0;
 _.voltSourceValue = 0;
-var Lcom_lushprojects_circuitjs1_client_VaractorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VaractorElm', 100);
+var Lcom_lushprojects_circuitjs1_client_VaractorElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VaractorElm', 101);
 function $setNodes(this$static, n1, n2){
   this$static.n1 = n1;
   this$static.n2 = n2;
@@ -20780,9 +21682,9 @@ function $setNodes(this$static, n1, n2){
 function VoltageSource(){
 }
 
-defineClass(38, 1, {38:1}, VoltageSource);
+defineClass(37, 1, {37:1}, VoltageSource);
 _.row = 0;
-var Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VoltageSource', 38);
+var Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'VoltageSource', 37);
 function WattmeterElm(xa, ya, xb, yb, st){
   CircuitElm_0.call(this, xa, ya, xb, yb, 0);
   this.increasingP = true;
@@ -20796,59 +21698,63 @@ function WattmeterElm(xa, ya, xb, yb, st){
     if (!instanceOf($e0, 13))
       throw toJs($e0);
   }
-  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_9, 38, 2, 0, 1);
-  this.currents = initUnidimensionalArray(D_classLit, $intern_10, 5, 2, 15, 1);
+  this.voltSources = initUnidimensionalArray(Lcom_lushprojects_circuitjs1_client_VoltageSource_2_classLit, $intern_10, 37, 2, 0, 1);
+  this.currents_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 2, 15, 1);
 }
 
-defineClass(85, 4, {4:1, 7:1, 85:1}, WattmeterElm);
-_.dumpXml = function dumpXml_84(doc, elem){
+defineClass(86, 4, {4:1, 7:1, 86:1}, WattmeterElm);
+_.dumpXml = function dumpXml_86(doc, elem){
   dumpAttr_1(elem, 'x', this.x_0 + ' ' + this.y_0 + ' ' + this.x2 + ' ' + this.y2);
   dumpAttr_0(elem, 'f', this.flags);
   dumpAttr_0(elem, 'w', this.width_0);
   dumpAttr_0(elem, 'meter', this.meter);
 }
 ;
-_.getConnection = function getConnection_43(n1, n2){
+_.getConnection = function getConnection_44(n1, n2){
   return (n1 / 2 | 0) == (n2 / 2 | 0);
 }
 ;
 _.getCurrent = function getCurrent_7(){
-  return this.currents[1];
+  return this.currents_0[1];
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_36(n){
-  return n % 2 == 0?-this.currents[n / 2 | 0]:this.currents[n / 2 | 0];
+_.getCurrentIntoNode = function getCurrentIntoNode_38(n){
+  return n % 2 == 0?-this.currents_0[n / 2 | 0]:this.currents_0[n / 2 | 0];
 }
 ;
-_.getDumpType = function getDumpType_111(){
+_.getDumpType = function getDumpType_113(){
   return 420;
 }
 ;
-_.getPost = function getPost_31(n){
+_.getPost = function getPost_32(n){
   return this.posts[n];
 }
 ;
-_.getPostCount = function getPostCount_81(){
+_.getPostCount = function getPostCount_83(){
   return 4;
+}
+;
+_.getPower = function getPower_13(){
+  return (this.volts[2] - this.volts[0]) * this.currents_0[1];
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_25(){
   return this.volts[2] - this.volts[0];
 }
 ;
-_.getVoltageSourceCount = function getVoltageSourceCount_58(){
+_.getVoltageSourceCount = function getVoltageSourceCount_60(){
   return 2;
 }
 ;
-_.hasGroundConnection = function hasGroundConnection_22(n1){
+_.hasGroundConnection = function hasGroundConnection_23(n1){
   return false;
 }
 ;
-_.setCurrent = function setCurrent_14(vs, c){
-  this.currents[vs == this.voltSources[0]?0:1] = c;
+_.setCurrent = function setCurrent_15(vs, c){
+  this.currents_0[vs == this.voltSources[0]?0:1] = c;
 }
 ;
-_.setPoints = function setPoints_76(){
+_.setPoints = function setPoints_78(){
   var ds, p3, p4, r1, r4, sep;
   $setPoints(this);
   ds = this.dy == 0?sign_0(this.dx):-sign_0(this.dy);
@@ -20859,7 +21765,7 @@ _.setPoints = function setPoints_76(){
   $interpPoint(this.point1, this.point2, 1 - sep / this.dn);
   $interpPoint(p3, p4, sep / this.dn);
   $interpPoint(p3, p4, 1 - sep / this.dn);
-  this.posts = stampJavaTypeInfo(getClassLiteralForArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, 1), $intern_12, 10, 0, [p3, p4, this.point1, this.point2]);
+  this.posts = stampJavaTypeInfo(getClassLiteralForArray(Lcom_lushprojects_circuitjs1_client_Point_2_classLit, 1), $intern_13, 9, 0, [p3, p4, this.point1, this.point2]);
   r1 = $interpPoint_0(this.point1, this.point2, sep / this.dn, ds * sep);
   $interpPoint_0(this.point1, this.point2, 1 - sep / this.dn, ds * sep);
   $interpPoint_0(this.point1, this.point2, sep / this.dn, -ds * (sep + this.width_0));
@@ -20868,19 +21774,19 @@ _.setPoints = function setPoints_76(){
   max_1(abs_0(r1.x_0 - r4.x_0) - 5, 5);
 }
 ;
-_.setVoltageSource = function setVoltageSource_21(j, vs){
+_.setVoltageSource = function setVoltageSource_22(j, vs){
   this.voltSources[j] = vs;
   $setNodes(vs, this.nodes[j * 2], this.nodes[j * 2 + 1]);
 }
 ;
-_.stamp = function stamp_74(){
+_.stamp = function stamp_75(){
   $stampVoltageSource_0(this.nodes[0], this.nodes[1], this.voltSources[0], 0);
   $stampVoltageSource_0(this.nodes[2], this.nodes[3], this.voltSources[1], 0);
 }
 ;
-_.stepFinished = function stepFinished_24(){
+_.stepFinished = function stepFinished_25(){
   var p;
-  p = (this.volts[2] - this.volts[0]) * this.currents[1];
+  p = (this.volts[2] - this.volts[0]) * this.currents_0[1];
   ++this.count;
   this.totalPower += p;
   if (p > this.maxP && this.increasingP) {
@@ -20935,7 +21841,7 @@ _.minP = 0;
 _.totalPower = 0;
 _.width_0 = 0;
 _.zerocount = 0;
-var Lcom_lushprojects_circuitjs1_client_WattmeterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'WattmeterElm', 85);
+var Lcom_lushprojects_circuitjs1_client_WattmeterElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'WattmeterElm', 86);
 function $getPost_3(this$static, n){
   if (this$static.busWidth == 1)
     return n == 0?this$static.point1:this$static.point2;
@@ -20949,16 +21855,16 @@ function WireElm(xa, ya, xb, yb, f){
   this.busWidth = 1;
 }
 
-defineClass(145, 4, {4:1, 7:1, 145:1}, WireElm);
-_.getBusWidth = function getBusWidth_1(){
+defineClass(146, 4, {4:1, 7:1, 146:1}, WireElm);
+_.getBusWidth = function getBusWidth_2(){
   return this.busWidth;
 }
 ;
-_.getConnectedPost = function getConnectedPost_4(){
+_.getConnectedPost = function getConnectedPost_5(){
   return this.point2;
 }
 ;
-_.getConnectedPost_0 = function getConnectedPost_5(n){
+_.getConnectedPost_0 = function getConnectedPost_6(n){
   if (this.busWidth == 1)
     return n == 0?this.point2:this.point1;
   if (n < this.busWidth)
@@ -20966,60 +21872,64 @@ _.getConnectedPost_0 = function getConnectedPost_5(n){
   return new Point_1(this.point1.x_0, this.point1.y_0, n - this.busWidth);
 }
 ;
-_.getConnection = function getConnection_44(n1, n2){
+_.getConnection = function getConnection_45(n1, n2){
   if (this.busWidth == 1)
     return true;
   return $wnd.Math.abs(n1 - n2) == this.busWidth;
 }
 ;
-_.getCurrentIntoNode = function getCurrentIntoNode_37(n){
-  if (this.currents != null) {
+_.getCurrentIntoNode = function getCurrentIntoNode_39(n){
+  if (this.currents_0 != null) {
     if (n < this.busWidth)
-      return -this.currents[n];
-    return this.currents[n - this.busWidth];
+      return -this.currents_0[n];
+    return this.currents_0[n - this.busWidth];
   }
   if (n == 0)
     return -this.current_1;
   return this.current_1;
 }
 ;
-_.getDumpType = function getDumpType_112(){
+_.getDumpType = function getDumpType_114(){
   return 119;
 }
 ;
-_.getPost = function getPost_32(n){
+_.getPost = function getPost_33(n){
   return $getPost_3(this, n);
 }
 ;
-_.getPostCount = function getPostCount_82(){
+_.getPostCount = function getPostCount_84(){
   return this.busWidth * 2;
 }
 ;
-_.getPostWidth = function getPostWidth_6(n){
+_.getPostWidth = function getPostWidth_7(n){
   return this.busWidth;
+}
+;
+_.getPower = function getPower_14(){
+  return 0;
 }
 ;
 _.getVoltageDiff = function getVoltageDiff_26(){
   return this.volts[0];
 }
 ;
-_.isRemovableWire = function isRemovableWire_8(){
+_.isRemovableWire = function isRemovableWire_10(){
   return true;
 }
 ;
-_.isWireEquivalent = function isWireEquivalent_10(){
+_.isWireEquivalent = function isWireEquivalent_12(){
   return true;
 }
 ;
-_.setWireCurrent = function setWireCurrent_1(bit, c){
-  this.currents != null?(this.currents[bit] = c):(this.current_1 = c);
+_.setWireCurrent = function setWireCurrent_2(bit, c){
+  this.currents_0 != null?(this.currents_0[bit] = c):(this.current_1 = c);
 }
 ;
-_.stamp = function stamp_75(){
+_.stamp = function stamp_76(){
 }
 ;
 _.busWidth = 0;
-var Lcom_lushprojects_circuitjs1_client_WireElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'WireElm', 145);
+var Lcom_lushprojects_circuitjs1_client_WireElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'WireElm', 146);
 function checkAttr(elem, name_0){
   if (getAttribute(elem.jsObject, name_0) != null)
     throw toJs(new RuntimeException_0('naming conflict: ' + name_0));
@@ -21050,7 +21960,7 @@ function XorGateElm(xa, ya, xb, yb, f, st){
   OrGateElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(118, 155, $intern_58, XorGateElm);
+defineClass(118, 158, $intern_60, XorGateElm);
 _.calcFunction = function calcFunction_1(){
   var f, i;
   f = false;
@@ -21059,7 +21969,7 @@ _.calcFunction = function calcFunction_1(){
   return f;
 }
 ;
-_.getDumpType = function getDumpType_113(){
+_.getDumpType = function getDumpType_115(){
   return 154;
 }
 ;
@@ -21068,8 +21978,8 @@ function XnorGateElm(xa, ya, xb, yb, f, st){
   XorGateElm.call(this, xa, ya, xb, yb, f, st);
 }
 
-defineClass(200, 118, $intern_58, XnorGateElm);
-_.getDumpType = function getDumpType_114(){
+defineClass(202, 118, $intern_60, XnorGateElm);
+_.getDumpType = function getDumpType_116(){
   return 431;
 }
 ;
@@ -21077,7 +21987,7 @@ _.isInverting = function isInverting_2(){
   return true;
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_XnorGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'XnorGateElm', 200);
+var Lcom_lushprojects_circuitjs1_client_XnorGateElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'XnorGateElm', 202);
 function ZenerElm(xa, ya, xb, yb, f, st){
   var zvoltage;
   DiodeElm_0.call(this, xa, ya, xb, yb, f, st);
@@ -21090,12 +22000,12 @@ function ZenerElm(xa, ya, xb, yb, f, st){
   $setup_0(this);
 }
 
-defineClass(172, 35, $intern_39, ZenerElm);
-_.getDumpType = function getDumpType_115(){
+defineClass(174, 35, $intern_40, ZenerElm);
+_.getDumpType = function getDumpType_117(){
   return 122;
 }
 ;
-_.setPoints = function setPoints_77(){
+_.setPoints = function setPoints_79(){
   var pa;
   $setPoints_8(this);
   $calcLeads(this, 16);
@@ -21109,13 +22019,13 @@ _.setPoints = function setPoints_77(){
   $createPolygon(pa[0], pa[1], this.lead2);
 }
 ;
-var Lcom_lushprojects_circuitjs1_client_ZenerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ZenerElm', 172);
+var Lcom_lushprojects_circuitjs1_client_ZenerElm_2_classLit = createForClass('com.lushprojects.circuitjs1.client', 'ZenerElm', 174);
 function DGrowArray(){
-  this.data_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, 0, 15, 1);
+  this.data_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 0, 15, 1);
 }
 
-defineClass(169, 1, {}, DGrowArray);
-var Lcom_lushprojects_circuitjs1_client_matrix_DGrowArray_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'DGrowArray', 169);
+defineClass(171, 1, {}, DGrowArray);
+var Lcom_lushprojects_circuitjs1_client_matrix_DGrowArray_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'DGrowArray', 171);
 function $clinit_DMatrixSparseCSC(){
   $clinit_DMatrixSparseCSC = emptyMethod;
   EPS = $wnd.Math.pow(2, -52);
@@ -21126,8 +22036,8 @@ function $growMaxLength(this$static, arrayLength, preserveValue){
   if (arrayLength < 0)
     throw toJs(new IllegalArgumentException_0('Negative array length. Overflow?'));
   if (arrayLength > this$static.nz_values.length) {
-    data_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, arrayLength, 15, 1);
-    row_idx = initUnidimensionalArray(I_classLit, $intern_15, 5, arrayLength, 15, 1);
+    data_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, arrayLength, 15, 1);
+    row_idx = initUnidimensionalArray(I_classLit, $intern_16, 5, arrayLength, 15, 1);
     if (preserveValue) {
       arraycopy(this$static.nz_values, 0, data_0, 0, this$static.nz_length);
       arraycopy(this$static.nz_rows, 0, row_idx, 0, this$static.nz_length);
@@ -21144,19 +22054,19 @@ function $reshape(this$static, numRows, numCols, arrayLength){
   this$static.numCols = numCols;
   $growMaxLength(this$static, arrayLength, false);
   this$static.nz_length = 0;
-  numCols + 1 > this$static.col_idx.length?(this$static.col_idx = initUnidimensionalArray(I_classLit, $intern_15, 5, numCols + 1, 15, 1)):fill(this$static.col_idx, numCols + 1);
+  numCols + 1 > this$static.col_idx.length?(this$static.col_idx = initUnidimensionalArray(I_classLit, $intern_16, 5, numCols + 1, 15, 1)):fill(this$static.col_idx, numCols + 1);
 }
 
 function DMatrixSparseCSC(numRows, numCols, arrayLength){
   $clinit_DMatrixSparseCSC();
-  this.nz_values = initUnidimensionalArray(D_classLit, $intern_10, 5, 0, 15, 1);
-  this.nz_rows = initUnidimensionalArray(I_classLit, $intern_15, 5, 0, 15, 1);
+  this.nz_values = initUnidimensionalArray(D_classLit, $intern_11, 5, 0, 15, 1);
+  this.nz_rows = initUnidimensionalArray(I_classLit, $intern_16, 5, 0, 15, 1);
   if (numRows < 0 || numCols < 0 || arrayLength < 0)
     throw toJs(new IllegalArgumentException_0('Rows, columns, and arrayLength must be not be negative'));
   this.numRows = numRows;
   this.numCols = numCols;
   this.nz_length = 0;
-  this.col_idx = initUnidimensionalArray(I_classLit, $intern_15, 5, numCols + 1, 15, 1);
+  this.col_idx = initUnidimensionalArray(I_classLit, $intern_16, 5, numCols + 1, 15, 1);
   $growMaxLength(this, arrayLength, false);
 }
 
@@ -21185,18 +22095,18 @@ function convert(circuitMatrix, tol){
   return dst;
 }
 
-defineClass(161, 1, {}, DMatrixSparseCSC);
+defineClass(164, 1, {}, DMatrixSparseCSC);
 _.numCols = 0;
 _.numRows = 0;
 _.nz_length = 0;
 var EPS = 0;
-var Lcom_lushprojects_circuitjs1_client_matrix_DMatrixSparseCSC_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'DMatrixSparseCSC', 161);
+var Lcom_lushprojects_circuitjs1_client_matrix_DMatrixSparseCSC_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'DMatrixSparseCSC', 164);
 function IGrowArray(){
-  this.data_0 = initUnidimensionalArray(I_classLit, $intern_15, 5, 0, 15, 1);
+  this.data_0 = initUnidimensionalArray(I_classLit, $intern_16, 5, 0, 15, 1);
 }
 
-defineClass(168, 1, {}, IGrowArray);
-var Lcom_lushprojects_circuitjs1_client_matrix_IGrowArray_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'IGrowArray', 168);
+defineClass(170, 1, {}, IGrowArray);
+var Lcom_lushprojects_circuitjs1_client_matrix_IGrowArray_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'IGrowArray', 170);
 function $initialize(this$static, A){
   var i, m, n, o;
   m = A.numRows;
@@ -21207,8 +22117,8 @@ function $initialize(this$static, A){
   $reshape(this$static.U, m, n, 4 * A.nz_length + o);
   this$static.U.nz_length = 0;
   if (this$static.pinv.length != m) {
-    this$static.pinv = initUnidimensionalArray(I_classLit, $intern_15, 5, m, 15, 1);
-    this$static.x_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, m, 15, 1);
+    this$static.pinv = initUnidimensionalArray(I_classLit, $intern_16, 5, m, 15, 1);
+    this$static.x_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, m, 15, 1);
   }
   for (i = 0; i < m; ++i) {
     this$static.pinv[i] = -1;
@@ -21299,21 +22209,21 @@ function SparseLU(){
   this.gw = new IGrowArray;
   this.L = new DMatrixSparseCSC(0, 0, 0);
   this.U = new DMatrixSparseCSC(0, 0, 0);
-  this.x_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, 0, 15, 1);
+  this.x_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, 0, 15, 1);
   this.gxi = new IGrowArray;
-  this.pinv = initUnidimensionalArray(I_classLit, $intern_15, 5, 0, 15, 1);
+  this.pinv = initUnidimensionalArray(I_classLit, $intern_16, 5, 0, 15, 1);
   this.gx = new DGrowArray;
   this.gb = new DGrowArray;
 }
 
 function adjust(gwork, desired){
-  gwork.data_0.length < desired && (gwork.data_0 = initUnidimensionalArray(D_classLit, $intern_10, 5, desired, 15, 1));
+  gwork.data_0.length < desired && (gwork.data_0 = initUnidimensionalArray(D_classLit, $intern_11, 5, desired, 15, 1));
   return gwork.data_0;
 }
 
 function adjust_0(gwork, desired, zeroToM){
   var w;
-  w = (gwork.data_0.length < desired && (gwork.data_0 = initUnidimensionalArray(I_classLit, $intern_15, 5, desired, 15, 1)) , gwork.data_0);
+  w = (gwork.data_0.length < desired && (gwork.data_0 = initUnidimensionalArray(I_classLit, $intern_16, 5, desired, 15, 1)) , gwork.data_0);
   checkCriticalArrayBounds(zeroToM, w.length);
   fill0(w, zeroToM);
   return w;
@@ -21387,7 +22297,7 @@ function searchNzRowsInX_DFS(rowB, G, top_0, pinv, xi, w){
 function solveColB(G, B, colB, x_0, pinv, g_xi, w){
   var J, X_rows, idxB0, idxB1, j, p, px, q, top_0, var10001, xi;
   X_rows = G.numCols;
-  xi = (g_xi.data_0.length < X_rows && (g_xi.data_0 = initUnidimensionalArray(I_classLit, $intern_15, 5, X_rows, 15, 1)) , g_xi.data_0);
+  xi = (g_xi.data_0.length < X_rows && (g_xi.data_0 = initUnidimensionalArray(I_classLit, $intern_16, 5, X_rows, 15, 1)) , g_xi.data_0);
   top_0 = searchNzRowsInX(G, B, colB, pinv, xi, w);
   for (idxB0 = top_0; idxB0 < X_rows; ++idxB0) {
     x_0[xi[idxB0]] = 0;
@@ -21444,9 +22354,9 @@ function solveU(U, x_0){
   }
 }
 
-defineClass(209, 1, {}, SparseLU);
+defineClass(211, 1, {}, SparseLU);
 _.AnumRows = 0;
-var Lcom_lushprojects_circuitjs1_client_matrix_SparseLU_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'SparseLU', 209);
+var Lcom_lushprojects_circuitjs1_client_matrix_SparseLU_2_classLit = createForClass('com.lushprojects.circuitjs1.client.matrix', 'SparseLU', 211);
 function LS(s){
   var ix, sm;
   if (s == null)
@@ -21472,12 +22382,18 @@ function AbstractStringBuilder(string){
   this.string = string;
 }
 
-defineClass(176, 1, {194:1});
+defineClass(178, 1, {196:1});
 _.toString_0 = function toString_13(){
   return this.string;
 }
 ;
-var Ljava_lang_AbstractStringBuilder_2_classLit = createForClass('java.lang', 'AbstractStringBuilder', 176);
+var Ljava_lang_AbstractStringBuilder_2_classLit = createForClass('java.lang', 'AbstractStringBuilder', 178);
+function ArithmeticException(){
+  RuntimeException_0.call(this, 'divide by zero');
+}
+
+defineClass(222, 28, $intern_0, ArithmeticException);
+var Ljava_lang_ArithmeticException_2_classLit = createForClass('java.lang', 'ArithmeticException', 222);
 function IndexOutOfBoundsException(){
   RuntimeException.call(this);
 }
@@ -21496,8 +22412,8 @@ function ArrayIndexOutOfBoundsException_0(msg){
   IndexOutOfBoundsException_0.call(this, msg);
 }
 
-defineClass(184, 123, $intern_0, ArrayIndexOutOfBoundsException, ArrayIndexOutOfBoundsException_0);
-var Ljava_lang_ArrayIndexOutOfBoundsException_2_classLit = createForClass('java.lang', 'ArrayIndexOutOfBoundsException', 184);
+defineClass(186, 123, $intern_0, ArrayIndexOutOfBoundsException, ArrayIndexOutOfBoundsException_0);
+var Ljava_lang_ArrayIndexOutOfBoundsException_2_classLit = createForClass('java.lang', 'ArrayIndexOutOfBoundsException', 186);
 function ArrayStoreException(){
   RuntimeException.call(this);
 }
@@ -21506,8 +22422,8 @@ function ArrayStoreException_0(message){
   RuntimeException_0.call(this, message);
 }
 
-defineClass(180, 28, $intern_0, ArrayStoreException, ArrayStoreException_0);
-var Ljava_lang_ArrayStoreException_2_classLit = createForClass('java.lang', 'ArrayStoreException', 180);
+defineClass(182, 28, $intern_0, ArrayStoreException, ArrayStoreException_0);
+var Ljava_lang_ArrayStoreException_2_classLit = createForClass('java.lang', 'ArrayStoreException', 182);
 function $clinit_Boolean(){
   $clinit_Boolean = emptyMethod;
 }
@@ -21516,8 +22432,8 @@ function $booleanValue(this$static){
   return checkCriticalNotNull(this$static) , this$static;
 }
 
-booleanCastMap = {3:1, 105:1};
-var Ljava_lang_Boolean_2_classLit = createForClass('java.lang', 'Boolean', 271);
+booleanCastMap = {3:1, 106:1};
+var Ljava_lang_Boolean_2_classLit = createForClass('java.lang', 'Boolean', 275);
 function digit(c, radix){
   if (radix < 2 || radix > 36) {
     return -1;
@@ -21538,8 +22454,8 @@ function ClassCastException(){
   RuntimeException_0.call(this, null);
 }
 
-defineClass(211, 28, $intern_0, ClassCastException);
-var Ljava_lang_ClassCastException_2_classLit = createForClass('java.lang', 'ClassCastException', 211);
+defineClass(213, 28, $intern_0, ClassCastException);
+var Ljava_lang_ClassCastException_2_classLit = createForClass('java.lang', 'ClassCastException', 213);
 function __parseAndValidateDouble(s){
   floatRegex == null && (floatRegex = new RegExp('^\\s*[+-]?(NaN|Infinity|((\\d+\\.?\\d*)|(\\.\\d+))([eE][+-]?\\d+)?[dDfF]?)\\s*$'));
   if (!floatRegex.test(s)) {
@@ -21568,15 +22484,85 @@ function __parseAndValidateInt(s, radix){
   if (isNaN(toReturn)) {
     throw toJs(new NumberFormatException('For input string: "' + s + '"'));
   }
-   else if (isTooLow || toReturn > $intern_5) {
+   else if (isTooLow || toReturn > $intern_6) {
     throw toJs(new NumberFormatException('For input string: "' + s + '"'));
   }
   return toReturn;
 }
 
-defineClass(157, 1, {3:1, 157:1});
+function __parseAndValidateLong(s){
+  var c, firstTime, head, i, length_0, maxDigits, minValue, negative, orig, radixPower, toReturn;
+  if (s == null) {
+    throw toJs(new NumberFormatException('null'));
+  }
+  orig = s;
+  length_0 = s.length;
+  negative = false;
+  if (length_0 > 0) {
+    c = (checkCriticalStringElementIndex(0, s.length) , s.charCodeAt(0));
+    if (c == 45 || c == 43) {
+      s = s.substr(1);
+      --length_0;
+      negative = c == 45;
+    }
+  }
+  if (length_0 == 0) {
+    throw toJs(new NumberFormatException('For input string: "' + orig + '"'));
+  }
+  while (s.length > 0 && (checkCriticalStringElementIndex(0, s.length) , s.charCodeAt(0) == 48)) {
+    s = s.substr(1);
+    --length_0;
+  }
+  if (length_0 > ($clinit_Number$__ParseLong() , maxLengthForRadix)[10]) {
+    throw toJs(new NumberFormatException('For input string: "' + orig + '"'));
+  }
+  for (i = 0; i < length_0; i++) {
+    if (digit((checkCriticalStringElementIndex(i, s.length) , s.charCodeAt(i)), 10) == -1) {
+      throw toJs(new NumberFormatException('For input string: "' + orig + '"'));
+    }
+  }
+  toReturn = 0;
+  maxDigits = maxDigitsForRadix[10];
+  radixPower = maxDigitsRadixPower[10];
+  minValue = neg_1(maxValueForRadix[10]);
+  firstTime = true;
+  head = length_0 % maxDigits;
+  if (head > 0) {
+    toReturn = -parseInt(s.substr(0, head), 10);
+    s = s.substr(head);
+    length_0 -= head;
+    firstTime = false;
+  }
+  while (length_0 >= maxDigits) {
+    head = parseInt(s.substr(0, maxDigits), 10);
+    s = s.substr(maxDigits);
+    length_0 -= maxDigits;
+    if (firstTime) {
+      firstTime = false;
+    }
+     else {
+      if (compare_0(toReturn, minValue) < 0) {
+        throw toJs(new NumberFormatException('For input string: "' + orig + '"'));
+      }
+      toReturn = mul_0(toReturn, radixPower);
+    }
+    toReturn = sub_1(toReturn, head);
+  }
+  if (compare_0(toReturn, 0) > 0) {
+    throw toJs(new NumberFormatException('For input string: "' + orig + '"'));
+  }
+  if (!negative) {
+    toReturn = neg_1(toReturn);
+    if (compare_0(toReturn, 0) < 0) {
+      throw toJs(new NumberFormatException('For input string: "' + orig + '"'));
+    }
+  }
+  return toReturn;
+}
+
+defineClass(160, 1, {3:1, 160:1});
 var floatRegex;
-var Ljava_lang_Number_2_classLit = createForClass('java.lang', 'Number', 157);
+var Ljava_lang_Number_2_classLit = createForClass('java.lang', 'Number', 160);
 function $doubleValue(this$static){
   return checkCriticalNotNull(this$static) , this$static;
 }
@@ -21585,8 +22571,8 @@ function isInfinite(x_0){
   return !isNaN(x_0) && !isFinite(x_0);
 }
 
-doubleCastMap = {3:1, 105:1, 157:1};
-var Ljava_lang_Double_2_classLit = createForClass('java.lang', 'Double', 272);
+doubleCastMap = {3:1, 106:1, 160:1};
+var Ljava_lang_Double_2_classLit = createForClass('java.lang', 'Double', 276);
 function IllegalArgumentException(){
   RuntimeException.call(this);
 }
@@ -21595,7 +22581,7 @@ function IllegalArgumentException_0(message){
   RuntimeException_0.call(this, message);
 }
 
-defineClass(12, 28, $intern_59, IllegalArgumentException, IllegalArgumentException_0);
+defineClass(12, 28, $intern_61, IllegalArgumentException, IllegalArgumentException_0);
 var Ljava_lang_IllegalArgumentException_2_classLit = createForClass('java.lang', 'IllegalArgumentException', 12);
 function IllegalStateException(s){
   RuntimeException_0.call(this, s);
@@ -21626,6 +22612,51 @@ function highestOneBit(i){
   }
 }
 
+function numberOfLeadingZeros_0(i){
+  var m, n, y_0;
+  if (i < 0) {
+    return 0;
+  }
+   else if (i == 0) {
+    return 32;
+  }
+   else {
+    y_0 = -(i >> 16);
+    m = y_0 >> 16 & 16;
+    n = 16 - m;
+    i = i >> m;
+    y_0 = i - 256;
+    m = y_0 >> 16 & 8;
+    n += m;
+    i <<= m;
+    y_0 = i - 4096;
+    m = y_0 >> 16 & 4;
+    n += m;
+    i <<= m;
+    y_0 = i - $intern_44;
+    m = y_0 >> 16 & 2;
+    n += m;
+    i <<= m;
+    y_0 = i >> 14;
+    m = y_0 & ~(y_0 >> 1);
+    return n + 2 - m;
+  }
+}
+
+function numberOfTrailingZeros(i){
+  var r, rtn;
+  if (i == 0) {
+    return 32;
+  }
+   else {
+    rtn = 0;
+    for (r = 1; (r & i) == 0; r <<= 1) {
+      ++rtn;
+    }
+    return rtn;
+  }
+}
+
 function signum(i){
   return i == 0?0:i < 0?-1:1;
 }
@@ -21649,9 +22680,9 @@ function valueOf(i){
   return new Integer(i);
 }
 
-defineClass(19, 157, {3:1, 105:1, 19:1, 157:1}, Integer, Integer_0);
+defineClass(18, 160, {3:1, 106:1, 18:1, 160:1}, Integer, Integer_0);
 _.equals_0 = function equals_3(o){
-  return instanceOf(o, 19) && castTo(o, 19).value_0 == this.value_0;
+  return instanceOf(o, 18) && castTo(o, 18).value_0 == this.value_0;
 }
 ;
 _.hashCode_0 = function hashCode_3(){
@@ -21663,10 +22694,10 @@ _.toString_0 = function toString_15(){
 }
 ;
 _.value_0 = 0;
-var Ljava_lang_Integer_2_classLit = createForClass('java.lang', 'Integer', 19);
+var Ljava_lang_Integer_2_classLit = createForClass('java.lang', 'Integer', 18);
 function $clinit_Integer$BoxedValues(){
   $clinit_Integer$BoxedValues = emptyMethod;
-  boxedValues = initUnidimensionalArray(Ljava_lang_Integer_2_classLit, $intern_9, 19, 256, 0, 1);
+  boxedValues = initUnidimensionalArray(Ljava_lang_Integer_2_classLit, $intern_10, 18, 256, 0, 1);
 }
 
 var boxedValues;
@@ -21692,13 +22723,13 @@ function tanh(x_0){
   }
 }
 
-defineClass(297, 1, {});
+defineClass(301, 1, {});
 function NegativeArraySizeException(message){
   RuntimeException_0.call(this, message);
 }
 
-defineClass(242, 28, $intern_0, NegativeArraySizeException);
-var Ljava_lang_NegativeArraySizeException_2_classLit = createForClass('java.lang', 'NegativeArraySizeException', 242);
+defineClass(246, 28, $intern_0, NegativeArraySizeException);
+var Ljava_lang_NegativeArraySizeException_2_classLit = createForClass('java.lang', 'NegativeArraySizeException', 246);
 function NullPointerException(){
   RuntimeException.call(this);
 }
@@ -21707,18 +22738,32 @@ function NullPointerException_0(message){
   RuntimeException_0.call(this, message);
 }
 
-defineClass(178, 158, $intern_0, NullPointerException, NullPointerException_0);
+defineClass(180, 161, $intern_0, NullPointerException, NullPointerException_0);
 _.createError = function createError_0(msg){
   return new TypeError(msg);
 }
 ;
-var Ljava_lang_NullPointerException_2_classLit = createForClass('java.lang', 'NullPointerException', 178);
+var Ljava_lang_NullPointerException_2_classLit = createForClass('java.lang', 'NullPointerException', 180);
+function $clinit_Number$__ParseLong(){
+  $clinit_Number$__ParseLong = emptyMethod;
+  var i;
+  maxDigitsForRadix = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [-1, -1, 30, 19, 15, 13, 11, 11, 10, 9, 9, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5]);
+  maxDigitsRadixPower = initUnidimensionalArray(I_classLit, $intern_16, 5, 37, 15, 1);
+  maxLengthForRadix = stampJavaTypeInfo(getClassLiteralForArray(I_classLit, 1), $intern_16, 5, 15, [-1, -1, 63, 40, 32, 28, 25, 23, 21, 20, 19, 19, 18, 18, 17, 17, 16, 16, 16, 15, 15, 15, 15, 14, 14, 14, 14, 14, 14, 13, 13, 13, 13, 13, 13, 13, 13]);
+  maxValueForRadix = initUnidimensionalArray(J_classLit, $intern_16, 5, 37, 14, 1);
+  for (i = 2; i <= 36; i++) {
+    maxDigitsRadixPower[i] = round_int($wnd.Math.pow(i, maxDigitsForRadix[i]));
+    maxValueForRadix[i] = div({l:$intern_1, m:$intern_1, h:524287}, maxDigitsRadixPower[i]);
+  }
+}
+
+var maxDigitsForRadix, maxDigitsRadixPower, maxLengthForRadix, maxValueForRadix;
 function NumberFormatException(message){
   IllegalArgumentException_0.call(this, message);
 }
 
-defineClass(109, 12, $intern_59, NumberFormatException);
-var Ljava_lang_NumberFormatException_2_classLit = createForClass('java.lang', 'NumberFormatException', 109);
+defineClass(39, 12, $intern_61, NumberFormatException);
+var Ljava_lang_NumberFormatException_2_classLit = createForClass('java.lang', 'NumberFormatException', 39);
 function $charAt(this$static, index_0){
   checkCriticalStringElementIndex(index_0, this$static.length);
   return this$static.charCodeAt(index_0);
@@ -21783,7 +22828,7 @@ function $replaceAll(this$static, regex, replace){
 function $split(this$static, regex, maxMatch){
   var compiled, count, lastNonEmpty, lastTrail, matchIndex, matchObj, out, trail;
   compiled = new RegExp(regex, 'g');
-  out = initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_34, 2, 0, 6, 1);
+  out = initUnidimensionalArray(Ljava_lang_String_2_classLit, $intern_36, 2, 0, 6, 1);
   count = 0;
   trail = this$static;
   lastTrail = null;
@@ -21845,12 +22890,12 @@ function $trim(this$static){
 function fromCodePoint(codePoint){
   var hiSurrogate, loSurrogate;
   if (codePoint >= 65536) {
-    hiSurrogate = 55296 + (codePoint - 65536 >> 10 & 1023) & $intern_14;
-    loSurrogate = 56320 + (codePoint - 65536 & 1023) & $intern_14;
+    hiSurrogate = 55296 + (codePoint - 65536 >> 10 & 1023) & $intern_15;
+    loSurrogate = 56320 + (codePoint - 65536 & 1023) & $intern_15;
     return String.fromCharCode(hiSurrogate) + ('' + String.fromCharCode(loSurrogate));
   }
    else {
-    return String.fromCharCode(codePoint & $intern_14);
+    return String.fromCharCode(codePoint & $intern_15);
   }
 }
 
@@ -21864,7 +22909,7 @@ function translateReplaceString(replaceStr){
   return replaceStr;
 }
 
-stringCastMap = {3:1, 194:1, 105:1, 2:1};
+stringCastMap = {3:1, 196:1, 106:1, 2:1};
 var Ljava_lang_String_2_classLit = createForClass('java.lang', 'String', 2);
 function $append(this$static){
   this$static.string += ' ';
@@ -21894,14 +22939,14 @@ function StringBuilder_0(s){
   AbstractStringBuilder.call(this, (checkCriticalNotNull(s) , s));
 }
 
-defineClass(43, 176, {194:1}, StringBuilder, StringBuilder_0);
-var Ljava_lang_StringBuilder_2_classLit = createForClass('java.lang', 'StringBuilder', 43);
+defineClass(44, 178, {196:1}, StringBuilder, StringBuilder_0);
+var Ljava_lang_StringBuilder_2_classLit = createForClass('java.lang', 'StringBuilder', 44);
 function StringIndexOutOfBoundsException(message){
   IndexOutOfBoundsException_0.call(this, message);
 }
 
-defineClass(215, 123, $intern_0, StringIndexOutOfBoundsException);
-var Ljava_lang_StringIndexOutOfBoundsException_2_classLit = createForClass('java.lang', 'StringIndexOutOfBoundsException', 215);
+defineClass(217, 123, $intern_0, StringIndexOutOfBoundsException);
+var Ljava_lang_StringIndexOutOfBoundsException_2_classLit = createForClass('java.lang', 'StringIndexOutOfBoundsException', 217);
 function arraycopy(src_0, srcOfs, dest, destOfs, len){
   var destArray, destComp, destEnd, destType, destlen, srcArray, srcComp, srcType, srclen;
   checkCriticalNotNull_0(src_0, 'src');
@@ -21937,7 +22982,7 @@ function arraycopy(src_0, srcOfs, dest, destOfs, len){
     len > 0 && copy_0(src_0, srcOfs, dest, destOfs, len, true);
 }
 
-defineClass(301, 1, {});
+defineClass(305, 1, {});
 function $addAll(this$static, c){
   var changed, e, e$iterator, old;
   checkCriticalNotNull(c);
@@ -21982,7 +23027,7 @@ function $toString_0(this$static){
   return !joiner.builder?joiner.emptyValue:joiner.suffix.length == 0?joiner.builder.string:joiner.builder.string + ('' + joiner.suffix);
 }
 
-defineClass(262, 1, {});
+defineClass(266, 1, {});
 _.contains = function contains(o){
   return $advanceToFind(this, o);
 }
@@ -21991,7 +23036,7 @@ _.toString_0 = function toString_17(){
   return $toString_0(this);
 }
 ;
-var Ljava_util_AbstractCollection_2_classLit = createForClass('java.util', 'AbstractCollection', 262);
+var Ljava_util_AbstractCollection_2_classLit = createForClass('java.util', 'AbstractCollection', 266);
 function $containsEntry(this$static, entry){
   var key, ourValue, value_0;
   key = entry.getKey();
@@ -22023,7 +23068,7 @@ function getEntryValueOrNull(entry){
   return !entry?null:entry.getValue();
 }
 
-defineClass(275, 1, {192:1});
+defineClass(279, 1, {194:1});
 _.equals_0 = function equals_4(obj){
   var entry, entry$iterator, otherMap;
   if (obj === this) {
@@ -22032,7 +23077,7 @@ _.equals_0 = function equals_4(obj){
   if (!instanceOf(obj, 22)) {
     return false;
   }
-  otherMap = castTo(obj, 192);
+  otherMap = castTo(obj, 194);
   if (this.hashCodeMap.size_0 + this.stringMap.size_0 != otherMap.hashCodeMap.size_0 + otherMap.stringMap.size_0) {
     return false;
   }
@@ -22059,7 +23104,7 @@ _.toString_0 = function toString_18(){
   return !joiner.builder?joiner.emptyValue:joiner.suffix.length == 0?joiner.builder.string:joiner.builder.string + ('' + joiner.suffix);
 }
 ;
-var Ljava_util_AbstractMap_2_classLit = createForClass('java.util', 'AbstractMap', 275);
+var Ljava_util_AbstractMap_2_classLit = createForClass('java.util', 'AbstractMap', 279);
 function $containsKey(this$static, key){
   return instanceOfString(key)?$hasStringValue(this$static, key):!!$getEntry(this$static.hashCodeMap, key);
 }
@@ -22092,7 +23137,7 @@ function $removeStringValue(this$static, key){
   return key == null?$remove_1(this$static.hashCodeMap, null):$remove_2(this$static.stringMap, key);
 }
 
-function $reset_11(this$static){
+function $reset_12(this$static){
   this$static.hashCodeMap = new InternalHashCodeMap(this$static);
   this$static.stringMap = new InternalStringMap(this$static);
   structureChanged(this$static);
@@ -22102,18 +23147,18 @@ function $size(this$static){
   return this$static.hashCodeMap.size_0 + this$static.stringMap.size_0;
 }
 
-defineClass(146, 275, {192:1});
-var Ljava_util_AbstractHashMap_2_classLit = createForClass('java.util', 'AbstractHashMap', 146);
-defineClass(276, 262, {153:1});
+defineClass(148, 279, {194:1});
+var Ljava_util_AbstractHashMap_2_classLit = createForClass('java.util', 'AbstractHashMap', 148);
+defineClass(280, 266, {156:1});
 _.equals_0 = function equals_5(o){
   var other;
   if (o === this) {
     return true;
   }
-  if (!instanceOf(o, 153)) {
+  if (!instanceOf(o, 156)) {
     return false;
   }
-  other = castTo(o, 153);
+  other = castTo(o, 156);
   if (other.size_1() != this.size_1()) {
     return false;
   }
@@ -22124,10 +23169,10 @@ _.hashCode_0 = function hashCode_5(){
   return hashCode_9(this);
 }
 ;
-var Ljava_util_AbstractSet_2_classLit = createForClass('java.util', 'AbstractSet', 276);
+var Ljava_util_AbstractSet_2_classLit = createForClass('java.util', 'AbstractSet', 280);
 function $contains(this$static, o){
-  if (instanceOf(o, 64)) {
-    return $containsEntry(this$static.this$01, castTo(o, 64));
+  if (instanceOf(o, 66)) {
+    return $containsEntry(this$static.this$01, castTo(o, 66));
   }
   return false;
 }
@@ -22136,7 +23181,7 @@ function AbstractHashMap$EntrySet(this$0){
   this.this$01 = this$0;
 }
 
-defineClass(59, 276, {153:1}, AbstractHashMap$EntrySet);
+defineClass(61, 280, {156:1}, AbstractHashMap$EntrySet);
 _.contains = function contains_0(o){
   return $contains(this, o);
 }
@@ -22149,7 +23194,7 @@ _.size_1 = function size_1(){
   return $size(this.this$01);
 }
 ;
-var Ljava_util_AbstractHashMap$EntrySet_2_classLit = createForClass('java.util', 'AbstractHashMap/EntrySet', 59);
+var Ljava_util_AbstractHashMap$EntrySet_2_classLit = createForClass('java.util', 'AbstractHashMap/EntrySet', 61);
 function $computeHasNext(this$static){
   if (this$static.current_0.hasNext_0()) {
     return true;
@@ -22165,7 +23210,7 @@ function $next(this$static){
   var rv;
   checkStructuralChange(this$static.this$01, this$static);
   checkCriticalElement(this$static.hasNext);
-  rv = castTo(this$static.current_0.next_0(), 64);
+  rv = castTo(this$static.current_0.next_0(), 66);
   this$static.hasNext = $computeHasNext(this$static);
   return rv;
 }
@@ -22178,7 +23223,7 @@ function AbstractHashMap$EntrySetIterator(this$0){
   this.$modCount = this$0.$modCount;
 }
 
-defineClass(60, 1, {}, AbstractHashMap$EntrySetIterator);
+defineClass(62, 1, {}, AbstractHashMap$EntrySetIterator);
 _.next_0 = function next_0(){
   return $next(this);
 }
@@ -22188,17 +23233,17 @@ _.hasNext_0 = function hasNext(){
 }
 ;
 _.hasNext = false;
-var Ljava_util_AbstractHashMap$EntrySetIterator_2_classLit = createForClass('java.util', 'AbstractHashMap/EntrySetIterator', 60);
-defineClass(263, 262, {171:1});
+var Ljava_util_AbstractHashMap$EntrySetIterator_2_classLit = createForClass('java.util', 'AbstractHashMap/EntrySetIterator', 62);
+defineClass(267, 266, {173:1});
 _.equals_0 = function equals_6(o){
   var elem, elem$iterator, elemOther, iterOther, other;
   if (o === this) {
     return true;
   }
-  if (!instanceOf(o, 171)) {
+  if (!instanceOf(o, 173)) {
     return false;
   }
-  other = castTo(o, 171);
+  other = castTo(o, 173);
   if (this.size_1() != other.size_1()) {
     return false;
   }
@@ -22221,12 +23266,12 @@ _.iterator = function iterator_1(){
   return new AbstractList$IteratorImpl(this);
 }
 ;
-var Ljava_util_AbstractList_2_classLit = createForClass('java.util', 'AbstractList', 263);
+var Ljava_util_AbstractList_2_classLit = createForClass('java.util', 'AbstractList', 267);
 function AbstractList$IteratorImpl(this$0){
   this.this$01 = this$0;
 }
 
-defineClass(219, 1, {}, AbstractList$IteratorImpl);
+defineClass(221, 1, {}, AbstractList$IteratorImpl);
 _.hasNext_0 = function hasNext_0(){
   return this.i < this.this$01.size_1();
 }
@@ -22237,12 +23282,12 @@ _.next_0 = function next_1(){
 }
 ;
 _.i = 0;
-var Ljava_util_AbstractList$IteratorImpl_2_classLit = createForClass('java.util', 'AbstractList/IteratorImpl', 219);
+var Ljava_util_AbstractList$IteratorImpl_2_classLit = createForClass('java.util', 'AbstractList/IteratorImpl', 221);
 function AbstractMap$1(this$0){
   this.this$01 = this$0;
 }
 
-defineClass(218, 276, {153:1}, AbstractMap$1);
+defineClass(220, 280, {156:1}, AbstractMap$1);
 _.contains = function contains_1(key){
   return $containsKey(this.this$01, key);
 }
@@ -22256,12 +23301,12 @@ _.size_1 = function size_2(){
   return $size(this.this$01);
 }
 ;
-var Ljava_util_AbstractMap$1_2_classLit = createForClass('java.util', 'AbstractMap/1', 218);
+var Ljava_util_AbstractMap$1_2_classLit = createForClass('java.util', 'AbstractMap/1', 220);
 function AbstractMap$1$1(val$outerIter){
   this.val$outerIter2 = val$outerIter;
 }
 
-defineClass(179, 1, {}, AbstractMap$1$1);
+defineClass(181, 1, {}, AbstractMap$1$1);
 _.hasNext_0 = function hasNext_1(){
   return this.val$outerIter2.hasNext;
 }
@@ -22272,14 +23317,14 @@ _.next_0 = function next_2(){
   return entry.getKey();
 }
 ;
-var Ljava_util_AbstractMap$1$1_2_classLit = createForClass('java.util', 'AbstractMap/1/1', 179);
-defineClass(216, 1, $intern_60);
+var Ljava_util_AbstractMap$1$1_2_classLit = createForClass('java.util', 'AbstractMap/1/1', 181);
+defineClass(218, 1, $intern_62);
 _.equals_0 = function equals_7(other){
   var entry;
-  if (!instanceOf(other, 64)) {
+  if (!instanceOf(other, 66)) {
     return false;
   }
-  entry = castTo(other, 64);
+  entry = castTo(other, 66);
   return equals_9(this.key, entry.getKey()) && equals_9(this.value_0, entry.getValue());
 }
 ;
@@ -22306,21 +23351,21 @@ _.toString_0 = function toString_19(){
   return this.key + '=' + this.value_0;
 }
 ;
-var Ljava_util_AbstractMap$AbstractEntry_2_classLit = createForClass('java.util', 'AbstractMap/AbstractEntry', 216);
+var Ljava_util_AbstractMap$AbstractEntry_2_classLit = createForClass('java.util', 'AbstractMap/AbstractEntry', 218);
 function AbstractMap$SimpleEntry(key, value_0){
   this.key = key;
   this.value_0 = value_0;
 }
 
-defineClass(217, 216, $intern_60, AbstractMap$SimpleEntry);
-var Ljava_util_AbstractMap$SimpleEntry_2_classLit = createForClass('java.util', 'AbstractMap/SimpleEntry', 217);
-defineClass(277, 1, $intern_60);
+defineClass(219, 218, $intern_62, AbstractMap$SimpleEntry);
+var Ljava_util_AbstractMap$SimpleEntry_2_classLit = createForClass('java.util', 'AbstractMap/SimpleEntry', 219);
+defineClass(281, 1, $intern_62);
 _.equals_0 = function equals_8(other){
   var entry;
-  if (!instanceOf(other, 64)) {
+  if (!instanceOf(other, 66)) {
     return false;
   }
-  entry = castTo(other, 64);
+  entry = castTo(other, 66);
   return equals_9(this.val$entry2.value[0], entry.getKey()) && equals_9($getValue(this), entry.getValue());
 }
 ;
@@ -22332,7 +23377,7 @@ _.toString_0 = function toString_20(){
   return this.val$entry2.value[0] + '=' + $getValue(this);
 }
 ;
-var Ljava_util_AbstractMapEntry_2_classLit = createForClass('java.util', 'AbstractMapEntry', 277);
+var Ljava_util_AbstractMapEntry_2_classLit = createForClass('java.util', 'AbstractMapEntry', 281);
 function $add(this$static, o){
   this$static.array[this$static.array.length] = o;
   return true;
@@ -22393,10 +23438,10 @@ function $toArray_0(this$static, out){
 }
 
 function ArrayList(){
-  this.array = initUnidimensionalArray(Ljava_lang_Object_2_classLit, $intern_9, 1, 0, 5, 1);
+  this.array = initUnidimensionalArray(Ljava_lang_Object_2_classLit, $intern_10, 1, 0, 5, 1);
 }
 
-defineClass(159, 263, {3:1, 171:1}, ArrayList);
+defineClass(162, 267, {3:1, 173:1}, ArrayList);
 _.contains = function contains_2(o){
   return $indexOf_2(this, o, 0) != -1;
 }
@@ -22413,7 +23458,7 @@ _.size_1 = function size_3(){
   return this.array.length;
 }
 ;
-var Ljava_util_ArrayList_2_classLit = createForClass('java.util', 'ArrayList', 159);
+var Ljava_util_ArrayList_2_classLit = createForClass('java.util', 'ArrayList', 162);
 function $next_0(this$static){
   checkCriticalElement(this$static.i < this$static.this$01.array.length);
   this$static.last = this$static.i++;
@@ -22438,7 +23483,7 @@ _.last = -1;
 var Ljava_util_ArrayList$1_2_classLit = createForClass('java.util', 'ArrayList/1', 30);
 function copyOf(original, newLength){
   checkCriticalArraySize(newLength);
-  return copyPrimitiveArray(original, initUnidimensionalArray(D_classLit, $intern_10, 5, newLength, 15, 1), newLength);
+  return copyPrimitiveArray(original, initUnidimensionalArray(D_classLit, $intern_11, 5, newLength, 15, 1), newLength);
 }
 
 function copyPrimitiveArray(original, copy, to){
@@ -22500,28 +23545,28 @@ function ConcurrentModificationException(){
   RuntimeException.call(this);
 }
 
-defineClass(243, 28, $intern_0, ConcurrentModificationException);
-var Ljava_util_ConcurrentModificationException_2_classLit = createForClass('java.util', 'ConcurrentModificationException', 243);
+defineClass(247, 28, $intern_0, ConcurrentModificationException);
+var Ljava_util_ConcurrentModificationException_2_classLit = createForClass('java.util', 'ConcurrentModificationException', 247);
 function $equals_1(value1, value2){
   return maskUndefined(value1) === maskUndefined(value2) || value1 != null && equals_Ljava_lang_Object__Z__devirtual$(value1, value2);
 }
 
 function HashMap(){
-  $reset_11(this);
+  $reset_12(this);
 }
 
 function HashMap_0(ignored){
   checkCriticalArgument(ignored >= 0, 'Negative initial capacity');
   checkCriticalArgument(true, 'Non-positive load factor');
-  $reset_11(this);
+  $reset_12(this);
 }
 
 function HashMap_1(toBeCopied){
-  $reset_11(this);
+  $reset_12(this);
   $putAll(this, toBeCopied);
 }
 
-defineClass(22, 146, {3:1, 22:1, 192:1}, HashMap, HashMap_0, HashMap_1);
+defineClass(22, 148, {3:1, 22:1, 194:1}, HashMap, HashMap_0, HashMap_1);
 var Ljava_util_HashMap_2_classLit = createForClass('java.util', 'HashMap', 22);
 function $add_0(this$static, o){
   var old;
@@ -22542,7 +23587,7 @@ function HashSet_0(c){
   $addAll(this, c);
 }
 
-defineClass(108, 276, {3:1, 108:1, 153:1}, HashSet, HashSet_0);
+defineClass(109, 280, {3:1, 109:1, 156:1}, HashSet, HashSet_0);
 _.contains = function contains_3(o){
   return $contains_0(this, o);
 }
@@ -22556,7 +23601,7 @@ _.size_1 = function size_4(){
   return $size(this.map_0);
 }
 ;
-var Ljava_util_HashSet_2_classLit = createForClass('java.util', 'HashSet', 108);
+var Ljava_util_HashSet_2_classLit = createForClass('java.util', 'HashSet', 109);
 function $findEntryInChain(key, chain){
   var entry, entry$index, entry$max;
   for (entry$index = 0 , entry$max = chain.length; entry$index < entry$max; ++entry$index) {
@@ -22625,20 +23670,20 @@ function InternalHashCodeMap(host){
   this.host = host;
 }
 
-defineClass(226, 1, {}, InternalHashCodeMap);
+defineClass(228, 1, {}, InternalHashCodeMap);
 _.iterator = function iterator_5(){
   return new InternalHashCodeMap$1(this);
 }
 ;
 _.size_0 = 0;
-var Ljava_util_InternalHashCodeMap_2_classLit = createForClass('java.util', 'InternalHashCodeMap', 226);
+var Ljava_util_InternalHashCodeMap_2_classLit = createForClass('java.util', 'InternalHashCodeMap', 228);
 function InternalHashCodeMap$1(this$0){
   this.this$01 = this$0;
   this.chains = this.this$01.backingMap.entries();
   this.chain = new Array;
 }
 
-defineClass(183, 1, {}, InternalHashCodeMap$1);
+defineClass(185, 1, {}, InternalHashCodeMap$1);
 _.next_0 = function next_4(){
   return this.lastEntry = this.chain[this.itemIndex++] , this.lastEntry;
 }
@@ -22659,7 +23704,7 @@ _.hasNext_0 = function hasNext_3(){
 ;
 _.itemIndex = 0;
 _.lastEntry = null;
-var Ljava_util_InternalHashCodeMap$1_2_classLit = createForClass('java.util', 'InternalHashCodeMap/1', 183);
+var Ljava_util_InternalHashCodeMap$1_2_classLit = createForClass('java.util', 'InternalHashCodeMap/1', 185);
 function $delete(this$static, key){
   var fn;
   fn = this$static['delete'];
@@ -22833,21 +23878,21 @@ function InternalStringMap(host){
   this.host = host;
 }
 
-defineClass(222, 1, {}, InternalStringMap);
+defineClass(224, 1, {}, InternalStringMap);
 _.iterator = function iterator_6(){
   return new InternalStringMap$1(this);
 }
 ;
 _.size_0 = 0;
 _.valueMod = 0;
-var Ljava_util_InternalStringMap_2_classLit = createForClass('java.util', 'InternalStringMap', 222);
+var Ljava_util_InternalStringMap_2_classLit = createForClass('java.util', 'InternalStringMap', 224);
 function InternalStringMap$1(this$0){
   this.this$01 = this$0;
   this.entries_0 = this.this$01.backingMap.entries();
   this.current_0 = this.entries_0.next();
 }
 
-defineClass(181, 1, {}, InternalStringMap$1);
+defineClass(183, 1, {}, InternalStringMap$1);
 _.next_0 = function next_5(){
   return this.last = this.current_0 , this.current_0 = this.entries_0.next() , new InternalStringMap$2(this.this$01, this.last, this.this$01.valueMod);
 }
@@ -22856,7 +23901,7 @@ _.hasNext_0 = function hasNext_4(){
   return !this.current_0.done;
 }
 ;
-var Ljava_util_InternalStringMap$1_2_classLit = createForClass('java.util', 'InternalStringMap/1', 181);
+var Ljava_util_InternalStringMap$1_2_classLit = createForClass('java.util', 'InternalStringMap/1', 183);
 function $getValue(this$static){
   if (this$static.this$01.valueMod != this$static.val$lastValueMod3) {
     return $get_1(this$static.this$01, this$static.val$entry2.value[0]);
@@ -22870,7 +23915,7 @@ function InternalStringMap$2(this$0, val$entry, val$lastValueMod){
   this.val$lastValueMod3 = val$lastValueMod;
 }
 
-defineClass(223, 277, $intern_60, InternalStringMap$2);
+defineClass(225, 281, $intern_62, InternalStringMap$2);
 _.getKey = function getKey_0(){
   return this.val$entry2.value[0];
 }
@@ -22884,13 +23929,13 @@ _.setValue = function setValue_0(object){
 }
 ;
 _.val$lastValueMod3 = 0;
-var Ljava_util_InternalStringMap$2_2_classLit = createForClass('java.util', 'InternalStringMap/2', 223);
+var Ljava_util_InternalStringMap$2_2_classLit = createForClass('java.util', 'InternalStringMap/2', 225);
 function NoSuchElementException(){
   RuntimeException.call(this);
 }
 
-defineClass(151, 28, {3:1, 13:1, 18:1, 151:1}, NoSuchElementException);
-var Ljava_util_NoSuchElementException_2_classLit = createForClass('java.util', 'NoSuchElementException', 151);
+defineClass(153, 28, {3:1, 13:1, 19:1, 153:1}, NoSuchElementException);
+var Ljava_util_NoSuchElementException_2_classLit = createForClass('java.util', 'NoSuchElementException', 153);
 function equals_9(a, b){
   return maskUndefined(a) === maskUndefined(b) || a != null && equals_Ljava_lang_Object__Z__devirtual$(a, b);
 }
@@ -22902,8 +23947,8 @@ function hashCode_11(o){
 function $clinit_Random(){
   $clinit_Random = emptyMethod;
   var i, i0, twoToTheXMinus24Tmp, twoToTheXMinus48Tmp;
-  twoToTheXMinus24 = initUnidimensionalArray(D_classLit, $intern_10, 5, 25, 15, 1);
-  twoToTheXMinus48 = initUnidimensionalArray(D_classLit, $intern_10, 5, 33, 15, 1);
+  twoToTheXMinus24 = initUnidimensionalArray(D_classLit, $intern_11, 5, 25, 15, 1);
+  twoToTheXMinus48 = initUnidimensionalArray(D_classLit, $intern_11, 5, 33, 15, 1);
   twoToTheXMinus48Tmp = 1.52587890625E-5;
   for (i0 = 32; i0 >= 0; i0--) {
     twoToTheXMinus48[i0] = twoToTheXMinus48Tmp;
@@ -22922,8 +23967,8 @@ function $nextDouble(this$static){
 
 function $nextInternal(this$static, bits){
   var carry, dval, h, hi, l, lo;
-  hi = this$static.seedhi * $intern_61 + this$static.seedlo * 1502;
-  lo = this$static.seedlo * $intern_61 + 11;
+  hi = this$static.seedhi * $intern_63 + this$static.seedlo * 1502;
+  lo = this$static.seedlo * $intern_63 + 11;
   carry = $wnd.Math.floor(lo * 5.9604644775390625E-8);
   hi += carry;
   lo -= carry * 16777216;
@@ -22945,14 +23990,14 @@ function $nextInternal(this$static, bits){
 function Random(){
   $clinit_Random();
   this.seedhi = 1502;
-  this.seedlo = $intern_61;
+  this.seedlo = $intern_63;
 }
 
-defineClass(196, 1, {}, Random);
+defineClass(198, 1, {}, Random);
 _.seedhi = 0;
 _.seedlo = 0;
 var twoToTheXMinus24, twoToTheXMinus48;
-var Ljava_util_Random_2_classLit = createForClass('java.util', 'Random', 196);
+var Ljava_util_Random_2_classLit = createForClass('java.util', 'Random', 198);
 function $add_1(this$static, newElement){
   !this$static.builder?(this$static.builder = new StringBuilder_0(this$static.prefix)):$append_2(this$static.builder, this$static.delimiter);
   $append_1(this$static.builder, newElement);
@@ -22966,12 +24011,12 @@ function StringJoiner(prefix, suffix){
   this.emptyValue = this.prefix + ('' + this.suffix);
 }
 
-defineClass(177, 1, {}, StringJoiner);
+defineClass(179, 1, {}, StringJoiner);
 _.toString_0 = function toString_21(){
   return !this.builder?this.emptyValue:this.suffix.length == 0?this.builder.string:this.builder.string + ('' + this.suffix);
 }
 ;
-var Ljava_util_StringJoiner_2_classLit = createForClass('java.util', 'StringJoiner', 177);
+var Ljava_util_StringJoiner_2_classLit = createForClass('java.util', 'StringJoiner', 179);
 function $add_2(this$static, o){
   return $add(this$static.arrayList, o);
 }
@@ -23023,7 +24068,7 @@ function checkArrayElementIndex(index_0, size_0){
   }
 }
 
-defineClass(17, 263, {3:1, 171:1, 17:1}, Vector, Vector_0);
+defineClass(17, 267, {3:1, 173:1, 17:1}, Vector, Vector_0);
 _.contains = function contains_4(elem){
   return $indexOf_2(this.arrayList, elem, 0) != -1;
 }
@@ -23059,7 +24104,7 @@ function copy_0(src_0, srcOfs, dest, destOfs, len, overwrite){
   }
   destArray = dest;
   for (batchStart = srcOfs , end = srcOfs + len; batchStart < end;) {
-    batchEnd = $wnd.Math.min(batchStart + $intern_45, end);
+    batchEnd = $wnd.Math.min(batchStart + $intern_47, end);
     len = batchEnd - batchStart;
     spliceArgs = src_0.slice(batchStart, batchEnd);
     spliceArgs.splice(0, 0, destOfs, overwrite?len:0);
@@ -23077,7 +24122,7 @@ function removeFrom(array, index_0){
   array.splice(index_0, 1);
 }
 
-defineClass(299, 1, {});
+defineClass(303, 1, {});
 function stampJavaTypeInfo_1(array, referenceType){
   return stampJavaTypeInfo_0(array, referenceType);
 }
@@ -23166,7 +24211,7 @@ function setPropertySafe(map_0, key, value_0){
   }
 }
 
-defineClass(296, 1, {});
+defineClass(300, 1, {});
 function getHashCode(o){
   return o.$H || (o.$H = ++nextHashId);
 }
@@ -23224,6 +24269,7 @@ var back_0, count_0 = 0, front;
 var D_classLit = createForPrimitive('double', 'D');
 var Z_classLit = createForPrimitive('boolean', 'Z');
 var I_classLit = createForPrimitive('int', 'I');
+var J_classLit = createForPrimitive('long', 'J');
 var $entry = ($clinit_Impl() , entry_0);
 var gwtOnLoad = gwtOnLoad = gwtOnLoad_0;
 addInitFunctions(init);

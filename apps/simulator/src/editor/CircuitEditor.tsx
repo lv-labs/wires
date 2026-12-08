@@ -1,12 +1,19 @@
 import { RecoveryDialog, OpenLinkDialog } from "./RecoveryDialog"
 import { EditorDialog } from "./EditorDialog"
 import { circuitLink, readCircuitLink } from "./circuitWorkspace"
+import { readFalstadCircuitLink } from "./falstadLink"
+import { commitFalstadImport, importDiagnosticText, prepareFalstadImport } from "./circuitImport"
+import type { ImportDiagnostic } from "./circuitImport"
 import { FalstadImportDialog } from "./FalstadImportDialog"
 import { SimulationSettings } from "./SimulationSettings"
+import { SubcircuitPinLayoutDialog } from "./SubcircuitPinLayoutDialog"
+import { SubcircuitModelSwitchDialog } from "./SubcircuitModelSwitchDialog"
+import { inspectionComponentNames, SubcircuitInspector } from "./SubcircuitInspector"
 import { defaultScopeLayout } from "./scopeLayout"
 import { createScopeViewport } from "./scopeViewport"
 import { DrawingProperties } from "./DrawingProperties"
 import { ProbeProperties } from "./ProbeProperties"
+import { BusWireInspector } from "./BusWireInspector"
 import { TraceProperties } from "./TraceProperties"
 import { ScopeWorkspace } from "./ScopeWorkspace"
 import type { TracePatch } from "./ScopeContextMenu"
@@ -14,9 +21,10 @@ import { scopeWindow } from "./scopeDisplay"
 import type { ScopeRendering } from "./scopeDisplay"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { core } from "./core"
-import type { CircuitDocument, Component, Entity, Target } from "./core"
+import type { CircuitDocument, Component, Entity, InspectionTarget, ScopeMeasurement, SubcircuitModel, SubcircuitPinLayout, Target } from "./core"
 import { useCircuitSession } from "./useCircuitSession"
 import {
   defaultSimulationSpeed,
@@ -35,12 +43,12 @@ import { componentSliderItems } from "./componentSliderItems"
 import type { PropertySlider } from "./PropertySliders"
 import {
   componentSliders,
-  clampSliderValue,
+  applySliderChanges,
+  applySliderSetting,
   hasSlider,
-  sliderField,
-  setProperty,
+  sliderChanges,
 } from "./componentSliders"
-import type { SliderAdjustment, SliderKind } from "./componentSliders"
+import type { SliderAdjustment } from "./componentSliders"
 import { captureCsv, captureWav, normalizedAudio } from "./capture"
 const examples = new Map(
   Object.values(
@@ -55,7 +63,13 @@ const scopeRenderingKey = "circuit-editor.scope-rendering.v1"
 const emptyPropertySliders: PropertySlider[] = []
 let falstadExamples: Record<string, CircuitDocument> | undefined
 
-type PendingAdjustment = SliderAdjustment & { document: CircuitDocument }
+type PendingAdjustment = {
+  id: string
+  value: number
+  document: CircuitDocument
+  item: SliderItem
+  changes: SliderAdjustment[]
+}
 
 function nextProbeName(
   probes: CircuitDocument["probes"],
@@ -85,21 +99,47 @@ function nextTraceName(
   )
 }
 
-export function CircuitEditor({
-  initialDocument,
-  autosave = true,
-}: {
+type CircuitEditorProps = {
   initialDocument?: CircuitDocument
   autosave?: boolean
+}
+
+export function CircuitEditor(props: CircuitEditorProps) {
+  const [clipboard, setClipboard] = useState<CircuitDocument | null>(null)
+  return <CircuitEditorSession {...props} clipboard={clipboard} onCopy={setClipboard} />
+}
+
+function CircuitEditorSession({
+  initialDocument,
+  autosave = true,
+  clipboard,
+  onCopy,
+  subcircuit,
+}: CircuitEditorProps & {
+  clipboard: CircuitDocument | null
+  onCopy: (fragment: CircuitDocument) => void
+  subcircuit?: {
+    path: string[]
+    apply: (document: CircuitDocument) => void
+    label: string
+    alternate?: { label: string; apply: (document: CircuitDocument) => void }
+    pinLayout?: { model: SubcircuitModel; apply: (layout: SubcircuitPinLayout) => void }
+    switchModel?: { models: SubcircuitModel[]; modelId?: string; apply: (modelId: string) => void }
+    logicVoltage?: { value?: number; apply: (value: number | undefined) => void }
+    close: () => void
+  }
 }) {
   const editor = useCircuitSession(initialDocument, autosave)
   const [recoveryOpen, setRecoveryOpen] = useState(false)
+  const [pinLayoutOpen, setPinLayoutOpen] = useState(false)
+  const [switchModelOpen, setSwitchModelOpen] = useState(false)
+  const [logicVoltageOpen, setLogicVoltageOpen] = useState(false)
   const [openLink, setOpenLink] = useState(false)
   const [projectError, setProjectError] = useState("")
   const [shareLink, setShareLink] = useState("")
   const linkLoaded = useRef(false)
   useEffect(() => {
-    if (linkLoaded.current) return
+    if (linkLoaded.current || subcircuit) return
     linkLoaded.current = true
     const request = documentRequest.current
     void readCircuitLink(location.hash)
@@ -121,8 +161,29 @@ export function CircuitEditor({
     }
   }
   const [selection, setSelection] = useState<Entity[]>([])
+  const [inspectionPath, setInspectionPath] = useState<string[]>([])
+  const inspection = useMemo(() => {
+    if (!inspectionPath.length) return null
+    const sheet = core.geometry.subcircuitSheet(editor.document, inspectionPath)
+    if (!sheet) return null
+    let parent = editor.document
+    const crumbs = sheet.instances.map(instance => {
+      const label = inspectionComponentNames(parent).get(instance.id) ?? instance.id
+      parent = core.document.subcircuitParameters(parent, instance).circuit
+      return label
+    })
+    return { sheet, crumbs }
+  }, [editor.document, inspectionPath])
+  const selectedInstance = !inspection && selection.length === 1 && selection[0].kind === "component"
+    ? editor.document.electrical.components.find(({ id, kind }) => id === selection[0].id && kind === "subcircuit")
+    : undefined
+  const missingTraceIds = new Set(editor.unresolvedTraces)
+  const missingInspectionTraces = editor.document.probes.filter(probe => (probe.hierarchy || probe.busBit) && missingTraceIds.has(probe.id))
+  const [busWireId, setBusWireId] = useState<string | null>(null)
+  const selectedWireId = !inspection && selection.length === 1 && selection[0].kind === "wire" ? selection[0].id : null
   const [tool, setTool] = useState("select")
-  const [importFalstad, setImportFalstad] = useState(false)
+  const [importFalstad, setImportFalstad] = useState<"circuit" | "models" | null>(null)
+  const [importWarnings, setImportWarnings] = useState<ImportDiagnostic[]>([])
   const [simulationSettingsOpen, setSimulationSettingsOpen] = useState(false)
   const [gridMode, setGridMode] = useState<"dots" | "lines" | "off">("dots")
   const [scopeViewport] = useState(createScopeViewport)
@@ -183,6 +244,10 @@ export function CircuitEditor({
   const [editing, setEditing] = useState<
     Entity | { kind: "trace"; id: string } | null
   >(null)
+  const [subcircuitTarget, setSubcircuitTarget] = useState<{
+    kind: "instance" | "model"
+    id: string
+  } | null>(null)
   const [editingPropertySlider, setEditingPropertySlider] = useState<
     PropertySlider | undefined
   >(undefined)
@@ -290,6 +355,25 @@ export function CircuitEditor({
   const fileInput = useRef<HTMLInputElement>(null)
   const documentRequest = useRef(0)
   const frame = core.simulation.presentationFrame(editor.simulation)
+  const busWires = useMemo(() => {
+    const document = editor.document
+    if (!selectedWireId && !busWireId) return null
+    const { widths } = core.geometry.busConnections(document)
+    return new Map([selectedWireId, busWireId].flatMap(id => {
+      const wire = id && document.electrical.wires.find(item => item.id === id)
+      if (!id || !wire) return []
+      return [[id, {
+        width: widths.get(core.geometry.referenceKey(wire.from)),
+        terminal: core.geometry.busWireTerminal(document, id),
+      }] as const]
+    }))
+  }, [editor.document, selectedWireId, busWireId])
+  function busReading(id: string | null) {
+    const info = id ? busWires?.get(id) : undefined
+    const terminal = info?.terminal
+    const voltages = terminal ? frame?.busVoltages?.[terminal.componentId]?.[terminal.pinId] : undefined
+    return { width: info?.width ?? voltages?.length ?? 0, voltages }
+  }
 
   useEffect(() => {
     const { electrical, probes } = editor.document
@@ -352,8 +436,49 @@ export function CircuitEditor({
 
   function beginEdit(entity: Entity) {
     cancelSliderAdjustment()
+    if (entity.kind === "component" && editor.document.electrical.components.some(
+      ({ id, kind }) => id === entity.id && kind === "subcircuit"
+    )) {
+      void editor.run.current?.pause()
+      setSubcircuitTarget({ kind: "instance", id: entity.id })
+      return
+    }
     setEditing(entity)
     setSelection([entity])
+  }
+  function inspectInstance(id: string) {
+    setInspectionPath([id])
+  }
+  function plotInternalSignal(kind: "voltage" | "current", target: InspectionTarget, label: string) {
+    if (!inspection) return
+    if (editor.scopeData.channels.length >= 32) {
+      setProjectError("The oscilloscope supports 32 live traces. Remove a trace before adding another.")
+      return
+    }
+    const document = inspection.sheet.document
+    let hierarchy = { path: inspectionPath, sheetId: document.id, target }
+    if (target.kind === "pin") {
+      const child = document.electrical.components.find(component => component.id === target.componentId && component.kind === "subcircuit")
+      if (child) {
+        const { ports, circuit } = core.document.subcircuitParameters(document, child)
+        const port = ports[Number(target.pinId.slice(1))]
+        if (!port) return
+        // Anchor a symbol pin to the child's terminal ID so edits that reorder
+        // the interface cannot silently move a saved trace to another net.
+        hierarchy = { path: [...inspectionPath, child.id], sheetId: circuit.id, target: { kind: "pin", componentId: port.terminal, pinId: "in" } }
+      }
+    }
+    const existing = editor.document.probes.some(probe => probe.kind === kind && JSON.stringify(probe.hierarchy) === JSON.stringify(hierarchy))
+    if (existing) {
+      if (!scopeOpen) setScopeOpen(true)
+      return
+    }
+    editor.session.transaction("Add internal scope trace", (draft) => {
+      const name = nextTraceName(draft.probes, [...inspection.crumbs, label].join(" / "))
+      draft.probes.push({ id: crypto.randomUUID(), kind, label: name, hierarchy })
+      const scopes = (draft.layout.scopes ||= defaultScopeLayout())
+      scopes.open = true
+    })
   }
   function closeProperties() {
     setEditing(null)
@@ -437,37 +562,20 @@ export function CircuitEditor({
     }
     setSliderPanel(open ? "manual" : null)
   }
-  function previewSlider(kind: SliderKind, id: string, value: number) {
-    const pending = pendingSlider.current
-    if (pending && (pending.id !== id || pending.document !== editor.document))
-      return
-    value = clampSliderValue(kind, componentSliders[kind].field, value)
-    const next = { document: editor.document, kind, id, value }
-    pendingSlider.current = next
-    scheduleSliderPreview()
-  }
-  function previewPropertySlider(
-    component: Component,
-    field: string,
-    value: number
-  ) {
+  function previewSlider(item: SliderItem, value: number) {
     const pending = pendingSlider.current
     if (
       pending &&
-      (pending.id !== component.id ||
-        sliderField(pending) !== field ||
-        pending.document !== editor.document)
+      (pending.id !== item.id || pending.document !== editor.document)
     )
       return
-    value = clampSliderValue(component.kind, field, value)
-    const next = {
+    pendingSlider.current = {
       document: editor.document,
-      kind: component.kind,
-      id: component.id,
-      field,
+      id: item.id,
+      item,
       value,
+      changes: sliderChanges(editor.document, item, value),
     }
-    pendingSlider.current = next
     scheduleSliderPreview()
   }
   function scheduleSliderPreview() {
@@ -485,19 +593,17 @@ export function CircuitEditor({
     coordinator.requestPreview(() => {
       const latest = pendingSlider.current
       if (!latest || latest.document !== pending.document) return
-      const components = latest.document.electrical.components
-      const index = components.findIndex(({ id }) => id === latest.id)
-      const source = components[index]
-      if (source?.kind !== latest.kind) return
-      const parameters = structuredClone(source.parameters)
-      setProperty(parameters, sliderField(latest), latest.value)
+      const targets = new Set(latest.changes.map(({ id }) => id))
       const preview = {
         ...latest.document,
         electrical: {
           ...latest.document.electrical,
-          components: components.with(index, { ...source, parameters }),
+          components: latest.document.electrical.components.map(component => targets.has(component.id)
+            ? { ...component, parameters: structuredClone(component.parameters) }
+            : component),
         },
       }
+      applySliderChanges(preview, latest.changes)
       sliderPreviewInFlight.current = true
       void coordinator
         .setDocument(preview, { preview: true })
@@ -514,19 +620,15 @@ export function CircuitEditor({
     if (!pending || pending.id !== id) return
     clearSliderAdjustment()
     if (pending.document !== editor.document) return
-    const field = sliderField(pending)
-    value = clampSliderValue(pending.kind, field, value)
+    const { item } = pending
+    const config = item.config
     const historyLabel =
-      hasSlider(pending) && !pending.field
-        ? componentSliders[pending.kind].historyLabel
-        : `Adjust ${field}`
+      !config && hasSlider(item.component)
+        ? componentSliders[item.component.kind].historyLabel
+        : `Adjust ${config?.linked ? item.label : item.field}`
     try {
       const changed = editor.session.transaction(historyLabel, (draft) => {
-        const source = draft.electrical.components.find(
-          (item) => item.id === id
-        )
-        if (source?.kind === pending.kind)
-          setProperty(source.parameters, field, value)
+        applySliderSetting(draft, item, value)
       })
       if (changed) return
     } catch (cause) {
@@ -571,24 +673,44 @@ export function CircuitEditor({
         id
       )
   }
-  function plotComponent(componentId: string, pin?: string) {
+  function plotMeasurement(
+    target: { kind: ScopeMeasurement; componentId?: string; pinId?: string; wireId?: string },
+    label: string
+  ) {
+    editor.session.transaction("Add scope trace", (draft) => {
+      draft.probes.push({ ...target, id: crypto.randomUUID(), label: nextTraceName(draft.probes, label) })
+    })
+    setScopeOpen(true)
+  }
+  function plotWireCurrent(wireId: string) {
+    const target = core.geometry.wireCurrentTarget(editor.document, wireId)
+    if (!target) {
+      setNotice("Wire current needs an unambiguous scalar branch")
+      return
+    }
+    plotMeasurement({ kind: "current", wireId }, "Wire current")
+  }
+  function plotBusBit(wireId: string, bit: number) {
+    const { width } = busReading(wireId)
+    if (width <= 1 || bit >= width || editor.scopeData.channels.length >= 32) return
+    editor.session.transaction("Add bus bit to scope", (draft) => {
+      if (draft.probes.some(probe => probe.busBit?.wireId === wireId && probe.busBit.bit === bit)) return
+      draft.probes.push({
+        id: crypto.randomUUID(), kind: "voltage", busBit: { wireId, bit },
+        label: nextTraceName(draft.probes, `Bus bit ${bit}`),
+      })
+      ;(draft.layout.scopes ??= defaultScopeLayout()).open = true
+    })
+  }
+  function plotComponent(componentId: string, pin?: string, measurement: "voltage" | ScopeMeasurement = "voltage") {
     const component = editor.document.electrical.components.find(
       ({ id }) => id === componentId
     )
     if (!component) return
-    if (pin === "__current") {
-      editor.session.transaction("Add current to scope", (draft) => {
-        draft.probes.push({
-          id: crypto.randomUUID(),
-          kind: "current",
-          componentId,
-          label: nextTraceName(
-            draft.probes,
-            `${core.catalog.definitions[component.kind].name} current`
-          ),
-        })
-      })
-      setScopeOpen(true)
+    if (measurement !== "voltage") {
+      const name = core.catalog.definitions[component.kind].name
+      plotMeasurement({ kind: measurement, componentId, ...(pin ? { pinId: pin } : {}) },
+        `${name}${pin ? ` ${pin}` : ""} ${measurement}`)
       return
     }
     const pins = Object.keys(core.catalog.componentPins(component))
@@ -749,18 +871,11 @@ export function CircuitEditor({
           `Opened ${file.name}`
         )
       } else {
-        const result = core.falstad.importText(content, {
+        const result = prepareFalstadImport(content, {
           id: crypto.randomUUID(),
           title: file.name.replace(/\.[^.]+$/, ""),
         })
-        const messages = result.diagnostics.map(
-          (d) => `${d.line ? `Line ${d.line}: ` : ""}${d.message}`
-        )
-        if (!result.document) throw new Error(messages.join("; "))
-        replaceDocument(
-          result.document,
-          `Imported ${file.name}${messages.length ? ` — ${[...new Set(result.diagnostics.map((d) => d.message))].join("; ")}` : ""}`
-        )
+        openFalstadCircuit(result, `Imported ${file.name}`)
       }
     } catch (cause) {
       if (request === documentRequest.current) {
@@ -768,8 +883,15 @@ export function CircuitEditor({
       }
     }
   }
+  function openFalstadCircuit(result: ReturnType<typeof prepareFalstadImport>, message: string) {
+    commitFalstadImport(result, document => replaceDocument(document, message))
+    setImportWarnings(result.diagnostics.filter(({ severity }) => severity === "warning"))
+  }
   function replaceDocument(document: CircuitDocument, message: string) {
     editor.openDocument(document)
+    setBusWireId(null)
+    setImportWarnings([])
+    setInspectionPath([])
     setAnalysis(null)
     setRecoveryOpen(false)
     setSelection([])
@@ -813,12 +935,112 @@ export function CircuitEditor({
   }
   const title = editor.document.title
   const error = editor.simulation.error?.message || editor.error
+  const instance = subcircuitTarget?.kind === "instance"
+    ? editor.document.electrical.components.find(({ id }) => id === subcircuitTarget.id)
+    : undefined
+  const modelId = subcircuitTarget?.kind === "model" ? subcircuitTarget.id : instance?.parameters.modelId
+  const model = editor.document.subcircuitModels?.find(({ id }) => id === modelId)
+  const parameters = model?.parameters ?? (instance && core.document.subcircuitParameters(editor.document, instance))
+  if (subcircuitTarget && parameters) {
+    const close = () => setSubcircuitTarget(null)
+    function editInstance(circuit: CircuitDocument) {
+      if (!instance) throw new Error("Subcircuit no longer exists")
+      editor.session.execute({ type: "editSubcircuitInstance", componentId: instance.id, circuit })
+      close()
+    }
+    return (
+      <CircuitEditorSession
+        key={`${subcircuitTarget.kind}:${subcircuitTarget.id}`}
+        initialDocument={parameters.circuit}
+        autosave={false}
+        clipboard={clipboard}
+        onCopy={onCopy}
+        subcircuit={{
+          path: [...(subcircuit?.path ?? [title]), parameters.circuit.title],
+          label: model ? "Save shared model" : "Apply subcircuit edits",
+          apply: model ? (circuit) => {
+            editor.session.execute({ type: "editSubcircuitModel", modelId: model.id, circuit })
+            close()
+          } : editInstance,
+          alternate: instance && (model ? {
+            label: "Apply to this instance only",
+            apply: editInstance,
+          } : {
+            label: "Save as shared model",
+            apply: (circuit) => {
+              editor.session.execute({ type: "defineSubcircuit", parameters: { ...parameters, circuit }, componentId: instance.id })
+              close()
+            },
+          }),
+          pinLayout: model && {
+            model,
+            apply: (layout) => {
+              editor.session.execute({ type: "editSubcircuitPinLayout", modelId: model.id, layout })
+            },
+          },
+          switchModel: instance && (editor.document.subcircuitModels?.length ?? 0) > 0 ? {
+            models: editor.document.subcircuitModels ?? [],
+            modelId: typeof instance.parameters.modelId === "string" ? instance.parameters.modelId : undefined,
+            apply: (nextModelId) => {
+              editor.session.execute({ type: "switchSubcircuitModel", componentId: instance.id, modelId: nextModelId })
+              close()
+            },
+          } : undefined,
+          logicVoltage: instance && {
+            value: typeof instance.parameters.highVoltage === "number" ? instance.parameters.highVoltage : undefined,
+            apply: (value) => {
+              editor.session.execute({ type: "setSubcircuitLogicVoltage", componentId: instance.id, highVoltage: value })
+            },
+          },
+          close,
+        }}
+      />
+    )
+  }
 
   return (
     <section
       className="flex min-h-0 flex-1 flex-col"
       aria-label="Circuit editor"
     >
+      {pinLayoutOpen && subcircuit?.pinLayout && (
+        <SubcircuitPinLayoutDialog
+          model={subcircuit.pinLayout.model}
+          onApply={subcircuit.pinLayout.apply}
+          onClose={() => setPinLayoutOpen(false)}
+        />
+      )}
+      {switchModelOpen && subcircuit?.switchModel && (
+        <SubcircuitModelSwitchDialog
+          models={subcircuit.switchModel.models}
+          currentModelId={subcircuit.switchModel.modelId}
+          onSwitch={subcircuit.switchModel.apply}
+          onClose={() => setSwitchModelOpen(false)}
+        />
+      )}
+      {logicVoltageOpen && subcircuit?.logicVoltage && (
+        <EditorDialog title="Instance logic voltage" onClose={() => setLogicVoltageOpen(false)}>
+          <form className="grid gap-3" onSubmit={(event) => {
+            event.preventDefault()
+            const raw = new FormData(event.currentTarget).get("voltage")
+            const value = raw ? Number(raw) : undefined
+            if (value !== undefined && (!Number.isFinite(value) || value <= 0)) {
+              event.currentTarget.querySelector<HTMLInputElement>("input")?.setCustomValidity("Enter a positive voltage or leave this field blank.")
+              event.currentTarget.reportValidity()
+              return
+            }
+            subcircuit.logicVoltage?.apply(value)
+            setLogicVoltageOpen(false)
+          }}>
+            <label className="grid gap-1 text-sm">
+              High logic voltage · V
+              <Input type="number" step="any" name="voltage" defaultValue={subcircuit.logicVoltage.value}
+                placeholder="Use model values" onInput={(event) => event.currentTarget.setCustomValidity("")} data-primary />
+            </label>
+            <Button type="submit" className="justify-self-end">Apply</Button>
+          </form>
+        </EditorDialog>
+      )}
       {recoveryOpen && (
         <RecoveryDialog
           draftId={editor.draftId}
@@ -850,23 +1072,43 @@ export function CircuitEditor({
               return
             }
             const document = await readCircuitLink(url.hash)
-            if (!document)
-              throw new Error(
-                "Use a Wires circuit link or a go.lv-labs.com short link"
-              )
-            if (request === documentRequest.current)
+            if (request !== documentRequest.current) return
+            if (document) {
               replaceDocument(document, "Opened circuit link")
+              return
+            }
+            const falstad = readFalstadCircuitLink(url)
+            if (!falstad) throw new Error("Use a Wires, Falstad, or go.lv-labs.com circuit link")
+            openFalstadCircuit(falstad, "Opened Falstad circuit link")
           }}
         />
+      )}
+      {importWarnings.length > 0 && (
+        <EditorDialog title="Falstad import warnings" onClose={() => setImportWarnings([])}>
+          <ul className="max-h-56 list-disc space-y-1 overflow-auto pl-5 text-sm">
+            {importWarnings.map((warning, index) => <li key={index}>{importDiagnosticText(warning)}</li>)}
+          </ul>
+          <Button onClick={() => setImportWarnings([])}>Close</Button>
+        </EditorDialog>
       )}
       {projectError && (
         <EditorDialog
           title="Could not complete action"
           onClose={() => setProjectError("")}
         >
-          <p role="alert">{projectError}</p>
+          <p role="alert" className="whitespace-pre-wrap">{projectError}</p>
           <Button onClick={() => setProjectError("")}>Close</Button>
         </EditorDialog>
+      )}
+      {busWireId && (
+        <BusWireInspector
+          key={busWireId}
+          {...busReading(busWireId)}
+          plotted={new Set(editor.document.probes.flatMap(({ busBit }) => busBit?.wireId === busWireId ? [busBit.bit] : []))}
+          canPlot={editor.scopeData.channels.length < 32}
+          onClose={() => setBusWireId(null)}
+          onPlot={bit => plotBusBit(busWireId, bit)}
+        />
       )}
       {shareLink && (
         <EditorDialog title="Save to link" onClose={() => setShareLink("")}>
@@ -983,11 +1225,11 @@ export function CircuitEditor({
       )}
       {simulationSettingsOpen && (
         <SimulationSettings
-          timeStep={editor.document.simulation.timeStep}
+          settings={editor.document.simulation}
           onClose={() => setSimulationSettingsOpen(false)}
-          onApply={(timeStep) => {
+          onApply={(settings) => {
             editor.session.transaction("Simulation settings", (draft) => {
-              draft.simulation.timeStep = timeStep
+              draft.simulation = settings
             })
           }}
         />
@@ -997,6 +1239,37 @@ export function CircuitEditor({
         onPointerDown={(event) => event.stopPropagation()}
         onMouseDown={(event) => event.stopPropagation()}
       >
+        {subcircuit && (
+          <>
+            <Button variant="outline" size="sm" onClick={subcircuit.close}>Back to parent sheet</Button>
+            <span className="text-sm text-muted-foreground" aria-label="Sheet path">{subcircuit.path.join(" / ")}</span>
+            {subcircuit.pinLayout && (
+              <Button variant="outline" size="sm" onClick={() => setPinLayoutOpen(true)}>Edit pin layout…</Button>
+            )}
+            {subcircuit.switchModel?.models.some(({ id }) => id !== subcircuit.switchModel?.modelId) && (
+              <Button variant="outline" size="sm" onClick={() => setSwitchModelOpen(true)}>Switch model…</Button>
+            )}
+            {subcircuit.logicVoltage && (
+              <Button variant="outline" size="sm" onClick={() => setLogicVoltageOpen(true)}>Instance logic voltage…</Button>
+            )}
+            <Button size="sm" onClick={() => {
+              try {
+                subcircuit.apply(editor.session.document)
+              } catch (cause) {
+                setProjectError(cause instanceof Error ? cause.message : String(cause))
+              }
+            }}>{subcircuit.label}</Button>
+            {subcircuit.alternate && (
+              <Button variant="outline" size="sm" onClick={() => {
+                try {
+                  subcircuit.alternate?.apply(editor.session.document)
+                } catch (cause) {
+                  setProjectError(cause instanceof Error ? cause.message : String(cause))
+                }
+              }}>{subcircuit.alternate.label}</Button>
+            )}
+          </>
+        )}
         <input
           ref={fileInput}
           type="file"
@@ -1048,6 +1321,8 @@ export function CircuitEditor({
           </span>
         )}
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          {selectedInstance && <Button variant="outline" size="sm" onClick={() => inspectInstance(selectedInstance.id)}>Inspect live</Button>}
+          {selectedWireId && busReading(selectedWireId).width > 1 && <Button variant="outline" size="sm" onClick={() => setBusWireId(selectedWireId)}>Inspect bus bits</Button>}
           <Button
             variant="outline"
             size="sm"
@@ -1127,11 +1402,26 @@ export function CircuitEditor({
 
       {importFalstad && (
         <FalstadImportDialog
-          onClose={() => setImportFalstad(false)}
+          definitionsOnly={importFalstad === "models"}
+          onClose={() => setImportFalstad(null)}
           onImport={(document) => {
+            if (importFalstad === "models") {
+              editor.session.transaction("Import subcircuit models", (draft) => {
+                const models = (draft.subcircuitModels ??= [])
+                const existing = new Set(models.map(({ parameters }) => JSON.stringify(parameters)))
+                for (const model of document.subcircuitModels ?? []) {
+                  const key = JSON.stringify(model.parameters)
+                  if (existing.has(key)) continue
+                  models.push({ ...model, id: crypto.randomUUID() })
+                  existing.add(key)
+                }
+              })
+              setImportFalstad(null)
+              return
+            }
             documentRequest.current++
             replaceDocument(document, "Imported Falstad circuit")
-            setImportFalstad(false)
+            setImportFalstad(null)
           }}
         />
       )}
@@ -1158,7 +1448,11 @@ export function CircuitEditor({
           ref={workspace}
           className="relative flex min-h-0 min-w-0 flex-1 flex-col"
         >
+          <div className={`flex min-h-0 min-w-0 flex-1 flex-col${inspection ? " invisible" : ""}`} inert={!!inspection}>
           <CircuitSheet
+            active={!inspection}
+            clipboard={clipboard}
+            onCopy={onCopy}
             document={editor.document}
             execute={editor.execute}
             undo={editor.session.undo}
@@ -1169,6 +1463,8 @@ export function CircuitEditor({
             onToolChange={setTool}
             onAddProbe={addProbe}
             onPlotVoltage={plotVoltage}
+            onPlotWireCurrent={plotWireCurrent}
+            onInspectBus={setBusWireId}
             onPlotProbe={plotProbe}
             onWireDisplay={(ids, field, value) =>
               editor.session.transaction("Wire reading", (draft) => {
@@ -1178,6 +1474,15 @@ export function CircuitEditor({
               })
             }
             onEdit={beginEdit}
+            onInspectSubcircuit={inspectInstance}
+            onEditSubcircuitModel={(id) => {
+              cancelSliderAdjustment()
+              void editor.run.current?.pause()
+              setSubcircuitTarget({ kind: "model", id })
+            }}
+            onCreateSubcircuit={(name, selection) => {
+              editor.session.execute({ type: "createSubcircuitFromSelection", name, selection })
+            }}
             onOpenBode={() => {
               cancelSliderAdjustment()
               setAnalysis({ kind: "bode", documentId: editor.document.id })
@@ -1202,7 +1507,7 @@ export function CircuitEditor({
               download(blob, `${name}.${extension}`, blob.type)
             }}
             onOpenDocument={() => fileInput.current?.click()}
-            onImportFalstad={() => setImportFalstad(true)}
+            onImportFalstad={(modelsOnly) => setImportFalstad(modelsOnly ? "models" : "circuit")}
             onNewDocument={newDocument}
             onLoadExample={loadExample}
             onLoadFalstadExample={loadFalstadExample}
@@ -1210,7 +1515,7 @@ export function CircuitEditor({
             canUndo={editor.session.canUndo}
             canRedo={editor.session.canRedo}
             gridMode={gridMode}
-            simulationRunning={!!editor.simulation.runRequested}
+            simulationRunning={!inspection && !!editor.simulation.runRequested}
             onGridModeChange={setGridMode}
             scopeRendering={scopeRendering}
             onScopeRenderingChange={setScopeRendering}
@@ -1218,12 +1523,28 @@ export function CircuitEditor({
             onPlaceSlider={() =>
               setSliderPanel((current) => current ?? "placement")
             }
-            sliderPreview={activeSliderAdjustment}
+            sliderPreview={activeSliderAdjustment?.changes ?? null}
             onNotice={setNotice}
-            frame={frame}
+            frame={inspection ? null : frame}
             fitRequest={fitRequest}
             onViewportChange={scopeViewport.publish}
           />
+          </div>
+          {inspection && (
+            <div className="absolute inset-0 flex min-h-0 flex-col overflow-auto">
+              <SubcircuitInspector
+                key={JSON.stringify(inspectionPath)}
+                rootTitle={title}
+                sheet={inspection.sheet}
+                crumbs={inspection.crumbs}
+                frame={frame}
+                running={!!editor.simulation.runRequested}
+                onNavigate={depth => setInspectionPath(current => current.slice(0, depth))}
+                onOpen={id => setInspectionPath(current => [...current, id])}
+                onProbe={plotInternalSignal}
+              />
+            </div>
+          )}
           <ComponentSliderPanel
             open={sliderPanelOpen}
             dismissible={!sliderPanelRequired}
@@ -1236,7 +1557,6 @@ export function CircuitEditor({
             onCommit={commitSlider}
             onCancelAdjustment={cancelSliderAdjustment}
             onClose={() => setSliderPanelVisibility(false)}
-            onPropertyPreview={previewPropertySlider}
             onPlotResponse={(item) => {
               cancelSliderAdjustment()
               setAnalysis({ kind: "slider", documentId: editor.document.id, item })
@@ -1311,6 +1631,18 @@ export function CircuitEditor({
           Clear
         </Button>
       </div>
+      {missingInspectionTraces.length > 0 && (
+        <div className="max-h-24 overflow-auto border-b px-3 py-1 text-xs" aria-label="Unavailable scope traces">
+          {missingInspectionTraces.map(trace => (
+            <div key={trace.id} className="flex items-center justify-between gap-2">
+              <span role="status">{trace.busBit
+                ? `${trace.label ?? `Bus bit ${trace.busBit.bit}`} is unavailable. Check whether the wire still carries bit ${trace.busBit.bit}.`
+                : `${trace.label ?? "Internal trace"}: target was removed or can no longer be measured.`}</span>
+              <Button variant="ghost" size="xs" aria-label={`Remove unavailable trace ${trace.label ?? "Internal trace"}`} onClick={() => editor.execute({ type: "remove", selection: [{ kind: "probe", id: trace.id }] })}>Remove trace</Button>
+            </div>
+          ))}
+        </div>
+      )}
       <ScopeWorkspace
         key={editor.document.id}
         channels={editor.scopeData.channels}
@@ -1319,6 +1651,7 @@ export function CircuitEditor({
         open={scopeOpen}
         rendering={scopeRendering}
         sheet={workspace}
+        hideSheetScopes={!!inspection}
         viewport={scopeViewport}
         savedLayout={editor.document.layout.scopes}
         onLayoutChange={saveScopeLayout}

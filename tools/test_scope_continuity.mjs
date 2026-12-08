@@ -24,6 +24,17 @@ const replacement=await sim.step(5);assert.ok(replacement.sampleBatch.times[0]>b
 // Repeated rewiring/rebuilds keep history and a monotonic acquisition time axis.
 for(let i=0;i<4;i++){const next=structuredClone(placed);next.electrical.components.find(c=>c.id==='r2').parameters.resistance=1000+i*100;const count=buffer.count;await sim.setDocument(next);assert.equal(buffer.count,count);await sim.step(3);assert.equal(buffer.count,count+3);}
 view=buffer.window(1);assert.ok(view.times.every((t,i)=>!i||t>view.times[i-1]));
+const beforeAdding=buffer.window(1);
+const extra={id:'input',positive:{componentId:'r1',pinId:'a'},negative:null};
+await sim.setDocument(placed,{sampleChannelsFor:()=>buffer.setChannels([...channels,extra],{preserveHistory:true})});
+const withExtra=await sim.step(3),afterAdding=buffer.window(1);
+assert.deepEqual(afterAdding.times.slice(0,beforeAdding.stored),beforeAdding.times);
+assert.deepEqual(afterAdding.channels.find(({id})=>id==='out').values.slice(0,beforeAdding.stored),beforeAdding.channels[0].values);
+const added=afterAdding.channels.find(({id})=>id==='input');
+assert.ok(added.values.slice(0,beforeAdding.stored).every(Number.isNaN));
+assert.deepEqual(added.values.slice(-3),withExtra.sampleBatch.values.input);
+assert.equal(added.min,Math.min(...withExtra.sampleBatch.values.input));
+assert.equal(sim.getState().accepted.runEpoch,solver);
 // An invalid intermediate edit suspends acquisition without discarding its samples.
 const bad=structuredClone(placed);bad.electrical.components.find(c=>c.id==='r1').parameters.resistance=0;const count=buffer.count;await assert.rejects(sim.setDocument(bad));assert.equal(buffer.count,count);assert.equal(buffer.append(replacement),false);await sim.setDocument(placed);await sim.step(2);assert.equal(buffer.count,count+2);
 // User Reset/new document clears the scope, while stale earlier frames remain rejected.

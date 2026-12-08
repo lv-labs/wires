@@ -42,7 +42,8 @@ for(const voltage of [-5,0,2.5,5]){session.loadDocument(outputFamilyCircuit('var
  d.electrical.wires.push({id:'rc',from:{kind:'pin',componentId:'load',pinId:'b'},to:{kind:'pin',componentId:'cap',pinId:'a'}},{id:'ground-cap',from:{kind:'pin',componentId:'cap',pinId:'b'},to:{kind:'pin',componentId:'g',pinId:'g'}});
  session.loadDocument(d);const before=session.step(100),raw=engine.snapshot(),charge=before.pinVoltages.cap.a;
  const applied=session.setVariableVoltage('part',4);near(applied.appliedAtTime,before.time);assert.deepEqual(engine.snapshot().elements.find(e=>e.id===A.compile(d).mapping.find(m=>m.id==='cap').index).voltages,raw.elements[A.compile(d).mapping.find(m=>m.id==='cap').index].voltages);
- const after=session.step(1);near(after.time,before.time+d.simulation.timeStep);near(after.pinVoltages.cap.a,(charge+4*.01)/1.01);
+ const alpha=d.simulation.timeStep/(load.parameters.resistance*1e-6);
+ const after=session.step(1);near(after.time,before.time+d.simulation.timeStep);near(after.pinVoltages.cap.a,(charge+4*alpha)/(1+alpha));
  const preserved=session.snapshot();assert.throws(()=>session.setVariableVoltage('part',6));assert.deepEqual(session.snapshot(),preserved);
  assert.throws(()=>session.setVariableVoltage('load',3));assert.deepEqual(session.snapshot(),preserved);
 }
@@ -119,14 +120,17 @@ for(const [bitCount,value] of [[1,1],[8,165],[16,0xC001]]){
  assert.deepEqual(session.snapshot(),before);const csv=captureCsv(capture);assert.equal(csv.split('\n').length,7);assert.ok(csv.startsWith('time_s,voltage_V\n'));session.reset();assert.equal(session.readCapture('part').values.length,0);
 }
 {
- const d=outputFamilyCircuit('audioOutput',{duration:.01,sampleRate:8000});d.electrical.components.find(c=>c.id==='vin').parameters.waveform={kind:'sine',amplitude:1,offset:0,frequency:1000};session.loadDocument(d);session.step(1200);const capture=session.readCapture('part');assert.equal(capture.values.length,80);near(capture.timeStep,1/8000);
+ const duration=.01,d=outputFamilyCircuit('audioOutput',{duration,sampleRate:8000});d.electrical.components.find(c=>c.id==='vin').parameters.waveform={kind:'sine',amplitude:1,offset:0,frequency:1000};session.loadDocument(d);session.step(Math.ceil(duration/d.simulation.timeStep)+1);const capture=session.readCapture('part');assert.equal(capture.values.length,80);near(capture.timeStep,1/8000);
  assert.ok(Math.max(...capture.values)>.5&&Math.min(...capture.values)<-.5);const wav=captureWav(capture),view=new DataView(wav),bytes=new Uint8Array(wav);assert.equal(String.fromCharCode(...bytes.slice(0,4)),'RIFF');assert.equal(view.getUint32(24,true),8000);assert.equal(view.getUint32(40,true),160);assert.equal(wav.byteLength,204);assert.ok(normalizedAudio(capture.values).every(v=>Math.abs(v)<=.200001));session.reset();assert.equal(session.readCapture('part').values.length,0);
 }
 assert.ok(normalizedAudio([Number.MAX_VALUE,-Number.MAX_VALUE]).every(Number.isFinite));
 assert.deepEqual([...normalizedAudio([1,1,1])],[0,0,0]);
 // Trigger stops a bounded call and sampled batch at the requested physical step, without faulting.
 for(const channels of [undefined,[{id:'v',positive:{componentId:'part',pinId:'in'},negative:null}]]){
- session.loadDocument(outputFamilyCircuit('stopTrigger',{threshold:2,delay:.0002}));const f=session.step(1000,channels);assert.equal(f.stopRequested,true);assert.ok(f.time>=.00021-1e-12&&f.time<.00023);if(channels){assert.ok(f.sampleBatch.times.length<1000);assert.equal(f.sampleBatch.values.v.length,f.sampleBatch.times.length);}assert.doesNotThrow(()=>session.snapshot());
+ const delay=.0002,d=outputFamilyCircuit('stopTrigger',{threshold:2,delay});session.loadDocument(d);
+ const f=session.step(1000,channels);assert.equal(f.stopRequested,true);
+ near(f.time,delay+d.simulation.timeStep);
+ if(channels){assert.ok(f.sampleBatch.times.length<1000);assert.equal(f.sampleBatch.values.v.length,f.sampleBatch.times.length);}assert.doesNotThrow(()=>session.snapshot());
 }
 for(const [kind,p] of [['variableVoltage',{voltage:6}],['variableVoltage',{minVoltage:5}],['lamp',{warmTime:0}],['lamp',{initialTemperature:100}],['labeledNode',{name:''}],['voltmeter',{resistance:-1}],['ohmmeter',{current:-1}],['ammeter',{mode:2}],['decimalDisplay',{mode:3}],['instructionDisplay',{lookup:'65536=NO'}],['instructionDisplay',{bitCount:17}],['dataExport',{capacity:0}],['audioOutput',{sampleRate:9000}],['stopTrigger',{delay:-1}],['dcMotor',{inertia:0}],['threePhaseMotor',{mutualInductance:10}]]){const d=outputFamilyCircuit(kind,p);assert.throws(()=>M.validate(d));assert.throws(()=>A.compile(d));}
 for(const kind of ['ammeter','wattmeter']){

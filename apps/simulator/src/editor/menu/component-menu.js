@@ -10,7 +10,7 @@
     CrystalElm:'crystal',
     CrossSwitchElm:'crossSwitch',
     RelayCoilElm:'relayCoil', RelayContactElm:'relayContact', TimeDelayRelayElm:'timeDelayRelay', MotorProtectionSwitchElm:'motorProtectionSwitch',
-    RelayElm:'relay', InductorElm:'inductor', PushSwitchElm:'pushSwitch', MBBSwitchElm:'mbbSwitch', TappedTransformerElm:'tappedTransformer', CustomTransformerElm:'customTransformer', TransLineElm:'transmissionLine', SwitchElm:'switch', Switch2Elm:'spdtSwitch', DPDTSwitchElm:'dpdtSwitch',
+    RelayElm:'relay', InductorElm:'inductor', PushSwitchElm:'pushSwitch', MBBSwitchElm:'mbbSwitch', TappedTransformerElm:'tappedTransformer', CustomTransformerElm:'customTransformer', TransLineElm:'transmissionLine', SwitchElm:'switch', Switch2Elm:'spdtSwitch', DPDTSwitchElm:'dpdtSwitch', CustomCompositeElm:'subcircuit',
     PotElm:'potentiometer', TransformerElm:'transformer', GroundElm:'ground', DCVoltageElm:'voltageSource',
     ACVoltageElm:'acSource', RailElm:'voltageRail', ACRailElm:'acRail', SquareRailElm:'squareRail', ClockElm:'clockRail',
     CurrentElm:'currentSource', OutputElm:'output', LEDElm:'led', DiodeElm:'diode', ZenerElm:'zener',
@@ -34,11 +34,18 @@
   function entries(definitions) {
     const visit = entry => {
       if(entry.children)return {...entry,children:entry.children.map(visit)};
-      const tool=tools[entry.legacyClass];
-      const available=tool==='wire'||tool==='routedWire'||tool==='select'||!!definitions[tool];
+      const preset=['CustomCompositeElm:~LM317-v2','CustomCompositeElm:~TL431'].includes(entry.legacyClass);
+      const tool=preset?entry.legacyClass.replace('CustomCompositeElm:','subcircuit-preset:'):tools[entry.legacyClass];
+      const available=preset||tool==='wire'||tool==='routedWire'||tool==='select'||!!definitions[tool];
       return {...entry,tool:available?tool:null,available,reason:available?'':'Not available in the new simulator yet'};
     };
-    return CircuitLegacyComponentMenu.map(visit);
+    const resolved=CircuitLegacyComponentMenu.map(visit);
+    const instance=resolved.flatMap(entry=>entry.children??[]).find(entry=>entry.legacyClass==='CustomCompositeElm');
+    return resolved.map(entry=>{
+      if(!entry.children||!instance)return entry;
+      if(entry.label==='Subcircuits')return {...entry,children:[instance,...entry.children]};
+      return {...entry,children:entry.children.filter(child=>child!==instance)};
+    });
   }
   globalThis.CircuitComponentMenu={entries};
 })();

@@ -4,25 +4,88 @@
   const registry=globalThis.CircuitCoreModules ||= {};
   const Catalog=typeof module==='object'&&module.exports?require('./catalog.js'):registry.catalog;
   const Geometry=typeof module==='object'&&module.exports?require('./geometry.js'):registry.geometry;
-  const {definitions,outputSpecs,validateOutput,validWaveform}=Catalog;
-  function validate(document) {
+  const {definitions,outputSpecs,validateOutput,validWaveform,subcircuitParameters}=Catalog;
+  const portFields=['label','side','position','width','terminal','marking'];
+  function sameSubcircuitTerminals(a,b){
+    return a.ports.length===b.ports.length&&a.ports.every((port,i)=>port.terminal===b.ports[i].terminal&&port.width===b.ports[i].width);
+  }
+  function sameSubcircuitInterface(a,b){
+    return a.columns===b.columns&&a.rows===b.rows&&Array.isArray(a.ports)&&a.ports.length===b.ports.length&&
+      a.ports.every((port,i)=>port&&portFields.every(field=>port[field]===b.ports[i][field]));
+  }
+  function subcircuitLink(model,highVoltage){
+    const {columns,rows,ports,circuit,showName}=model.parameters;
+    return {modelId:model.id,columns,rows,ports,name:circuit.title,...(showName===undefined?{}:{showName}),...(highVoltage===undefined?{}:{highVoltage})};
+  }
+  function validateSimulation(settings){
+    if(!settings||typeof settings!=='object'||Array.isArray(settings)||Object.keys(settings).some(key=>!['timeStep','minTimeStep'].includes(key))||
+      !Number.isFinite(settings.timeStep)||settings.timeStep<=0)throw new Error('Expected a positive finite timestep');
+    if(Object.hasOwn(settings,'minTimeStep')&&(!Number.isFinite(settings.minTimeStep)||settings.minTimeStep<=0||settings.minTimeStep>settings.timeStep))
+      throw new Error('Minimum timestep must be positive and no greater than the maximum timestep');
+    return {timeStep:settings.timeStep,...(Object.hasOwn(settings,'minTimeStep')?{minTimeStep:settings.minTimeStep}:{})};
+  }
+  function validate(document, depth=0) {
     const assert = (ok, message) => { if (!ok) throw new Error(message); };
     assert(document?.schemaVersion === 1 && typeof document.id === 'string' && document.id.length > 0 && typeof document.title === 'string', 'Expected a version 1 circuit document');
+    validateSimulation(document.simulation);
+    assert(depth<=16,'Subcircuit nesting exceeds 16 levels');
     const e = document.electrical, l = document.layout;
     assert(e && l && Array.isArray(e.components) && Array.isArray(e.junctions) && Array.isArray(e.wires), 'Missing circuit graph or layout');
     for (const map of [l.components, l.junctions, l.wires]) assert(map && typeof map === 'object' && !Array.isArray(map), 'Missing layout maps');
     const ids = items => { const set = new Set(); for (const item of items) { assert(item && typeof item.id === 'string' && item.id && !set.has(item.id), 'Missing or duplicate ID'); set.add(item.id); } return set; };
     Catalog.validateSharedDiodeModels(e.components);
     Catalog.validateSharedTransistorModels(e.components);
-    const components = ids(e.components), junctions = ids(e.junctions); ids(e.wires);
+    const components = ids(e.components), junctions = ids(e.junctions), wireIds=ids(e.wires);
+    const models=new Map();
+    if(document.subcircuitModels!==undefined){
+      assert(Array.isArray(document.subcircuitModels),'Invalid subcircuit model library');
+      ids(document.subcircuitModels);
+      for(const model of document.subcircuitModels){
+        validateSubcircuit(model.parameters);
+        models.set(model.id,model);
+      }
+    }
+    function validateSubcircuit(v,instance=false){
+      assert(v&&Object.keys(v).every(key=>['columns','rows','ports','circuit','showName'].includes(key)||instance&&key==='highVoltage')&&
+        (!Object.hasOwn(v,'showName')||typeof v.showName==='boolean')&&[v.columns,v.rows].every(size=>Number.isInteger(size)&&size>=1&&size<=32)&&
+        Array.isArray(v.ports)&&v.ports.length<=2*(v.columns+v.rows),'Invalid subcircuit layout or terminal list');
+      validate(v.circuit,depth+1);
+      const terminals=new Set(),positions=new Set();
+      const childWidths=Geometry.busConnections(v.circuit).widths;
+      for(const port of v.ports){
+        assert(port&&typeof port.label==='string'&&port.label.trim()&&port.label.length<=80&&Number.isInteger(port.side)&&port.side>=0&&port.side<=3&&
+          Number.isInteger(port.position)&&port.position>=0&&port.position<(port.side<2?v.columns:v.rows)&&
+          Number.isInteger(port.width)&&port.width>=1&&port.width<=32&&
+          (port.marking===undefined||['none','clock','bubble','overbar'].includes(port.marking)),'Invalid subcircuit terminal');
+        const position=`${port.side}:${port.position}`;
+        assert(!positions.has(position),`Terminal ${port.label} overlaps another pin on that side`);
+        assert(!terminals.has(port.terminal)&&v.circuit.electrical.components.some(item=>item.id===port.terminal&&item.kind==='labeledNode'),
+          `Missing or duplicate subcircuit terminal ${port.label}`);
+        positions.add(position);
+        terminals.add(port.terminal);
+        const ref={kind:'pin',componentId:port.terminal,pinId:'in'};
+        assert((childWidths.get(Geometry.referenceKey(ref))??1)===port.width,`Incorrect width on subcircuit terminal ${port.label}`);
+      }
+    }
     if(l.propertySliders!==undefined){
       assert(Array.isArray(l.propertySliders)&&l.propertySliders.length<=1000,'Invalid property sliders');
       ids(l.propertySliders);
+      const validTarget=target=>target&&components.has(target.componentId)&&typeof target.field==='string'&&/^[a-z][\w]*(?:\.[a-z][\w]*)*$/i.test(target.field)&&
+        Number.isFinite(target.min)&&Number.isFinite(target.max-target.min)&&target.max!==target.min&&Number.isFinite(target.step)&&target.step>=0&&
+        (target.logarithmic===undefined||target.logarithmic===false||target.logarithmic===true&&Math.min(target.min,target.max)>0);
       for(const slider of l.propertySliders){
-        assert(components.has(slider.componentId)&&typeof slider.field==='string'&&/^[a-z][\w]*(?:\.[a-z][\w]*)*$/i.test(slider.field)&&
-          typeof slider.label==='string'&&slider.label.length<=200&&Number.isFinite(slider.min)&&Number.isFinite(slider.max-slider.min)&&
-          slider.max>slider.min&&Number.isFinite(slider.step)&&slider.step>0&&
-          (slider.logarithmic===undefined||slider.logarithmic===false||slider.logarithmic===true&&slider.min>0),'Invalid property slider');
+        assert(validTarget(slider)&&(slider.max>slider.min||slider.linked)&&slider.step>0&&typeof slider.label==='string'&&slider.label.length<=200,'Invalid property slider');
+        if(slider.linked!==undefined){
+          const group=slider.linked;
+          assert(group&&Number.isFinite(group.step)&&group.step>=0&&Array.isArray(group.targets)&&group.targets.length<=1000&&
+            (group.position===undefined||Number.isInteger(group.position)&&group.position>=0&&group.position<=100),'Invalid shared property slider');
+          const key=target=>JSON.stringify([target.componentId,target.field]);
+          const seen=new Set([key(slider)]);
+          for(const target of group.targets){
+            assert(validTarget(target)&&!seen.has(key(target)),'Invalid shared slider target');
+            seen.add(key(target));
+          }
+        }
       }
     }
     const point = p => p && Number.isFinite(p.x) && Number.isFinite(p.y);
@@ -42,6 +105,17 @@
       const p = l.components?.[c.id]; assert(point(p) && [0, 90, 180, 270].includes(p.rotation) && typeof p.mirror === 'boolean', 'Invalid component pose');
       assert((!Object.hasOwn(c, 'reference') || typeof c.reference === 'string') && c.parameters && typeof c.parameters === 'object', 'Invalid component reference or parameters');
       const v = c.parameters;
+      if(c.kind==='subcircuit'){
+        assert(v.highVoltage===undefined||Number.isFinite(v.highVoltage)&&v.highVoltage>0,'Invalid subcircuit logic voltage');
+        if(!Object.hasOwn(v,'modelId'))validateSubcircuit(v,true);
+        else{
+          const model=models.get(v.modelId);
+          assert(model,'Missing subcircuit model '+v.modelId);
+          const link=subcircuitLink(model,v.highVoltage);
+          assert(Object.keys(v).every(key=>Object.hasOwn(link,key))&&v.name===link.name&&v.showName===link.showName&&sameSubcircuitInterface(v,link),
+            'Subcircuit instance terminals must match its model');
+        }
+      }
       if (c.kind === 'resistor') assert(Number.isFinite(v.resistance) && v.resistance > 0, 'Resistance must be positive');
       if (['npn', 'pnp'].includes(c.kind)) assert(Number.isFinite(v.beta) && v.beta > 0, 'Transistor beta must be positive');
       if(Catalog.mosfetKind(c.kind)) Catalog.validateMosfetParameters(v);
@@ -76,7 +150,7 @@
       if(['latch','halfAdder','fullAdder'].includes(c.kind))assert(Number.isFinite(v.highVoltage)&&v.highVoltage>0,'Invalid chip logic voltage');
       if(c.kind==='latch')assert(Number.isInteger(v.initialValue)&&v.initialValue>=0&&v.initialValue<=15,'Initial value must be 0 to 15');
       if(c.kind==='latch')assert(typeof v.edgeTriggered==='boolean','Invalid latch mode');
-      if (['dFlipFlop', 'jkFlipFlop', 'tFlipFlop'].includes(c.kind)) assert(Number.isFinite(v.highVoltage) && v.highVoltage > 0 && typeof v.initialState === 'boolean' && (c.kind !== 'jkFlipFlop' || typeof v.positiveEdge === 'boolean'), 'Invalid flip-flop parameters');
+      if (Catalog.flipFlopKind(c.kind)) Catalog.flipFlopParameters(c.kind,v);
       if (c.kind === 'polarizedCapacitor') assert(Number.isFinite(v.maxReverseVoltage) && v.maxReverseVoltage >= 0, 'Maximum reverse voltage must be nonnegative');
       if (['capacitor', 'polarizedCapacitor'].includes(c.kind)) assert(Number.isFinite(v.capacitance) && v.capacitance > 0 && Number.isFinite(v.initialVoltage) && ['backwardEuler', 'trapezoidal'].includes(v.integration) && (!Object.hasOwn(v,'seriesResistance') || Number.isFinite(v.seriesResistance) && v.seriesResistance>=0 && (v.seriesResistance===0 || Number.isFinite(1/v.seriesResistance))), 'Invalid capacitor parameters');
       if (c.kind === 'voltageSource' || c.kind === 'voltageRail') assert(validWaveform(v.waveform), 'Expected finite source values, nonnegative sine amplitude, positive AC frequency and duty cycle between 0 and 100%.');
@@ -93,13 +167,36 @@
     for (const w of e.wires) assert(endpoint(w.from) && endpoint(w.to) && Array.isArray(l.wires?.[w.id]?.bends) && l.wires[w.id].bends.every(point), 'Invalid wire endpoint or route');
     const busConnections=Geometry.busConnections(document);
     assert(!busConnections.conflicts.length,'Incompatible bus widths on connected pins');
-    for(const route of Object.values(l.wires))for(const field of ['showVoltage','showCurrent'])assert(route[field]===undefined||typeof route[field]==='boolean','Invalid wire display setting');
-    assert(Array.isArray(document.probes) && document.simulation && Number.isFinite(document.simulation.timeStep) && document.simulation.timeStep > 0, 'Invalid probes or timestep');
+    for(const route of Object.values(l.wires))for(const field of ['showVoltage','showCurrent','showBusValue','showBusHex'])assert(route[field]===undefined||typeof route[field]==='boolean','Invalid wire display setting');
+    assert(Array.isArray(document.probes), 'Invalid probes');
     const probeIds = ids(document.probes);
     const markerIds = new Set(document.probes.filter(p => p.scope === false).map(p => p.id));
-    for (const p of document.probes) assert(p.kind === 'voltage' ? endpoint(p.positive) && (p.reference === 'ground' || endpoint(p.negative)) : p.kind === 'current' && components.has(p.componentId), 'Invalid probe target');
     for (const p of document.probes) {
-      if(p.kind==='voltage')assert(![p.positive,p.negative].some(ref=>ref&&busConnections.widths.has(Geometry.referenceKey(ref))), 'Use a bus splitter to probe individual bits');
+      if(p.busBit!==undefined){
+        const {wireId,bit}=p.busBit??{};
+        // Keep unavailable traces in the document so undo can restore them.
+        assert(p.kind==='voltage'&&typeof wireId==='string'&&wireId.length>0&&Number.isInteger(bit)&&bit>=0&&bit<32&&
+          ['positive','negative','reference','componentId','pinId','wireId','sourceProbeId','scope','hierarchy'].every(field=>p[field]===undefined)&&
+          !Object.hasOwn(l.probes??{},p.id),'Invalid bus bit probe');
+      }else if(p.hierarchy!==undefined){
+        const {path,sheetId,target}=p.hierarchy??{};
+        const validId=id=>typeof id==='string'&&id.length>0;
+        assert(Array.isArray(path)&&path.length>0&&path.length<=16&&Array.from(path).every(validId),'Invalid scope instance path');
+        assert(validId(sheetId),'Invalid scope sheet ID');
+        const pin=target?.kind==='pin'&&validId(target.componentId)&&validId(target.pinId);
+        const net=target?.kind==='junction'&&validId(target.junctionId)||target?.kind==='wire'&&validId(target.wireId);
+        // The target may disappear during an edit. Keep its identity so the scope
+        // can report the missing signal and undo can restore it.
+        assert((p.kind==='voltage'&&(pin||net)||p.kind==='current'&&pin)&&
+          ['positive','negative','reference','componentId','pinId','wireId','sourceProbeId','scope'].every(field=>p[field]===undefined)&&
+          !Object.hasOwn(l.probes??{},p.id),'Invalid hierarchical probe target');
+      }else if(p.kind==='voltage')assert(endpoint(p.positive)&&(p.reference==='ground'||endpoint(p.negative)),'Invalid probe target');
+      else if(p.kind==='current'&&p.wireId!==undefined)assert(wireIds.has(p.wireId)&&p.componentId===undefined&&p.pinId===undefined,'Invalid wire current target');
+      else if(p.kind==='current'&&p.pinId!==undefined)assert(endpoint({kind:'pin',componentId:p.componentId,pinId:p.pinId}),'Invalid terminal current target');
+      else assert(['current','power','resistance','charge'].includes(p.kind)&&components.has(p.componentId),'Invalid probe target');
+    }
+    for (const p of document.probes) {
+      if(p.kind==='voltage')assert(![p.positive,p.negative].some(ref=>ref&&busConnections.widths.has(Geometry.referenceKey(ref))), 'Use a bus bit trace to probe a grouped wire');
       assert(p.scope === undefined || p.scope === false && p.kind === 'voltage' && l.probes && Object.hasOwn(l.probes, p.id), 'Invalid probe scope setting');
       assert(p.sourceProbeId === undefined || p.kind === 'voltage' && p.scope !== false && markerIds.has(p.sourceProbeId), 'Invalid trace probe source');
       assert(p.color === undefined || typeof p.color === 'string' && p.color.length > 0 && p.color.length <= 200, 'Invalid trace colour');
@@ -133,6 +230,24 @@
           const t = pane.trigger;
           assert(record(t) && ['off','auto','normal'].includes(t.mode) && ['rising','falling'].includes(t.edge) && Number.isFinite(t.level) && (t.source === undefined || typeof t.source === 'string'), 'Invalid scope trigger');
         }
+        if (pane.plot2d !== undefined) {
+          const plot=pane.plot2d;
+          const trace=value=>typeof value==='string'&&value.length>0;
+          assert(record(plot)&&['xy','iv'].includes(plot.mode)&&trace(plot.x)&&trace(plot.y), 'Invalid two-dimensional scope axes');
+          for(const key of ['brightness','red','green','blue'])
+            assert(plot[key]===undefined||trace(plot[key]), 'Invalid two-dimensional scope modulation');
+          assert(plot.trailSeconds===undefined||Number.isFinite(plot.trailSeconds)&&plot.trailSeconds>0, 'Invalid scope trail duration');
+        }
+        if(pane.spectrum!==undefined){
+          const spectrum=pane.spectrum;
+          assert(record(spectrum)&&typeof spectrum.enabled==='boolean'&&[spectrum.log,spectrum.phase].every(value=>value===undefined||typeof value==='boolean'),'Invalid scope spectrum settings');
+        }
+        if(pane.display!==undefined){
+          const display=pane.display;
+          const options=['maximum','minimum','peakToPeak','average','dutyCycle','frequency','scales','source','fitRange'];
+          assert(record(display)&&options.every(key=>display[key]===undefined||typeof display[key]==='boolean'),'Invalid scope display options');
+          assert(display.divisions===undefined||Number.isInteger(display.divisions)&&display.divisions>=1&&display.divisions<=40,'Invalid scope vertical divisions');
+        }
         assert(pane.order === undefined || Number.isSafeInteger(pane.order) && pane.order >= 0, 'Invalid scope order');
         assert(pane.sheetScale === undefined || Number.isFinite(pane.sheetScale) && pane.sheetScale > 0, 'Invalid scope sheet reference scale');
         assert(pane.hideUi === undefined || typeof pane.hideUi === 'boolean', 'Invalid scope UI visibility');
@@ -154,7 +269,7 @@
       layout: { components: {}, junctions: {}, wires: {} }, probes: [], simulation: { timeStep: 5e-6 }
     };
   }
-  const api=Object.freeze({validate,empty});
+  const api=Object.freeze({validate,validateSimulation,empty,subcircuitLink,subcircuitParameters,sameSubcircuitInterface,sameSubcircuitTerminals});
 
   registry.document=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

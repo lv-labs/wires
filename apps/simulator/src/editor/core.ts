@@ -12,11 +12,15 @@ export type Target =
   | { kind: "junction"; junctionId: string }
   | { kind: "point"; point: Point }
   | { kind: "wire"; id: string; point: Point; segment: number }
-export type SampleTerminal = { componentId: string; pinId: string }
+export type SampleTerminal = { componentId: string; pinId: string; bit?: number }
+export type InspectionTarget = Extract<Target, { kind: "pin" | "junction" }> | { kind: "wire"; wireId: string }
+export type HierarchicalProbe = { path: string[]; sheetId: string; target: InspectionTarget }
 export type SampleChannel = {
   id: string
   kind?: string
   componentId?: string
+  pinId?: string
+  terminals?: SampleTerminal[]
   polarity?: 1 | -1
   positive?: SampleTerminal
   negative?: SampleTerminal | null
@@ -30,6 +34,7 @@ export type TraceSettings = {
   kind?: string
 }
 export type ScopeSamples = number[] | Float64Array
+export type ScopeMeasurement = "current" | "power" | "resistance" | "charge"
 export type ScopeChannel = SampleChannel & TraceSettings & { label: string }
 export type Hit = (Entity & { anchor?: boolean }) | Target
 export type Component = {
@@ -38,9 +43,35 @@ export type Component = {
   reference?: string
   parameters: Record<string, unknown>
 }
+export type ScopePlot2d = {
+  mode: "xy" | "iv"
+  x: string
+  y: string
+  brightness?: string
+  red?: string
+  green?: string
+  blue?: string
+  trailSeconds?: number
+}
+export type ScopeSpectrum = { enabled: boolean; log?: boolean; phase?: boolean }
+export type ScopeDisplaySettings = {
+  divisions?: number
+  maximum?: boolean
+  minimum?: boolean
+  peakToPeak?: boolean
+  average?: boolean
+  dutyCycle?: boolean
+  frequency?: boolean
+  scales?: boolean
+  source?: boolean
+  fitRange?: boolean
+}
 export type ScopePaneLayout = {
   mode: "docked" | "floating" | "sheet"
   timeDivision: number
+  plot2d?: ScopePlot2d
+  spectrum?: ScopeSpectrum
+  display?: ScopeDisplaySettings
   trigger?: {
     mode: "off" | "auto" | "normal"
     source?: string
@@ -94,20 +125,32 @@ export type ProbeDisplay = {
   decimals?: number
   showLabel?: boolean
 }
-export type PropertySlider = {
-  id: string
+export type WireReadout = "showVoltage" | "showCurrent" | "showBusValue" | "showBusHex"
+export type PropertySliderTarget = {
   componentId: string
   field: string
-  label: string
   min: number
   max: number
   step: number
   logarithmic?: boolean
 }
+export type PropertySlider = PropertySliderTarget & {
+  id: string
+  label: string
+  linked?: { step: number; position?: number; targets: PropertySliderTarget[] }
+}
+export type SimulationOptions = { timeStep: number; minTimeStep?: number }
+export type SubcircuitPinPlacement = { terminal: string; side: number; position: number; marking?: string }
+export type SubcircuitPinLayout = { columns: number; rows: number; showName?: boolean; ports: SubcircuitPinPlacement[] }
+export type SubcircuitModel = { id: string; parameters: Component["parameters"] & Omit<SubcircuitPinLayout, "ports"> & {
+  ports: (SubcircuitPinPlacement & { label: string; width: number })[]
+  circuit: CircuitDocument
+} }
 export type CircuitDocument = {
   schemaVersion: number
   id: string
   title: string
+  subcircuitModels?: SubcircuitModel[]
   electrical: {
     components: Component[]
     junctions: { id: string }[]
@@ -118,7 +161,7 @@ export type CircuitDocument = {
     junctions: Record<string, Point>
     wires: Record<
       string,
-      { bends: Point[]; showVoltage?: boolean; showCurrent?: boolean }
+      { bends: Point[] } & Partial<Record<WireReadout, boolean>>
     >
     drawings?: Drawing[]
     scopes?: ScopeLayout
@@ -133,15 +176,26 @@ export type CircuitDocument = {
     positive?: Target
     negative?: Target
     componentId?: string
+    pinId?: string
+    wireId?: string
     polarity?: 1 | -1
     scope?: false
     sourceProbeId?: string
+    hierarchy?: HierarchicalProbe
+    busBit?: { wireId: string; bit: number }
   })[]
-  simulation: { timeStep: number }
+  simulation: SimulationOptions
 }
 export type Command =
   | { type: "addDrawing"; drawing: Drawing }
   | { type: "setDrawing"; drawing: Drawing }
+  | { type: "defineSubcircuit"; parameters: Component["parameters"]; componentId?: string }
+  | { type: "createSubcircuitFromSelection"; name: string; selection: Entity[] }
+  | { type: "editSubcircuitModel"; modelId: string; circuit: CircuitDocument }
+  | { type: "editSubcircuitPinLayout"; modelId: string; layout: SubcircuitPinLayout }
+  | { type: "editSubcircuitInstance"; componentId: string; circuit: CircuitDocument }
+  | { type: "setSubcircuitLogicVoltage"; componentId: string; highVoltage?: number }
+  | { type: "switchSubcircuitModel"; componentId: string; modelId: string }
   | {
       type: "addComponent"
       kind: string
@@ -149,6 +203,7 @@ export type Command =
       y: number
       rotation: number
       mirror?: boolean
+      subcircuit?: Component["parameters"]
     }
   | { type: "reconnect"; junctionId: string; target: Target }
   | { type: "moveProbe"; id: string; target: Target }
@@ -187,6 +242,11 @@ export type Frame = {
     values: Record<string, number[]>
   }
 }
+type CompiledCircuit = {
+  canonical: string
+  mapping: { id: string; pins: string[]; widths?: number[] }[]
+  terminalConnections: SampleTerminal[]
+}
 export type RunState = {
   status: string
   runRequested?: boolean
@@ -195,7 +255,10 @@ export type RunState = {
   frame?: Frame | null
 }
 export type Run = {
-  setDocument(d: CircuitDocument, options?: { preview?: boolean }): Promise<{ activated?: boolean }>
+  setDocument(d: CircuitDocument, options?: {
+    preview?: boolean
+    sampleChannelsFor?: (compiled: CompiledCircuit | null) => SampleChannel[]
+  }): Promise<{ activated?: boolean }>
   getState(): RunState
   run(): unknown
   pause(): Promise<unknown>
@@ -206,7 +269,7 @@ export type Run = {
   setSampleChannels(channels: SampleChannel[]): unknown
   readCapture(
     id: string
-  ): Promise<{ timeStep: number; startTime: number; values: number[] }>
+  ): Promise<{ timeStep: number; startTime: number; values: number[]; times?: number[] }>
   dispose(): void
 }
 type WorkerIdentity = {
@@ -230,7 +293,8 @@ export type Session = {
     x: number,
     y: number,
     rotation?: number,
-    mirror?: boolean
+    mirror?: boolean,
+    subcircuit?: Component["parameters"]
   ): string
   addProbe(target: Target, label?: string): string
   addScopeVoltage(
@@ -253,9 +317,10 @@ export type Drag = {
 }
 export const core = implementation as {
   falstad: {
+    builtinSubcircuit(name: string): Component["parameters"]
     importText(
       text: string,
-      options?: { id?: string; title?: string }
+      options?: { id?: string; title?: string; definitionsOnly?: boolean }
     ): {
       document: CircuitDocument | null
       diagnostics: {
@@ -309,6 +374,7 @@ export const core = implementation as {
     ): Point[]
     referenceKey(ref: Target): string
     busConnections(d: CircuitDocument): { widths: Map<string, number>; conflicts: string[] }
+    busWireTerminal(d: CircuitDocument, wireId: string): SampleTerminal | null
     hit(
       d: CircuitDocument,
       p: Point,
@@ -335,10 +401,16 @@ export const core = implementation as {
       probe: CircuitDocument["probes"][number],
       frame: Frame
     ): number | undefined
-    scopeChannels(d: CircuitDocument): {
+    subcircuitSheet(d: CircuitDocument, path: string[]): {
+      document: CircuitDocument
+      instances: Component[]
+      componentId(id: string): string
+    } | null
+    scopeChannels(d: CircuitDocument, compiled?: CompiledCircuit): {
       channels: ScopeChannel[]
       unresolved: string[]
     }
+    wireCurrentTarget(d: CircuitDocument, wireId: string): { terminals: SampleTerminal[]; polarity?: 1 | -1 } | null
   }
   editing: {
     toggleSwitches(document: CircuitDocument, id: string): void
@@ -463,6 +535,7 @@ export const core = implementation as {
         parameters: Record<string, unknown>
       }
     >
+    createSubcircuitParameters(title: string, left: string[], right: string[]): Component["parameters"]
     outputSpecs: Record<
       string,
       {
@@ -490,14 +563,15 @@ export const core = implementation as {
     }): Run
     presentationFrame(s: RunState): Frame | null
   }
-  adapter: { compile(document: CircuitDocument): { canonical: string } }
+  adapter: { compile(document: CircuitDocument): CompiledCircuit }
   browserTransport: {
     factory(options: { url: URL }): SimulationWorkerFactory
   }
   signals: {
+    descriptors(channels: ScopeChannel[]): SampleChannel[]
     create(options?: { capacity?: number; historySpan?: number }): {
       setHistorySpan(span: number): void
-      setChannels(channels: ScopeChannel[]): unknown
+      setChannels(channels: ScopeChannel[], options?: { preserveHistory?: boolean }): SampleChannel[]
       followState(state: RunState): void
       append(frame: Frame): boolean
       clear(): void
@@ -530,6 +604,8 @@ export const core = implementation as {
     autoScale(channels: { min: number | null; max: number | null }[]): number
   }
   document: {
+    subcircuitLink(model: SubcircuitModel): Component["parameters"]
+    subcircuitParameters(document: CircuitDocument, component: Component): SubcircuitModel["parameters"]
     empty(): CircuitDocument
     validate(d: CircuitDocument): CircuitDocument
   }

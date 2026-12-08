@@ -17,11 +17,12 @@ export const metadata = {
   },
 } as const;
 
-export function Symbol({ pose }: SymbolProps) {
+export function Symbol({ pinPositions = metadata.pins, parameters, pose }: SymbolProps) {
   return (
     <Chip
-      pins={metadata.pins}
-      labels={{ Qn: "Q" }}
+      pins={pinPositions}
+      labels={{ Qn: "Q", reset: "R", set: "S" }}
+      bubbles={parameters?.invertReset ? ["reset", "set"] : []}
       overlined={["Qn"]}
       clocks={["clock"]}
       pose={pose}

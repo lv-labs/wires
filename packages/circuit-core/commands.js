@@ -8,12 +8,15 @@
   const History=typeof module==='object'&&module.exports?require('./history.js'):registry.history;
   const Drag=typeof module==='object'&&module.exports?require('./drag.js'):registry.drag;
   const {definitions,placementDefinitions,outputSpecs,graphic,waveformNames,validWaveform}=Catalog;
-  const {validate,empty}=Document;
+  const {validate,empty,subcircuitLink,subcircuitParameters}=Document;
   const {clone,grid,snap,token,referenceKey,same,distance,pin,placementPose,flipPose,probePoint,probeVoltage,scopeChannels,alignGrid,clean,route,closest,graphicSize,bounds,hit,boxSelection,zoom}=Geometry;
+  const wireReadouts=['showVoltage','showCurrent','showBusValue','showBusHex'];
   function copySelection(d, selection) {
     const fragment = empty(), e = fragment.electrical, l = fragment.layout;
     const selected = ref => selection.has(token(ref.kind === 'pin' ? 'component' : 'junction', ref.componentId || ref.junctionId));
     for (const c of d.electrical.components) if (selection.has(token('component', c.id))) { e.components.push(clone(c)); l.components[c.id] = clone(d.layout.components[c.id]); }
+    const models=d.subcircuitModels?.filter(model=>e.components.some(c=>c.kind==='subcircuit'&&c.parameters.modelId===model.id));
+    if(models?.length)fragment.subcircuitModels=clone(models);
     for (const j of d.electrical.junctions) if (selection.has(token('junction', j.id))) { e.junctions.push(clone(j)); l.junctions[j.id] = clone(d.layout.junctions[j.id]); }
     const stubs = new Map();
     function endpoint(ref) {
@@ -27,8 +30,17 @@
     }
     const included = ref => selected(ref) || stubs.has(referenceKey(ref));
     for (const probe of d.probes) {
+      if (probe.hierarchy) {
+        if (selection.has(token('component', probe.hierarchy.path[0]))) fragment.probes.push(clone(probe));
+        continue;
+      }
+      if (probe.busBit) {
+        if (e.wires.some(wire => wire.id === probe.busBit.wireId)) fragment.probes.push(clone(probe));
+        continue;
+      }
       if (probe.kind === 'voltage' && !selection.has(token('probe', probe.id))) continue;
-      const valid = probe.kind === 'current' ? e.components.some(c => c.id === probe.componentId) : included(probe.positive) && (probe.reference === 'ground' || included(probe.negative));
+      const valid = probe.kind === 'voltage' ? included(probe.positive) && (probe.reference === 'ground' || included(probe.negative))
+        : probe.wireId ? e.wires.some(w => w.id === probe.wireId) : e.components.some(c => c.id === probe.componentId);
       if (!valid) continue;
       const p = clone(probe); if (p.kind === 'voltage') { p.positive = endpoint(p.positive); if (p.reference !== 'ground') p.negative = endpoint(p.negative); }
       fragment.probes.push(p); if (d.layout.probes?.[p.id]) { l.probes ||= {}; l.probes[p.id] = clone(d.layout.probes[p.id]); }
@@ -39,8 +51,184 @@
     if(drawings.length)l.drawings=clone(drawings);
     return validate(fragment);
   }
+  function subcircuitSelection(document, selection) {
+    const {components,junctions,wires}=document.electrical;
+    if(!selection.size)return new Set([
+      ...components.map(c=>token('component',c.id)),...junctions.map(j=>token('junction',j.id)),
+      ...wires.map(w=>token('wire',w.id)),...document.probes.map(p=>token('probe',p.id)),
+      ...(document.layout.drawings??[]).map(d=>token('drawing',d.id)),
+    ]);
+    const selected=ref=>ref.kind==='pin'?selection.has(token('component',ref.componentId)):selection.has(token('junction',ref.junctionId));
+    const anchors=new Set(),adjacency=new Map();
+    const edges=new Map();
+    for(const wire of wires){
+      const explicit=selection.has(token('wire',wire.id));
+      const ends=[wire.from,wire.to];
+      if(!explicit&&ends.some(ref=>ref.kind==='pin'&&!selected(ref)))continue;
+      const keys=ends.map(referenceKey);
+      edges.set(wire.id,{keys,junctions:ends.filter(ref=>ref.kind==='junction').map(ref=>ref.junctionId)});
+      ends.forEach((ref,i)=>{
+        const key=keys[i];
+        if(!adjacency.has(key))adjacency.set(key,new Set());
+        adjacency.get(key).add(wire.id);
+        if(explicit||selected(ref))anchors.add(key);
+      });
+    }
+    // Keep wire paths between selected terminals, including implicit junctions.
+    // Remove unselected dangling branches while retaining explicitly selected wires.
+    const leaves=[...adjacency.keys()].filter(key=>adjacency.get(key).size===1&&!anchors.has(key));
+    for(const key of leaves){
+      const connected=adjacency.get(key);
+      if(connected.size!==1)continue;
+      const [id]=connected;
+      for(const end of edges.get(id).keys){
+        const incident=adjacency.get(end);
+        incident.delete(id);
+        if(incident.size===1&&!anchors.has(end))leaves.push(end);
+      }
+      edges.delete(id);
+    }
+    const result=new Set(selection),visited=new Set(),queue=[...anchors];
+    for(const key of queue){
+      if(visited.has(key))continue;
+      visited.add(key);
+      for(const id of adjacency.get(key)){
+        result.add(token('wire',id));
+        const edge=edges.get(id);
+        queue.push(...edge.keys);
+        for(const junction of edge.junctions)result.add(token('junction',junction));
+      }
+    }
+    return result;
+  }
+  function subcircuitFromSelection(document, selection, title){
+    if(typeof title!=='string'||!title.trim()||title.trim().length>80)throw new Error('Enter a subcircuit name of up to 80 characters');
+    const circuit=copySelection(document,subcircuitSelection(document,selection));
+    circuit.title=title.trim();
+    circuit.simulation=clone(document.simulation);
+    const {components,wires}=circuit.electrical;
+    const labels=components.filter(c=>c.kind==='labeledNode');
+    const hierarchical=labels.filter(c=>c.parameters.scope==='hierarchical');
+    const candidates=hierarchical.length?hierarchical:labels.filter(c=>
+      (!c.parameters.scope||c.parameters.scope==='legacy')&&!c.parameters.internal);
+    if(!candidates.length)throw new Error('Use labeled nodes to mark the subcircuit terminals');
+
+    const parents=new Map();
+    function root(key){
+      let representative=key;
+      while(parents.has(representative))representative=parents.get(representative);
+      while(parents.has(key)&&parents.get(key)!==representative){
+        const next=parents.get(key);
+        parents.set(key,representative);
+        key=next;
+      }
+      return representative;
+    }
+    function connect(a,b){
+      const left=root(a),right=root(b);
+      if(left!==right)parents.set(left,right);
+    }
+    const terminal=(componentId,pinId='in')=>({kind:'pin',componentId,pinId});
+    for(const {from,to} of wires)connect(referenceKey(from),referenceKey(to));
+    const names=new Map();
+    for(const label of labels){
+      const key=referenceKey(terminal(label.id)),name=label.parameters.name;
+      if(names.has(name))connect(key,names.get(name));else names.set(name,key);
+    }
+    const grounded=new Set(components.filter(c=>c.kind==='ground').map(c=>root(referenceKey(terminal(c.id,'g')))));
+    const {widths}=Geometry.busConnections(circuit);
+    const sides=[[],[],[],[]],external=new Set();
+    for(const label of candidates){
+      const ref=terminal(label.id),key=referenceKey(ref),node=root(key);
+      if(grounded.has(node))throw new Error(`Terminal ${label.parameters.name} is grounded. Mark its label as internal.`);
+      if(external.has(node))continue;
+      external.add(node);
+      const pose=circuit.layout.components[label.id],post=pin(circuit,ref);
+      const side=pose.y===post.y?pose.x<post.x?2:3:pose.y<post.y?0:1;
+      sides[side].push({label:label.parameters.name,side,width:widths.get(key)??1,terminal:label.id,along:side<2?post.x:post.y});
+    }
+    if(sides.some(side=>side.length>32))throw new Error('A subcircuit can have up to 32 terminals on each side');
+    const horizontal=Math.max(sides[0].length,sides[1].length);
+    const leftMargin=sides[2].length&&horizontal<32?1:0;
+    const rightMargin=sides[3].length&&horizontal+leftMargin<32?1:0;
+    const columns=Math.max(2,horizontal+leftMargin+rightMargin),rows=Math.max(2,sides[2].length,sides[3].length);
+    const ports=sides.flatMap(side=>side.sort((a,b)=>a.along-b.along).map(({along,...port},i)=>({...port,position:i+(port.side<2?leftMargin:0)})));
+    const terminalIds=new Set(ports.map(port=>port.terminal));
+    for(const label of labels){
+      if(terminalIds.has(label.id))label.parameters.scope='hierarchical';
+      else if(label.parameters.scope!=='global'&&label.parameters.scope!=='hierarchical')label.parameters.scope='local';
+    }
+    return {columns,rows,ports,circuit};
+  }
+
+  function updateSheetInterface(previous,circuit){
+    const labels=new Map(circuit.electrical.components.filter(c=>c.kind==='labeledNode').map(c=>[c.id,c]));
+    const oldLabels=new Map(previous.circuit.electrical.components.filter(c=>c.kind==='labeledNode').map(c=>[c.id,c.parameters.name]));
+    const {widths}=Geometry.busConnections(circuit);
+    const terminalWidth=id=>widths.get(referenceKey({kind:'pin',componentId:id,pinId:'in'}))??1;
+    const ports=[];
+    const exposedNames=new Set();
+    for(const port of previous.ports){
+      const label=labels.get(port.terminal);
+      if(!label)continue;
+      const {name,scope}=label.parameters;
+      if(scope==='local'||scope==='global')continue;
+      ports.push({...port,label:name===oldLabels.get(label.id)?port.label:name,width:terminalWidth(label.id)});
+      exposedNames.add(name);
+    }
+    let {rows,columns}=previous;
+    const slots=new Set(ports.map(port=>`${port.side}:${port.position}`));
+    for(const {id,parameters:{name,scope}} of labels.values()){
+      if(scope!=='hierarchical'||exposedNames.has(name))continue;
+      const pose=circuit.layout.components[id],post=pin(circuit,{kind:'pin',componentId:id,pinId:'in'});
+      const side=pose.y===post.y?pose.x<post.x?2:3:pose.y<post.y?0:1;
+      let position=0;
+      while(slots.has(`${side}:${position}`))position++;
+      slots.add(`${side}:${position}`);
+      if(side<2)columns=Math.max(columns,position+1);
+      else rows=Math.max(rows,position+1);
+      ports.push({terminal:id,label:name,side,position,width:terminalWidth(id)});
+      exposedNames.add(name);
+    }
+    return {...previous,rows,columns,ports,circuit:clone(circuit)};
+  }
+
+  function updateSheetInstance(document,component,previous,next,parameters){
+    const nextIndices=new Map(next.ports.map((port,index)=>[port.terminal,index]));
+    function remap(owner,key){
+      const ref=owner[key];
+      if(ref?.kind!=='pin'||ref.componentId!==component.id)return;
+      const oldPort=previous.ports[Number(ref.pinId.slice(1))];
+      const index=nextIndices.get(oldPort.terminal);
+      if(index===undefined)throw new Error(`Sheet pin ${oldPort.label} is still connected on the parent sheet. Disconnect it before removing its hierarchical label.`);
+      if(ref.pinId!==`p${index}`)owner[key]={...ref,pinId:`p${index}`};
+    }
+    for(const wire of document.electrical.wires){remap(wire,'from');remap(wire,'to');}
+    for(const probe of document.probes){
+      remap(probe,'positive');remap(probe,'negative');
+      if(probe.componentId===component.id&&probe.pinId){
+        const ref={kind:'pin',componentId:component.id,pinId:probe.pinId};
+        const target={ref};remap(target,'ref');probe.pinId=target.ref.pinId;
+      }
+    }
+    const highVoltage=component.parameters.highVoltage;
+    component.parameters=clone({...parameters,...(highVoltage===undefined?{}:{highVoltage})});
+  }
   function pasteSelection(d, fragment, {componentReferences=true}={}) {
     validate(fragment);
+    const pastedModels=new Map();
+    for(const model of fragment.subcircuitModels??[]){
+      const models=d.subcircuitModels??=[];
+      const existing=models.find(item=>item.id===model.id);
+      if(existing&&Document.sameSubcircuitTerminals(model.parameters,existing.parameters)){
+        pastedModels.set(model.id,existing);
+        continue;
+      }
+      const copy=clone(model);
+      if(existing)copy.id=crypto.randomUUID();
+      models.push(copy);
+      pastedModels.set(model.id,copy);
+    }
     const selection = new Set(), maps = { component: new Map(), junction: new Map(), wire: new Map(), probe: new Map() };
     const groups = [['component', 'components'], ['junction', 'junctions'], ['wire', 'wires'], ['probe', 'probes']];
     for (const [kind, list] of groups) for (const item of kind === 'probe' ? fragment.probes : fragment.electrical[list]) maps[kind].set(item.id, crypto.randomUUID());
@@ -49,12 +237,16 @@
     for (const [kind, list] of groups) for (const original of kind === 'probe' ? fragment.probes : fragment.electrical[list]) {
       const item = clone(original); item.id = maps[kind].get(original.id); selection.add(token(kind, item.id));
       if (kind === 'component') {
+        if(item.kind==='subcircuit'&&item.parameters.modelId)item.parameters=clone(subcircuitLink(pastedModels.get(item.parameters.modelId),item.parameters.highVoltage));
         if (references) {
           const prefix = definitions[item.kind].prefix; let number = 1; while (references.has(prefix + number)) number++; item.reference = prefix + number; references.add(item.reference);
         } else delete item.reference;
       } else if (kind === 'wire') { item.from = ref(item.from); item.to = ref(item.to); }
       else if (kind === 'probe') {
-        if (item.kind === 'current') item.componentId = maps.component.get(item.componentId);
+        if (item.hierarchy) item.hierarchy.path[0] = maps.component.get(item.hierarchy.path[0]) ?? item.hierarchy.path[0];
+        else if (item.busBit) item.busBit.wireId = maps.wire.get(item.busBit.wireId);
+        else if (item.wireId) item.wireId = maps.wire.get(item.wireId);
+        else if (item.kind !== 'voltage') item.componentId = maps.component.get(item.componentId);
         else {
           item.positive = ref(item.positive);
           if (item.reference !== 'ground') item.negative = ref(item.negative);
@@ -249,8 +441,12 @@
       const pair=secondarySwap?['s1','s2']:Catalog.transistorKind(c.kind)?['collector','emitter']:['source','drain'];
       const swap=ref=>{if(ref?.kind==='pin'&&ref.componentId===componentId&&pair.includes(ref.pinId))ref.pinId=pair[1-pair.indexOf(ref.pinId)];};
       for(const w of document.electrical.wires){swap(w.from);swap(w.to);}
-      for(const p of document.probes){swap(p.positive);swap(p.negative);}
+      for(const p of document.probes){
+        swap(p.positive);swap(p.negative);
+        if(p.componentId===componentId&&pair.includes(p.pinId))p.pinId=pair[1-pair.indexOf(p.pinId)];
+      }
     }
+    document.probes=document.probes.filter(p=>p.componentId!==componentId||!p.pinId||Object.hasOwn(nextPins,p.pinId));
     const refers=ref=>ref?.kind==='pin'&&ref.componentId===componentId;
     for(const pinId of Object.keys(previousPins).filter(k=>!Object.hasOwn(nextPins,k))){
       const refs=[];
@@ -325,6 +521,7 @@
       throw new Error('Cannot insert across a branch, component pin or probe target. Choose a clear wire span.');
     const removed = new Set(path.edges), oldJunctions = new Set(document.electrical.junctions.map(j => j.id));
     next.electrical.wires = next.electrical.wires.filter(w => !removed.has(w.id));
+    next.probes=next.probes.filter(p=>!p.wireId||!removed.has(p.wireId));
     for (const id of removed) delete next.layout.wires[id];
     const removeJunctions = new Set(interior.map(ref => ref.junctionId));
     for (let i = 0; i < 2; i++) {
@@ -497,6 +694,13 @@
   }
   function normalizeWires(d){
     const key=referenceKey,probed=new Set();
+    const sampled=new Map();
+    for(const p of d.probes){
+      const wireId=p.busBit?.wireId??p.wireId;
+      if(!wireId)continue;
+      if(!sampled.has(wireId))sampled.set(wireId,[]);
+      sampled.get(wireId).push(p);
+    }
     for(const p of d.probes)for(const side of ['positive','negative'])if(p[side]?.kind==='junction')probed.add(p[side].junctionId);
     const split=[];
     for(const wire of d.electrical.wires){
@@ -517,7 +721,26 @@
     for(const w of d.electrical.wires)for(const side of ['from','to'])if(w[side].kind==='junction')w[side]={kind:'junction',junctionId:root(w[side].junctionId)};
     for(const p of d.probes)for(const side of ['positive','negative'])if(p[side]?.kind==='junction')p[side]={kind:'junction',junctionId:root(p[side].junctionId)};
     for(const id of [...probed])if(aliases.has(id)){probed.delete(id);probed.add(root(id));}
-    const seen=new Map();d.electrical.wires=d.electrical.wires.filter(w=>{const a=key(w.from),b=key(w.to),k=JSON.stringify([a,b].sort());if(a===b||seen.has(k)){if(seen.has(k))for(const field of ['showVoltage','showCurrent'])if(d.layout.wires[w.id][field])d.layout.wires[seen.get(k)][field]=true;delete d.layout.wires[w.id];return false;}seen.set(k,w.id);return true;});
+    const seen=new Map();
+    d.electrical.wires=d.electrical.wires.filter(w=>{
+      const a=key(w.from),b=key(w.to),k=JSON.stringify([a,b].sort()),previous=seen.get(k);
+      if(a===b||previous){
+        if(previous){
+          for(const field of wireReadouts)if(d.layout.wires[w.id][field])d.layout.wires[previous.id][field]=true;
+          for(const probe of sampled.get(w.id)??[]){
+            if(probe.busBit)probe.busBit.wireId=previous.id;
+            else{
+              probe.wireId=previous.id;
+              if(a!==key(previous.from))probe.polarity=-(probe.polarity??1);
+            }
+            if(!sampled.has(previous.id))sampled.set(previous.id,[]);
+            sampled.get(previous.id).push(probe);
+          }
+        }
+        delete d.layout.wires[w.id];return false;
+      }
+      seen.set(k,w);return true;
+    });
     // Overlap removal may expose an old turnaround as a dangling tail. Peel
     // those sections back to the surviving branch, without pruning loose ends.
     const tailNodes=new Set([...tails].map(root));
@@ -531,7 +754,8 @@
       for(const id of tailNodes){
         const edges=incidence.get(id);
         if(probed.has(id)||edges?.length!==1)continue;
-        const wire=edges[0];d.electrical.wires=d.electrical.wires.filter(w=>w!==wire);delete d.layout.wires[wire.id];
+        const wire=edges[0];if(sampled.has(wire.id))continue;
+        d.electrical.wires=d.electrical.wires.filter(w=>w!==wire);delete d.layout.wires[wire.id];
         pruned=true;break;
       }
     }
@@ -542,7 +766,8 @@
       for(const [id,edges] of incidence){
         if(edges.length!==2||probed.has(id))continue;
         const [a,b]=edges;
-        if(['showVoltage','showCurrent'].some(field=>!!d.layout.wires[a.id][field]!==!!d.layout.wires[b.id][field]))continue;
+        if(sampled.has(a.id)||sampled.has(b.id))continue;
+        if(wireReadouts.some(field=>!!d.layout.wires[a.id][field]!==!!d.layout.wires[b.id][field]))continue;
         const other=w=>w.from.junctionId===id?w.to:w.from,left=other(a),right=other(b),p=d.layout.junctions[id],x=pin(d,left),y=pin(d,right);
         const straight=Math.abs(x.x-p.x)<.001&&Math.abs(y.x-p.x)<.001&&(x.y-p.y)*(y.y-p.y)<0||Math.abs(x.y-p.y)<.001&&Math.abs(y.y-p.y)<.001&&(x.x-p.x)*(y.x-p.x)<0;
         if(!straight)continue;
@@ -552,6 +777,7 @@
     const used=new Set(probed);for(const w of d.electrical.wires)for(const ref of [w.from,w.to])if(ref.kind==='junction')used.add(ref.junctionId);
     d.electrical.junctions=d.electrical.junctions.filter(j=>{if(used.has(j.id)&&!aliases.has(j.id))return true;delete d.layout.junctions[j.id];return false;});
     const ids=new Set(d.electrical.wires.map(w=>w.id));for(const id of Object.keys(d.layout.wires))if(!ids.has(id))delete d.layout.wires[id];
+    if(sampled.size)d.probes=d.probes.filter(p=>!p.wireId||ids.has(p.wireId));
     return d;
   }
   function create(initial, onChange = () => { }, {wireSections=false, componentReferences=true}={}) {
@@ -581,12 +807,116 @@
     const model={
       get document(){return history.document;},get canUndo(){return history.canUndo;},get canRedo(){return history.canRedo;},transaction,undo:history.undo,redo:history.redo,
       replace: next => transaction('Open circuit', draft => { for (const key of Object.keys(draft)) delete draft[key]; Object.assign(draft, alignGrid(clone(validate(next)))); }),
-      addComponent(kind, x, y, rotation = 0, mirror = false) {
+      defineSubcircuit(parameters,componentId) {
+        const id=crypto.randomUUID();
+        transaction('Save subcircuit model',d=>{
+          const model={id,parameters:clone(parameters)};
+          delete model.parameters.highVoltage;
+          (d.subcircuitModels??=[]).push(model);
+          if(componentId!==undefined){
+            const instance=d.electrical.components.find(c=>c.id===componentId&&c.kind==='subcircuit');
+            if(!instance)throw new Error('Subcircuit no longer exists');
+            const previous=subcircuitParameters(d,instance);
+            model.parameters=updateSheetInterface(previous,parameters.circuit);
+            delete model.parameters.highVoltage;
+            updateSheetInstance(d,instance,previous,model.parameters,subcircuitLink(model));
+          }
+        });
+        return id;
+      },
+      editSubcircuitModel(modelId,circuit,layout) {
+        return transaction(layout?'Edit subcircuit pin layout':'Edit shared subcircuit model',d=>{
+          const model=d.subcircuitModels?.find(item=>item.id===modelId);
+          if(!model)throw new Error('Subcircuit model no longer exists');
+          const previous=model.parameters;
+          if(layout){
+            const placements=new Map(layout.ports.map(port=>[port.terminal,port]));
+            const {ports}=model.parameters;
+            if(layout.ports.length!==ports.length||ports.some(port=>!placements.has(port.terminal)))throw new Error('The model terminals changed');
+            model.parameters.columns=layout.columns;
+            model.parameters.rows=layout.rows;
+            if(layout.showName===undefined)delete model.parameters.showName;
+            else model.parameters.showName=layout.showName;
+            // The port array defines the existing electrical pin IDs. Move the
+            // symbol positions without changing that order.
+            model.parameters.ports=ports.map(port=>{
+              const {side,position,marking}=placements.get(port.terminal);
+              const moved={...port,side,position};
+              if(marking===undefined)delete moved.marking;
+              else moved.marking=marking;
+              return moved;
+            });
+          }else model.parameters=updateSheetInterface(previous,circuit);
+          for(const component of d.electrical.components){
+            if(component.kind==='subcircuit'&&component.parameters.modelId===modelId)
+              updateSheetInstance(d,component,previous,model.parameters,subcircuitLink(model));
+          }
+        });
+      },
+      editSubcircuitInstance(componentId,circuit) {
+        return transaction('Edit subcircuit instance',d=>{
+          const instance=d.electrical.components.find(c=>c.id===componentId&&c.kind==='subcircuit');
+          if(!instance)throw new Error('Subcircuit no longer exists');
+          const previous=subcircuitParameters(d,instance);
+          const next=updateSheetInterface(previous,circuit);
+          updateSheetInstance(d,instance,previous,next,next);
+        });
+      },
+      setSubcircuitLogicVoltage(componentId,highVoltage) {
+        return transaction('Set instance logic voltage',d=>{
+          const component=d.electrical.components.find(c=>c.id===componentId&&c.kind==='subcircuit');
+          if(!component)throw new Error('Subcircuit no longer exists');
+          if(highVoltage===undefined)delete component.parameters.highVoltage;
+          else component.parameters.highVoltage=highVoltage;
+        });
+      },
+      switchSubcircuitModel(componentId,modelId) {
+        return transaction('Switch subcircuit model',d=>{
+          const component=d.electrical.components.find(c=>c.id===componentId&&c.kind==='subcircuit');
+          if(!component)throw new Error('Subcircuit no longer exists');
+          const next=d.subcircuitModels?.find(item=>item.id===modelId);
+          if(!next)throw new Error('Subcircuit model no longer exists');
+          const previous=subcircuitParameters(d,component);
+          const newPorts=new Map();
+          for(const [index,port] of next.parameters.ports.entries()){
+            const key=`${port.label.trim()}\u0000${port.width}`;
+            newPorts.set(key,newPorts.has(key)?null:`p${index}`);
+          }
+          const remap=new Map();
+          previous.ports.forEach((port,index)=>{
+            const pin=`p${index}`,replacement=newPorts.get(`${port.label.trim()}\u0000${port.width}`);
+            if(replacement)remap.set(pin,replacement);
+          });
+          const connected=new Set();
+          for(const wire of d.electrical.wires)for(const endpoint of [wire.from,wire.to])
+            if(endpoint.kind==='pin'&&endpoint.componentId===componentId)connected.add(endpoint.pinId);
+          for(const probe of d.probes)for(const endpoint of [probe.positive,probe.negative])
+            if(endpoint?.kind==='pin'&&endpoint.componentId===componentId)connected.add(endpoint.pinId);
+          for(const probe of d.probes)if(probe.componentId===componentId&&probe.pinId)connected.add(probe.pinId);
+          for(const pin of connected)if(!remap.has(pin))throw new Error(`Cannot switch models: connected terminal ${previous.ports[Number(pin.slice(1))]?.label??pin} has no matching name and width`);
+          const update=endpoint=>{
+            if(endpoint?.kind==='pin'&&endpoint.componentId===componentId&&remap.has(endpoint.pinId))endpoint.pinId=remap.get(endpoint.pinId);
+          };
+          for(const wire of d.electrical.wires){update(wire.from);update(wire.to);}
+          for(const probe of d.probes){
+            update(probe.positive);update(probe.negative);
+            if(probe.componentId===componentId&&probe.pinId)probe.pinId=remap.get(probe.pinId);
+          }
+          component.parameters=clone(subcircuitLink(next,component.parameters.highVoltage));
+        });
+      },
+      addComponent(kind, x, y, rotation = 0, mirror = false, subcircuit) {
         const def = placementDefinitions[kind === 'sineSource' ? 'acSource' : kind]; if (!def) throw new Error('Unknown component');
         kind = def.kind || kind;
         const componentId = crypto.randomUUID();
         transaction('Place ' + def.name, d => {
-          const component = { id: componentId, kind, modelVersion: 1, parameters: clone(def.parameters) };
+          let parameters=kind==='subcircuit'&&subcircuit!==undefined?subcircuit:def.parameters;
+          if(kind==='subcircuit'&&parameters.modelId){
+            const model=d.subcircuitModels?.find(model=>model.id===parameters.modelId);
+            if(!model)throw new Error('Subcircuit model no longer exists');
+            parameters=subcircuitLink(model,parameters.highVoltage);
+          }
+          const component = { id: componentId, kind, modelVersion: 1, parameters: clone(parameters) };
           if (componentReferences) {
             let number = 1; while (d.electrical.components.some(c => c.reference === def.prefix + number)) number++;
             component.reference = def.prefix + number;
@@ -627,15 +957,25 @@
             if(selection.has(token('wire',w.id))||js.has(w.from.junctionId)||js.has(w.to.junctionId)){delete d.layout.wires[w.id];return false;}
             w.from=keepEnd(w.from);w.to=keepEnd(w.to);return true;
           });
+          const remainingWires=new Set(d.electrical.wires.map(w=>w.id));
           d.probes=d.probes.filter(p=>{
-            const keep=!selection.has(token('probe',p.id))&&(p.kind==='current'?!cs.has(p.componentId):!js.has(p.positive?.junctionId)&&!js.has(p.negative?.junctionId));
+            if(p.hierarchy||p.busBit)return !selection.has(token('probe',p.id));
+            const keep=!selection.has(token('probe',p.id))&&(p.kind==='voltage'?!js.has(p.positive?.junctionId)&&!js.has(p.negative?.junctionId)
+              :p.wireId?remainingWires.has(p.wireId):!cs.has(p.componentId));
             if(!keep){if(d.layout.probes)delete d.layout.probes[p.id];return false;}
             if(p.kind==='voltage'){p.positive=keepEnd(p.positive);if(p.negative)p.negative=keepEnd(p.negative);}return true;
           });
           const remainingProbes = new Set(d.probes.map(p => p.id));
           for (const p of d.probes) if (p.sourceProbeId && !remainingProbes.has(p.sourceProbeId)) delete p.sourceProbeId;
           if(d.layout.drawings)d.layout.drawings=d.layout.drawings.filter(item=>!selection.has(token('drawing',item.id)));
-          if(d.layout.propertySliders)d.layout.propertySliders=d.layout.propertySliders.filter(slider=>!cs.has(slider.componentId));
+          if(d.layout.propertySliders){
+            d.layout.propertySliders=d.layout.propertySliders.filter(slider=>!cs.has(slider.componentId));
+            for(const slider of d.layout.propertySliders){
+              if(!slider.linked)continue;
+              slider.linked.targets=slider.linked.targets.filter(target=>!cs.has(target.componentId));
+              if(!slider.linked.targets.length&&slider.max>slider.min)delete slider.linked;
+            }
+          }
           d.electrical.components=d.electrical.components.filter(c=>!cs.has(c.id));d.electrical.junctions=d.electrical.junctions.filter(j=>!js.has(j.id));
           for(const id of cs)delete d.layout.components[id];for(const id of js)delete d.layout.junctions[id];
         });
@@ -673,7 +1013,14 @@
     switch(command.type){
       case 'addDrawing':{const id=command.drawing.id||crypto.randomUUID();model.transaction('Draw '+command.drawing.kind,d=>{(d.layout.drawings||=[]).push({...clone(command.drawing),id});});return id;}
       case 'setDrawing':return model.transaction('Edit drawing',d=>{const index=(d.layout.drawings||[]).findIndex(item=>item.id===command.drawing.id);if(index<0)throw new Error('Drawing no longer exists');d.layout.drawings[index]=clone(command.drawing);});
-      case 'addComponent':return model.addComponent(command.kind,command.x,command.y,command.rotation??0,command.mirror??false);
+      case 'addComponent':return model.addComponent(command.kind,command.x,command.y,command.rotation??0,command.mirror??false,command.subcircuit);
+      case 'defineSubcircuit':return model.defineSubcircuit(command.parameters,command.componentId);
+      case 'createSubcircuitFromSelection':return model.defineSubcircuit(subcircuitFromSelection(model.document,selection(),command.name));
+      case 'editSubcircuitModel':return model.editSubcircuitModel(command.modelId,command.circuit);
+      case 'editSubcircuitPinLayout':return model.editSubcircuitModel(command.modelId,undefined,command.layout);
+      case 'editSubcircuitInstance':return model.editSubcircuitInstance(command.componentId,command.circuit);
+      case 'setSubcircuitLogicVoltage':return model.setSubcircuitLogicVoltage(command.componentId,command.highVoltage);
+      case 'switchSubcircuitModel':return model.switchSubcircuitModel(command.componentId,command.modelId);
       case 'connect':return model.connect(command.from,command.to,command.bends||[]);
       case 'remove':return model.remove(selection());
       case 'transform':return model.transaction(command.label||'Transform selection',d=>transformSelection(d,selection(),command.dx??0,command.dy??0,{disconnect:command.disconnect??false,rotation:command.rotation??0,orientations:command.orientations||[],contacts:true}));
@@ -693,7 +1040,7 @@
     const model=create(document,()=>{},options);executeCommand(model,command);return model.document;
   }
   function retargetProbe(document, id, target) {
-    const probe = document.probes.find(p => p.id === id && p.kind === 'voltage');
+    const probe = document.probes.find(p => p.id === id && p.kind === 'voltage' && !p.hierarchy && !p.busBit);
     if (!probe) throw new Error('Unknown voltage probe');
     probe.positive = connectionResolver(document)(target);
     for (const trace of document.probes) {

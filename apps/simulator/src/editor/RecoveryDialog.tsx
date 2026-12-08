@@ -166,11 +166,11 @@ export function OpenLinkDialog({
             className="min-h-24 w-full rounded border p-2 text-xs"
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            placeholder="Paste a Wires circuit link…"
+            placeholder="Paste a Wires or Falstad circuit link…"
           />
         </label>
         {error && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="whitespace-pre-wrap text-sm text-destructive">
             {error}
           </p>
         )}

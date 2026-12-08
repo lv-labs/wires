@@ -53,10 +53,27 @@ does not store worker sessions, revisions or epochs.
 
 Frames carry time, timestep, sequence, pin voltages, available component
 currents/measurements and diagnostics. Optional terminal currents map to public
-pin IDs and support wire-current presentation. Scope acquisition requests up to
-32 signed voltage/current channels. Step results contain aligned samples keyed
-by channel ID. The renderer can change its display rate without changing the
-simulation's sampling cadence.
+pin IDs and support wire-current presentation. Scope acquisition accepts up to
+32 channels for differential voltage, component and terminal current, wire
+current, power, capacitor charge, and supported resistance. The document layer
+resolves a scalar wire branch into terminal currents with a consistent sign.
+The worker samples those terms on every completed solve. Step results contain
+aligned samples keyed by channel ID, independent of the renderer's display rate.
+
+Scope targets are resolved from the saved document, not stored in the worker.
+A voltage target can contain a subcircuit instance path, making identical model
+signals independent for each live instance, or identify one bit of a grouped
+wire. The editor resolves these targets against the current document before
+requesting channels. Missing instances, wires, or out-of-range bits remain in
+the saved document and are surfaced as unavailable traces. Adding a target does
+not reset the worker or clear samples from existing traces; acquisition of the
+new trace begins with its first returned sample.
+
+In the electrical projection, `simulation.timeStep` is the fixed step or the
+maximum adaptive step. The optional `simulation.minTimeStep` enables adaptive
+stepping. Frames report the actual timestep of their last solve. Scope times
+refer to the start of each completed solve and can be unevenly spaced. Adaptive
+voltage recorder captures include explicit `times` for CSV export.
 
 When the worker advertises `liveStep`, a running slider edit can include
 `liveStep: {count, channels}` in its payload. The worker applies the edit and

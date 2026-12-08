@@ -40,7 +40,7 @@ export function engineAssets(root: string): Plugin {
       mkdirSync(out, { recursive: true })
       const coreOutput = resolve(out, "core")
       mkdirSync(coreOutput, { recursive: true })
-      for (const name of ["catalog.js", "adapter.js", "protocol.js"])
+      for (const name of ["catalog.js", "geometry.js", "document.js", "adapter.js", "protocol.js"])
         cpSync(resolve(coreSource, name), resolve(coreOutput, name))
       cpSync(workerSource, resolve(out, "circuitjsworker"), { recursive: true })
       cpSync(

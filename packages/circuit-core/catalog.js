@@ -222,11 +222,32 @@
           ],
           "optional": true,
           "default": "none"
+        },
+        "internal": {
+          "label": "Internal node",
+          "type": "boolean",
+          "optional": true,
+          "default": false
+        },
+        "scope": {
+          "label": "Label type",
+          "type": "string",
+          "maxLength": 12,
+          "choices": [
+            "legacy",
+            "local",
+            "hierarchical",
+            "global"
+          ],
+          "optional": true,
+          "default": "legacy"
         }
       },
       "parameters": {
         "name": "NET",
-        "boxStyle": "none"
+        "boxStyle": "none",
+        "internal": false,
+        "scope": "legacy"
       },
       "sign": null
     },
@@ -3062,6 +3083,13 @@
     }
   };
   const basicDefinitions = {
+    "subcircuit": {
+      "drawingScale": 2,
+      "prefix": "X",
+      "name": "Subcircuit",
+      "pins": {},
+      "parameters": {}
+    },
     "npn": {
       "drawingScale": 0.5,
       "prefix": "Q",
@@ -5572,8 +5600,30 @@
     offsets.push([side,2],coilStyle===0?[1,2]:[side,3]);
     return offsets;
   }
+  const flipFlopKind=kind=>['dFlipFlop','jkFlipFlop','tFlipFlop'].includes(kind);
+  function flipFlopLayout(kind,p) {
+    if(kind==='jkFlipFlop')return [['J',-1,0],['clock',-1,1],['K',-1,2],['Q',2,0],['Qn',2,2],...(p.resetPin?[['reset',2,1]]:[])];
+    return [[kind==='dFlipFlop'?'D':'T',-1,0],['Q',2,0],['Qn',2,p.setPin?1:2],['clock',-1,1],
+      ...(p.setPin?[['reset',2,2],['set',-1,2]]:p.resetPin?[['reset',-1,2]]:[])];
+  }
+  function flipFlopParameters(kind,p){
+    const required=['highVoltage','initialState',...(kind==='jkFlipFlop'?['positiveEdge']:[])];
+    const options=['resetPin',...(kind==='jkFlipFlop'?[]:['setPin']),...(kind==='tFlipFlop'?[]:['invertReset'])];
+    if(!Number.isFinite(p?.highVoltage)||p.highVoltage<=0||typeof p.initialState!=='boolean'||
+      kind==='jkFlipFlop'&&typeof p.positiveEdge!=='boolean'||Object.keys(p).some(key=>!required.includes(key)&&(!options.includes(key)||typeof p[key]!=='boolean')))
+      throw new Error('Invalid flip-flop parameters');
+    return Object.fromEntries([...required,...options.filter(key=>p[key])].map(key=>[key,p[key]]));
+  }
   function componentPins(component, definition=definitions[component.kind]) {
     const kind=component.kind,p=component.parameters||{};
+    if(kind==='subcircuit'&&p.ports){
+      const left=Math.floor((p.columns-1)/2),top=Math.floor((p.rows-1)/2);
+      const pitch=50*definitions.subcircuit.drawingScale;
+      return Object.fromEntries(p.ports.map(({side,position},i)=>[
+        `p${i}`,[[position,-1],[position,p.rows],[-1,position],[p.columns,position]][side].map((value,axis)=>pitch*(value-(axis?top:left))),
+      ]));
+    }
+    if(flipFlopKind(kind)&&(p.resetPin||p.setPin))return Object.fromEntries(flipFlopLayout(kind,p).map(([pin,column,row])=>[pin,[column<0?-150:150,(row-1)*100]]));
     if(kind==='busSplitter'){
       const bits=busWidth(p.bits);
       const top=-50*Math.floor((bits-1)/2);
@@ -5659,6 +5709,11 @@
   }
   function componentModel(component) {
     const model=simulationModels[component.kind];
+    if(flipFlopKind(component.kind))return {...model,postOrder:flipFlopLayout(component.kind,component.parameters??{}).map(([pin])=>pin)};
+    if(component.kind==='subcircuit'){
+      const pins=Object.keys(componentPins(component));
+      return {...model,pins,postOrder:pins};
+    }
     if(component.kind==='busSplitter'||['instructionDisplay','fullAdder'].includes(component.kind)&&component.parameters.busMode){const pins=Object.keys(componentPins(component));return {...model,pins,postOrder:pins};}
     if(discreteChipKind(component.kind)||displayChipKind(component.kind)||counterKind(component.kind)||controlledSourceKind(component.kind)||gateKind(component.kind)||mosfetKind(component.kind)||['spdtSwitch','dpdtSwitch','timer555','relay'].includes(component.kind)){const pins=Object.keys(componentPins(component));return {...model,pins,postOrder:pins};}
     return model;
@@ -5670,6 +5725,7 @@
   const fullAdderBusPosts=Object.freeze([['A',-1,0],['B',-1,1],['S',2,2],['carryIn',-1,2],['carryOut',2,0]].map(Object.freeze));
   function busPins(component) {
     const {kind,parameters:p}=component;
+    if(kind==='subcircuit')return Object.fromEntries((p.ports??[]).flatMap(({width},i)=>width>1?[[`p${i}`,width]]:[]));
     if(kind==='busInput'||kind==='busSplitter')return {bus:busWidth(p.bits)};
     if(kind==='instructionDisplay'&&p.busMode)return {bus:p.bitCount??4};
     if(kind==='loadCounter'&&p.busMode)return {Q:p.bits,I:p.bits};
@@ -5826,8 +5882,26 @@
   }
 
   const waveformNames = { dc: 'DC', sine: 'Sine', square: 'Square', triangle: 'Triangle', sawtooth: 'Sawtooth', pulse: 'Pulse' };
+  function createSubcircuitParameters(title='Subcircuit',left=['In'],right=['Out']) {
+    const labels=[...left,...right];
+    if(!title.trim()||title.length>80||left.length>32||right.length>32||
+      labels.some(label=>!label.trim()||label.length>80)||new Set(labels).size!==labels.length)
+      throw new Error('Enter a name and unique terminal names, with up to 32 terminals on each side');
+    const ports=labels.map((label,i)=>({label,side:i<left.length?2:3,position:i<left.length?i:i-left.length,width:1,terminal:`port-${i+1}`}));
+    const components=ports.map(({label,terminal})=>({id:terminal,kind:'labeledNode',modelVersion:1,parameters:{name:label,scope:'hierarchical'}}));
+    const poses=Object.fromEntries(ports.map(({side,position,terminal})=>[terminal,{x:side===2?0:600,y:100*position,rotation:side===2?180:0,mirror:false}]));
+    return {columns:3,rows:Math.max(2,left.length,right.length),ports,circuit:{
+      schemaVersion:1,id:`subcircuit:${title}`,title,electrical:{components,junctions:[],wires:[]},
+      layout:{components:poses,junctions:{},wires:{}},probes:[],simulation:{timeStep:5e-6},
+    }};
+  }
+
   const placementDefinitions = {
     ...definitions,
+    ...Object.fromEntries([['local','Local label'],['hierarchical','Hierarchical label'],['global','Global label']].map(([scope,name])=>[
+      scope+'Label',{...definitions.labeledNode,kind:'labeledNode',name,parameters:{...definitions.labeledNode.parameters,scope}}
+    ])),
+    subcircuit:{...definitions.subcircuit,parameters:createSubcircuitParameters()},
     ...Object.fromEntries(Object.entries(placementPresets).map(([key,preset])=>[key,{
       ...definitions[preset.kind],...preset
     }]))
@@ -5840,6 +5914,7 @@
   }
   // Engine ordering is only specified where it differs from display pin order.
   const engineMetadata={
+    subcircuit:{type:'cc',sign:null},
   "xnorGate": {
     "type": "431",
     "sign": -1
@@ -6059,7 +6134,14 @@
     return [kind,{type:metadata.type,sign:metadata.sign,pins,postOrder}];
   }));
   // Placement grid: five 10-unit symbol design steps per interval.
-  const api=Object.freeze({grid:50,relayPostOffsets,timerPostOffsets,conveyorPostOffsets,displayChipKind,displayChipLayout,discreteChipKind,discreteChipLayout,discreteChipAnchor,validateDiscreteChip,memoryChipKind,shiftChipKind,counterKind,counterLayout,validateCounterParameters,controlledSourcePosts,controlledSourceKind,currentControlled,controlledVoltageOutput,switchKind,switchDefaults,switchPositionCount,momentary,validateSwitchParameters,switchPairs,switchPostPoints,mosfetKind,mosfetOptions,activeBody,validateMosfetParameters,gateKind,gateOffsets,validateGateParameters,componentPins,componentModel,fullAdderBusPosts,busPins,pinWidth,transistorModels,transistorModelFields,transistorKind,resolveTransistorModel,validateTransistorParameters,validateSharedTransistorModels,diodeModels,diodeModelSpecs,diodeKind,resolveDiodeModel,validateDiodeParameters,diodeEditorParameters,validateSharedDiodeModels,definitions,placementDefinitions,outputSpecs,graphic,validateOutput,validWaveform,waveformNames,simulationModels});
+  function subcircuitParameters(document,component){
+    const parameters=component.parameters;
+    if(!Object.hasOwn(parameters,'modelId'))return parameters;
+    const model=document.subcircuitModels?.find(model=>model.id===parameters.modelId);
+    if(!model)throw new Error('Missing subcircuit model '+parameters.modelId);
+    return model.parameters;
+  }
+  const api=Object.freeze({grid:50,relayPostOffsets,timerPostOffsets,conveyorPostOffsets,displayChipKind,displayChipLayout,discreteChipKind,discreteChipLayout,discreteChipAnchor,validateDiscreteChip,memoryChipKind,shiftChipKind,counterKind,counterLayout,validateCounterParameters,controlledSourcePosts,controlledSourceKind,currentControlled,controlledVoltageOutput,switchKind,switchDefaults,switchPositionCount,momentary,validateSwitchParameters,switchPairs,switchPostPoints,mosfetKind,mosfetOptions,activeBody,validateMosfetParameters,gateKind,gateOffsets,validateGateParameters,flipFlopKind,flipFlopLayout,flipFlopParameters,componentPins,componentModel,fullAdderBusPosts,busPins,pinWidth,transistorModels,transistorModelFields,transistorKind,resolveTransistorModel,validateTransistorParameters,validateSharedTransistorModels,diodeModels,diodeModelSpecs,diodeKind,resolveDiodeModel,validateDiodeParameters,diodeEditorParameters,validateSharedDiodeModels,definitions,placementDefinitions,createSubcircuitParameters,subcircuitParameters,outputSpecs,graphic,validateOutput,validWaveform,waveformNames,simulationModels});
 
   registry.catalog=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

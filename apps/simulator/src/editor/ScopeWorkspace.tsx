@@ -42,6 +42,7 @@ import { scopeWindow, nearestScopeSample } from "./scopeDisplay"
 import type { ScopeRendering } from "./scopeDisplay"
 import { DragHandle, DragHandleGestures } from "./DragHandle"
 import { ScopePane } from "./ScopePane"
+import { ScopePhasePlot } from "./ScopePhasePlot"
 import type { ScopeTrace } from "./ScopePane"
 
 type ScopeDrag = {
@@ -82,6 +83,7 @@ export function ScopeWorkspace({
   open,
   rendering,
   sheet,
+  hideSheetScopes = false,
   onCursorCommit,
   onLeave,
   onHoverTrace,
@@ -100,6 +102,7 @@ export function ScopeWorkspace({
   open: boolean
   rendering: ScopeRendering
   sheet: RefObject<HTMLDivElement | null>
+  hideSheetScopes?: boolean
   onCursorCommit: (time: number | null) => void
   onLeave: () => void
   onHoverTrace: (id: string | null) => void
@@ -414,6 +417,10 @@ export function ScopeWorkspace({
         times={times}
         rendering={rendering}
         timeDivision={layout.timeDivision}
+        plot2d={layout.plot2d}
+        spectrum={layout.spectrum}
+        display={layout.display}
+        onPlot2d={(plot2d) => updateLayout(id, { plot2d })}
         trigger={layout.trigger}
         hideUi={layout.hideUi}
         onTrigger={(trigger) => {
@@ -908,6 +915,7 @@ export function ScopeWorkspace({
           return createPortal(
             <div
               className="pointer-events-none absolute inset-0 overflow-hidden"
+              hidden={anchored && hideSheetScopes}
               style={{
                 zIndex: anchored
                   ? front === id
@@ -1096,6 +1104,22 @@ export function ScopeWorkspace({
           mode={layoutFor(menu.id).mode}
           timeDivision={layoutFor(menu.id).timeDivision}
           hideUi={!!layoutFor(menu.id).hideUi}
+          plot2d={layoutFor(menu.id).plot2d}
+          spectrum={layoutFor(menu.id).spectrum}
+          display={layoutFor(menu.id).display}
+          onDisplay={(display) => {
+            updateLayout(menu.id, { display })
+            setMenu(null)
+          }}
+          onSpectrum={(spectrum) => {
+            updateLayout(menu.id, { spectrum })
+            setMenu(null)
+          }}
+          onPlot={(plot2d) => {
+            updateLayout(menu.id, { plot2d })
+            leaveCursor()
+            setMenu(null)
+          }}
           onToggleUi={() => {
             updateLayout(menu.id, { hideUi: !layoutFor(menu.id).hideUi })
             leaveCursor()
@@ -1173,6 +1197,10 @@ const ScopeContent = memo(function ScopeContent({
   rendering,
   hideUi,
   timeDivision,
+  plot2d,
+  spectrum,
+  display,
+  onPlot2d,
   trigger,
   onTrigger,
   cursor,
@@ -1195,6 +1223,10 @@ const ScopeContent = memo(function ScopeContent({
   trigger?: ScopePaneLayout["trigger"]
   onTrigger: (trigger: NonNullable<ScopePaneLayout["trigger"]>) => void
   timeDivision: number
+  plot2d?: ScopePaneLayout["plot2d"]
+  spectrum?: ScopePaneLayout["spectrum"]
+  display?: ScopePaneLayout["display"]
+  onPlot2d: (plot: NonNullable<ScopePaneLayout["plot2d"]>) => void
   cursor: number | null
   liveFraction?: number
   onHold: (id: string, fraction: number | null) => void
@@ -1211,8 +1243,8 @@ const ScopeContent = memo(function ScopeContent({
   onLeave: () => void
 }) {
   const window = useMemo(
-    () => scopeWindow(channels, times, timeDivision * 10, trigger),
-    [channels, times, timeDivision, trigger]
+    () => scopeWindow(channels, times, timeDivision * 10, plot2d ? undefined : trigger),
+    [channels, times, timeDivision, trigger, plot2d]
   )
   const select = useCallback(
     (trace: string) => onSelectTrace(id, trace),
@@ -1240,6 +1272,11 @@ const ScopeContent = memo(function ScopeContent({
     [id, onTimeScale]
   )
   useLayoutEffect(() => () => onDisplayScales(id, null), [id, onDisplayScales])
+  if (plot2d) {
+    return <ScopePhasePlot id={id} plot={plot2d} channels={window.channels}
+      times={window.times} hideUi={hideUi} onPlot={onPlot2d}
+      onScale={(trace, scale) => onTraceSettings(trace, { scale })} />
+  }
   return (
     <ScopePane
       id={id}
@@ -1247,6 +1284,8 @@ const ScopeContent = memo(function ScopeContent({
       rendering={rendering}
       hideUi={hideUi}
       timeDivision={timeDivision}
+      spectrum={spectrum}
+      display={display}
       trigger={trigger}
       onTrigger={onTrigger}
       cursor={cursor}

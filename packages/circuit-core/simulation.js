@@ -280,7 +280,7 @@
       publish();
       return pending.promise;
     }
-    function setDocument(document, {preview = false} = {}) {
+    function setDocument(document, {preview = false, sampleChannelsFor} = {}) {
       assertOpen();
       const saved = copy(document);
       if(desiredDocumentId!==(typeof saved?.id==='string'?saved.id:null))acquisitionEpoch++;
@@ -288,12 +288,14 @@
       let compiled;
       try {compiled = Adapter.compile(saved);}
       catch (cause) {
+        if(sampleChannelsFor)sampleChannels=Adapter.normalizeSampleChannels(sampleChannelsFor(null));
         cancelTick();
         desiredDocument = saved; desiredDocumentId = typeof saved?.id === 'string' ? saved.id : null;
         desiredCanonical = null; circuitRevision++; generation++;
         cancelCandidate(); status = 'error'; lastError = cause; publish();
         return Promise.reject(cause);
       }
+      if(sampleChannelsFor)sampleChannels=Adapter.normalizeSampleChannels(sampleChannelsFor(compiled));
       const sameElectrical = desiredDocumentId === compiled.documentId && desiredCanonical === compiled.canonical;
       const change = !sameElectrical && singleLiveChange(compiled);
       if (change && active && !active.dead && status !== 'error' &&

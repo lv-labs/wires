@@ -13,7 +13,12 @@ assert.equal(check.status, 0, check.stderr);
 
 const root = new URL("../packages/circuit-symbols/", import.meta.url);
 const symbols = load(new URL("index.ts", root));
-assert.deepEqual(Object.keys(symbols), Object.keys(catalog.definitions));
+assert.deepEqual(Object.keys(symbols).sort(), Object.keys(catalog.definitions).sort());
+// These symbols construct their leads from a shared or parameterized layout.
+const computedLeadLayouts = new Set([
+  'relay', 'vcvs', 'vccs', 'ccvs', 'cccs', 'motorProtectionSwitch',
+  'npnDarlington', 'pnpDarlington', 'unijunction', 'ota',
+]);
 for (const [kind, definition] of Object.entries(catalog.definitions)) {
   const authored = load(new URL(`src/${kind}.tsx`, root));
   assert.equal(symbols[kind], authored.Symbol);
@@ -27,7 +32,7 @@ for (const [kind, definition] of Object.entries(catalog.definitions)) {
   assert.ok(render(), `${kind}: empty symbol`);
 
   // Move one authored pin without changing the body. Its lead must follow it.
-  for (const [pinId, pin] of Object.entries(authored.metadata.pins)) {
+  for (const [pinId, pin] of Object.entries(computedLeadLayouts.has(kind) ? {} : authored.metadata.pins)) {
     const original = [...pin];
     pin[0] += 13;
     pin[1] += 7;
@@ -41,13 +46,14 @@ for (const [kind, definition] of Object.entries(catalog.definitions)) {
     for (const mirror of [false, true]) {
       const pose = { x: 128, y: 96, rotation, mirror };
       const document = {
-        electrical: { components: [{ id: "part", kind }] },
+        electrical: { components: [{ id: "part", kind, parameters: definition.parameters }] },
         layout: { components: { part: pose } },
       };
-      for (const [pinId, [x, y]] of Object.entries(authored.metadata.pins)) {
+      const pins = catalog.componentPins(document.electrical.components[0]);
+      for (const [pinId, [x, y]] of Object.entries(pins)) {
         const [rx, ry] = geometry.rotateOffset(
-          x * drawingScale * (mirror ? -1 : 1),
-          y * drawingScale,
+          x * (mirror ? -1 : 1),
+          y,
           rotation,
         );
         assert.deepEqual(

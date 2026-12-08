@@ -135,8 +135,7 @@
       {
         "title": "Band-pass w/ Noise",
         "file": "bandnoise.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Notch Filter",
@@ -166,14 +165,12 @@
       {
         "title": "Butterworth Low-Pass w/ Noise",
         "file": "butter10loaud.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Butterworth High-Pass w/ Noise",
         "file": "butter10hiaud.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Butterworth Band-Stop",
@@ -193,8 +190,7 @@
       {
         "title": "Comb Filter",
         "file": "comb.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -247,14 +243,12 @@
           {
             "title": "Step-Down Transformer",
             "file": "transformerdown.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Long-Distance Power Transmission",
             "file": "longdist.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Saturable Core",
@@ -371,14 +365,12 @@
       {
         "title": "Power Factor",
         "file": "powerfactor1.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Power Factor Correction",
         "file": "powerfactor2.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Resistor Grid",
@@ -401,20 +393,17 @@
           {
             "title": "LC Modes (2)",
             "file": "coupled1.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Weak Coupling",
             "file": "coupled2.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "LC Modes (3)",
             "file": "coupled3.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "LC Ladder",
@@ -446,8 +435,7 @@
       {
         "title": "Diode I/V Curve",
         "file": "diodecurve.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Half-Wave Rectifier",
@@ -475,8 +463,7 @@
           {
             "title": "I/V Curve",
             "file": "zeneriv.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Voltage Reference",
@@ -533,8 +520,7 @@
       {
         "title": "AM Detector",
         "file": "amdetect.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Waveform Clipper",
@@ -597,8 +583,7 @@
           {
             "title": "Log Amplifier",
             "file": "logconvert.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Class-D Amplifier",
@@ -613,14 +598,12 @@
           {
             "title": "Relaxation Oscillator",
             "file": "relaxosc.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Phase-Shift Oscillator",
             "file": "phaseshiftosc.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Triangle Wave Generator",
@@ -630,8 +613,7 @@
           {
             "title": "Sine Wave Generator",
             "file": "sine.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Sawtooth Wave Generator",
@@ -678,14 +660,12 @@
       {
         "title": "Schmitt Trigger",
         "file": "amp-schmitt.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Negative Impedance Converter",
         "file": "nic-r.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Gyrator",
@@ -700,14 +680,12 @@
       {
         "title": "Howland Current Source",
         "file": "howland.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "I-to-V Converter",
         "file": "itov.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Delta PWM Encoder",
@@ -717,8 +695,7 @@
       {
         "title": "Voltage Regulator",
         "file": "opamp-regulator.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "741 Internals",
@@ -733,8 +710,7 @@
       {
         "title": "741 Slew Rate",
         "file": "opint-slew.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "741 Current Limits",
@@ -747,38 +723,32 @@
           {
             "title": "Rossler",
             "file": "rossler.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Vilnius",
             "file": "vilnius.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Chua",
             "file": "chua.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Chaos 1",
             "file": "chaos1.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Chaos 2",
             "file": "chaos2.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Jerk",
             "file": "jerk.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       }
@@ -840,8 +810,7 @@
       {
         "title": "Schmitt Trigger",
         "file": "schmitt.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Current Source",
@@ -874,8 +843,7 @@
           {
             "title": "Common-Mode Input",
             "file": "trans-diffamp-common.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Common-Mode w/Current Source",
@@ -905,26 +873,22 @@
           {
             "title": "Colpitts Oscillator",
             "file": "colpitts.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Hartley Oscillator",
             "file": "hartley.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Emitter-Coupled LC Oscillator",
             "file": "eclosc.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Crystal Oscillator",
             "file": "crystalosc2.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -936,14 +900,12 @@
       {
         "title": "True RMS Converter",
         "file": "rmsconverter.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Joule Thief",
         "file": "joule-thief.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Full-Wave Rectifier",
@@ -953,8 +915,7 @@
       {
         "title": "Early Effect",
         "file": "early.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1059,14 +1020,12 @@
       {
         "title": "Inverter Oscillator",
         "file": "inv-osc.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "CMOS Crystal Oscillator",
         "file": "crystalosc.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1076,26 +1035,22 @@
       {
         "title": "Square Wave Generator",
         "file": "555square.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Internals",
         "file": "555int.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Sawtooth Oscillator",
         "file": "555saw.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Low-duty-cycle Oscillator",
         "file": "555lowduty.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Monostable Multivibrator",
@@ -1125,8 +1080,7 @@
       {
         "title": "Adjustable Duty Cycle Oscillator",
         "file": "555dutycycle.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1161,20 +1115,17 @@
       {
         "title": "Butterworth Low-Pass",
         "file": "actbutterlo.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Butterworth High-Pass",
         "file": "actbutterhi.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Butterworth Band-Pass",
         "file": "actbutterband.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1404,7 +1355,7 @@
       {
         "title": "Brent-Kung Adder",
         "file": "brentkung.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "74181 ALU",
@@ -1514,14 +1465,12 @@
       {
         "title": "Divide-by-2",
         "file": "divideby2.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Divide-by-3",
         "file": "divideby3.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "LED Flasher",
@@ -1549,27 +1498,27 @@
           {
             "title": "TD4 LED Strobe",
             "file": "td4.txt",
-            "enabled": false
+            "enabled": true
           },
           {
             "title": "TD4 Counter",
             "file": "td4-ctr.txt",
-            "enabled": false
+            "enabled": true
           },
           {
             "title": "TD4 Down Counter",
             "file": "td4-ctr-dn.txt",
-            "enabled": false
+            "enabled": true
           },
           {
             "title": "TD4 Up-Down Counter",
             "file": "td4-ctr-up-dn.txt",
-            "enabled": false
+            "enabled": true
           },
           {
             "title": "TD4 Add 2",
             "file": "td4-add2.txt",
-            "enabled": false
+            "enabled": true
           }
         ]
       }
@@ -1616,8 +1565,7 @@
       {
         "title": "QAM-256 Modulator/Demodulator",
         "file": "qam-256.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1627,32 +1575,27 @@
       {
         "title": "Boost Converter",
         "file": "conv-boost.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Buck Converter",
         "file": "conv-buck.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Buck-Boost Converter",
         "file": "conv-buckboost.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Ćuk Converter",
         "file": "conv-cuk.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "SEPIC Converter",
         "file": "conv-sepic.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1667,8 +1610,7 @@
       {
         "title": "Type I PLL",
         "file": "pll.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Phase Comparator (Type II)",
@@ -1678,25 +1620,22 @@
       {
         "title": "Phase Comparator Internals",
         "file": "phasecompint.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Type II PLL",
         "file": "pll2.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Type II PLL (fast)",
         "file": "pll2a.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Frequency Doubler",
         "file": "freqdouble.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },
@@ -1731,14 +1670,12 @@
       {
         "title": "Impedance Matching (L-Section)",
         "file": "tlmatch1.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Impedance Matching (Shunt Stub)",
         "file": "tlmatch2.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Stub Frequency Response",
@@ -1783,14 +1720,12 @@
       {
         "title": "VCVS Multiplier",
         "file": "cs-multiplier.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "VCVS Full Rectifier",
         "file": "cs-fullrectifier.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "VCVS Voltage Ramp",
@@ -1830,12 +1765,12 @@
       {
         "title": "Full Rectifier",
         "file": "fullrect-sc.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "Full Adder (nested)",
         "file": "adder4-sc.txt",
-        "enabled": false
+        "enabled": true
       }
     ]
   },
@@ -1873,14 +1808,12 @@
           {
             "title": "Lambda Diode",
             "file": "lambda-diode.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Lambda Diode Oscillator",
             "file": "lambda-diode-osc.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -1890,20 +1823,17 @@
           {
             "title": "I/V Curve",
             "file": "tdiode.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "LC Oscillator",
             "file": "tdosc.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Relaxation Oscillator",
             "file": "tdrelax.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -1913,38 +1843,32 @@
           {
             "title": "Memristor",
             "file": "mr.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Sine Wave",
             "file": "mr-sine.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Square Wave",
             "file": "mr-square.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Triangle Wave",
             "file": "mr-triangle.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Hard-Switching 1",
             "file": "mr-sine2.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Hard-Switching 2",
             "file": "mr-sine3.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Crossbar Memory",
@@ -2019,8 +1943,7 @@
           {
             "title": "VCCS",
             "file": "ccvccs.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Current Differentiator",
@@ -2030,14 +1953,12 @@
           {
             "title": "Current Integrator",
             "file": "ccint.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Current-Controlled Voltage Source",
             "file": "ccitov.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -2067,14 +1988,12 @@
           {
             "title": "OTA Voltage Controlled Amplifier (VCA)",
             "file": "ota-vca.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "OTA Single Stage VCF (low pass)",
             "file": "ota-vcf-single.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "OTA Ring Modulator",
@@ -2084,8 +2003,7 @@
           {
             "title": "LM137000 Gain Oddity",
             "file": "ota-gain.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -2095,14 +2013,12 @@
           {
             "title": "Light Bulb",
             "file": "lightbulb.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "Wien Bridge Oscillator",
             "file": "wienbridge.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -2112,14 +2028,12 @@
           {
             "title": "Varactor",
             "file": "varactor.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           },
           {
             "title": "VCO",
             "file": "varactorvco.txt",
-            "enabled": true,
-            "scopeWarning": true
+            "enabled": true
           }
         ]
       },
@@ -2151,13 +2065,12 @@
       {
         "title": "DIAC/TRIAC Dimmer",
         "file": "triacdimmer.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Unijunction Oscillator",
         "file": "ujtosc.txt",
-        "enabled": false
+        "enabled": true
       },
       {
         "title": "3-Phase Motor",
@@ -2182,26 +2095,22 @@
       {
         "title": "Lissajous Figures",
         "file": "lissa.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Checkerboard",
         "file": "plot2d-checker.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Color Checkerboard",
         "file": "plot2d-color.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       },
       {
         "title": "Smiley",
         "file": "plot2d-smile.txt",
-        "enabled": true,
-        "scopeWarning": true
+        "enabled": true
       }
     ]
   },

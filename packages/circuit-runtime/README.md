@@ -7,8 +7,8 @@ DOM, rendering or prototype compatibility adapters are required.
 - `document-worker.js`: direct document-session worker used by engine verification.
 - `worker.js`: direct low-level engine worker used by engine verification.
 
-The revision worker loads `core/catalog.js`, `core/adapter.js`, `core/protocol.js`
-and `circuitjsworker/engine-worker.js` relative to its own URL. The core modules
+The revision worker loads the catalog, geometry, document, adapter, and protocol
+modules from `core/` and `circuitjsworker/engine-worker.js` relative to its own URL. The core modules
 register their APIs in `CircuitCoreModules`; the worker calls them directly.
 
 `apps/simulator/scripts/engine-assets.ts` serves these dependencies at `/engine/` during

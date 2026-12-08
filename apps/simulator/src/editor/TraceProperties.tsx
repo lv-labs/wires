@@ -6,7 +6,7 @@ import { EditorDialog } from "./EditorDialog"
 import { core } from "./core"
 import type { CircuitDocument } from "./core"
 import type { ScopeTrace } from "./ScopePane"
-import { formatScope, scopeMeasurements, traceDisplay } from "./scopeDisplay"
+import { formatScope, scopeMeasurements, scopeUnit, traceDisplay } from "./scopeDisplay"
 import { TraceNumberControl } from "./TraceNumberControl"
 import {
   adjacentPositions,
@@ -59,7 +59,8 @@ export function TraceProperties({
   const value = scale ?? autoScale
   const [offset, setOffset] = useState(probe.offset ?? 0)
   const [coupling, setCoupling] = useState(probe.coupling || "dc")
-  const unit = probe.kind === "current" ? "A" : "V"
+  const unit = scopeUnit(probe.kind)
+  const quantity = probe.kind[0].toUpperCase() + probe.kind.slice(1)
   const stats = scopeMeasurements(channel?.values || [])
   return (
     <EditorDialog title="Trace properties" onClose={onClose}>
@@ -86,7 +87,7 @@ export function TraceProperties({
       >
         <fieldset className="grid min-w-0 gap-3">
           <legend className="mb-2 text-xs font-medium text-muted-foreground">
-            Appearance · {probe.kind === "current" ? "Current" : "Voltage"}
+            Appearance · {quantity}
           </legend>
           <label className="grid gap-1.5">
             Name

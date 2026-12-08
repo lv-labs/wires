@@ -1,0 +1,38 @@
+--- a/src/com/lushprojects/circuitjs1/client/SimulationManager.java
++++ b/src/com/lushprojects/circuitjs1/client/SimulationManager.java
+@@ -63,2 +63,7 @@
+     boolean adjustTimeStep;
++    private int boundedGoodIterations = 100;
++
++    void resetStepAdaptation() {
++        boundedGoodIterations = 100;
++    }
+ 
+@@ -1330,3 +1335,3 @@
+ 	// keep track of iterations completed without convergence issues
+-	int goodIterations = 100;
++	int goodIterations = bounded && adjustTimeStep ? boundedGoodIterations : 100;
+ 	
+@@ -1338,3 +1343,4 @@
+ 		timeStep = Math.min(timeStep*2, maxTimeStep);
+-		console("timestep up = " + timeStep + " at " + t);
++		if (!bounded)
++		    console("timestep up = " + timeStep + " at " + t);
+ 		stampCircuit();
+@@ -1414,3 +1420,4 @@
+ 		    timeStep /= 2;
+-		    console("timestep down to " + timeStep + " at " + t);
++		    if (!bounded)
++			console("timestep down to " + timeStep + " at " + t);
+ 		}
+@@ -1427,3 +1434,3 @@
+ 	    }
+-	    if (subiter > 5 || timeStep < maxTimeStep)
++	    if ((!bounded || !adjustTimeStep) && (subiter > 5 || timeStep < maxTimeStep))
+ 		console("converged after " + subiter + " iterations, timeStep = " + timeStep);
+@@ -1457,2 +1464,5 @@
+ 	    if (bounded) {
++		// Carry the adaptive controller across worker step batches.
++		if (adjustTimeStep)
++		    boundedGoodIterations = goodIterations;
+ 		boolean keepGoing = observer == null || observer.afterStep(t, timeStep);

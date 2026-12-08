@@ -3,6 +3,8 @@
 (() => {
   const registry=globalThis.CircuitCoreModules ||= {};
   const Catalog=typeof module==='object'&&module.exports?require('./catalog.js'):registry.catalog;
+  const Geometry=typeof module==='object'&&module.exports?require('./geometry.js'):registry.geometry;
+  const Document=typeof module==='object'&&module.exports?require('./document.js'):registry.document;
   const fail = (code, message) => { throw Object.assign(new Error(message), {code}); };
   const check = (condition, message) => { if (!condition) fail('INVALID_DOCUMENT', message); };
   const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -23,7 +25,7 @@
   const logicSource=kind=>kind==='logicInput';
   const railSource=kind=>['voltageRail','variableVoltage','sweepSource','antennaSource','amSource','fmSource','noiseSource'].includes(kind);
   const logicMode=kind=>kind==='logic'||kind==='numeric'||kind==='ternary';
-  const flipFlop=kind=>['dFlipFlop','jkFlipFlop','tFlipFlop'].includes(kind);
+  const flipFlop=Catalog.flipFlopKind;
   // ChipElm stamps each output as an implicit ground-referenced voltage source.
   const nextChip=kind=>['latch','halfAdder','fullAdder'].includes(kind);
   function chipOutputs(device){
@@ -41,8 +43,7 @@
     if(kind==='halfAdder')return [[x+96,32],[x+96,64],[x,32],[x,64]];
     if(kind==='fullAdder')return p.busMode?Catalog.fullAdderBusPosts.map(([,column,row])=>[x+32*(column+1),32+32*row]):
       [...[0,1,2,3].map(i=>[x,128-i*32]),...[0,1,2,3].map(i=>[x,256-i*32]),...[0,1,2,3].map(i=>[x+96,192-i*32]),[x,288],[x+96,32]];
-    return kind==='jkFlipFlop'?[[x,32],[x,64],[x,96],[x+96,32],[x+96,96]]:
-      [[x,32],[x+96,32],[x+96,96],[x,64]];
+    return Catalog.flipFlopLayout(kind,p).map(([,column,row])=>[x+32*(column+1),32+32*row]);
   }
   function analogPairs(device,ground){
     if(device.kind==='timer555'){
@@ -241,17 +242,83 @@
     return records[d.kind]();
   }
 
+  function expandSubcircuits(document) {
+    Document.validate(document);
+    const components=[],junctions=[],wires=[];
+    const usedNames=new Set(document.electrical.components.flatMap(({parameters})=>[parameters.name,parameters.label,parameters.linkLabel].filter(Boolean)));
+    let labelNumber=0;
+    const globalNames=new Map();
+    function scopedName(names,original) {
+      if(!names.has(original)){
+        let name;
+        do{name=`subcircuit net ${++labelNumber}`;}while(usedNames.has(name));
+        usedNames.add(name);
+        names.set(original,name);
+      }
+      return names.get(original);
+    }
+    const fixedLogicLevels=new Set(['busInput','logicInput','schmittTrigger','invertingSchmittTrigger']);
+    function expand(sheet,path=[],ports=new Map(),highVoltage){
+      const {electrical}=sheet;
+      const labels=new Map(),instances=new Map();
+      const globals=new Set(electrical.components
+        .filter(component=>component.kind==='labeledNode'&&component.parameters.scope==='global')
+        .map(component=>component.parameters.name));
+      const scoped=id=>Geometry.subcircuitElementId(path,id);
+      const componentId=id=>ports.get(id)??scoped(id);
+      function localName(original){
+        return scopedName(labels,original);
+      }
+      for(const component of electrical.components){
+        if(component.kind==='subcircuit'){
+          const instance=Document.subcircuitParameters(sheet,component);
+          const pins=new Map(instance.ports.map((port,i)=>[`p${i}`,Geometry.subcircuitPortId(componentId(component.id),`p${i}`)]));
+          const childPorts=new Map(instance.ports.map((port,i)=>[port.terminal,pins.get(`p${i}`)]));
+          instances.set(component.id,pins);
+          expand(instance.circuit,[...path,component.id],childPorts,highVoltage??component.parameters.highVoltage);
+          continue;
+        }
+        let {parameters}=component;
+        if(highVoltage!==undefined&&Object.hasOwn(parameters,'highVoltage')&&!fixedLogicLevels.has(component.kind))
+          parameters={...parameters,highVoltage};
+        if(component.kind==='labeledNode'){
+          const name=parameters.name;
+          if(globals.has(name))parameters={...parameters,name:scopedName(globalNames,name)};
+          else if(path.length)parameters={...parameters,name:localName(name)};
+        }
+        if(path.length){
+          if(['relayCoil','relayContact'].includes(component.kind))parameters={...parameters,label:localName(parameters.label)};
+          if(Catalog.switchKind(component.kind)&&parameters.linkLabel){
+            parameters={...parameters,linkLabel:localName(parameters.linkLabel)};
+          }
+        }
+        components.push({...component,id:componentId(component.id),parameters});
+      }
+      for(const item of electrical.junctions)junctions.push({id:scoped(item.id)});
+      const resolve=ref=>{
+        if(ref.kind==='junction')return {kind:'junction',junctionId:scoped(ref.junctionId)};
+        const pins=instances.get(ref.componentId);
+        return {kind:'pin',componentId:pins?pins.get(ref.pinId):componentId(ref.componentId),pinId:pins?'in':ref.pinId};
+      };
+      for(const wire of electrical.wires)wires.push({id:scoped(wire.id),from:resolve(wire.from),to:resolve(wire.to)});
+    }
+    expand(document);
+    check(components.length+junctions.length+wires.length<=150000,'Expanded subcircuit graph is too large');
+    return {components,junctions,wires};
+  }
+
   function compile(document) {
     check(record(document) && document.schemaVersion === 1 && id(document.id), 'Expected version 1 document and ID');
     exactFields(document.electrical, ['components', 'junctions', 'wires'], 'electrical graph');
-    exactFields(document.simulation, ['timeStep'], 'simulation settings');
-    check(record(document.simulation) && Number.isFinite(document.simulation.timeStep) &&
-      document.simulation.timeStep > 0, 'Expected positive finite timestep');
-    const components = unique(document.electrical.components, 'components');
+    let simulation;
+    try{simulation=Document.validateSimulation(document.simulation);}catch(error){fail('INVALID_DOCUMENT',error.message);}
+    const {components:parts,junctions:points,wires:connectionsGraph}=document.electrical.components?.some(c=>c?.kind==='subcircuit')
+      ? expandSubcircuits(document):document.electrical;
+    const components = unique(parts, 'components');
     Catalog.validateSharedDiodeModels([...components.values()]);
     Catalog.validateSharedTransistorModels([...components.values()]);
-    const junctions = unique(document.electrical.junctions, 'junctions');
-    const wires = unique(document.electrical.wires, 'wires');
+    const junctions = unique(points, 'junctions');
+    const wires = unique(connectionsGraph, 'wires');
     check(components.size > 0, 'Circuit must contain components');
     const parent = new Map();
     const rank = new Map();
@@ -281,7 +348,11 @@
       if(outputSpecs[component.kind]){
         try{parameters=validateOutput(component,document.simulation.timeStep);}catch(error){check(false,component.id+': '+error.message);}
         if(component.kind==='voltmeter')delete parameters.showVoltage;
-        if(component.kind==='labeledNode')delete parameters.boxStyle;
+        if(component.kind==='labeledNode'){
+          delete parameters.boxStyle;
+          delete parameters.internal;
+          delete parameters.scope;
+        }
         if(component.kind==='instructionDisplay'&&parameters.bitCount===4)delete parameters.bitCount;
         if(component.kind==='instructionDisplay'&&!parameters.busMode)delete parameters.busMode;
       }
@@ -342,14 +413,7 @@
           if(!parameters.busMode)delete parameters.busMode;
         }
       } else if (flipFlop(component.kind)) {
-        const fields=['highVoltage','initialState',...(component.kind==='jkFlipFlop'?['positiveEdge']:[])];
-        exactFields(component.parameters, fields, component.id);
-        const {highVoltage, initialState}=component.parameters;
-        check(Number.isFinite(highVoltage) && highVoltage > 0 && typeof initialState === 'boolean' &&
-          (component.kind !== 'jkFlipFlop' || typeof component.parameters.positiveEdge === 'boolean'),
-          component.id + ': invalid flip-flop parameters');
-        parameters={highVoltage, initialState};
-        if(component.kind==='jkFlipFlop')parameters.positiveEdge=component.parameters.positiveEdge;
+        parameters=Catalog.flipFlopParameters(component.kind,component.parameters);
       } else if(component.kind==='transformer'||component.kind==='tappedTransformer'){
         const hasReverse=component.kind==='transformer'&&Object.hasOwn(component.parameters,'reverseSecondary');
         const hasSaturation=component.kind==='transformer'&&Object.hasOwn(component.parameters,'saturationCurrent');
@@ -599,14 +663,16 @@
       // Open sources use the original solver's high-resistance fallback.
       if(!reached.has(source.pins.b))openSources.push(source.id);
     }
-    // Falstad discharges a capacitor bypassed by an ideal switch without adding resistance.
-    // Other ideal capacitor/source loops require an explicit series resistance.
+    // The native pre-stamp pass handles bypassed capacitors and stabilizes
+    // capacitor-only loops. Keep the explicit guard for independent source loops.
     for (const device of devices) if (capacitor(device.kind)&&!device.parameters.seriesResistance) {
       const pins=Object.values(device.pins);
-      if(pins[0]!==pins[1]&&shortRoot(pins[0])===shortRoot(pins[1]))continue;
+      const passiveA=shortRoot(pins[0]),passiveB=shortRoot(pins[1]);
+      if(pins[0]!==pins[1]&&passiveA===passiveB)continue;
       const a = sourceRoot(pins[0]), b = sourceRoot(pins[1]);
       check(a !== b, 'Unsupported ideal capacitor/source loop: ' + device.id);
       sourceParent.set(a, b);
+      shortParent.set(passiveA,passiveB);
     }
     // OpAmpElm has an implicit ground-referenced output source, but no input
     // conductance. Unreferenced inputs use legacy floating-node stabilization.
@@ -628,7 +694,7 @@
     }));
     for(const net of nets.filter(net=>!reached.has(net.key)))diagnostics.push({code:'FLOATING_NET',severity:'warning',message:'Floating node uses Falstad reference stabilization',pins:net.terminals.map(([componentId,pinId])=>({componentId,pinId}))});
     for(const componentId of openSources)diagnostics.push({code:'OPEN_CURRENT_SOURCE',severity:'warning',message:'Open current source uses Falstad high-resistance fallback',componentId});
-    const projection = {devices, nets, simulation: {timeStep: document.simulation.timeStep}};
+    const projection = {devices, nets, simulation};
     const canonical = JSON.stringify(projection);
     const hubs = new Map(nets.map((net, i) => [net.key, [32 + i * 64, -1024]]));
     check(32 + Math.max(devices.length, nets.length) * 512 < 2147483647, 'Circuit exceeds coordinate limit');
@@ -698,10 +764,11 @@
         parameters=` ${device.parameters.state} false ${device.parameters.highVoltage} ${device.parameters.lowVoltage}`;
       }
       if(flipFlop(device.kind)){
-        const {highVoltage,initialState}=device.parameters;
-        // ChipElm flags: SMALL=1, CUSTOM_VOLTAGE=8192; JK adds POSITIVE_EDGE=4.
+        const {highVoltage,initialState,resetPin,setPin,invertReset,positiveEdge}=device.parameters;
         if(highVoltage!==5)flags|=8192;
-        if(device.kind==='jkFlipFlop'&&device.parameters.positiveEdge)flags|=4;
+        if(resetPin)flags|=2;
+        if(setPin||positiveEdge)flags|=4;
+        if(invertReset)flags|=8;
         parameters=highVoltage!==5?` ${highVoltage}`:'';
         parameters+=` ${initialState?highVoltage:0} ${initialState?0:highVoltage}`;
       }
@@ -804,7 +871,7 @@
         connections.push(`w ${px} ${py} ${hx} ${hy} 0`);
       });
     });
-    return {documentId: document.id, timeStep: document.simulation.timeStep,
+    return {documentId: document.id, ...simulation,
       text: [...records, ...connections].join('\n'), mapping, nets, canonical, diagnostics,
       terminalConnections:terminalConnections.map(c=>({...c,index:records.length+c.offset}))};
   }
@@ -835,20 +902,40 @@
     return compiled;
   }
 
+  const scopeMeasurements=new Map([['resistance',2],['power',7],['charge',8]]);
+  // Counter2Elm and ROMElm expose grouped posts from most to least significant.
+  const nativeBusBit=(kind,width,bit)=>kind==='loadCounter'||kind==='rom'?width-1-bit:bit;
   function normalizeSampleChannels(channels=[]) {
     check(Array.isArray(channels)&&channels.length<=32,'Scope supports at most 32 scope channels');
     const seen=new Set();
-    const terminal=ref=>{exactFields(ref,['componentId','pinId'],'sample terminal');check(id(ref.componentId)&&id(ref.pinId),'Invalid sample terminal');return {componentId:ref.componentId,pinId:ref.pinId};};
+    const terminal=(ref,allowBit=false)=>{
+      const fields=['componentId','pinId'],bit=allowBit?ref?.bit:undefined;
+      if(bit!==undefined)fields.push('bit');
+      exactFields(ref,fields,'sample terminal');
+      check(id(ref.componentId)&&id(ref.pinId),'Invalid sample terminal');
+      if(bit!==undefined)check(Number.isInteger(bit)&&bit>=0&&bit<32,'Invalid scope bus bit');
+      return {componentId:ref.componentId,pinId:ref.pinId,...(bit===undefined?{}:{bit})};
+    };
     return channels.map(channel=>{
-      if(channel.kind==='current'){
-        exactFields(channel,['id','kind','componentId',...(Object.hasOwn(channel,'polarity')?['polarity']:[])],'sample channel');
-        const polarity=Object.hasOwn(channel,'polarity')?channel.polarity:1;
-        check(id(channel.id)&&!seen.has(channel.id)&&id(channel.componentId)&&[1,-1].includes(polarity),'Invalid current sample channel');
+      if(scopeMeasurements.has(channel.kind)){
+        exactFields(channel,['id','kind','componentId'],'sample channel');
+        check(id(channel.id)&&!seen.has(channel.id)&&id(channel.componentId),'Invalid component measurement channel');
         seen.add(channel.id);
-        return {id:channel.id,kind:'current',componentId:channel.componentId,...(polarity===-1?{polarity}:{})};
+        return {id:channel.id,kind:channel.kind,componentId:channel.componentId};
+      }
+      if(channel.kind==='current'){
+        const isBranch=Object.hasOwn(channel,'terminals');
+        const isPin=Object.hasOwn(channel,'pinId');
+        exactFields(channel,['id','kind',...(isBranch?['terminals']:['componentId',...(isPin?['pinId']:[])]),...(Object.hasOwn(channel,'polarity')?['polarity']:[])],'sample channel');
+        const polarity=Object.hasOwn(channel,'polarity')?channel.polarity:1;
+        check(id(channel.id)&&!seen.has(channel.id)&&[1,-1].includes(polarity),'Invalid current sample channel');
+        if(isBranch)check(Array.isArray(channel.terminals)&&channel.terminals.length<=100000,'Invalid wire current terminals');
+        else check(id(channel.componentId)&&(!isPin||id(channel.pinId)),'Invalid terminal current channel');
+        seen.add(channel.id);
+        return {id:channel.id,kind:'current',...(isBranch?{terminals:channel.terminals.map(ref=>terminal(ref))}:{componentId:channel.componentId,...(isPin?{pinId:channel.pinId}:{})}),...(polarity===-1?{polarity}:{})};
       }
       exactFields(channel,['id','positive','negative'],'sample channel');check(id(channel.id)&&!seen.has(channel.id),'Missing/duplicate sample channel ID');seen.add(channel.id);
-      return {id:channel.id,positive:terminal(channel.positive),negative:channel.negative===null?null:terminal(channel.negative)};
+      return {id:channel.id,positive:terminal(channel.positive,true),negative:channel.negative===null?null:terminal(channel.negative,true)};
     }).sort((a,b)=>compare(a.id,b.id));
   }
   function createSession(engine) {
@@ -865,6 +952,7 @@
       check(raw && Number.isFinite(raw.time) && raw.time >= 0 && Number.isFinite(raw.timeStep) && raw.timeStep > 0,
         'Invalid engine time');
       const pinVoltages = [], busVoltages = [], componentCurrents = [], componentMeasurements = [];
+      const subcircuitPins=new Map(),subcircuitBuses=new Map();
       for (const entry of compiled.mapping) {
         const elm = raw.elements[entry.index];
         check(elm && (entry.sign === null || Number.isFinite(elm.current)), 'Non-finite or missing engine result');
@@ -876,15 +964,21 @@
             check(Number.isFinite(elm.voltages[post]), 'Non-finite pin voltage');
             scalar[pin]=elm.voltages[post];
           }else{
-            const values=Array.from({length:width},(_,bit)=>elm.voltages[post+bit]);
+            const values=Array.from({length:width},(_,bit)=>elm.voltages[post+nativeBusBit(entry.kind,width,bit)]);
             check(values.every(Number.isFinite), 'Non-finite bus voltage');
-            // Counter2Elm and ROMElm retain MSB-first post order on grouped pins.
-            buses[pin]=entry.kind==='loadCounter'||entry.kind==='rom'?values.reverse():values;
+            buses[pin]=values;
           }
           post+=width;
         }
         pinVoltages.push([entry.id, scalar]);
         if(Object.keys(buses).length)busVoltages.push([entry.id,buses]);
+        const subcircuitPort=entry.kind==='labeledNode'&&Geometry.readSubcircuitPortId(entry.id);
+        if(subcircuitPort){
+          const [componentId,pin]=subcircuitPort;
+          const values=Object.hasOwn(scalar,'in')?subcircuitPins:subcircuitBuses;
+          if(!values.has(componentId))values.set(componentId,{});
+          values.get(componentId)[pin]=scalar.in??buses.in;
+        }
         if (entry.sign !== null) componentCurrents.push([entry.id, entry.sign * elm.current]);
         if(elm.measurements&&outputSpecs[entry.kind]){
           const valid=value=>value===null||typeof value==='boolean'||typeof value==='string'&&value.length<=10000||Number.isFinite(value)||Array.isArray(value)&&value.length<=1000000&&value.every(Number.isFinite);
@@ -898,13 +992,14 @@
         if(Number.isFinite(value))(pinCurrents[terminal.componentId]||={})[terminal.pinId]=-value;
       }
       return {pinCurrents,documentId: compiled.documentId, frameSequence: sequence, time: raw.time, timeStep: raw.timeStep,
-        pinVoltages: Object.fromEntries(pinVoltages), componentCurrents: Object.fromEntries(componentCurrents),
-        ...(busVoltages.length?{busVoltages:Object.fromEntries(busVoltages)}:{}),
+        pinVoltages: Object.fromEntries([...pinVoltages,...subcircuitPins]), componentCurrents: Object.fromEntries(componentCurrents),
+        ...(busVoltages.length?{busVoltages:Object.fromEntries([...busVoltages,...subcircuitBuses])}:{}),
         diagnostics: structuredClone(compiled.diagnostics),...(componentMeasurements.length?{componentMeasurements:Object.fromEntries(componentMeasurements)}:{}),...(raw.stopRequested?{stopRequested:true}:{})};
     }
     function install(next, keepMemory=false) {
+      const settings=next.minTimeStep===undefined?[]:[next.minTimeStep];
       invoke(() => keepMemory&&typeof engine.resetKeepingMemory==='function'?
-        engine.resetKeepingMemory(next.text,next.timeStep):engine.load(next.text,next.timeStep));
+        engine.resetKeepingMemory(next.text,next.timeStep,...settings):engine.load(next.text,next.timeStep,...settings));
       compiled = next; faulted = false; hasFrame = false; sequence = 0;
       return {documentId: next.documentId, time: 0, timeStep: next.timeStep, frameAvailable: false,
         componentIds: next.mapping.map(entry => entry.id), netCount: next.nets.length,
@@ -922,7 +1017,8 @@
             ['instructionDisplay','fullAdder'].includes(entry.kind)&&oldDevices.get(entry.id).parameters.busMode!==nextDevices.get(entry.id).parameters.busMode))continue;
           retained.push([entry.index,old.index,changed]);seenNew.add(entry.index);seenOld.add(old.index);
         }
-        const raw=invoke(()=>engine.updateCircuit(next.text,next.timeStep,retained));compiled=next;hasFrame=false;
+        const settings=next.minTimeStep===undefined?[]:[next.minTimeStep];
+        const raw=invoke(()=>engine.updateCircuit(next.text,next.timeStep,retained,...settings));compiled=next;hasFrame=false;
         return {appliedAtTime:raw.time,frameAvailable:false,retainedComponents:retained.length};
       }}:{}),
       loadDocument: document => install(compile(document)),
@@ -930,6 +1026,8 @@
       readCapture: componentId=>{
         active();const entry=compiled.mapping.find(item=>item.id===componentId&&['dataExport','audioOutput'].includes(item.kind));check(entry,'Expected recorder ID');
         const capture=invoke(()=>engine.readCapture(entry.index));check(record(capture)&&Array.isArray(capture.values)&&capture.values.length<=1000000&&capture.values.every(Number.isFinite)&&Number.isFinite(capture.timeStep)&&capture.timeStep>0&&Number.isFinite(capture.startTime),'Invalid capture');
+        if(Object.hasOwn(capture,'times'))check(Array.isArray(capture.times)&&capture.times.length===capture.values.length&&
+          capture.times.every((time,i)=>Number.isFinite(time)&&time>=0&&(i===0||time>capture.times[i-1])),'Invalid capture timestamps');
         return {...structuredClone(capture),componentId};
       },
       setVariableVoltage:(componentId,voltage,{smooth = false}={})=>{
@@ -999,13 +1097,38 @@
           if(ref===null)return null;
           const entry=compiled.mapping.find(item=>item.id===ref.componentId),pin=entry?.pins.indexOf(ref.pinId);
           check(entry&&pin>=0,'Unknown scope component/pin');
-          check(!entry.widths||entry.widths[pin]===1,'Scope probes need a scalar pin. Use a bus splitter to probe individual bits.');
-          const post=entry.widths?entry.widths.slice(0,pin).reduce((sum,width)=>sum+width,0):pin;
+          const width=entry.widths?.[pin]??1;
+          if(ref.bit===undefined)check(width===1,'Scope voltage on a grouped pin needs a bit number.');
+          else check(width>1&&ref.bit<width,'Scope bus bit is unavailable on this pin.');
+          const start=entry.widths?entry.widths.slice(0,pin).reduce((sum,width)=>sum+width,0):pin;
+          const post=start+(ref.bit===undefined?0:nativeBusBit(entry.kind,width,ref.bit));
           return {index:entry.index,post};
         };
         // Validate every channel before advancing the solver. Only one batch crosses
         // the worker boundary; no display-frame downsampling hides intermediate peaks.
-        const targets=normalized.map(channel=>{if(channel.kind==='current'){const entry=compiled.mapping.find(item=>item.id===channel.componentId);check(entry&&entry.sign!==null,'Current unavailable for scope component');return {current:entry.index,sign:entry.sign*(channel.polarity??1)};}return {positive:locate(channel.positive),negative:locate(channel.negative)};});
+        let terminalIndices;
+        const terminalIndex=ref=>{
+          terminalIndices??=new Map(compiled.terminalConnections.map(ref=>[JSON.stringify([ref.componentId,ref.pinId]),ref.index]));
+          const index=terminalIndices.get(JSON.stringify([ref.componentId,ref.pinId]));
+          check(index!==undefined,'Current unavailable for scope terminal');
+          return index;
+        };
+        const targets=normalized.map(channel=>{
+          if(scopeMeasurements.has(channel.kind)){
+            const entry=compiled.mapping.find(item=>item.id===channel.componentId);
+            check(entry&&typeof engine.stepSampled==='function','Measurement unavailable for scope component');
+            return {measurement:entry.index,value:scopeMeasurements.get(channel.kind)};
+          }
+          if(channel.kind==='current'){
+            const sign=channel.polarity??1;
+            if(channel.terminals)return {currents:channel.terminals.map(terminalIndex),sign};
+            if(channel.pinId)return {current:terminalIndex(channel),sign:-sign};
+            const entry=compiled.mapping.find(item=>item.id===channel.componentId);
+            check(entry&&entry.sign!==null,'Current unavailable for scope component');
+            return {current:entry.index,sign:entry.sign*sign};
+          }
+          return {positive:locate(channel.positive),negative:locate(channel.negative)};
+        });
         return invoke(() => {
           if(!normalized.length&&!voltageRamp){const raw=engine.step(count);sequence++;hasFrame=true;return frame(raw);}
           let raw,times,values;
@@ -1020,7 +1143,11 @@
               raw=engine.step(1);
               check(Number.isFinite(raw.time)&&Number.isFinite(raw.timeStep)&&raw.timeStep>0,'Invalid scope sample time');
               times.push(Math.max(0,raw.time-raw.timeStep));
-              targets.forEach((target,j)=>{const value=target.current!==undefined?target.sign*raw.elements[target.current].current:voltage(target.positive)-voltage(target.negative);check(Number.isFinite(value),'Invalid scope sample voltage');values[j].push(value);});
+              targets.forEach((target,j)=>{
+                const value=target.currents?target.sign*target.currents.reduce((sum,index)=>sum+raw.elements[index].current,0)
+                  :target.current!==undefined?target.sign*raw.elements[target.current].current:voltage(target.positive)-voltage(target.negative);
+                check(Number.isFinite(value),'Invalid scope sample');values[j].push(value);
+              });
               if(raw.stopRequested)break;
             }
           }

@@ -26,6 +26,45 @@ const session=adapter.createSession(createEngine());session.loadDocument(documen
 let frame=session.step(10);
 assert.ok(Math.abs(frame.pinVoltages.c4.a-2.5)<1e-10);
 assert.ok(Math.abs(frame.componentCurrents.c3-.0025)<1e-10);
+
+for(const [file,mode,count] of [
+  ['lissa','xy',3], ['diodecurve','iv',1], ['tdiode','iv',1],
+  ['plot2d-checker','xy',1], ['plot2d-color','xy',1], ['plot2d-smile','xy',1],
+]){
+  const source=new URL(`../engine/upstream/src/com/lushprojects/circuitjs1/public/circuits/${file}.txt`,import.meta.url);
+  const imported=falstad.importText(readFileSync(source,'utf8'));
+  assert.ok(imported.document,file);
+  assert.ok(!imported.diagnostics.some(d=>d.code==='UNSUPPORTED_SCOPE'),file);
+  const reopened=JSON.parse(JSON.stringify(imported.document));
+  core.document.validate(reopened);
+  const plots=Object.values(reopened.layout.scopes.panes).flatMap(pane=>pane.plot2d?[pane.plot2d]:[]);
+  assert.equal(plots.length,count,file);
+  const {channels,unresolved}=geometry.scopeChannels(reopened);
+  assert.deepEqual(unresolved,[],file);
+  const descriptors=core.signals.create().setChannels(channels);
+  session.loadDocument(reopened);
+  const batch=session.step(128,descriptors).sampleBatch;
+  for(const plot of plots){
+    assert.equal(plot.mode,mode,file);
+    assert.notEqual(plot.x,plot.y,file);
+    for(const key of ['x','y','brightness','red','green','blue']) {
+      if(!plot[key])continue;
+      assert.equal(batch.values[plot[key]].length,128,file);
+      assert.ok(batch.values[plot[key]].every(Number.isFinite),file);
+    }
+    if(mode==='iv')assert.equal(reopened.probes.find(probe=>probe.id===plot.y).kind,'current',file);
+  }
+  if(file==='plot2d-color'||file==='plot2d-smile')
+    assert.equal(new Set(['x','y','brightness','red','green','blue'].map(role=>plots[0][role])).size,6,file);
+}
+session.loadDocument(document);
+const fftFlags=3|1024|(1<<16)|(1<<23);
+const fftXml=parse(`<cir><r x="0 0 96 0" r="1000"/><o en="0" f="${fftFlags}"><p v="0"/><p v="3"/></o></cir>`);
+const fftText=parse(`r 0 0 96 0 0 1000\no 0 64 0 ${fftFlags} 5 .1 0`);
+for(const scope of [fftXml,fftText]){
+  assert.deepEqual(Object.values(scope.layout.scopes.panes)[0].spectrum,{enabled:true,log:true,phase:true});
+  assert.equal(scope.probes.length,2);
+}
 assert.ok(Math.abs(frame.componentCurrents.c2+.0025)<1e-10);
 // Post coincidence connects; crossings and posts touching wire interiors do not.
 const crossing=parse('r 0 0 96 0 0 1000\nr 48 -48 48 48 0 1000\nw 0 0 96 0 0');
@@ -199,16 +238,17 @@ for(const [x,y] of [[96,0],[-96,0],[0,96],[0,-96]]){
 // Check native op-amp posts for all directions, small/large and swapped polarity.
 for(const [x,y] of [[128,0],[-128,0],[0,128],[0,-128]])for(const flags of [0,1,2,3]){
   const doc=parse(`a 0 0 ${x} ${y} ${flags} 15 -15`);
-  const component=doc.electrical.components[0],offset=flags&2?8:16;
-  const minus=doc.electrical.wires.find(w=>w.from.pinId==='minus');
-  const legacy=doc.layout.junctions[minus.to.junctionId];
-  const visual=geometry.pin(doc,minus.from),pose=doc.layout.components[component.id];
-  assert.ok((legacy.x)* (visual.x-pose.x)+(legacy.y)*(visual.y-pose.y)>0);
-  assert.ok(Math.hypot(legacy.x,legacy.y)>0&&offset>0);
-  const [,next]=geometry.route(doc,minus);
   const axis=x?'x':'y',across=x?'y':'x';
-  assert.equal(next[across],visual[across]);
-  assert.ok((next[axis]-visual[axis])*(visual[axis]-pose[axis])>0);
+  const pose=doc.layout.components[doc.electrical.components[0].id];
+  for(const pinId of ['minus','plus']){
+    const wire=doc.electrical.wires.find(w=>w.from.pinId===pinId);
+    const junction=doc.layout.junctions[wire.to.junctionId];
+    const visual=geometry.pin(doc,wire.from);
+    assert.ok((junction[across]-pose[across])*(visual[across]-pose[across])>0);
+    const [,next]=geometry.route(doc,wire);
+    assert.equal(next[across],visual[across]);
+    assert.ok((next[axis]-visual[axis])*(visual[axis]-pose[axis])>0);
+  }
 }
 // The transistor posts are perpendicular to the original handle, including flips.
 for(const [x,y] of [[64,0],[-64,0],[0,64],[0,-64]])for(const polarity of [1,-1])for(const flipped of [0,1]){
@@ -364,7 +404,14 @@ const cosine=parse('R 0 0 0 -32 2 1 50 5 0 0 .5');
 assert.equal(cosine.electrical.components[0].parameters.waveform.phase,Math.PI/2);
 const pulse=parse('v 0 0 96 0 0 5 50 5 0 0 .5');
 assert.equal(pulse.electrical.components[0].parameters.waveform.dutyCycle,1/(2*Math.PI));
-for(const text of ['','r 0 0 96 0 0 nope','r 0 0 96 0 0 -1','w 0 0 96 0 0','r 0 0 96 0 4 1000','r 0 0 96 0 4294967296 1000','d 0 0 96 0 2 Unknown','c 0 0 96 0 4 .001 0 0 10','l 0 0 96 0 0 .1 0 0 1','v 0 0 96 0 0 6 40 5','r 0 0 96 0 0 1000\n999 0 0 96 0 0','<cir>\n</cir>','$ 65 .00001 10 50 5\nr 0 0 96 0 0 1000']){
+const resistiveCapacitor=parse('c 0 0 96 0 4 .001 0 0 10');
+assert.equal(resistiveCapacitor.electrical.components[0].parameters.seriesResistance,10);
+const saturatingInductor=parse('l 0 0 96 0 0 .1 0 0 1');
+assert.equal(saturatingInductor.electrical.components[0].parameters.saturationCurrent,1);
+const adaptiveText=parse('$ 65 .00001 10 50 5\nr 0 0 96 0 0 1000');
+assert.equal(adaptiveText.simulation.timeStep,1e-5);
+assert.equal(adaptiveText.simulation.minTimeStep,5e-11);
+for(const text of ['','r 0 0 96 0 0 nope','r 0 0 96 0 0 -1','w 0 0 96 0 0','r 0 0 96 0 4 1000','r 0 0 96 0 4294967296 1000','d 0 0 96 0 2 Unknown','v 0 0 96 0 0 6 40 5','r 0 0 96 0 0 1000\n999 0 0 96 0 0','<cir>\n</cir>']){
   const result=falstad.importText(text);assert.equal(result.document,null,text);assert.ok(result.diagnostics.some(d=>d.severity==='error'));
 }
 const warned=falstad.importText('r 0 0 96 0 0 1000\no 0 64 0 34 5 .1');
@@ -376,19 +423,19 @@ w 0 0 64 0 0
 w 64 0 128 0 0
 r 128 0 128 96 0 1000
 w 128 96 0 96 0
-o 3 64 0 2 5 .1 0 Lead
+o 3 64 0 3 5 .1 0 Lead
 o 0 64 0 3 5 .1 0 Source
 o 4 64 0 66 5 .1
 o 99 64 0 2 5 .1
 o 4 64 7 4098 5 .1 1 2 .025 4 0`);
 assert.ok(scopeWire.document);
-assert.deepEqual(scopeWire.diagnostics.map(d=>d.line),[10,11,12]);
+assert.deepEqual(scopeWire.diagnostics.map(d=>d.line),[11]);
 const scopeEditor=core.editing.create(scopeWire.document,()=>{},{wireSections:true});
 scopeEditor.replace(scopeWire.document);
 const scopeDoc=scopeEditor.document;
 const scopeChannels=core.geometry.scopeChannels(scopeDoc);
 assert.deepEqual(scopeChannels.unresolved,[]);
-assert.equal(scopeChannels.channels.length,4);
+assert.equal(scopeChannels.channels.length,8);
 assert.equal(scopeDoc.layout.scopes.dock.axis,'horizontal');
 assert.equal(scopeDoc.layout.scopes.dock.first.axis,'vertical');
 const acquisition=core.signals.create();
@@ -396,10 +443,17 @@ const descriptors=acquisition.setChannels(scopeChannels.channels);
 assert.ok(descriptors.some(channel=>channel.kind==='current'&&channel.polarity===-1));
 session.loadDocument(scopeDoc);
 const samples=session.step(10,descriptors).sampleBatch.values;
-const [wireV,sourceV,sourceI,resistorV]=scopeChannels.channels;
+const [wireV,wireI,sourceV,sourceI]=scopeChannels.channels;
+const resistorV=scopeChannels.channels.at(-1);
 assert.equal(samples[wireV.id].at(-1),5);
+assert.equal(samples[wireI.id].at(-1),.005);
 assert.equal(samples[sourceV.id].at(-1),5);
 assert.equal(samples[resistorV.id].at(-1),5);
+const wireExamplePlot=scopeDoc.layout.scopes.panes['falstad-scope-10'].plot2d;
+assert.equal(samples[wireExamplePlot.x].at(-1),5);
+assert.equal(samples[wireExamplePlot.y].at(-1),.005);
+const power=scopeChannels.channels.find(channel=>channel.kind==='power');
+assert.equal(samples[power.id].at(-1),.025);
 const nativeSource=createEngine();
 nativeSource.load('v 0 96 0 0 0 0 40 5 0 0 .5\nr 0 0 0 96 0 1000\ng 0 96 0 128 0',5e-6);
 assert.equal(samples[sourceI.id].at(-1),nativeSource.step(10).elements[0].current);
@@ -407,6 +461,34 @@ assert.equal(samples[sourceI.id].at(-1),nativeSource.step(10).elements[0].curren
 // than asserting only on a synthetic document or the importer's own output.
 const directory=new URL('../engine/upstream/src/com/lushprojects/circuitjs1/public/circuits/',import.meta.url);
 const bundledCircuit=name=>parse(readFileSync(new URL(name,directory),'utf8'));
+for(const [name,fields] of [
+  ['cap',['capacitance']], ['capac',['capacitance']], ['induct',['inductance']],
+  ['inductac',['inductance']], ['itov',['current']],
+  ['lrc',['capacitance','inductance','resistance']], ['transrectifier',['beta']], ['triacdimmer',['resistance']],
+  ...['conv-boost','conv-buck','conv-buckboost','conv-cuk','conv-sepic'].map(name=>[name,['waveform.dutyCycle']]),
+  ...['freqdouble','pll2','pll2a'].map(name=>[name,['waveform.frequency']]),
+]){
+  const imported=bundledCircuit(name+'.txt');
+  assert.deepEqual(imported.layout.propertySliders.map(({field})=>field),fields,name);
+  const sliders=imported.layout.propertySliders;
+  for(const slider of sliders){
+    assert.ok(slider.min<slider.max&&slider.step>0,name);
+    if(slider.field==='waveform.dutyCycle')assert.ok(slider.min>0&&slider.max<1&&Math.abs(slider.step-.01)<1e-12,name);
+  }
+  assert.deepEqual(JSON.parse(JSON.stringify(imported)).layout.propertySliders,sliders,name);
+}
+const legacyLogSlider=parse('r 0 0 96 0 0 1000\n& 0 F2 0 1 10000 -1 Bias\\sresistance 5');
+assert.deepEqual(legacyLogSlider.layout.propertySliders,[{
+  id:'falstad-slider-2',componentId:'c1',field:'resistance',label:'Bias resistance',min:1,max:10000,step:5,logarithmic:true,
+}]);
+const convertedDuty=bundledCircuit('conv-buck.txt');
+const [dutyControl]=convertedDuty.layout.propertySliders;
+session.loadDocument(convertedDuty);
+session.step(100);
+const closer=structuredClone(convertedDuty);
+closer.electrical.components.find(c=>c.id===dutyControl.componentId).parameters.waveform.dutyCycle=dutyControl.max;
+session.updateProjection(JSON.parse(adapter.compile(closer).canonical),closer.id);
+assert.ok(Number.isFinite(session.step(50).time));
 const timerFiles=['555square','555saw','555lowduty','555monostable','555pulsemod','555sequencer','555schmitt','555missing','555dutycycle'];
 for(const name of timerFiles){
   const circuit=bundledCircuit(name+'.txt');
@@ -613,13 +695,16 @@ near(simulatedI,inductorI,'simulated inductor current matches the physical induc
 const currentIntegrator=bundledCircuit('ccint.txt');
 const integratorScopes=geometry.scopeChannels(currentIntegrator);
 assert.deepEqual(integratorScopes.unresolved,[]);
-assert.deepEqual(integratorScopes.channels.map(channel=>[channel.kind,channel.componentId]),[['current','c4']]);
+const [integratorInput,integratorOutput]=integratorScopes.channels;
+assert.ok(integratorInput.wireId);
+assert.equal(integratorOutput.componentId,'c4');
 session.loadDocument(currentIntegrator);
 const integratorDescriptors=core.signals.create().setChannels(integratorScopes.channels);
 const integrated=session.step(400,integratorDescriptors);
 const outputVoltage=integrated.pinVoltages.c2.z;
 near(outputVoltage,.9986499999999969,'integrator output voltage at 2 ms');
-near(integrated.sampleBatch.values[integratorScopes.channels[0].id].at(-1),outputVoltage/100,'integrator scope measures current through the 100 Ω output load');
+near(integrated.sampleBatch.values[integratorInput.id].at(-1),.05,'integrator scope measures the input wire current');
+near(integrated.sampleBatch.values[integratorOutput.id].at(-1),outputVoltage/100,'integrator scope measures current through the 100 Ω output load');
 near(session.step(2000).pinVoltages.c2.z,.2561500000000003,'integrator output voltage at 12 ms after the drive reverses');
 
 const conveyorXml=parse('<cir><CC2Neg x="64 96 128 96" f="5121" ga="-1.5"/></cir>');
@@ -1078,7 +1163,7 @@ const xmlWarnings=falstad.importText(`<cir>\n<r x='0 0 96 0'/>\n<o en='99'><p v=
 assert.ok(xmlWarnings.document);assert.equal(xmlWarnings.diagnostics[0].line,3);
 const manualScope=parse(`<cir>
   <r x="0 0 96 0"/>
-  <o en="0" sp="64" f="x12" md="10" x="Test &amp; measure" triggerMode="2" triggerEdge="1" triggerLevel="1.5">
+  <o en="0" sp="64" f="x52e31a" md="10" x="Test &amp; measure" triggerMode="2" triggerEdge="1" triggerLevel="1.5">
     <p v="0" f="1" sc="5" ms="0.5" mp="20"/>
   </o>
 </cir>`);
@@ -1086,8 +1171,12 @@ const [manualTrace]=manualScope.probes;
 assert.equal(manualTrace.label,'Test & measure · Resistor voltage');
 assert.equal(manualTrace.coupling,'ac');
 assert.equal(manualTrace.scale,.5);
+assert.equal(manualTrace.showRms,true);
 assert.ok(Math.abs(manualTrace.offset-1.01)<1e-12);
 assert.deepEqual(Object.values(manualScope.layout.scopes.panes)[0].trigger,{mode:'auto',edge:'falling',level:1.5,source:manualTrace.id});
+assert.deepEqual(Object.values(manualScope.layout.scopes.panes)[0].display,{
+  maximum:true,minimum:true,peakToPeak:true,average:true,dutyCycle:true,frequency:true,scales:true,source:true,fitRange:true,divisions:10,
+});
 const sheetScopeXml=`<cir>
   <R x="0 0 0 -16" maxv="5"/>
   <Scope x="-16 144 -128 64" f="0">
@@ -1117,6 +1206,17 @@ assert.deepEqual(sheetChannels.unresolved,[]);
 session.loadDocument(sheetEditor.document);
 const sheetSamples=session.step(10,scopeSampler.setChannels(sheetChannels.channels)).sampleBatch.values;
 assert.equal(sheetSamples[sheetTrace.id].at(-1),5);
+const embeddedIv=parse(sheetScopeXml.replace('f="x2" p="-1"','f="x43" p="-1" tp="256"'));
+const [embeddedPane]=Object.values(embeddedIv.layout.scopes.panes);
+assert.equal(embeddedPane.mode,'sheet');
+assert.equal(embeddedPane.plot2d.mode,'iv');
+assert.equal(embeddedPane.plot2d.trailSeconds,256*embeddedIv.simulation.timeStep);
+assert.equal(embeddedIv.layout.scopes.open,false);
+session.loadDocument(embeddedIv);
+const embeddedChannels=geometry.scopeChannels(embeddedIv).channels;
+const embeddedSamples=session.step(10,core.signals.descriptors(embeddedChannels)).sampleBatch.values;
+assert.equal(embeddedSamples[embeddedPane.plot2d.x].at(-1),5);
+assert.equal(embeddedSamples[embeddedPane.plot2d.y].at(-1),.005);
 
 const mixedScopes=parse(sheetScopeXml.replace('</cir>','<o en="2"><p v="0"/></o></cir>')).layout.scopes;
 assert.equal(mixedScopes.open,true);

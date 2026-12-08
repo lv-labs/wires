@@ -4,6 +4,10 @@
   const registry=globalThis.CircuitCoreModules ||= {};
   const textEscapes={'\\':'\\','\n':'n','\r':'r',' ':'s','+':'p','=':'q','#':'h','&':'a'};
   const escapeText=text=>text.replace(/[\\\n\r +=#&]/g,char=>'\\'+textEscapes[char])||'\\0';
+  const namedEntities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+  // Falstad escapes string attributes when setting them and again when writing
+  // the XML. The upstream reader reverses both passes for attributes only.
+  const decodeExportedAttribute=value=>value.replace(/&(amp|lt|gt|quot|apos);/g,(_,name)=>namedEntities[name]);
   const gateTypes={And:'150',Nand:'151',Or:'152',Nor:'153',Xor:'154',Xnor:'431'};
   const transistorModelDefaults={is:undefined,ikf:0,ise:0,ne:undefined,ikr:0,isc:0,nc:undefined,nf:undefined,nr:undefined,vaf:0,var:0,br:undefined,
     cje:0,vje:.75,mje:.33,cjc:0,vjc:.75,mjc:.33,tf:0,tr:0};
@@ -12,8 +16,7 @@
     const lineAt=offset=>text.slice(0,offset).split('\n').length;
     const fail=message=>{const error=new Error(message);error.line=lineAt(cursor);throw error;};
     const decode=value=>value.replace(/&([^;]*);|&/g,(raw,entity)=>{
-      const named={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
-      if(Object.hasOwn(named,entity))return named[entity];
+      if(Object.hasOwn(namedEntities,entity))return namedEntities[entity];
       if(/^#(?:[0-9]+|x[0-9a-f]+)$/i.test(entity||'')){
         const n=entity[1].toLowerCase()==='x'?parseInt(entity.slice(2),16):Number(entity.slice(1));
         if(n===9||n===10||n===13||n>=32&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff))return String.fromCodePoint(n);
@@ -45,7 +48,7 @@
         const attribute=/^([A-Za-z_][\w.-]*)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/.exec(text.slice(cursor));
         if(!attribute)fail('Malformed XML attribute');
         if(Object.hasOwn(node.attrs,attribute[1]))fail(`Duplicate XML attribute ${attribute[1]}`);
-        node.attrs[attribute[1]]=decode(attribute[2]??attribute[3]);cursor+=attribute[0].length;
+        node.attrs[attribute[1]]=decodeExportedAttribute(decode(attribute[2]??attribute[3]));cursor+=attribute[0].length;
       }
       if(stack.length)stack.at(-1).children.push(node);else {if(root)fail('Multiple XML roots');root=node;}
       if(!selfClosing){if(stack.length>=64)fail('XML nesting exceeds 64 levels');stack.push(node);}
@@ -55,19 +58,58 @@
     if(root?.name!=='cir')fail('Expected Falstad <cir> root');
     return root;
   }
-  function toLegacy(text) {
+  function toLegacy(text, context) {
     const diagnostics=[],lines=[],sourceLines=[],scopes=new Map(),switchProperties=new Map(),optocouplers=new Map(),memoryContents=new Map(),crystals=new Set(),routes=new Map(),adjustables=new Map(),bitOrders=new Map();
+    const instances=new Map(),nodeNumbers=new Map();
     const error=(line,message)=>diagnostics.push({severity:'error',line,code:'UNSUPPORTED_XML_RECORD',message});
     let root;
-    try{root=read(text.replace(/^\uFEFF/,''));}catch(cause){return {diagnostics:[{severity:'error',line:cause.line||1,code:'INVALID_XML',message:cause.message}]};}
+    try{root=context?.root??read(text.replace(/^\uFEFF/,''));}catch(cause){return {diagnostics:[{severity:'error',line:cause.line||1,code:'INVALID_XML',message:cause.message}]};}
     const emit=(line,value)=>{lines.push(value);sourceLines.push(line);};
     const check=(node,allowed)=>{for(const key of Object.keys(node.attrs))if(!allowed.includes(key))throw new Error(`Unsupported attribute ${key} on <${node.name}>`);};
     const numeric=(attrs,key,fallback)=>{const n=Object.hasOwn(attrs,key)?Number(attrs[key]):fallback;if(!Number.isFinite(n)||attrs[key]?.trim()==='')throw new Error(`Invalid XML numeric attribute ${key}`);return n;};
+    const integer=(attrs,key,fallback,min,max)=>{
+      const value=numeric(attrs,key,fallback);
+      if(!Number.isSafeInteger(value)||value<min||value>max)throw new Error(`Invalid XML integer attribute ${key}`);
+      return value;
+    };
+    const models=context?.models??new Map();
+    for(const node of root.children.filter(node=>node.name==='ccm')){
+      try {
+        check(node,['nm','f','sx','sy','bcs']);
+        const {attrs:a}=node;
+        if(!a.nm?.trim()||a.nm.length>80||models.has(a.nm)||node.text?.trim())throw new Error('Invalid or duplicate subcircuit name');
+        const columns=integer(a,'sx',2,1,32),rows=integer(a,'sy',2,1,32);
+        const compact=integer(a,'bcs',0,0,1),pins=[],sides=new Set();
+        integer(a,'f',0,0,1);
+        for(const ext of node.children.filter(child=>child.name==='ext')){
+          check(ext,['nm','nd','ps','sd','bw','bz']);
+          const pin=ext.attrs,side=integer(pin,'sd',2,0,3),position=integer(pin,'ps',0,0,(side<2?columns:rows)-1);
+          const width=integer(pin,'bw',1,1,32),bit=integer(pin,'bz',0,0,width-1),number=integer(pin,'nd',0,0,2147483647-width);
+          if(ext.children.length||ext.text?.trim()||!pin.nm?.trim()||pin.nm.length>80)throw new Error('Invalid subcircuit terminal');
+          const slot=`${side}:${position}`;
+          if(bit===0){
+            if(sides.has(slot))throw new Error('Duplicate subcircuit terminal position');
+            sides.add(slot);
+            pins.push({label:pin.nm,side,position,width,nodes:!compact?[number]:Array.from({length:width},(_,i)=>number+i)});
+          }else{
+            const previous=pins.at(-1);
+            if(compact||previous?.label!==pin.nm||previous.side!==side||previous.position!==position||previous.width!==width||previous.nodes.length!==bit)
+              throw new Error('Invalid subcircuit bus terminal order');
+            previous.nodes.push(number);
+          }
+        }
+        if(!pins.length||pins.some(pin=>pin.nodes.length!==pin.width))throw new Error('Missing subcircuit terminals or bus bits');
+        models.set(a.nm,{name:a.nm,columns,rows,pins,children:node.children.filter(child=>child.name!=='ext'),line:node.line});
+      }catch(cause){error(node.line,cause.message);}
+    }
+    if(context?.definitionsOnly)return {models,diagnostics,builtinModels:context.builtinModels,modelRecords:root.children.filter(node=>['clm','rlm','tm'].includes(node.name))};
     try{
       check(root,['f','ts','ic','cb','pb','vr','mts','st']);
       if(numeric(root.attrs,'st',0)!==0)throw new Error('Alternative XML solver type is not supported');
       if(!root.children.length&&!Object.hasOwn(root.attrs,'f')&&!Object.hasOwn(root.attrs,'ts'))throw new Error('No supported components found');
-      emit(root.line,`$ ${numeric(root.attrs,'f',0)} ${numeric(root.attrs,'ts',5e-6)} 10 50 5`);
+      const flags=integer(root.attrs,'f',0,0,255),timeStep=numeric(root.attrs,'ts',5e-6);
+      const minTimeStep=flags&64?numeric(root.attrs,'mts',Math.min(timeStep,5e-11)):null;
+      emit(root.line,`$ ${flags} ${timeStep} 10 50 5${minTimeStep===null?'':` 50 ${minTimeStep}`}`);
     }catch(cause){error(root.line,cause.message);}
     const relayModels=new Map([['default',{}],['default-2-poles',{po:'2'}],['default-3-poles',{po:'3'}]]);
     const relayModelKeys=['in','ron','rof','on','of','coR','sw','cs','po','sb','pd'];
@@ -95,15 +137,45 @@
         emit(node.line,'! '+[a.nm,'0',inputs,outputs,a.if??a.nm,node.text?.trim()??''].map(escapeText).join(' '));
       }catch(cause){error(node.line,cause.message);}
     }
-    for(const node of root.children){
+    for(const source of root.children){
+      const node=context?.internal
+        ? {...source,attrs:Object.fromEntries(Object.entries(source.attrs).filter(([key])=>key!=='nn'))}:source;
       const {name,attrs:a,line}=node;
-      if(name==='rlm'||name==='clm')continue;
+      if(name==='rlm'||name==='clm'||name==='ccm')continue;
       if(name==='o'||name==='Scope'){
         emit(line,name==='Scope'?'403':'o');scopes.set(lines.length,node);continue;
       }
       if(name==='adj'){emit(line,'&');adjustables.set(lines.length,node);continue;}
       if(name==='h'){emit(line,name);continue;}
       try{
+        if(context?.internal){
+          const nodes=source.attrs.nn?.trim();
+          if(nodes&&!/^\d+(?:\s+\d+)*$/.test(nodes))throw new Error('Invalid subcircuit node numbers');
+          if(nodes){
+            const numbers=nodes.split(/\s+/).map(Number);
+            if(numbers.some(number=>number>2147483647))throw new Error('Subcircuit node number is out of range');
+            nodeNumbers.set(lines.length+1,numbers);
+          }
+          // Coordinate-bearing grounds are display-only. Node zero is the electrical ground.
+          if(name==='g'&&a.x){nodeNumbers.delete(lines.length+1);continue;}
+          if(!a.x&&(nodes||name==='g')){
+            const x=384*(lines.length%6),y=1024*Math.floor(lines.length/6);
+            a.x=`${x} ${y} ${x+96} ${y}`;
+          }
+        }
+        if(name==='cc'){
+          check(node,['x','f','mo','hv']);
+          const model=models.get(a.mo)??context?.builtinModels?.get(a.mo);
+          if(!model||node.text?.trim())throw new Error(`Unknown or invalid subcircuit ${a.mo??''}`);
+          const flags=integer(a,'f',0,0,8191);
+          if(flags&~(1|2|1024|2048|4096))throw new Error('Unsupported subcircuit flags');
+          if(a.x?.trim().split(/\s+/).length!==4)throw new Error('Expected four coordinates on <cc>');
+          const highVoltage=numeric(a,'hv',0);
+          if(highVoltage<0)throw new Error('Invalid subcircuit logic voltage');
+          instances.set(lines.length+1,{model,state:node.children,highVoltage});
+          emit(line,`cc ${a.x} ${flags}`);
+          continue;
+        }
         if((node.children.length&&!['cr','dar','OTA','Comparator','Optocoupler','nor'].includes(name))||(!['rw','SRAM','ROM','ins'].includes(name)&&node.text?.trim()))throw new Error(`Unsupported nested XML record <${name}>`);
         if(name==='tm'){
           check(node,['nm','f',...Object.keys(transistorModelDefaults)]);
@@ -412,7 +484,8 @@
         emit(line,`${type} ${coordinates.join(' ')} ${flags} ${fields.join(' ')}`.trim());
       }catch(cause){error(line,cause.message);}
     }
-    return {text:lines.join('\n'),sourceLines,diagnostics,scopes,routes,adjustables,bitOrders,switchProperties,optocouplers,memoryContents,crystals};
+    return {text:lines.join('\n'),sourceLines,diagnostics,scopes,routes,adjustables,bitOrders,switchProperties,optocouplers,memoryContents,crystals,instances,nodeNumbers,models,
+      root,builtinModels:context?.builtinModels,modelRecords:context?.modelRecords??root.children.filter(node=>['clm','rlm','tm'].includes(node.name))};
   }
   const api=Object.freeze({toLegacy});registry.falstad_xml=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

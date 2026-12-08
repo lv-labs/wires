@@ -8,6 +8,7 @@
   const Geometry=common?require('./geometry.js'):registry.geometry;
   const XML=common?require('./falstad-xml.js'):registry.falstad_xml;
   const Scopes=common?require('./falstad-scopes.js'):registry.falstad_scopes;
+  const Presets=common?require('./falstad-presets.js'):registry.falstad_presets;
   const types={
     r:'resistor',c:'capacitor',l:'inductor',v:'voltageSource',R:'voltageRail',g:'ground',
     i:'currentSource',s:'switch',O:'output',L:'logicInput',M:'logicOutput',d:'diode',z:'zener','162':'led',
@@ -23,7 +24,7 @@
     '200':'amSource','201':'fmSource','203':'diac','206':'triac','211':'audioOutput','427':'threePhaseMotor',
     '212':'vcvs','213':'vccs','214':'ccvs','215':'cccs',
     '157':'sevenSegment','209':'polarizedCapacitor','368':'testPoint','370':'ammeter','405':'ledArray','419':'decimalDisplay',
-    bli:'busInput','433':'busSplitter',ins:'instructionDisplay','196':'fullAdder',
+    bli:'busInput','433':'busSplitter',ins:'instructionDisplay','196':'fullAdder',cc:'subcircuit',
   };
   const quarterTurn=angle=>((Math.round(angle/(Math.PI/2))*90)%360+360)%360;
   const midpoint=(a,b)=>({x:a.x+(b.x-a.x)/2,y:a.y+(b.y-a.y)/2});
@@ -31,6 +32,169 @@
   const drawingKinds={x:'text',b:'box','423':'line'};
   const textEscapes={n:'\n',r:'\r',s:' ',p:'+',q:'=',h:'#',a:'&'};
   const unescapeText=text=>text==='\\0'?'':text.replace(/\\(.)/gs,(_,key)=>textEscapes[key]??key);
+  const legacyCompositeTypes={
+    WireElm:'w',GroundElm:'g',ResistorElm:'r',CapacitorElm:'c',PolarCapacitorElm:'209',InductorElm:'l',
+    DiodeElm:'d',ZenerElm:'z',LEDElm:'162',TransistorElm:'t',MosfetElm:'f',JfetElm:'j',
+    VoltageElm:'v',RailElm:'R',CurrentElm:'i',LogicInputElm:'L',LogicOutputElm:'M',OutputElm:'O',
+    InverterElm:'I',AndGateElm:'150',NandGateElm:'151',OrGateElm:'152',NorGateElm:'153',XorGateElm:'154',
+    XnorGateElm:'431',SwitchElm:'s',Switch2Elm:'S',AnalogSwitchElm:'159',AnalogSwitch2Elm:'160',
+    DFlipFlopElm:'155',JKFlipFlopElm:'156',TFlipFlopElm:'193',CounterElm:'164',DecadeElm:'163',
+    MultiplexerElm:'184',DeMultiplexerElm:'185',LatchElm:'168',HalfAdderElm:'195',FullAdderElm:'196',
+    ADCElm:'167',DACElm:'166',SRAMElm:'413',ROMElm:'436',CustomLogicElm:'208',CustomCompositeElm:'410',
+    OpAmpElm:'a',TimerElm:'165',SchmittElm:'182',InvertingSchmittElm:'183',CC2Elm:'179',
+    PotElm:'174',TransformerElm:'T',TappedTransformerElm:'169',TriodeElm:'173',
+    VCVSElm:'212',VCCSElm:'213',CCVSElm:'214',CCCSElm:'215',
+  };
+
+  function readLegacyCompositeModels(text){
+    const models=new Map(),diagnostics=[],legacyDefinitions=[];
+    for(const [index,raw] of text.replace(/^\uFEFF/,'').split(/\r\n|\r|\n/).entries()){
+      const [tag,...fields]=raw.trim().split(/\s+/);
+      const line=index+1;
+      if(tag==='32'||tag==='!'){legacyDefinitions.push(raw.trim());continue;}
+      if(tag!=='.')continue;
+      try{
+        const [encoded,flags,columns,rows,count]=fields;
+        const name=unescapeText(encoded??''),width=Number(columns),height=Number(rows),terminals=Number(count);
+        const inRange=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
+        if(!name.trim()||name.length>80||models.has(name)||!inRange(Number(flags),0,1)||
+          !inRange(width,1,32)||!inRange(height,1,32)||!inRange(terminals,1,2*(width+height))||fields.length!==7+4*terminals)
+          throw new Error('Invalid or duplicate legacy subcircuit definition');
+        const pins=[],slots=new Set();
+        for(let i=0;i<terminals;i++){
+          const [encodedLabel,rawNode,rawPosition,rawSide]=fields.slice(5+4*i,9+4*i);
+          const label=unescapeText(encodedLabel),node=Number(rawNode),position=Number(rawPosition),side=Number(rawSide);
+          const slot=`${side}:${position}`;
+          if(!label.trim()||label.length>80||!inRange(node,0,2147483647)||!inRange(side,0,3)||
+            !inRange(position,0,(side<2?width:height)-1)||slots.has(slot))throw new Error('Invalid legacy subcircuit terminal');
+          slots.add(slot);
+          pins.push({label,side,position,width:1,nodes:[node]});
+        }
+        const rowsOfNodes=unescapeText(fields.at(-2)).split('\r').map(row=>row.trim()).filter(Boolean);
+        const children=rowsOfNodes.map(row=>{
+          const [type,...rawNodes]=row.split(/[\s+]+/);
+          const nodes=rawNodes.map(Number);
+          if(!nodes.every(node=>inRange(node,0,2147483647)))throw new Error('Invalid legacy subcircuit node');
+          return {type,nodes};
+        });
+        const dump=unescapeText(fields.at(-1)).trim().split(/\s+/).filter(Boolean);
+        if(dump.length!==children.length)throw new Error('Legacy subcircuit definition is missing element settings');
+        models.set(name,{name,line,columns:width,rows:height,pins,children,dump,legacy:true,showName:!!Number(flags)});
+      }catch(error){diagnostics.push({severity:'error',line,code:'INVALID_SUBCIRCUIT_MODEL',message:error.message});}
+    }
+    return {models,diagnostics,legacyDefinitions};
+  }
+
+  let presets;
+  function builtinModels(){
+    if(!presets){
+      presets=readLegacyCompositeModels([...Presets.transistors,...Presets.definitions].join('\n'));
+      if(presets.diagnostics.length)throw new Error(presets.diagnostics[0].message);
+      const names=new Map([['~LM317-v2','LM317'],['~TL431','TL431']]);
+      for(const model of presets.models.values()){
+        model.builtin=true;
+        model.title=names.get(model.name);
+      }
+    }
+    return presets;
+  }
+  const sliderProperties=new Map([
+    ['resistor',['resistance','Resistance (ohms)']],
+    ['potentiometer',['resistance','Resistance (ohms)']],
+    ['capacitor',['capacitance','Capacitance (F)']],
+    ['polarizedCapacitor',['capacitance','Capacitance (F)']],
+    ['inductor',['inductance','Inductance (H)']],
+    ['currentSource',['current','Current (A)']],
+    ['npn',['beta','Beta/hFE']],['pnp',['beta','Beta/hFE']],
+  ]);
+  const sliderAttributes=new Set(['e','ei','en','mn','mx','st','stp','ss','log']);
+
+  function sliderTarget(record,item,name){
+    if(!record?.component)return null;
+    const basic=sliderProperties.get(record.kind);
+    if(basic&&(name?name===basic[1]:item===0))return {field:basic[0],positive:basic[0]!=='current'};
+    const waveform=record.parameters.waveform;
+    if(!waveform||!['voltageSource','voltageRail'].includes(record.kind))return null;
+    if(record.adjustableVoltage&&(name?name==='Voltage':item===0))return {field:'waveform.voltage'};
+    if(waveform.kind==='dc')return null;
+    if(!record.invertedSine&&(name?name==='Max Voltage':item===0))return {field:'waveform.amplitude',nonnegative:waveform.kind==='sine'};
+    if(name?name==='DC Offset (V)':item===2)return {field:'waveform.offset'};
+    if(!record.invertedSine&&name==='Phase Offset (degrees)')return {field:'waveform.phase',factor:Math.PI/180};
+    if(name?name==='Frequency (Hz)':item===3)return {field:'waveform.frequency',positive:true};
+    if(['square','pulse'].includes(waveform.kind)&&(name?name==='Duty Cycle':item===6))return {field:'waveform.dutyCycle',percent:true};
+    return null;
+  }
+
+  function legacyAdjustable(tokens){
+    const [element,...settings]=tokens;
+    if(element==='-1')return null;
+    const flags=settings[0]?.startsWith('F')?Number(settings.shift().slice(1)):0;
+    if(!Number.isInteger(flags)||flags<0||flags>3)throw new Error('Unsupported legacy slider flags');
+    const [item,min,max,...tail]=settings;
+    // Some text serializers wrote the shared index even for independent sliders.
+    const shared=flags&1?tail.shift():tail[0]==='-1'&&tail.length>1?tail.shift():'-1';
+    const [label,step]=tail;
+    if(!label||tail.length>2)throw new Error('Malformed legacy slider');
+    return {e:element,ei:item,mn:min,mx:max,st:unescapeText(label.replace(/%2b/ig,'+')),stp:step,ss:shared,log:flags&2?1:0};
+  }
+
+  function restoreAdjustables(doc,records,adjustables,diagnostic){
+    const slots=[],leaders=[];
+    for(const {line,tokens,node} of adjustables){
+      const originalElement=node?node.attrs.e:tokens[0];
+      if(originalElement==='-1')continue;
+      const target=/^\d+$/.test(originalElement??'')?records[Number(originalElement)]:null;
+      // Falstad assigns positions before dropping unsupported property controls.
+      const index=slots.length;
+      if(target)slots.push(null);
+      try{
+        if(node&&(node.children.length||node.text?.trim()||Object.keys(node.attrs).some(key=>!sliderAttributes.has(key))))
+          throw new Error('Unsupported slider options');
+        const a=node?node.attrs:legacyAdjustable(tokens);
+        if(!a||a.e==='-1')continue;
+        const item=Number(a.ei??0),log=Number(a.log??0),shared=Number(a.ss??-1);
+        const property=sliderTarget(target,item,a.en);
+        if(!property||!Number.isInteger(item)||item<0||![0,1].includes(log)||!Number.isInteger(shared)||shared< -1)
+          throw new Error('Slider target or settings could not be restored');
+        const scale=property.factor??(property.percent ? .01 : 1);
+        const originalMin=Number(a.mn??1)*scale,originalMax=Number(a.mx??1000)*scale;
+        const step=Number(a.stp??0)*scale;
+        // Wires' periodic waveform models require a nonzero high and low interval.
+        const dutyEnd=value=>value===0?Number.EPSILON:value===1?1-Number.EPSILON:value;
+        const min=property.percent?dutyEnd(originalMin):originalMin;
+        const max=property.percent?dutyEnd(originalMax):originalMax;
+        const low=Math.min(min,max),high=Math.max(min,max);
+        if(!Number.isFinite(max-min)||min===max||!Number.isFinite(step)||step<0||
+           ((property.positive||log)&&low<=0)||property.nonnegative&&low<0||property.percent&&(low<=0||high>=1)||
+           shared===-1&&(!a.st?.trim()||a.st.length>200)||index>=1000)
+          throw new Error('Slider bounds or label could not be restored');
+        const componentId=target.component.id,field=property.field;
+        const scaleMode=log?{logarithmic:true}:{};
+        if(shared===-1){
+          const slider={id:`falstad-slider-${line}`,componentId,field,label:a.st,min,max,step:step||Math.max(Number.MIN_VALUE,(high-low)/100),...scaleMode};
+          const leader={slider,step,originalStep:Number(a.stp??0),line};
+          slots[index]=leader;
+          leaders.push(leader);
+          continue;
+        }
+        const leader=slots[shared];
+        if(!leader)throw new Error('The shared slider refers to a missing or unsupported control');
+        const {slider}=leader;
+        const matches=item=>item.componentId===componentId&&item.field===field;
+        if(matches(slider)||slider.linked?.targets.some(matches))throw new Error('The shared slider repeats the same property');
+        const sharedStep=leader.originalStep*scale;
+        if(!Number.isFinite(sharedStep))throw new Error('The shared slider step could not be restored');
+        const linked=slider.linked??={step:leader.step,targets:[]};
+        linked.targets.push({componentId,field,min,max,step:sharedStep,...scaleMode});
+      }catch(error){diagnostic('warning',line,'UNSUPPORTED_PRESENTATION',error.message);}
+    }
+    const sliders=leaders.flatMap(({slider,line})=>{
+      if(slider.max>slider.min||slider.linked)return [slider];
+      diagnostic('warning',line,'UNSUPPORTED_PRESENTATION','A descending range requires a shared control');
+      return [];
+    });
+    if(sliders.length)doc.layout.propertySliders=sliders;
+  }
   const oldLedModel={name:'old-default-led',mode:'advanced',saturationCurrent:2.2349907006671927e-18,seriesResistance:0,emissionCoefficient:2,breakdownVoltage:0};
   const transistorDumpFields=[
     'saturationCurrent','forwardRollOff','beLeakageCurrent','beLeakageEmissionCoefficient',
@@ -40,11 +204,6 @@
     'bcJunctionPotential','bcGradingCoefficient','forwardTransitTime','reverseTransitTime',
   ];
   const reciprocalTransistorFields=new Set(['forwardRollOff','reverseRollOff','forwardEarlyVoltage','reverseEarlyVoltage']);
-  const flipFlopPosts={
-    '155':[[-1,0],[2,0],[2,2],[-1,1]],
-    '156':[[-1,0],[-1,1],[-1,2],[2,0],[2,2]],
-    '193':[[-1,0],[2,0],[2,2],[-1,1]],
-  };
 
   function chipLayout({x1,y1,flags},offsets,columns,rows,pins,anchorRow=(rows-1)/2,anchorColumn=(columns-1)/2) {
     const spacing=flags&1?16:32;
@@ -121,7 +280,15 @@
     const start={x:x1,y:y1},end=['174','177','206','Gyrator'].includes(type)?record.posts[1]:{x:x2,y:y2};
     const offsets=Catalog.componentPins(component),first=offsets[type==='173'?'grid':pins[0]];
     const dx=end.x-start.x,dy=end.y-start.y;
-    if(Object.hasOwn(flipFlopPosts,type))return chipLayout(record,offsets,2,3,flipFlopPosts[type]);
+    if(type==='cc'){
+      const {columns,rows,ports}=component.parameters;
+      const layout=chipLayout({...record,flags:(record.flags&~1)|((record.flags&2)?1:0)},offsets,columns,rows,
+        ports.map(({side,position})=>[[-1,position],[columns,position],[position,-1],[position,rows]][(side+2)%4]),
+        Math.floor((rows-1)/2),Math.floor((columns-1)/2));
+      layout.minScale=Catalog.grid*Catalog.definitions.subcircuit.drawingScale/(record.flags&2?16:32);
+      return layout;
+    }
+    if(Catalog.flipFlopKind(component.kind))return chipLayout(record,offsets,2,3,Catalog.flipFlopLayout(component.kind,component.parameters).map(([,column,row])=>[column,row]));
     if(type==='433'){
       const bits=component.parameters.bits;
       const posts=[[-1,0],...Array.from({length:bits},(_,i)=>[2,bits-1-i])];
@@ -256,6 +423,8 @@
     const pinSpan=pins.length===2?Math.hypot(opposite[0]-first[0],opposite[1]-first[1]):opposite[0]-first[0];
     const needsElbow=(sidePin&&type!=='174'&&type!=='159')||start[across]!==end[across];
     let minScale=(pinSpan+(needsElbow?2*Catalog.grid:0))/span;
+    // Leave a full grid interval between each input post and the centerline.
+    if(type==='a')minScale=Math.max(minScale,Catalog.grid/Math.abs(posts[0][across]-start[across]));
     if(gate&&pins.length>3)minScale=Math.max(minScale,Catalog.grid/(record.flags&1?8:16));
     if(type==='180')minScale=Math.max(minScale,Math.abs(offsets.enable[1])/16);
     if(type==='159'||type==='160')minScale=Math.max(minScale,Math.abs(offsets.control[1])/16);
@@ -267,20 +436,122 @@
   function importText(text, options={}) {
     if(typeof text!=='string'||text.length>5_000_000)return {document:null,diagnostics:[{severity:'error',line:0,code:'INVALID_INPUT',message:'Expected circuit text smaller than 5 MB'}]};
     if(text.trimStart().startsWith('<')) {
-      const converted=XML.toLegacy(text);
+      const converted=XML.toLegacy(text,{definitionsOnly:options.definitionsOnly,builtinModels:builtinModels().models});
       if(converted.diagnostics.some(d=>d.severity==='error'))return {document:null,diagnostics:converted.diagnostics};
-      const result=importLegacy(converted.text,options,converted);
+      if(options.definitionsOnly)return importDefinitions(converted,options);
+      const result=importLegacy(converted.text,options,converted,{remaining:50000,stack:[]});
       result.diagnostics=[
         ...converted.diagnostics,
         ...result.diagnostics.map(d=>({...d,line:d.line?converted.sourceLines[d.line-1]||d.line:0})),
       ].sort((a,b)=>a.line-b.line);
       return result;
     }
-    return importLegacy(text,options);
+    const legacy=readLegacyCompositeModels(text);
+    if(legacy.diagnostics.length)return {document:null,diagnostics:legacy.diagnostics};
+    if(options.definitionsOnly)return importDefinitions(legacy,options);
+    return importLegacy(text,options,undefined,{remaining:50000,stack:[],legacy});
   }
 
-  function importLegacy(text, options, xml) {
-    const diagnostics=[],records=[],scopes=[];
+  function importDefinitions(converted,options){
+    const diagnostics=[...converted.diagnostics];
+    if(!converted.models.size)return {document:null,diagnostics:[...diagnostics,{severity:'error',line:0,code:'NO_SUBCIRCUIT_MODELS',message:'No subcircuit definitions found'}]};
+    const document=Document.empty();
+    document.title=options.title||'Imported subcircuit models';
+    document.subcircuitModels=[];
+    const context={remaining:50000,stack:[],...(converted.legacyDefinitions?{legacy:converted}:{})};
+    for(const model of converted.models.values()){
+      const report=(code,message)=>diagnostics.push({severity:'warning',line:model.line,code,message});
+      try{
+        const parameters=importSubcircuit({model,state:[]},converted,context,document.simulation,report);
+        document.subcircuitModels.push({id:`imported-model-${document.subcircuitModels.length+1}`,parameters});
+      }catch(error){
+        diagnostics.push({severity:'error',line:model.line,code:'INVALID_SUBCIRCUIT_MODEL',message:error.message});
+      }
+    }
+    if(diagnostics.some(d=>d.severity==='error'))return {document:null,diagnostics};
+    try{Document.validate(document);}catch(error){
+      return {document:null,diagnostics:[...diagnostics,{severity:'error',line:0,code:'INVALID_DOCUMENT',message:error.message}]};
+    }
+    return {document,diagnostics};
+  }
+
+  function importSubcircuit(instance,xml,context,options,report) {
+    const {model,state,highVoltage}=instance;
+    if(context.stack.includes(model.name)||context.stack.length>=16)throw new Error(`Recursive or excessively nested subcircuit ${model.name}`);
+    context.remaining-=model.children.length;
+    if(context.remaining<0)throw new Error('Expanded subcircuits exceed 50000 records');
+    if(model.legacy)return importLegacySubcircuit(instance,xml,context,options,report);
+    const display=new Set(['w','rw','ln','o','Scope','x','b','Line','adj']);
+    const definitions=new Set(['clm','rlm','tm']);
+    const states=new Map();
+    for(const child of state){
+      const index=Number(child.attrs.ix);
+      if(!/^\d+$/.test(child.attrs.ix??'')||states.has(index))throw new Error('Invalid subcircuit state index');
+      states.set(index,child);
+    }
+    let index=0;
+    const children=model.children.map(child=>{
+      if(display.has(child.name)||definitions.has(child.name)||child.name==='g'&&child.attrs.x)return child;
+      const saved=states.get(index++);
+      if(!saved)return child;
+      states.delete(index-1);
+      const {ix,...attrs}=saved.attrs;
+      if(child.name!==saved.name||Object.keys(attrs).some(key=>!['o','i','vd','vbe','vbc','p','va','te',...Array.from({length:32},(_,i)=>'v'+i)].includes(key)))
+        throw new Error('Unsupported subcircuit instance state');
+      return {...child,attrs:{...child.attrs,...attrs},children:saved.children.length?saved.children:child.children,text:saved.text??child.text};
+    });
+    if(states.size)throw new Error('Subcircuit state index is outside the definition');
+    const names=new Set(children.filter(child=>definitions.has(child.name)).map(child=>child.name+':'+child.attrs.nm));
+    const inherited=xml.modelRecords.filter(child=>!names.has(child.name+':'+child.attrs.nm));
+    const converted=XML.toLegacy(null,{root:{name:'cir',attrs:{ts:String(options.timeStep)},line:model.line,children:[...inherited,...children]},models:xml.models,builtinModels:xml.builtinModels,modelRecords:[...inherited,...children.filter(child=>definitions.has(child.name))],internal:true});
+    const errors=converted.diagnostics.filter(d=>d.severity==='error');
+    if(errors.length)throw new Error(`${model.name}, line ${errors[0].line}: ${errors[0].message}`);
+    context.stack.push(model.name);
+    let result;
+    try{result=importLegacy(converted.text,{id:`subcircuit:${model.name}`,title:model.name,ports:model.pins},converted,context);}
+    finally{context.stack.pop();}
+    if(!result.document){
+      const failure=result.diagnostics.find(d=>d.severity==='error');
+      throw new Error(`${model.name}, line ${converted.sourceLines[failure.line-1]??model.line}: ${failure.message}`);
+    }
+    for(const warning of [...converted.diagnostics,...result.diagnostics])report(warning.code,`${model.name}: ${warning.message}`);
+    return subcircuitInstanceParameters(model,result,highVoltage);
+  }
+
+  function subcircuitInstanceParameters(model,result,highVoltage){
+    return {columns:model.columns,rows:model.rows,
+      ports:model.pins.map(({label,side,position,width},i)=>({label,side,position,width,terminal:result.terminals[i]})),
+      circuit:result.document,...(model.showName===undefined?{}:{showName:model.showName}),...(highVoltage?{highVoltage}:{})};
+  }
+
+  function importLegacySubcircuit(instance,source,context,options,report){
+    const {model,state,highVoltage,escaped=true}=instance;
+    const legacy=model.builtin?builtinModels():context.legacy??source;
+    const lines=[`$ 0 ${options.timeStep}`, ...legacy.legacyDefinitions];
+    const metadata=Object.fromEntries(['nodeNumbers','routes','scopes','adjustables','switchProperties','optocouplers',
+      'memoryContents','crystals','instances','bitOrders'].map(key=>[key,new Map()]));
+    if(state.length&&state.length!==model.children.length)throw new Error('Legacy subcircuit instance settings do not match its definition');
+    for(const [index,child] of model.children.entries()){
+      const tag=legacyCompositeTypes[child.type];
+      if(!tag)throw new Error(`Unsupported legacy subcircuit element ${child.type}`);
+      const packed=state[index]??model.dump[index];
+      const parameters=state.length&&!escaped?packed.replaceAll('_',' '):unescapeText(packed);
+      const x=384*(index%6),y=1024*Math.floor(index/6);
+      metadata.nodeNumbers.set(lines.length+1,child.nodes);
+      lines.push(`${tag} ${x} ${y} ${x+96} ${y} ${parameters.trim()}`);
+    }
+    context.stack.push(model.name);
+    let result;
+    try{
+      result=importLegacy(lines.join('\n'),{id:`subcircuit:${model.name}`,title:model.title??model.name,ports:model.pins},metadata,context);
+    }finally{context.stack.pop();}
+    if(!result.document)throw new Error(`${model.name}: ${result.diagnostics.find(d=>d.severity==='error').message}`);
+    for(const warning of result.diagnostics)report(warning.code,`${model.name}: ${warning.message}`);
+    return subcircuitInstanceParameters(model,result,highVoltage);
+  }
+
+  function importLegacy(text, options, xml, context) {
+    const diagnostics=[],records=[],scopes=[],adjustables=[];
     const diagnostic=(severity,line,code,message)=>diagnostics.push({severity,line,code,message});
     const doc={schemaVersion:1,id:options.id||'falstad-import',title:options.title||'Imported Falstad circuit',electrical:{components:[],junctions:[],wires:[]},layout:{components:{},junctions:{},wires:{}},probes:[],simulation:{timeStep:5e-6}};
     let header=false,legacyGrid=16;
@@ -290,10 +561,11 @@
       const raw=lines[index].trim(); if(!raw)continue;
       const tokens=raw.split(/\s+/),tag=tokens.shift(),line=index+1;
       // Older text exports use the ASCII codes of R and v for these sources.
-      const type=tag==='82'?'R':tag==='118'?'v':tag;
+      const type=tag==='82'?'R':tag==='118'?'v':tag==='410'?'cc':tag;
       const number=(i,fallback)=>{const value=tokens[i]===undefined?fallback:Number(tokens[i]);if(!Number.isFinite(value))throw new Error(`Invalid or missing numeric field ${i+1}`);return value;};
       const flagsAllowed=(flags,mask)=>{if((flags&mask)!==flags)throw new Error(`Unsupported flags ${flags} for ${type}`);};
       try {
+        if(type==='.')continue;
         if(type==='!'){
           const name=unescapeText(tokens[0]??'');
           if(tokens.length!==6||!name||logicModels.has(name)||number(1)!==0)throw new Error('Invalid or unsupported custom logic model');
@@ -315,10 +587,11 @@
         }
         if(type==='$') {
           if(header)throw new Error('Multiple circuit headers');header=true;
-          const flags=number(0);if(!Number.isSafeInteger(flags)||flags<0||flags>255)throw new Error('Invalid circuit flags');doc.simulation.timeStep=number(1);
-          if(doc.simulation.timeStep<=0)throw new Error('Timestep must be positive');
+          const flags=number(0);if(!Number.isSafeInteger(flags)||flags<0||flags>255)throw new Error('Invalid circuit flags');
+          if(flags&128)throw new Error('Automatic DC operating point is not supported');
+          const timeStep=number(1);
+          doc.simulation=Document.validateSimulation({timeStep,...(flags&64?{minTimeStep:number(6,Math.min(timeStep,5e-11))}:{})});
           legacyGrid=flags&2?8:16;
-          if(flags&192)throw new Error('Adaptive timestep and automatic DC operating point are not supported');
           continue;
         }
         if(type==='o'||type==='403'){
@@ -326,9 +599,11 @@
           if(type==='403')records.push({type,line});
           scopes.push({line,tokens,xml:xml?.scopes.get(line),onSheet:type==='403'});continue;
         }
-        if(['h','&','38'].includes(type)) {
-          if(xml?.adjustables.has(line))continue;
-          diagnostic('warning',line,'UNSUPPORTED_PRESENTATION',`${type==='h'?'Hint':'Legacy slider'} settings are not imported yet`);continue;
+        if(type==='&'||type==='38'){
+          adjustables.push({line,tokens,node:xml?.adjustables.get(line)});continue;
+        }
+        if(type==='h'){
+          diagnostic('warning',line,'UNSUPPORTED_PRESENTATION','Hint settings are not imported yet');continue;
         }
         if(type!=='w'&&!Object.hasOwn(drawingKinds,type)&&!Object.hasOwn(types,type)) {
           diagnostic('error',line,'UNSUPPORTED_RECORD',`Unsupported Falstad record ${type}`);continue;
@@ -336,7 +611,13 @@
         const [x1,y1,x2,y2,flags]=[0,1,2,3,4].map(i=>number(i));
         if(![x1,y1,x2,y2,flags].every(Number.isSafeInteger)||flags<0)throw new Error('Coordinates and flags must be safe integers');
         const record={type,line,x1,y1,x2,y2,flags};
-        if(type==='w'){flagsAllowed(flags,3);if(tokens.length>5)throw new Error('Unexpected wire fields');record.bends=xml?.routes.get(line);records.push(record);continue;}
+        if(type==='w'){
+          flagsAllowed(flags,15);
+          if(tokens.length>5)throw new Error('Unexpected wire fields');
+          record.bends=xml?.routes.get(line);
+          records.push(record);
+          continue;
+        }
         if(type==='x'){
           flagsAllowed(flags,7);
           const size=number(5),text=annotationText(tokens.slice(6),!!(flags&4));
@@ -349,6 +630,18 @@
           records.push(record);continue;
         }
         let kind=types[type],parameters={},maxFields=5;
+        if(type==='cc'){
+          let instance=xml?.instances.get(line);
+          if(tag==='410'){
+            flagsAllowed(flags,1|2|1024|2048|4096);
+            const name=unescapeText(tokens[5]??''),model=context.legacy?.models.get(name)??builtinModels().models.get(name);
+            if(!model)throw new Error(`Unknown subcircuit ${name}`);
+            instance={model,state:tokens.slice(6),escaped:!!(flags&1)};
+            maxFields=tokens.length;
+          }
+          if(!instance)throw new Error('Missing subcircuit definition');
+          parameters=importSubcircuit(instance,xml,context,doc.simulation,(code,message)=>diagnostic('warning',line,code,message));
+        }
         if(type==='bli'){
           flagsAllowed(flags,0);
           parameters={bits:number(5,4),value:number(6,0),highVoltage:number(7,5),lowVoltage:number(8,0)};
@@ -503,8 +796,8 @@
           flagsAllowed(flags,13);
           const name=flags&4?unescapeText(tokens.slice(5).join(' ')):tokens.slice(5).join(' ');
           if(!name.trim()||/[\r\n]/.test(name))throw new Error('Invalid labeled net name');
-          if(flags&9)diagnostic('warning',line,'UNSUPPORTED_PRESENTATION','Wires uses standard labeled-node appearance');
-          parameters={name};maxFields=tokens.length;
+          if(flags&8)diagnostic('warning',line,'UNSUPPORTED_PRESENTATION','Wires uses standard labeled-node appearance');
+          parameters={name,...(flags&1?{internal:true}:{})};maxFields=tokens.length;
         }
         if(['400','401','402','409','417','nor'].includes(type)){
           const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy);
@@ -834,13 +1127,13 @@
           parameters={resetPin:!!(flags&2)||!!(flags&4),groundPin:!!(flags&4),pinNumbers:!!(flags&8),initialOutputVoltage:number(stateIndex)};
           maxFields=stateIndex+1;
         }
-        if(Object.hasOwn(flipFlopPosts,type)){
+        if(Catalog.flipFlopKind(kind)){
           const jk=type==='156';
-          if(flags&2||!jk&&(flags&4))throw new Error('Flip-flop asynchronous set/reset pins are not supported');
-          flagsAllowed(flags,1|1024|2048|4096|8192|(jk?4:0));
+          flagsAllowed(flags,1|2|4|1024|2048|4096|8192|(type==='193'?0:8));
           const customVoltage=!!(flags&8192),highVoltage=customVoltage?number(5):5;
           maxFields=customVoltage?7:6;
-          parameters={highVoltage,initialState:number(maxFields-1)>highVoltage/2,...(jk?{positiveEdge:!!(flags&4)}:{})};
+          parameters=Catalog.flipFlopParameters(kind,{highVoltage,initialState:number(maxFields-1)>highVoltage/2,
+            ...(jk?{positiveEdge:!!(flags&4)}:{setPin:!!(flags&4)}),resetPin:!!(flags&2),...(type==='193'?{}:{invertReset:!!(flags&8)})});
         }
         if(Catalog.displayChipKind(kind)&&type!=='ins'){
           flagsAllowed(flags,1|1024|2048|4096|(type==='405'?0:8192));
@@ -943,7 +1236,7 @@
           if(flags&2){
             if(!tokens[5])throw new Error('Missing diode model');
             const name=unescapeText(tokens[5]);
-            parameters={model:name==='old-default-led'?{...oldLedModel}:name};
+            parameters={model:name==='old-default-led'?{...oldLedModel}:Object.hasOwn(Presets.diodes,name)?{...Presets.diodes[name]}:name};
           }else {
             const drop=flags&1?number(5,.805904783):kind==='led'?2.1024259:.805904783;
             parameters={model:diodeModel(drop,kind==='zener'?number(next):0,line)};
@@ -1030,7 +1323,7 @@
             if(!waveformKind)throw new Error(`Unsupported waveform ${code}`);
             const waveform=code===0?{kind:'dc',voltage:amplitude+offset}:{kind:waveformKind,frequency,amplitude,offset,phase};
             if(code===0&&offset===0&&['R','v'].includes(type))record.adjustableVoltage=true;
-            if(code===1&&amplitude<0){waveform.amplitude=-amplitude;waveform.phase=phase+Math.PI;}
+            if(code===1&&amplitude<0){record.invertedSine=true;waveform.amplitude=-amplitude;waveform.phase=phase+Math.PI;}
             if(code===2||code===5)waveform.dutyCycle=code===5&&!(flags&4)?1/(2*Math.PI):number(10,.5);
             parameters={waveform};
           }
@@ -1038,7 +1331,7 @@
         }
         if(tokens.length>maxFields)throw new Error('Unexpected fields (unsupported record variant)');
         const pins=Catalog.componentModel({kind,parameters}).postOrder;
-        if(pins.length===2&&x1===x2&&y1===y2&&!Catalog.controlledSourceKind(kind)&&!Catalog.displayChipKind(kind))
+        if(pins.length===2&&x1===x2&&y1===y2&&kind!=='subcircuit'&&!Catalog.controlledSourceKind(kind)&&!Catalog.displayChipKind(kind))
           throw new Error('Zero-length component layout is not supported');
         records.push({...record,kind,parameters,pins});
       }catch(error){diagnostic('error',line,'UNSUPPORTED_OR_INVALID_RECORD',error.message);}
@@ -1063,21 +1356,56 @@
     }
     const position=({x,y})=>({x:Geometry.snap(x*scale),y:Geometry.snap(y*scale)});
     const points=new Map();
-    function junction({x,y}) {
+    const numbered=new Map();
+    function junction({x,y},nodes) {
       // Junction identity comes from the original posts, before grid snapping.
-      const key=`${x},${y}`;if(points.has(key))return points.get(key);
+      const number=nodes?.join(' ');
+      const key=number===undefined?`${x},${y}`:`${x},${y}:${number}`;
+      if(points.has(key))return points.get(key);
       const id=`j${points.size+1}`,ref={kind:'junction',junctionId:id};points.set(key,ref);
       doc.electrical.junctions.push({id});doc.layout.junctions[id]=position({x,y});return ref;
     }
     function wire(from,to,bends=[]) {
       const id=`w${doc.electrical.wires.length+1}`;doc.electrical.wires.push({id,from,to});doc.layout.wires[id]={bends};
+      return id;
+    }
+    function numberedJunction(point,nodes){
+      const ref=junction(point,nodes),key=nodes.join(' ');
+      if(!numbered.has(key))numbered.set(key,new Set());
+      numbered.get(key).add(ref);
+      return ref;
+    }
+    function addInternalComponent(id,kind,parameters,x,y,pinId,target){
+      doc.electrical.components.push({id,kind,modelVersion:1,parameters});
+      doc.layout.components[id]={x,y,rotation:0,mirror:false};
+      if(target)wire({kind:'pin',componentId:id,pinId},target);
     }
     for(const r of records) {
       if(r.type==='403')continue;
       const start={x:r.x1,y:r.y1};
+      const numbers=xml?.nodeNumbers.get(r.line);
       if(r.type==='w'){
-        r.voltageTarget=junction(start);
-        wire(r.voltageTarget,junction({x:r.x2,y:r.y2}),r.bends?.map(position));continue;
+        const end={x:r.x2,y:r.y2};
+        if(!options.ports){
+          r.voltageTarget=junction(start);
+          r.wireId=wire(r.voltageTarget,junction(end),r.bends?.map(position));
+        }else if(numbers?.length&&numbers.length%2===0){
+          const width=numbers.length/2,first=numbers.slice(0,width),last=numbers.slice(width);
+          if(first.some((node,i)=>node!==last[i])){
+            diagnostic('error',r.line,'INVALID_DOCUMENT','Subcircuit wire ends have different node numbers');continue;
+          }
+          r.voltageTarget=numberedJunction(start,first);
+          const target=numberedJunction(end,last);
+          if(r.voltageTarget!==target)r.wireId=wire(r.voltageTarget,target,r.bends?.map(position));
+        }else diagnostic('error',r.line,'INVALID_DOCUMENT','Missing or invalid subcircuit wire node numbers');
+        if(r.wireId){
+          const layout=doc.layout.wires[r.wireId];
+          if(r.flags&1)layout.showCurrent=true;
+          if(r.flags&2)layout.showVoltage=true;
+          if(r.flags&4)layout.showBusValue=true;
+          if(r.flags&8)layout.showBusHex=true;
+        }
+        continue;
       }
       if(r.type==='x'){
         const fontSize=Math.max(8,Math.min(300,r.size*scale));
@@ -1104,8 +1432,22 @@
       const [dx,dy]=Geometry.rotateOffset(...originOffset,rotation);
       const pose={x:center.x-dx,y:center.y-dy,rotation,mirror};
       doc.layout.components[id]=pose;
+      const widths=r.pins.map(pinId=>Catalog.pinWidth(r.component,pinId));
+      if(options.ports&&r.kind==='labeledNode'&&numbers?.length)widths[0]=numbers.length;
+      if(options.ports&&r.kind==='ground'&&!numbers)widths[0]=0;
+      if(options.ports&&(numbers?.length??0)!==widths.reduce((sum,width)=>sum+width,0)){
+        diagnostic('error',r.line,'INVALID_DOCUMENT','Subcircuit node count does not match component pins');continue;
+      }
+      let numberOffset=0;
       for(const [index,pinId] of r.pins.entries()) {
-        const from={kind:'pin',componentId:id,pinId},to=junction(posts[index]);
+        const from={kind:'pin',componentId:id,pinId};
+        const width=widths[index];
+        if(options.ports&&!width)continue;
+        const nodes=numbers?.slice(numberOffset,numberOffset+width);
+        // Grouped ROM and parallel-load counter posts are stored MSB first.
+        if(width>1&&['rom','loadCounter'].includes(r.kind))nodes?.reverse();
+        const to=options.ports?numberedJunction(posts[index],nodes):junction(posts[index]);
+        numberOffset+=width;
         const [x,y]=offsets[pinId];
         const [rx,ry]=Geometry.rotateOffset(mirror?-x:x,y,rotation);
         const pin={x:pose.x+rx,y:pose.y+ry},post=doc.layout.junctions[to.junctionId];
@@ -1121,9 +1463,66 @@
         wire(from,to,bends);
       }
     }
+    if(diagnostics.some(d=>d.severity==='error'))return {document:null,diagnostics};
+    const terminals=[];
+    if(options.ports){
+      const union=new Map();
+      function root(ref){
+        const key=Geometry.referenceKey(ref);
+        if(!union.has(key))union.set(key,{parent:null});
+        let node=union.get(key);
+        while(node.parent)node=node.parent;
+        return node;
+      }
+      for(const {from,to} of doc.electrical.wires){
+        const a=root(from),b=root(to);
+        if(a!==b)b.parent=a;
+      }
+      const terminal=nodes=>{
+        const key=nodes.join(' ');
+        if(!numbered.has(key))return numberedJunction({x:0,y:0},nodes);
+        return numbered.get(key).values().next().value;
+      };
+      const labels=new Map();
+      for(const r of records.filter(record=>record.kind==='labeledNode')){
+        const name=r.parameters.name;
+        if(!labels.has(name))labels.set(name,[]);
+        labels.get(name).push({id:r.component.id,nodes:xml.nodeNumbers.get(r.line).join(' ')});
+      }
+      for(const [i,port] of options.ports.entries()){
+        const matching=labels.get(port.label)?.find(label=>label.nodes===port.nodes.join(' ')&&!terminals.includes(label.id));
+        if(matching){
+          doc.electrical.components.find(component=>component.id===matching.id).parameters.scope='hierarchical';
+          terminals.push(matching.id);
+          continue;
+        }
+        const target=terminal(port.nodes),{x,y}=doc.layout.junctions[target.junctionId];
+        let name=port.label;
+        for(let suffix=1;labels.has(name);suffix++)name=`${port.label.slice(0,68)} (${suffix})`;
+        const id=`port-${i}`;
+        labels.set(name,[{id,nodes:port.nodes.join(' ')}]);
+        addInternalComponent(id,'labeledNode',{name,scope:'hierarchical'},x+150,y,'in',target);
+        terminals.push(id);
+      }
+      let splitter=0;
+      for(const [key,refs] of numbered){
+        const nodes=key.split(' ').map(Number);
+        const first=refs.values().next().value,representative=root(first);
+        for(const ref of refs){
+          const group=root(ref);
+          if(group!==representative){wire(first,ref);group.parent=representative;}
+        }
+        const {x,y}=doc.layout.junctions[first.junctionId];
+        if(nodes.length===1&&nodes[0]===0)addInternalComponent('subcircuit-ground','ground',{},x,y,'g',first);
+        if(nodes.length===1)continue;
+        const id=`split-bus-${++splitter}`;
+        addInternalComponent(id,'busSplitter',{bits:nodes.length},x+150,y,'bus',first);
+        for(const [bit,node] of nodes.entries())wire({kind:'pin',componentId:id,pinId:`B${bit}`},terminal([node]));
+      }
+    }
     // Match Falstad's implicit first-source ground rule explicitly, since Wires
     // compiles components to private coordinates rather than original posts.
-    if(!records.some(r=>['ground','voltageRail','variableVoltage','noiseSource','antennaSource'].includes(r.kind))) {
+    if(!options.ports&&!records.some(r=>['ground','voltageRail','variableVoltage','noiseSource','antennaSource'].includes(r.kind))) {
       const source=records.find(r=>r.kind==='voltageSource');
       if(source) {
         const id='implicit-ground';doc.electrical.components.push({id,kind:'ground',modelVersion:1,parameters:{}});
@@ -1133,28 +1532,15 @@
       }
     }
     Scopes.restore(doc,records,scopes,scale,(line,code,message)=>diagnostic('warning',line,code,message));
-    for(const [line,node] of xml?.adjustables??[]){
-      const {attrs:a}=node;
-      const target=records[Number(a.e)];
-      const field=target?.kind==='currentSource'?'current':target?.adjustableVoltage?'waveform.voltage':null;
-      const min=Number(a.mn??1),max=Number(a.mx??1000),step=Number(a.stp??0);
-      const logarithmic=Number(a.log??0)===1;
-      if(!/^\d+$/.test(a.e??'')||!field||Number(a.ei??0)!==0||a.en&&a.en!==(field==='current'?'Current (A)':'Voltage')||
-        Number(a.ss??-1)!==-1||node.children.length||node.text?.trim()||
-        Object.keys(a).some(key=>!['e','ei','en','mn','mx','st','stp','ss','log'].includes(key))||
-        !Number.isFinite(max-min)||min>=max||!Number.isFinite(step)||step<0||
-        ![0,1].includes(Number(a.log??0))||logarithmic&&min<=0||!a.st?.trim()||a.st.length>200||
-        (doc.layout.propertySliders?.length??0)>=1000){
-        diagnostic('warning',line,'UNSUPPORTED_PRESENTATION','Slider target or settings could not be restored');continue;
-      }
-      (doc.layout.propertySliders??=[]).push({
-        id:`falstad-slider-${line}`,componentId:target.component.id,field,label:a.st,min,max,
-        step:step||Math.max(Number.MIN_VALUE,(max-min)/100),...(logarithmic?{logarithmic}:{}),
-      });
-    }
+    restoreAdjustables(doc,records,adjustables,diagnostic);
     try {Document.validate(doc);}catch(error){diagnostic('error',0,'INVALID_DOCUMENT',error.message);return {document:null,diagnostics};}
-    return {document:doc,diagnostics};
+    return {document:doc,diagnostics,...(options.ports?{terminals}:{})};
   }
-  const api=Object.freeze({importText});registry.falstad=api;
+  function builtinSubcircuit(name){
+    const source=builtinModels(),model=source.models.get(name);
+    if(!model)throw new Error(`Unknown preset ${name}`);
+    return importSubcircuit({model,state:[]},source,{remaining:50000,stack:[],legacy:source},{timeStep:5e-6},()=>{});
+  }
+  const api=Object.freeze({importText,builtinSubcircuit});registry.falstad=api;
   if(typeof module==='object'&&module.exports)module.exports=api;
 })();

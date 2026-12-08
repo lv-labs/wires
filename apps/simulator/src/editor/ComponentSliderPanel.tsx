@@ -2,11 +2,10 @@ import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { GripIcon, XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import type { Component, Point } from "./core"
+import type { Point } from "./core"
 import type { SliderItem } from "./SliderList"
 import type { PropertySlider } from "./PropertySliders"
 import { SliderList } from "./SliderList"
-import type { SliderAdjustment, SliderKind } from "./componentSliders"
 
 const orderStorageKey = "circuit-editor.slider-orders.v1"
 
@@ -58,7 +57,6 @@ function clampPosition(card: HTMLDivElement, point: Point): Point {
 
 export function ComponentSliderPanel({
   items,
-  onPropertyPreview,
   onEditPropertySlider,
   onRemovePropertySlider,
   onPlotResponse,
@@ -74,11 +72,6 @@ export function ComponentSliderPanel({
   onClose,
 }: {
   items: SliderItem[]
-  onPropertyPreview: (
-    component: Component,
-    field: string,
-    value: number
-  ) => void
   onEditPropertySlider: (config: PropertySlider) => void
   onRemovePropertySlider: (id: string) => void
   onPlotResponse: (item: SliderItem) => void
@@ -87,8 +80,8 @@ export function ComponentSliderPanel({
   focusOnOpen: boolean
   documentId: string
   persistOrder: boolean
-  adjustment: SliderAdjustment | null
-  onPreview: (kind: SliderKind, id: string, value: number) => void
+  adjustment: { id: string; value: number } | null
+  onPreview: (item: SliderItem, value: number) => void
   onCommit: (id: string, value: number) => void
   onCancelAdjustment: () => void
   onClose: () => void
@@ -259,16 +252,7 @@ export function ComponentSliderPanel({
             key={documentId}
             items={orderedItems}
             adjustment={adjustment}
-            onPreview={(item, value) => {
-              if (item.config)
-                onPropertyPreview(item.component, item.field, value)
-              else
-                onPreview(
-                  item.component.kind as SliderKind,
-                  item.component.id,
-                  value
-                )
-            }}
+            onPreview={onPreview}
             onCommit={onCommit}
             onReorder={reorder}
             onEdit={onEditPropertySlider}

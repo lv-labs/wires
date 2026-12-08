@@ -1,0 +1,11 @@
+<cir f="1" ts="0.000005">
+  <v x="0 96 0 0" maxv="110"/>
+  <r x="0 0 96 0" r="600"/>
+  <r x="96 0 96 96" r="1200"/>
+  <w x="96 96 0 96"/>
+  <g x="0 96 0 112"/>
+  <o en="2" sp="32" f="x2"><p v="0"/></o>
+  <adj e="1" ei="0" en="Resistance (ohms)" mn="100" mx="1100" st="Bias and load" stp="100"/>
+  <adj e="2" ei="0" en="Resistance (ohms)" mn="2200" mx="200" stp="13" ss="0"/>
+  <adj e="0" ei="0" en="Voltage" mn="10" mx="1000" ss="0" log="1"/>
+</cir>

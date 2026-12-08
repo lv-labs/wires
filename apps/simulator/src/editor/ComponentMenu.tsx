@@ -12,6 +12,7 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar"
 import { core } from "./core"
+import type { SubcircuitModel } from "./core"
 import "./menu/legacy-component-menu.js"
 import "./menu/component-menu.js"
 
@@ -120,16 +121,43 @@ export function ComponentMenu({
   position,
   onOpenChange,
   onChoose,
+  subcircuitModels = [],
 }: {
   open: boolean
   position: { x: number; y: number } | null
   onOpenChange: (open: boolean) => void
   onChoose: (tool: string) => void
+  subcircuitModels?: SubcircuitModel[]
 }) {
   const [search, setSearch] = useState("")
   const [searchFocused, setSearchFocused] = useState(false)
   const term = search.trim().toLowerCase()
-  const matching = matchingEntries(entries, term)
+  const available = entries.map((entry) =>
+    entry.label === "Subcircuits" && "children" in entry
+      ? {
+          ...entry,
+          children: [
+            { label: "New Hierarchical Sheet…", legacyClass: "hierarchicalSheet", tool: "hierarchicalSheet", reason: "" },
+            ...entry.children,
+            ...subcircuitModels.map(({ id, parameters }) => ({
+              label: parameters.circuit.title,
+              legacyClass: `subcircuit-model:${id}`,
+              tool: `subcircuit-model:${id}`,
+              reason: "",
+            })),
+          ],
+        }
+      : entry
+  )
+  const labels = {
+    label: "Labels",
+    children: [
+      { label: "Local Label", legacyClass: "localLabel", tool: "localLabel", reason: "" },
+      { label: "Hierarchical Label", legacyClass: "hierarchicalLabel", tool: "hierarchicalLabel", reason: "" },
+      { label: "Global Label", legacyClass: "globalLabel", tool: "globalLabel", reason: "" },
+    ],
+  }
+  const matching = matchingEntries([labels, ...available], term)
   const showProbe = !term || fuzzyMatch("voltage probe", term)
   const firstMatch = term
     ? matching.find((entry) => "tool" in entry && entry.tool)

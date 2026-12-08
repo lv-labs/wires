@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
 import { createServer } from 'vite'
 
 class Storage {
@@ -55,6 +57,60 @@ try {
   assert.deepEqual(await w.readCircuitLink(new URL(url).hash), original, 'Compressed snapshot links preserve Unicode and data')
   assert.equal(await w.readCircuitLink('#unrelated'), null)
   await assert.rejects(w.readCircuitLink('#circuit=v1.invalid'))
+  const {readFalstadCircuitLink}=await server.ssrLoadModule('/src/editor/falstadLink.ts')
+  const {prepareFalstadImport,commitFalstadImport,circuitEditingOptions}=await server.ssrLoadModule('/src/editor/circuitImport.ts')
+  const {core}=await server.ssrLoadModule('/src/editor/core.ts')
+  const source='<cir><r x="0 0 96 0" r="1000"/><x x="0 40 100 40" te="Δ Bias + 2 µV"/></cir>'
+  const lz=runInNewContext(readFileSync(new URL('../../../engine/upstream/war/lz-string.min.js',import.meta.url),'utf8')+'\nLZString')
+  const rawLink=new URL(`https://offline.invalid/?cct=${encodeURIComponent(source)}`)
+  const zipLink=new URL(`https://offline.invalid/?ctz=${lz.compressToEncodedURIComponent(source)}`)
+  const raw=readFalstadCircuitLink(rawLink)
+  const zipped=readFalstadCircuitLink(zipLink)
+  assert.ok(raw.document,JSON.stringify(raw.diagnostics))
+  assert.ok(zipped.document,JSON.stringify(zipped.diagnostics))
+  assert.deepEqual({...zipped.document,id:raw.document.id},raw.document)
+  assert.equal(zipped.document.layout.drawings[0].text,'Δ Bias + 2 µV')
+  assert.equal(readFalstadCircuitLink(new URL('https://offline.invalid/?foo=1')),null)
+  assert.throws(()=>readFalstadCircuitLink(new URL('https://offline.invalid/?ctz=%3F')),/Invalid compressed/)
+  assert.equal(readFalstadCircuitLink(new URL('https://offline.invalid/?cct=invalid')).document,null)
+
+  const fixture = name => readFileSync(new URL(`../../../tools/fixtures/falstad-import/${name}`,import.meta.url),'utf8')
+  for (const name of ['legacy-rc-controls.txt','xml-divider-controls.xml','shared-slider.txt','shared-slider.xml']) {
+    const source = fixture(name)
+    const file = prepareFalstadImport(source)
+    assert.ok(file.document,JSON.stringify(file.diagnostics))
+    for (const query of [`cct=${encodeURIComponent(source)}`,`ctz=${lz.compressToEncodedURIComponent(source)}`]) {
+      const imported = readFalstadCircuitLink(new URL(`https://offline.invalid/?${query}`))
+      assert.ok(imported?.document,JSON.stringify(imported?.diagnostics))
+      assert.deepEqual({...imported.document,id:file.document.id},file.document)
+      assert.deepEqual(imported.diagnostics,file.diagnostics)
+      const destination = core.editing.create(core.document.empty(),()=>{},circuitEditingOptions)
+      commitFalstadImport(imported, destination.replace)
+      const saved = await w.circuitLink(destination.document)
+      const reopened = core.editing.create(await w.readCircuitLink(new URL(saved).hash),()=>{},circuitEditingOptions).document
+      assert.deepEqual(reopened,destination.document)
+    }
+  }
+
+  let workspaceChanges = 0
+  const active = core.editing.create(raw.document,()=>{workspaceChanges++},circuitEditingOptions)
+  const before = active.document
+  const shorted = fixture('shorted-source.txt')
+  assert.ok(core.falstad.importText(shorted).document, 'A shorted source is structurally valid before preflight')
+  const rejected = prepareFalstadImport(shorted)
+  assert.equal(rejected.document,null)
+  assert.ok(rejected.diagnostics.some(({code})=>code==='CIRCUIT_PREFLIGHT'))
+  for (const candidate of [
+    rejected,
+    readFalstadCircuitLink(new URL(`https://offline.invalid/?ctz=${lz.compressToEncodedURIComponent(shorted)}`)),
+    prepareFalstadImport('<cir>\n  <unsupported x="0 0 96 0"/>\n</cir>'),
+  ]) {
+    assert.throws(()=>commitFalstadImport(candidate,active.replace),/Unsupported ideal source\/switch loop|Line 2: Unsupported Falstad XML component/)
+    assert.deepEqual(active.document,before)
+    assert.equal(active.canUndo,false)
+  }
+  assert.equal(workspaceChanges,0)
+  assert.ok(prepareFalstadImport('<cir><x x="0 40 100 40" te="Annotation only"/></cir>').document)
   localStorage.setItem('wires.workspace.v1.circuit.broken', '{bad')
   assert.equal(w.listEntries('circuit').length, 1, 'A damaged entry does not hide other circuits')
   console.log('Circuit workspace: blank tabs, recovery, refresh, duplication, migration, discard, and share links passed')

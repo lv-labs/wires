@@ -4,6 +4,16 @@ import { advanceCurrentPhase, wireDisplayGeometry } from "./wireDisplay"
 import { format } from "./componentValue"
 import { core } from "./core"
 import type { CircuitDocument, Entity, Frame } from "./core"
+
+function busLabel(bits: number[] | undefined, decimal?: boolean, hex?: boolean) {
+  if (!decimal && !hex) return ""
+  if (!bits) return "—"
+  const value = bits.reduce((word, voltage, bit) => voltage > 2.5 ? word + 2 ** bit : word, 0)
+  const labels = []
+  if (decimal) labels.push(String(value | 0))
+  if (hex) labels.push(`0x${value.toString(16).toUpperCase()}`)
+  return labels.join(" · ")
+}
 export const WireLayer = memo(function WireLayer({
   document,
   selection,
@@ -43,7 +53,7 @@ export const WireLayer = memo(function WireLayer({
         width: widths.get(core.geometry.referenceKey(wire.from)) ?? 1,
         points: route.map((point) => `${point.x},${point.y}`).join(" "),
         geometry:
-          display.showVoltage || display.showCurrent
+          display.showVoltage || display.showCurrent || display.showBusValue || display.showBusHex
             ? wireDisplayGeometry(route)
             : null,
       }
@@ -116,7 +126,7 @@ export const WireLayer = memo(function WireLayer({
             : geometry.midpoint.dy * direction >= 0
               ? "↓"
               : "↑"
-        const label = width > 1 ? "" : [
+        const label = width > 1 ? busLabel(signals.buses[id], display.showBusValue, display.showBusHex) : [
           display.showVoltage ? format(value, "V") : "",
           display.showCurrent
             ? Number.isFinite(current)

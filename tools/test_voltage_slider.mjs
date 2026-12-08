@@ -32,11 +32,12 @@ function workerFactory(options){workerCount++;const protocol=CircuitRevisionProt
 const sim=CircuitSimulation.create({workerFactory,batchSteps:1,scheduleTask:(fn,delay)=>{timers.set(++id,{fn,delay});return id;},cancelTask:key=>timers.delete(key)});
 async function solve(){assert.equal(timers.size,1);const [key,t]=timers.entries().next().value;timers.delete(key);t.fn();await tick();}
 await sim.setDocument(d);await solve();let f=sim.getState().frame,time=f.time,charge=f.pinVoltages.cap.a;const epoch=f.runEpoch;
+const alpha=d.simulation.timeStep/(d.electrical.components.find(c=>c.id==='load').parameters.resistance*1e-6);
 for(let i=0;i<50;i++){
  const next=structuredClone(d),voltage=(i%10)/2;next.electrical.components[0].parameters.voltage=voltage;
  const pending=sim.setDocument(next),during=sim.getState();assert.equal(during.frame,null);assert.equal(CircuitSimulation.presentationFrame(during).time,time);await pending;
  assert.equal([...timers.values()][0].delay,0,'Live changes must prompt a solve before the next drag event');await solve();f=sim.getState().frame;
- const expected=(charge+voltage*.01)/1.01;assert.ok(Math.abs(f.pinVoltages.cap.a-expected)<1e-12);assert.ok(Math.abs(f.time-time-d.simulation.timeStep)<1e-14);assert.equal(f.runEpoch,epoch);charge=f.pinVoltages.cap.a;time=f.time;
+ const expected=(charge+voltage*alpha)/(1+alpha);assert.ok(Math.abs(f.pinVoltages.cap.a-expected)<1e-12);assert.ok(Math.abs(f.time-time-d.simulation.timeStep)<1e-14);assert.equal(f.runEpoch,epoch);charge=f.pinVoltages.cap.a;time=f.time;
 }
 assert.equal(workerCount,1);assert.equal(updates,50);await sim.pause();const next=structuredClone(d);next.electrical.components[0].parameters.voltage=4.9;await sim.setDocument(next);assert.equal(timers.size,0);assert.equal(sim.getState().runRequested,false);
 const state=sim.getState();for(const status of ['error','loading','disposed'])assert.equal(CircuitSimulation.presentationFrame({...state,status}),null);assert.equal(CircuitSimulation.presentationFrame({...state,accepted:{...state.accepted,runEpoch:999}}),null);sim.dispose();

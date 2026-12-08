@@ -7,6 +7,37 @@
   const snap = n => Math.round(n / grid) * grid;
   const token = (kind, id) => JSON.stringify([kind, id]);
   const referenceKey = ref => ref.kind === 'pin' ? JSON.stringify(['pin', ref.componentId, ref.pinId]) : JSON.stringify(['junction', ref.junctionId]);
+  const subcircuitElementId = (path, id) => path.length ? '\0subcircuit-element:' + JSON.stringify([...path, id]) : id;
+  const subcircuitPortPrefix='\0subcircuit-port:';
+  const subcircuitPortId=(componentId,pinId)=>subcircuitPortPrefix+JSON.stringify([componentId,pinId]);
+  function readSubcircuitPortId(id){
+    if(!id.startsWith(subcircuitPortPrefix))return null;
+    try {
+      const port=JSON.parse(id.slice(subcircuitPortPrefix.length));
+      return Array.isArray(port)&&port.length===2&&typeof port[0]==='string'&&/^p\d+$/.test(port[1])?port:null;
+    }catch{return null;}
+  }
+  function subcircuitSheet(root, path) {
+    let document = root;
+    const instances = [];
+    let ports = new Map();
+    for (const [depth, id] of path.entries()) {
+      const instance = document.electrical.components.find(c => c.id === id && c.kind === 'subcircuit');
+      if (!instance) return null;
+      const parameters = Catalog.subcircuitParameters(document, instance);
+      const flatId = subcircuitElementId(path.slice(0, depth), id);
+      ports = new Map(parameters.ports.map(({ terminal }, index) => [terminal, subcircuitPortId(flatId, `p${index}`)]));
+      instances.push(instance);
+      document = parameters.circuit;
+    }
+    return { document, instances, componentId: id => ports.get(id) ?? subcircuitElementId(path, id) };
+  }
+
+  function sampleTerminal(component, pinId, componentId = component.id) {
+    return component.kind === 'subcircuit'
+      ? {componentId: subcircuitPortId(componentId, pinId), pinId: 'in'}
+      : {componentId, pinId};
+  }
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const pinCenteredSources = new Set(['antennaSource','amSource','fmSource','noiseSource']);
@@ -101,7 +132,45 @@
     const positive = voltage(probe.positive), negative = probe.reference === 'ground' ? 0 : voltage(probe.negative);
     return Number.isFinite(positive) && Number.isFinite(negative) ? positive - negative : undefined;
   }
-  function scopeChannels(document) {
+  function wireCurrentTarget(document, wireId, widths=busConnections(document).widths) {
+    const wire=document.electrical.wires.find(item=>item.id===wireId);
+    if(!wire)return null;
+    const from=referenceKey(wire.from),to=referenceKey(wire.to);
+    if(from===to||widths.has(from)||widths.has(to))return null;
+    const edges=new Map();
+    for(const item of document.electrical.wires)if(item!==wire){
+      for(const [end,other] of [[item.from,item.to],[item.to,item.from]]){
+        const key=referenceKey(end);
+        if(!edges.has(key))edges.set(key,[]);
+        edges.get(key).push(other);
+      }
+    }
+    const components=new Map(document.electrical.components.map(c=>[c.id,c]));
+    function side(start,opposite){
+      const queue=[start],seen=new Set(),pins=new Map();
+      let known=true;
+      for(let i=0;i<queue.length;i++){
+        const ref=queue[i],key=referenceKey(ref);
+        if(key===opposite)return null; // An ideal loop has no unique branch current.
+        if(seen.has(key))continue;
+        seen.add(key);
+        if(ref.kind==='pin'){
+          const part=components.get(ref.componentId);
+          if(part?.kind==='ground'||widths.has(key))known=false;
+          else if(part?.kind==='subcircuit')pins.set(key,{componentId:subcircuitPortId(ref.componentId,ref.pinId),pinId:'in'});
+          else pins.set(key,{componentId:ref.componentId,pinId:ref.pinId});
+        }
+        for(const other of edges.get(key)??[])queue.push(other);
+      }
+      return {known,terminals:[...pins.keys()].sort().map(key=>pins.get(key))};
+    }
+    const start=side(wire.from,to);
+    if(!start)return null;
+    if(start.known)return {terminals:start.terminals};
+    const end=side(wire.to,from);
+    return end?.known?{terminals:end.terminals,polarity:-1}:null;
+  }
+  function scopeTerminalResolver(document) {
     const resolved = new Map();
     let connections;
     function terminal(start) {
@@ -122,16 +191,122 @@
         for (const other of connections.get(key) || []) queue.push(other);
       }
       pins.sort((a, b) => referenceKey(a) < referenceKey(b) ? -1 : referenceKey(a) > referenceKey(b) ? 1 : 0);
-      const result = pins.length ? { componentId: pins[0].componentId, pinId: pins[0].pinId } : null;
+      const result=pins[0]??null;
       for (const key of seen) resolved.set(key, result);
       return result;
     }
+    return terminal;
+  }
+
+  function busWireTerminal(document, wireId) {
+    const wire = document.electrical.wires.find(item => item.id === wireId);
+    if (!wire) return null;
+    const pin = scopeTerminalResolver(document)(wire.from);
+    const component = pin && document.electrical.components.find(item => item.id === pin.componentId);
+    return component ? sampleTerminal(component, pin.pinId) : null;
+  }
+
+  function scopeChannels(document, compiled) {
+    const terminal = scopeTerminalResolver(document);
+    const rootParts = new Map(document.electrical.components.map(c => [c.id, c]));
+    const rootTerminal = ref => {
+      const pin = terminal(ref);
+      return pin && sampleTerminal(rootParts.get(pin.componentId), pin.pinId);
+    };
     const channels = [], unresolved = [];
+    const sheets = new Map();
+    let widths, mappings, currentTerminals, wires;
     for (const probe of document.probes) {
       if (probe.scope === false) continue;
-      if(probe.kind==='current'){channels.push({...probe,label:probe.label||'Current'});continue;}
+      if (probe.busBit) {
+        const {wireId,bit}=probe.busBit;
+        wires??=new Map(document.electrical.wires.map(wire=>[wire.id,wire]));
+        const wire=wires.get(wireId),positive=wire&&rootTerminal(wire.from);
+        let width;
+        if (compiled && positive) {
+          mappings??=new Map(compiled.mapping.map(entry=>[entry.id,entry]));
+          const entry=mappings.get(positive.componentId);
+          width=entry?.widths?.[entry.pins.indexOf(positive.pinId)];
+        } else if (wire) {
+          widths??=busConnections(document).widths;
+          width=widths.get(referenceKey(wire.from));
+        }
+        if (!positive || !width || width<2 || bit>=width) {unresolved.push(probe.id);continue;}
+        channels.push({...probe,positive:{...positive,bit},negative:null,label:probe.label||`Bus bit ${bit}`});
+        continue;
+      }
+      if (probe.hierarchy) {
+        const { path, sheetId, target } = probe.hierarchy;
+        const key = JSON.stringify(path);
+        if (!sheets.has(key)) {
+          const sheet = subcircuitSheet(document, path);
+          sheets.set(key, sheet && {
+            ...sheet,
+            parts: new Map(sheet.document.electrical.components.map(c => [c.id, c])),
+            terminal: scopeTerminalResolver(sheet.document),
+            widths: busConnections(sheet.document).widths,
+          });
+        }
+        const sheet = sheets.get(key);
+        if (!sheet || sheetId !== sheet.document.id) {
+          unresolved.push(probe.id);
+          continue;
+        }
+        const reference = target.kind === 'wire'
+          ? sheet.document.electrical.wires.find(wire => wire.id === target.wireId)?.from
+          : target;
+        const pin = reference && (reference.kind === 'pin' ? reference : sheet.terminal(reference));
+        const component = pin && sheet.parts.get(pin.componentId);
+        if (!component || !Object.hasOwn(Catalog.componentPins(component), pin.pinId) || sheet.widths.has(referenceKey(pin))) {
+          unresolved.push(probe.id);
+          continue;
+        }
+        const targetPin = sampleTerminal(component, pin.pinId, sheet.componentId(component.id));
+        if (probe.kind === 'current') {
+          if (compiled) currentTerminals ??= new Set(compiled.terminalConnections.map(pin => JSON.stringify([pin.componentId,pin.pinId])));
+          // Ground and labels are ideal net aliases. They do not define an
+          // individual branch current, including an instance's boundary label.
+          if (['ground','labeledNode','subcircuit'].includes(component.kind) ||
+              currentTerminals && !currentTerminals.has(JSON.stringify([targetPin.componentId,targetPin.pinId]))) {
+            unresolved.push(probe.id);
+            continue;
+          }
+          channels.push({...probe,...targetPin,label:probe.label||'Terminal current'});
+        } else {
+          if (compiled) {
+            mappings ??= new Map(compiled.mapping.map(entry => [entry.id,entry]));
+            const entry = mappings.get(targetPin.componentId);
+            const index = entry?.pins.indexOf(targetPin.pinId) ?? -1;
+            if (index<0 || (entry.widths?.[index]??1)!==1) {
+              unresolved.push(probe.id);
+              continue;
+            }
+          }
+          channels.push({...probe,positive:targetPin,negative:null,label:probe.label||'Net voltage'});
+        }
+        continue;
+      }
+      if(['power','resistance','charge'].includes(probe.kind)){
+        channels.push({...probe,label:probe.label||probe.kind[0].toUpperCase()+probe.kind.slice(1)});continue;
+      }
+      if(probe.kind==='current'){
+        if(probe.wireId){
+          widths??=busConnections(document).widths;
+          const target=wireCurrentTarget(document,probe.wireId,widths);
+          if(!target){unresolved.push(probe.id);continue;}
+          channels.push({...probe,...target,polarity:(target.polarity??1)*(probe.polarity??1),label:probe.label||'Wire current'});
+        }else if(probe.pinId){
+          widths??=busConnections(document).widths;
+          if(widths.has(referenceKey({componentId:probe.componentId,pinId:probe.pinId,kind:'pin'}))){unresolved.push(probe.id);continue;}
+          const part=document.electrical.components.find(c=>c.id===probe.componentId);
+          if(part?.kind==='ground'){unresolved.push(probe.id);continue;}
+          const target=part?.kind==='subcircuit'?{componentId:subcircuitPortId(probe.componentId,probe.pinId),pinId:'in'}:{};
+          channels.push({...probe,...target,label:probe.label||'Terminal current'});
+        }else channels.push({...probe,label:probe.label||'Current'});
+        continue;
+      }
       if(probe.kind!=='voltage')continue;
-      const positive = terminal(probe.positive), negative = probe.reference === 'ground' ? null : terminal(probe.negative);
+      const positive = rootTerminal(probe.positive), negative = probe.reference === 'ground' ? null : rootTerminal(probe.negative);
       if (!positive || (probe.reference !== 'ground' && !negative)) { unresolved.push(probe.id); continue; }
       channels.push({ ...probe, id: probe.id, label: probe.label || 'Wire', positive, negative });
     }
@@ -181,15 +356,15 @@
     const drawingScale = definitions[component.kind].drawingScale || 1, sheetScale = grid / 16;
     const points = Object.keys(Catalog.componentPins(component)).map(pinId => pin(document, { kind: 'pin', componentId: component.id, pinId }));
     if(graphic(component.kind)){const b=graphicSize(component);for(const [x,y] of [[-b.width/2,-b.height/2],[b.width/2,-b.height/2],[-b.width/2,b.height/2],[b.width/2,b.height/2]]){const [rx,ry]=rotateOffset(x*(pose.mirror?-1:1),y,pose.rotation);points.push({x:pose.x+rx,y:pose.y+ry});}}
-    if(Catalog.displayChipKind(component.kind)){
+    if(Catalog.displayChipKind(component.kind)||component.kind==='subcircuit'){
       const kind=component.kind;
-      const layout=Catalog.displayChipLayout(kind,component.parameters);
-      const body=bitDisplays.has(kind)?componentHitBox(component):{
+      const layout=kind==='subcircuit'?component.parameters:Catalog.displayChipLayout(kind,component.parameters);
+      const body=bitDisplays.has(kind)||kind==='subcircuit'?componentHitBox(component):{
         x:kind==='ledArray'?50*layout.columns:25*layout.columns,
         y:kind==='ledArray'?50*layout.rows:25*layout.rows,
       };
       for(const x of [-body.x,body.x])for(const y of [-body.y,body.y]){
-        const [rx,ry]=rotateOffset((x+(body.centerX??0))*(pose.mirror?-1:1),y,pose.rotation);
+        const [rx,ry]=rotateOffset((x+(body.centerX??0))*(pose.mirror?-1:1),y+(body.centerY??0),pose.rotation);
         points.push({x:pose.x+rx,y:pose.y+ry});
       }
     }
@@ -234,6 +409,11 @@
     return inside;
   }
   function componentHitBox(c) {
+    if(c.kind==='subcircuit'){
+      const {columns,rows}=c.parameters;
+      const halfPitch=grid*definitions.subcircuit.drawingScale/2;
+      return {x:columns*halfPitch,y:rows*halfPitch,centerX:columns%2?0:halfPitch,centerY:rows%2?0:halfPitch};
+    }
     if(c.kind==='npnDarlington'||c.kind==='pnpDarlington'||c.kind==='unijunction')return {x:75,y:100};
     if(['comparator','opampReal','ota','optocoupler'].includes(c.kind))return {x:115,y:96};
     if(c.kind==='relayCoil'||c.kind==='timeDelayRelay')return {x:65,y:63};
@@ -362,7 +542,7 @@
     }
     return null;
   }
-  const api=Object.freeze({routedWireLeg,componentHitBox,drawingBounds,drawingHit,clone,grid,snap,token,referenceKey,busConnections,same,distance,pin,rotateOffset,placementPose,flipPose,probePoint,probeBounds,probeVoltage,scopeChannels,alignGrid,clean,route,closest,graphicSize,bounds,hit,boxSelection,zoom});
+  const api=Object.freeze({routedWireLeg,componentHitBox,drawingBounds,drawingHit,clone,grid,snap,token,referenceKey,busConnections,busWireTerminal,same,distance,pin,rotateOffset,placementPose,flipPose,probePoint,probeBounds,probeVoltage,scopeChannels,wireCurrentTarget,alignGrid,clean,route,closest,graphicSize,bounds,hit,boxSelection,zoom,subcircuitElementId,subcircuitSheet,subcircuitPortId,readSubcircuitPortId});
 
   registry.geometry=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

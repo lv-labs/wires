@@ -10,14 +10,20 @@ TypeScript; simulation runs locally in your browser.
 Use **File → Import Falstad…** to paste exported text or XML, or **File → Open
 from file…** for Falstad files. The **Circuits** menu follows the pinned Falstad
 submenu layout. The importer restores supported scopes and reports unsupported
-records and settings. See the [import guide](docs/new-simulator/FALSTAD-IMPORT.md)
-and the [active parity plan](docs/new-simulator/PLAN.md).
+records and settings. Live subcircuit inspection follows the running parent
+simulation, and bus bits can be plotted directly in the scope. See the
+[import guide](docs/new-simulator/FALSTAD-IMPORT.md),
+[subcircuit guide](docs/new-simulator/SUBCIRCUITS.md), and the [active parity
+plan](docs/new-simulator/PLAN.md).
 
 ## Files, links and recovery
 
 Every new tab starts with a blank circuit. **Open from file…** imports JSON or
 Falstad circuit files; **Save to file…** downloads a portable JSON snapshot.
-**Open from link…** accepts Wires snapshot links or `go.lv-labs.com` short links.
+**Open from link…** accepts Wires snapshots, `go.lv-labs.com` short links, and
+self-contained Falstad `cct` or `ctz` links. Falstad links decode locally. Saved
+scope probes can target internal signals in a particular subcircuit instance or
+individual bits of grouped wires.
 **Save to link…** creates a compressed snapshot URL; later edits do not change it.
 Hosted shortening is not yet connected.
 

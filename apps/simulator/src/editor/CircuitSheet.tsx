@@ -10,6 +10,8 @@ import {
   useState,
 } from "react"
 import type { PointerEvent } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -42,6 +44,7 @@ import type {
   Orientation,
   Point,
   Target,
+  WireReadout,
 } from "./core"
 import { LedGlowControl } from "./LedGlowControl"
 import { useLedGlow } from "./useLedGlow"
@@ -58,9 +61,11 @@ import {
   defaultDrawingStyle,
   drawingTools,
 } from "./drawings"
-import type { Drawing, DrawingKind, DrawingStyle } from "./core"
+import type { Drawing, DrawingKind, DrawingStyle, ScopeMeasurement } from "./core"
 import { ComponentMenu } from "./ComponentMenu"
 import { FalstadExampleMenu } from "./FalstadExampleMenu"
+import { SubcircuitPlacement } from "./SubcircuitPlacement"
+import { EditorDialog } from "./EditorDialog"
 import { hasSlider } from "./componentSliders"
 import type { SliderAdjustment } from "./componentSliders"
 
@@ -86,7 +91,7 @@ type Gesture =
   | { kind: "pan"; origin: Point; camera: Point }
   | { kind: "box"; origin: Point; prior: Entity[] }
 type Placement =
-  | { kind: "component"; symbol: string; rotation: number; mirror: boolean }
+  | { kind: "component"; symbol: string; rotation: number; mirror: boolean; subcircuit?: Component["parameters"] }
   | { kind: "probe"; id: string; tip: Point }
   | {
       kind: "paste"
@@ -146,6 +151,9 @@ function pasteDocument(
 }
 
 export const CircuitSheet = memo(function CircuitSheet({
+  active = true,
+  clipboard,
+  onCopy,
   document,
   execute,
   undo,
@@ -156,9 +164,14 @@ export const CircuitSheet = memo(function CircuitSheet({
   onToolChange,
   onAddProbe,
   onPlotVoltage,
+  onPlotWireCurrent,
+  onInspectBus,
   onPlotProbe,
   onWireDisplay,
   onEdit,
+  onInspectSubcircuit,
+  onEditSubcircuitModel,
+  onCreateSubcircuit,
   onConfigureSlider,
   onOpenBode,
   onPlotComponent,
@@ -192,6 +205,9 @@ export const CircuitSheet = memo(function CircuitSheet({
   fitRequest,
   onViewportChange,
 }: {
+  active?: boolean
+  clipboard: CircuitDocument | null
+  onCopy: (fragment: CircuitDocument) => void
   document: CircuitDocument
   execute: (c: Command) => unknown
   undo: () => void
@@ -202,16 +218,21 @@ export const CircuitSheet = memo(function CircuitSheet({
   onToolChange: (tool: string) => void
   onAddProbe: (target: Target) => void
   onPlotVoltage: (target: Target) => void
+  onPlotWireCurrent: (wireId: string) => void
+  onInspectBus: (wireId: string) => void
   onPlotProbe: (id: string) => void
   onWireDisplay?: (
     ids: string[],
-    field: "showVoltage" | "showCurrent",
+    field: WireReadout,
     value: boolean
   ) => void
   onConfigureSlider: (id: string) => void
   onOpenBode: () => void
-  onPlotComponent: (id: string, pin?: string) => void
+  onPlotComponent: (id: string, pin?: string, measurement?: "voltage" | ScopeMeasurement) => void
   onEdit: (entity: Entity) => void
+  onInspectSubcircuit: (id: string) => void
+  onEditSubcircuitModel: (id: string) => void
+  onCreateSubcircuit: (name: string, selection: Entity[]) => void
   onToggleComponent: (id: string) => void
   onPressComponent: (id: string) => void
   onReleaseComponent: (id: string) => void
@@ -222,7 +243,7 @@ export const CircuitSheet = memo(function CircuitSheet({
   onExportError?: (message: string) => void
   onShareDocument?: () => void
   onOpenDocument: () => void
-  onImportFalstad?: () => void
+  onImportFalstad?: (definitionsOnly?: boolean) => void
   onNewDocument: () => void
   onLoadExample: (name: string) => void
   onLoadFalstadExample: (file: string, title: string, scopeWarning?: boolean) => void
@@ -236,7 +257,7 @@ export const CircuitSheet = memo(function CircuitSheet({
   onScopeRenderingChange: (rendering: ScopeRendering) => void
   hoveredTrace?: string | null
   onPlaceSlider: () => void
-  sliderPreview: SliderAdjustment | null
+  sliderPreview: SliderAdjustment[] | null
   onNotice: (message: string) => void
   frame?: Frame | null
   fitRequest: number
@@ -275,19 +296,27 @@ export const CircuitSheet = memo(function CircuitSheet({
   }, [crosshairMode])
   const svg = useRef<SVGSVGElement>(null),
     gesture = useRef<Gesture | null>(null)
-  const clipboard = useRef<CircuitDocument | null>(null)
   const [itemMenu, setItemMenu] = useState<{
     x: number
     y: number
     entity: Entity
     target: Target
   } | null>(null)
+  const menuEndpoint = itemMenu?.entity.kind === "wire"
+    ? document.electrical.wires.find(({ id }) => id === itemMenu.entity.id)?.from
+    : itemMenu?.entity.kind === "junction" ? itemMenu.target : undefined
+  const menuWireId = itemMenu?.entity.kind === "wire" ? itemMenu.entity.id : null
+  const menuBusTerminal = useMemo(() => menuWireId ? core.geometry.busWireTerminal(document, menuWireId) : null, [document, menuWireId])
+  const menuBusVoltages = menuBusTerminal && frame?.busVoltages?.[menuBusTerminal.componentId]?.[menuBusTerminal.pinId]
+  const menuBus = (menuEndpoint && (core.geometry.busConnections(document).widths.get(core.geometry.referenceKey(menuEndpoint)) ?? 1) > 1) ||
+    (!!menuBusVoltages && menuBusVoltages.length > 1)
   const [componentMenuOpen, setComponentMenuOpen] = useState(false)
+  const [subcircuitOpen, setSubcircuitOpen] = useState<"sheet" | "subcircuit" | null>(null)
+  const [subcircuitCreation, setSubcircuitCreation] = useState<{ selection: Entity[]; error?: string } | null>(null)
   const [componentMenuPosition, setComponentMenuPosition] =
     useState<Point | null>(null)
   const clientPointer = useRef<Point | null>(null)
   const [placement, setPlacement] = useState<Placement | null>(null)
-  const [hasClipboard, setHasClipboard] = useState(false)
   const lastBodyClick = useRef<{
     id: string
     time: number
@@ -558,10 +587,10 @@ export const CircuitSheet = memo(function CircuitSheet({
     const next = expandSelection(document, selection)
     if (next !== selection) onSelection(next)
   }
-  function copyItems(): boolean {
-    if (gesture.current || route || placement) return false
+  function copyItems(): CircuitDocument | null {
+    if (gesture.current || route || placement) return null
     const chosen = selectForCommand()
-    if (!chosen.length) return false
+    if (!chosen.length) return null
     const fragment = core.editing.copySelection(
       document,
       new Set(chosen.map(({ kind, id }) => core.geometry.token(kind, id)))
@@ -572,14 +601,19 @@ export const CircuitSheet = memo(function CircuitSheet({
       !fragment.electrical.wires.length &&
       !fragment.layout.drawings?.length
     )
-      return false
-    clipboard.current = fragment
-    setHasClipboard(true)
-    return true
+      return null
+    onCopy(fragment)
+    return fragment
   }
   function pasteItems() {
-    const fragment = clipboard.current
-    if (!fragment || gesture.current || route || placement) return
+    if (clipboard) beginPaste(clipboard)
+  }
+  function duplicateItems() {
+    const fragment = copyItems()
+    if (fragment) beginPaste(fragment)
+  }
+  function beginPaste(fragment: CircuitDocument) {
+    if (gesture.current || route || placement) return
     const points = [
       ...Object.values(fragment.layout.components),
       ...Object.values(fragment.layout.junctions),
@@ -798,7 +832,7 @@ export const CircuitSheet = memo(function CircuitSheet({
     onSelection([{ kind: "probe", id }])
     svg.current?.focus()
   }
-  function beginPlacement(symbol: string) {
+  function beginPlacement(symbol: string, subcircuit?: Component["parameters"]) {
     cancel()
     if (pointer.current) setCursor(snapped(world(pointer.current)))
     const reverseOpAmp = symbol === "opampMinusTop"
@@ -807,6 +841,7 @@ export const CircuitSheet = memo(function CircuitSheet({
       symbol,
       rotation: reverseOpAmp ? 180 : 0,
       mirror: reverseOpAmp,
+      subcircuit,
     })
     svg.current?.focus()
   }
@@ -815,7 +850,10 @@ export const CircuitSheet = memo(function CircuitSheet({
     if (
       event.defaultPrevented ||
       event.altKey ||
+      !active ||
       componentMenuOpen ||
+      subcircuitOpen ||
+      subcircuitCreation !== null ||
       itemMenu !== null ||
       !(target instanceof Element) ||
       target.closest("[data-slider-response-dock]")
@@ -935,7 +973,8 @@ export const CircuitSheet = memo(function CircuitSheet({
       if (key === "o") onOpenDocument()
       if (key === "z") changeHistory(event.shiftKey ? redo : undo)
       if (key === "c") copyItems()
-      if (key === "v" || (key === "d" && copyItems())) pasteItems()
+      if (key === "v") pasteItems()
+      if (key === "d") duplicateItems()
       return
     }
 
@@ -1057,6 +1096,7 @@ export const CircuitSheet = memo(function CircuitSheet({
         kind: placement.symbol,
         rotation: placement.rotation,
         mirror: placement.mirror,
+        subcircuit: placement.subcircuit,
         x,
         y,
       })
@@ -1653,7 +1693,9 @@ export const CircuitSheet = memo(function CircuitSheet({
           placement?.kind === "component"
             ? componentDefinition.kind || placement.symbol
             : "",
-        parameters: componentDefinition.parameters,
+        parameters: placement?.kind === "component" && placement.subcircuit
+          ? placement.subcircuit
+          : componentDefinition.parameters,
       }
     : null
   const crosshairWorld = crosshairPointer
@@ -1703,6 +1745,35 @@ export const CircuitSheet = memo(function CircuitSheet({
   }
   return (
     <>
+      {subcircuitCreation && (
+        <EditorDialog title="Create subcircuit" onClose={() => setSubcircuitCreation(null)}>
+          <form className="grid gap-3 text-sm" onSubmit={(event) => {
+            event.preventDefault()
+            try {
+              const name = String(new FormData(event.currentTarget).get("name") ?? "").trim()
+              onCreateSubcircuit(name, subcircuitCreation.selection)
+              setSubcircuitCreation(null)
+              onNotice(`Saved ${name} to Add → Subcircuits`)
+            } catch (cause) {
+              setSubcircuitCreation({ ...subcircuitCreation, error: cause instanceof Error ? cause.message : String(cause) })
+            }
+          }}>
+            <label className="grid gap-1.5">
+              Model name
+              <Input name="name" maxLength={80} required data-primary />
+            </label>
+            <p className="text-muted-foreground">
+              {subcircuitCreation.selection.length ? "Create a model from the selection." : "Create a model from the whole sheet."}{" "}
+              Hierarchical labels become sheet pins. If there are none, eligible legacy labeled nodes become pins.
+            </p>
+            {subcircuitCreation.error && <p role="alert" className="text-destructive">{subcircuitCreation.error}</p>}
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="outline" onClick={() => setSubcircuitCreation(null)}>Cancel</Button>
+              <Button type="submit">Save shared model</Button>
+            </div>
+          </form>
+        </EditorDialog>
+      )}
       {styleOpen && (
         <DrawingProperties
           title="New drawing appearance"
@@ -1744,9 +1815,10 @@ export const CircuitSheet = memo(function CircuitSheet({
               </MenubarItem>
               <MenubarItem onClick={onOpenLink}>Open from link…</MenubarItem>
               {onImportFalstad && (
-                <MenubarItem onClick={onImportFalstad}>
-                  Import Falstad…
-                </MenubarItem>
+                <>
+                  <MenubarItem onClick={() => onImportFalstad()}>Import Falstad…</MenubarItem>
+                  <MenubarItem onClick={() => onImportFalstad(true)}>Import subcircuit models…</MenubarItem>
+                </>
               )}
               <MenubarSeparator />
               <MenubarItem
@@ -1757,6 +1829,10 @@ export const CircuitSheet = memo(function CircuitSheet({
                 <MenubarShortcut>Ctrl/⌘ S</MenubarShortcut>
               </MenubarItem>
               <MenubarItem onClick={onShareDocument}>Save to link…</MenubarItem>
+              <MenubarItem onClick={() => {
+                cancel()
+                setSubcircuitCreation({ selection })
+              }}>Create Subcircuit…</MenubarItem>
               <MenubarItem onClick={() => void saveImage("svg")}>
                 Save to SVG…
               </MenubarItem>
@@ -1823,7 +1899,7 @@ export const CircuitSheet = memo(function CircuitSheet({
               </MenubarItem>
               <MenubarItem
                 aria-keyshortcuts="Control+V Meta+V"
-                disabled={!hasClipboard || !!placement || !!route}
+                disabled={!clipboard || !!placement || !!route}
                 onClick={pasteItems}
               >
                 Paste
@@ -1832,9 +1908,7 @@ export const CircuitSheet = memo(function CircuitSheet({
               <MenubarItem
                 aria-keyshortcuts="Control+D Meta+D"
                 disabled={!selection.length}
-                onClick={() => {
-                  if (copyItems()) pasteItems()
-                }}
+                onClick={duplicateItems}
               >
                 Duplicate
                 <MenubarShortcut>Ctrl/⌘ D</MenubarShortcut>
@@ -2058,6 +2132,7 @@ export const CircuitSheet = memo(function CircuitSheet({
           <ComponentMenu
             open={componentMenuOpen}
             position={componentMenuPosition}
+            subcircuitModels={document.subcircuitModels}
             onOpenChange={(open) => {
               if (open) {
                 cancel()
@@ -2066,6 +2141,26 @@ export const CircuitSheet = memo(function CircuitSheet({
               setComponentMenuOpen(open)
             }}
             onChoose={(choice) => {
+              if (choice.startsWith("subcircuit-preset:")) {
+                const preset = core.falstad.builtinSubcircuit(choice.slice("subcircuit-preset:".length))
+                beginPlacement("subcircuit", preset)
+                setComponentMenuOpen(false)
+                requestAnimationFrame(() => svg.current?.focus())
+                return
+              }
+              if (choice.startsWith("subcircuit-model:")) {
+                const id = choice.slice("subcircuit-model:".length)
+                const model = document.subcircuitModels?.find(model => model.id === id)
+                if (model) beginPlacement("subcircuit", core.document.subcircuitLink(model))
+                setComponentMenuOpen(false)
+                requestAnimationFrame(() => svg.current?.focus())
+                return
+              }
+              if (choice === "subcircuit" || choice === "hierarchicalSheet") {
+                setComponentMenuOpen(false)
+                setSubcircuitOpen(choice === "hierarchicalSheet" ? "sheet" : "subcircuit")
+                return
+              }
               if (
                 choice === "wire" ||
                 choice === "routedWire" ||
@@ -2080,6 +2175,23 @@ export const CircuitSheet = memo(function CircuitSheet({
           />
           <FalstadExampleMenu onOpen={onLoadFalstadExample} />
         </Menubar>
+        {subcircuitOpen && (
+          <SubcircuitPlacement
+            document={document}
+            newSheet={subcircuitOpen === "sheet"}
+            onClose={() => setSubcircuitOpen(null)}
+            onSaveModel={(parameters) => typeof execute({ type: "defineSubcircuit", parameters }) === "string"}
+            onEditModel={(id) => {
+              setSubcircuitOpen(null)
+              onEditSubcircuitModel(id)
+            }}
+            onPlace={(parameters) => {
+              setSubcircuitOpen(null)
+              beginPlacement("subcircuit", parameters)
+              requestAnimationFrame(() => svg.current?.focus())
+            }}
+          />
+        )}
         {tool.startsWith("draw:") && (
           <span role="status" className="text-xs">
             {tool === "draw:polygon"
@@ -2135,9 +2247,12 @@ export const CircuitSheet = memo(function CircuitSheet({
             }
             onClick={() => itemMenu && onEdit(itemMenu.entity)}
           >
-            Edit
+            {itemMenu?.entity.kind === "component" && document.electrical.components.some(({ id, kind }) => id === itemMenu.entity.id && kind === "subcircuit") ? "Edit subcircuit…" : "Edit"}
             <MenubarShortcut>E</MenubarShortcut>
           </MenubarItem>
+          {itemMenu?.entity.kind === "component" && document.electrical.components.some(({ id, kind }) => id === itemMenu.entity.id && kind === "subcircuit") && (
+            <MenubarItem onClick={() => onInspectSubcircuit(itemMenu.entity.id)}>Inspect live</MenubarItem>
+          )}
           <MenubarSeparator />
           <MenubarItem
             aria-keyshortcuts="G"
@@ -2206,9 +2321,7 @@ export const CircuitSheet = memo(function CircuitSheet({
           </MenubarItem>
           <MenubarItem
             aria-keyshortcuts="Control+D Meta+D"
-            onClick={() => {
-              if (copyItems()) pasteItems()
-            }}
+            onClick={duplicateItems}
           >
             Duplicate
             <MenubarShortcut>Ctrl/⌘ D</MenubarShortcut>
@@ -2238,6 +2351,8 @@ export const CircuitSheet = memo(function CircuitSheet({
               )
               if (!component) return null
               const pins = Object.keys(core.catalog.componentPins(component))
+              const widths = core.geometry.busConnections(document).widths
+              const scalarPins = pins.filter((pinId) => !widths.has(core.geometry.referenceKey({ kind: "pin", componentId: component.id, pinId })))
               return (
                 <>
                   <MenubarSeparator />
@@ -2252,11 +2367,38 @@ export const CircuitSheet = memo(function CircuitSheet({
                           null && (
                           <MenubarItem
                             onClick={() =>
-                              onPlotComponent(component.id, "__current")
+                              onPlotComponent(component.id, undefined, "current")
                             }
                           >
                             Current through component
                           </MenubarItem>
+                        )}
+                        {!['ground', 'subcircuit'].includes(component.kind) && (
+                          <MenubarItem onClick={() => onPlotComponent(component.id, undefined, "power")}>
+                            Component power
+                          </MenubarItem>
+                        )}
+                        {['lamp', 'memristor', 'ohmmeter'].includes(component.kind) && (
+                          <MenubarItem onClick={() => onPlotComponent(component.id, undefined, "resistance")}>
+                            Resistance
+                          </MenubarItem>
+                        )}
+                        {['capacitor', 'polarizedCapacitor'].includes(component.kind) && (
+                          <MenubarItem onClick={() => onPlotComponent(component.id, undefined, "charge")}>
+                            Capacitor charge
+                          </MenubarItem>
+                        )}
+                        {!!scalarPins.length && component.kind !== "ground" && (
+                          <MenubarSub>
+                            <MenubarSubTrigger>Terminal current</MenubarSubTrigger>
+                            <MenubarSubContent>
+                              {scalarPins.map((pin) => (
+                                <MenubarItem key={pin} onClick={() => onPlotComponent(component.id, pin, "current")}>
+                                  Into pin {pin}
+                                </MenubarItem>
+                              ))}
+                            </MenubarSubContent>
+                          </MenubarSub>
                         )}
                         {pins.length >= 2 && (
                           <MenubarItem
@@ -2282,7 +2424,11 @@ export const CircuitSheet = memo(function CircuitSheet({
           {itemMenu?.entity.kind === "wire" && onWireDisplay && (
             <>
               <MenubarSeparator />
-              {(["showVoltage", "showCurrent"] as const).map((field) => (
+              {(menuBus ? [
+                ["showBusValue", "Show decimal value"], ["showBusHex", "Show hexadecimal value"],
+              ] as const : [
+                ["showVoltage", "Show voltage"], ["showCurrent", "Show current"],
+              ] as const).map(([field, label]) => (
                 <MenubarCheckboxItem
                   key={field}
                   checked={!!document.layout.wires[itemMenu.entity.id]?.[field]}
@@ -2300,12 +2446,20 @@ export const CircuitSheet = memo(function CircuitSheet({
                     )
                   }
                 >
-                  {field === "showVoltage" ? "Show voltage" : "Show current"}
+                  {label}
                 </MenubarCheckboxItem>
               ))}
             </>
           )}
-          {itemMenu && ["wire", "junction"].includes(itemMenu.entity.kind) && (
+          {itemMenu?.entity.kind === "wire" && !menuBus && (
+            <MenubarItem onClick={() => onPlotWireCurrent(itemMenu.entity.id)}>
+              Add current to scope
+            </MenubarItem>
+          )}
+          {menuWireId && menuBus && (
+            <MenubarItem onClick={() => onInspectBus(menuWireId)}>Inspect bus bits…</MenubarItem>
+          )}
+          {itemMenu && !menuBus && ["wire", "junction"].includes(itemMenu.entity.kind) && (
             <>
               <MenubarSeparator />
               <MenubarItem onClick={() => onAddProbe(itemMenu.target)}>

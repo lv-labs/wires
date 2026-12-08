@@ -1,4 +1,5 @@
-import type { Component } from "./core"
+import type { CircuitDocument, Component, PropertySlider, PropertySliderTarget } from "./core"
+import type { SliderItem } from "./SliderList"
 
 export const componentSliders = {
   variableVoltage: {
@@ -111,4 +112,73 @@ export function logarithmicSliderValue(
     min,
     Math.min(max, min + Math.round((value - min) / step) * step)
   )
+}
+
+export function linkedSliderValue(position: number, target: PropertySliderTarget) {
+  const { min, max, step, logarithmic } = target
+  const value = logarithmic && max < min
+    ? sliderVoltage(1 - position, max, min, true)
+    : sliderVoltage(position, min, max, logarithmic)
+  const stepped = step ? min + Math.round((value - min) / step) * step : value
+  return Math.max(Math.min(min, max), Math.min(Math.max(min, max), stepped))
+}
+
+export function linkedSliderPosition(config: PropertySlider, value: number) {
+  const group = config.linked
+  if (group?.position !== undefined && linkedSliderValue(group.position / 100, { ...config, step: group.step }) === value)
+    return group.position / 100
+  const inferred = config.logarithmic && config.max < config.min
+    ? 1 - sliderPosition(value, config.max, config.min, true)
+    : sliderPosition(value, config.min, config.max, config.logarithmic)
+  return Math.max(0, Math.min(100, Math.trunc(inferred * 100 + 1e-9))) / 100
+}
+
+export function sliderPropertyValue(parameters: Component["parameters"], field: string) {
+  let value: unknown = parameters
+  for (const key of field.split(".")) {
+    if (!value || typeof value !== "object" || !Object.hasOwn(value, key)) return undefined
+    value = (value as Component["parameters"])[key]
+  }
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined
+}
+
+export function sliderChanges(document: CircuitDocument, item: SliderItem, value: number): SliderAdjustment[] {
+  const config = item.config
+  const group = config?.linked
+  const position = Math.round(value * 100) / 100
+  const targets = group && config
+    ? [{ ...config, step: group.step }, ...group.targets].map(target => ({
+        id: target.componentId,
+        field: target.field,
+        value: linkedSliderValue(position, target),
+      }))
+    : [{ id: item.component.id, field: item.field, value }]
+  const components = new Map(document.electrical.components.map(component => [component.id, component]))
+  return targets.flatMap(target => {
+    const component = components.get(target.id)
+    if (!component || sliderPropertyValue(component.parameters, target.field) === undefined) return []
+    return [{
+      ...target,
+      kind: component.kind,
+      value: clampSliderValue(component.kind, target.field, target.value),
+    }]
+  })
+}
+
+export function applySliderChanges(document: CircuitDocument, changes: SliderAdjustment[]) {
+  const components = new Map(document.electrical.components.map(component => [component.id, component]))
+  for (const change of changes) {
+    const component = components.get(change.id)
+    if (component?.kind === change.kind)
+      setProperty(component.parameters, sliderField(change), change.value)
+  }
+}
+
+export function applySliderSetting(document: CircuitDocument, item: SliderItem, value: number) {
+  const changes = sliderChanges(document, item, value)
+  if (!changes.some(({ id, field }) => id === item.component.id && field === item.field))
+    throw new Error("The slider’s property could not be found.")
+  applySliderChanges(document, changes)
+  const group = document.layout.propertySliders?.find(({ id }) => id === item.config?.id)?.linked
+  if (group) group.position = Math.round(value * 100)
 }

@@ -12,8 +12,18 @@ export function scopeSource(document: CircuitDocument, traceId: string | null) {
   const hasMarker = !!document.layout.probes?.[probe.id]
   const key = core.geometry.referenceKey
 
-  if (probe.kind === "current" && probe.componentId) {
+  if (probe.hierarchy) {
+    components.add(probe.hierarchy.path[0])
+  } else if (probe.busBit) {
+    wires.add(probe.busBit.wireId)
+  } else if (probe.wireId) {
+    wires.add(probe.wireId)
+  } else if (probe.kind !== "voltage" && probe.componentId) {
     components.add(probe.componentId)
+    if (probe.pinId) {
+      const terminal = { kind: "pin", componentId: probe.componentId, pinId: probe.pinId } as const
+      terminals.set(key(terminal), terminal)
+    }
   } else if (probe.kind === "voltage") {
     for (const terminal of [
       probe.positive,

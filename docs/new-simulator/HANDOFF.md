@@ -1,12 +1,9 @@
 # Wires handoff
 
 [The parity plan](PLAN.md) tracks full parity with the pinned Falstad component
-catalog and example library. The pinned Circuits menu enables 357 of 367 entries
-and 228 saved files have scope panes. The [import guide](FALSTAD-IMPORT.md)
+catalog and example library. All 367 pinned Circuits menu entries pass worker
+startup and 252 saved files have scope panes. The [import guide](FALSTAD-IMPORT.md)
 describes accepted formats and limitations.
-
-The [next batch](PLAN.md#next-batch) covers nested XML subcircuit definitions and
-instances, including the decoder used by the TD4 examples.
 
 ## Where to work
 
@@ -46,6 +43,8 @@ node tools/generate_falstad_examples.mjs --check --report
 node tools/audit_falstad_import.mjs
 node tools/test_falstad_import.mjs
 node tools/test_falstad_basics.mjs
+node tools/test_falstad_subcircuits.mjs
+node tools/test_adaptive_timestep.mjs
 ```
 
 Run `pnpm examples:generate --report` after a change that affects saved examples.
@@ -54,6 +53,40 @@ channels still resolve. Run `pnpm check` for the full project checks or the
 affected suites independently if an earlier suite fails.
 
 ## Verification checkpoint
+
+The latest `pnpm check` passed 53 computational suites, the React production
+build, server rendering, packaged-worker checks, and 39,067 engine reference
+calls. Browser interaction checks have not been run.
+
+Live subcircuit inspection follows the running parent worker through nested
+instances. The analog divider and digital inverter fixtures each use two copies
+of a shared model with different inputs and a second level of nesting. Tests
+cover per-instance readings, persistent probe targets, continuous parent
+scopes, save/reopen, deleted targets, and adding probes without clearing
+existing samples. Bus-bit inspection reports voltage and logic state and adds
+individual bit traces to the scope. The 74181 ALU and load-counter fixtures
+cover native bit order, save/reopen, undo, clipboard, and unavailable bits after
+width changes.
+
+Scope support includes XY and I–V plots, FFT overlays, additional measurements,
+saved display options, and bus-bit traces. The pinned library contains 26 XY
+plots, 16 I–V plots, four FFT overlays, and ten wire-current traces. Focused
+tests check the diode I–V and Lissajous axes, color and brightness inputs, an
+embedded I–V scope, wire-current polarity through edit and reopen, and a 64 Hz
+FFT tone. The importer restores 22 pinned slider assignments, shared slider
+controls, bus readouts, and self-contained Falstad links through the common
+import path. Subcircuit tests cover definitions-only import from XML and legacy
+text, per-instance logic voltage through a nested inverter, and the LM317 and
+TL431 regulators under representative loads.
+
+The Unijunction Oscillator runs from 50 ps to 5 µs. In a 4–19 ms window, the
+mean period measured at the capacitor's falling 3 V crossings was 718.85 µs
+in Wires and 717.88 µs in pinned Falstad. The capacitor peaks were 5.95937 V
+and 5.95939 V. The two extrema of the base-to-base voltage differed by at most
+0.08 mV. Falstad playback speed was increased for the capture. Startup was
+excluded because Wires uses the saved capacitor initial voltage and Falstad
+resumes its saved running voltage. The test also compares scope timestamps
+and values between one 6,000-step call and a sequence of 73-step batches.
 
 The display pins in 7-Segment LED Decoder, 8-Bit Ripple Counter, Flash ADC and a
 resistor-fed 3 × 2 LED matrix were compared with the pinned Falstad app at
@@ -83,7 +116,8 @@ over 25 ms. The comparison used a fixed 5 µs timestep and matched starting
 conditions of 1 mV across the capacitors and zero inductor current. Focused
 tests cover X/Y voltage tracking, ±1 current gain, live gain edits, the
 inductor simulator's two voltage/current scope pairs and the integrator output
-current trace. Saved wire-current traces remain unavailable in three examples.
+current trace. The integrator also restores its saved wire-current trace and
+measures 50 mA at the input in the focused test.
 
 The nine ordinary relay examples pass worker startup. The relay oscillator and
 flip-flop have focused tests for switching and state retention. A comparison
@@ -97,16 +131,8 @@ scope channels. The square oscillator and a repeatably triggered monostable
 matched the pinned Falstad app's output edge times over 40 ms. The import
 regressions also cover timer placement, saved output, and active-low reset.
 
-The 2026-11-23 audit verified the saved Falstad menu, text/XML import regressions,
-React production build, packaged worker measurements and 39,067 exact engine
-reference calls. The connected-drag package test and SPDT letter-label property
-test pass with their refreshed fixtures.
-
-`pnpm check:core` runs the saved example check first. With refreshed examples,
-the earlier core run stopped at `tools/test_editor_model.mjs` on a rotated pin
-position. Independent execution also found pre-existing failures in
-`test_flip_connections.mjs`, `test_flip_flop_components.mjs`,
-`test_live_reanalysis.mjs`, `test_output_family.mjs`, `test_pin_drag.mjs`,
-`test_switch_properties.mjs`, `test_voltage_slider.mjs`, and
-`test_wire_pin_contacts.mjs`. All nine failures reproduced against the
-pre-cleanup checkout. Those suites remain enabled.
+The saved Falstad library check passes all 367 menu entries across 366 distinct
+files. A short worker run verifies startup; focused fixtures carry the numerical
+comparisons and settings checks described above. Run `pnpm check` after changes
+to reproduce the full computational, build, server-render and packaged-worker
+verification.

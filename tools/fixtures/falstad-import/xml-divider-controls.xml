@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cir f="1" ts="0.00001" ic="10.25" cb="50" pb="50" vr="5" mts="5e-11">
+  <v x="0 128 0 0" f="0" wf="1" fr="100" maxv="2" bias="1" phaseShift="0.5235987755982988"/>
+  <rw x="0 0 96 32" f="2">0,0;96,0;96,32</rw>
+  <r x="96 32 224 32" r="1000"/>
+  <r x="224 32 224 128" r="1000"/>
+  <w x="224 128 0 128"/>
+  <g x="0 128 0 160"/>
+  <x x="0 -48 224 -48" si="16" te="Input &amp;amp; &amp;quot;load&amp;quot; &amp;lt;2 V · Δ Ω"/>
+  <o en="3" sp="16" f="x13" p="0" md="10" x="Divider &amp;amp; load" triggerMode="2" triggerEdge="1" triggerLevel="0.5">
+    <p v="0" sc="4" ms="0.5" mp="-10"/>
+    <p v="3" sc="0.01" ms="0.001"/>
+  </o>
+  <adj e="0" ei="0" en="Max Voltage" mn="0" mx="4" st="Amplitude" stp="0.1"/>
+  <adj e="0" ei="2" en="DC Offset (V)" mn="-2" mx="2" st="Offset" stp="0.1"/>
+  <adj e="0" ei="6" en="Phase Offset (degrees)" mn="-90" mx="90" st="Phase &amp;lt;90°" stp="15"/>
+  <adj e="2" ei="0" en="Resistance (ohms)" mn="100" mx="10000" st="Load &amp;amp; gain" stp="5" log="1"/>
+</cir>

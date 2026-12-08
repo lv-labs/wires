@@ -13,6 +13,7 @@ public class EngineEntryPoint implements EntryPoint {
     private CirSim app;
     private String loadedText;
     private double loadedTimeStep;
+    private double loadedMinTimeStep;
 
     public void onModuleLoad() {
         Locale.localizationMap = new HashMap<String, String>();
@@ -126,7 +127,8 @@ public class EngineEntryPoint implements EntryPoint {
                 boolean nextChipFlags = type.equals("168") ? chipFlags == 2 || chipFlags == 6 : type.equals("196") ? chipFlags == 2 || chipFlags == (2|16384) : chipFlags == 0;
                 if (nextChip && !nextChipFlags)
                     throw new IllegalArgumentException("Unsupported chip flags");
-                if (flags != 0 && !(gate && (flags == 2 || flags == 4 || flags == 6)) && !(passive && (type.equals("169") || type.equals("406")) && flags == 2) && !(nextChip && nextChipFlags) && !(chip && (type.equals("156") ? (flags == 4 || flags == 8192 || flags == 8196) : flags == 8192)) && !(analog && flags >= 0 && flags <= 3) && !(display && flags >= 0 && flags <= (type.equals("M") ? 7 : 3)) && !((type.equals("S") || type.equals("162") || type.equals("z")) && flags == 1) && !(type.equals("T") && flags == 2) && !(fet && (type.equals("f") ? flags >= 0 && flags <= 255 : flags == 1)) && !(capacitor && (flags & ~(capacitorSeries ? 6 : 2)) == 0) && !(type.equals("l") && flags == 2) && !(type.equals("a") && flags == 8) && !(voltage && flags == 4 && fields[6].equals("5")))
+                boolean flipFlopFlags = (flags & ~(8192 | 2 | 4 | (type.equals("193") ? 0 : 8))) == 0;
+                if (flags != 0 && !(gate && (flags == 2 || flags == 4 || flags == 6)) && !(passive && (type.equals("169") || type.equals("406")) && flags == 2) && !(nextChip && nextChipFlags) && !(chip && flipFlopFlags) && !(analog && flags >= 0 && flags <= 3) && !(display && flags >= 0 && flags <= (type.equals("M") ? 7 : 3)) && !((type.equals("S") || type.equals("162") || type.equals("z")) && flags == 1) && !(type.equals("T") && flags == 2) && !(fet && (type.equals("f") ? flags >= 0 && flags <= 255 : flags == 1)) && !(capacitor && (flags & ~(capacitorSeries ? 6 : 2)) == 0) && !(type.equals("l") && flags == 2) && !(type.equals("a") && flags == 8) && !(voltage && flags == 4 && fields[6].equals("5")))
                     throw new IllegalArgumentException("Unsupported flags");
                 for (int i = 6; i < fields.length; i++)
                     if (!(type.equals("406") && i == 8) && !(type.equals("416") && i == 7) && !((type.equals("s") || type.equals("S") || type.equals("429")) && i == 7) && !(type.equals("L") && i == 7) && !(type.equals("174") && i == 8) && !finite(Double.parseDouble(fields[i])))
@@ -339,26 +341,36 @@ public class EngineEntryPoint implements EntryPoint {
         return elements;
     }
 
-    void load(String text, double timeStep) {
+    private void configureTimeStep(double max, double min, boolean reset) {
+        app.sim.maxTimeStep = max;
+        app.sim.minTimeStep = min == 0 ? max : min;
+        app.sim.adjustTimeStep = min != 0;
+        if (reset || min == 0) {
+            app.sim.timeStep = max;
+            app.sim.resetStepAdaptation();
+        }
+    }
+
+    void load(String text, double timeStep, double minTimeStep) {
         Vector<CircuitElm> elements=parse(text,timeStep);
         app.elmList = elements;
         app.sim.resetTime();
         app.sim.matrices = null;
-        app.sim.maxTimeStep = app.sim.minTimeStep = app.sim.timeStep = timeStep;
+        configureTimeStep(timeStep, minTimeStep, true);
         // Delay buffers must use this document's timestep, not the previously loaded circuit's.
         for (CircuitElm element : elements)
             if (element instanceof TransLineElm) element.reset();
         for (CircuitElm element : elements) initializeElement(element);
-        app.sim.adjustTimeStep = false;
         app.sim.lastIterTime = 0;
         app.sim.analyzeCircuit();
         app.sim.preStampAndStampCircuit();
         loadedText = text;
         loadedTimeStep = timeStep;
+        loadedMinTimeStep = minTimeStep;
         checkStopped();
     }
 
-    void updateCircuit(String text,double timeStep,JavaScriptObject retained){
+    void updateCircuit(String text,double timeStep,JavaScriptObject retained,double minTimeStep){
         if(loadedText==null)throw new IllegalArgumentException("Load a circuit first");
         Vector<CircuitElm> next=parse(text,timeStep),previous=app.elmList;
         int count=retainedCount(retained);
@@ -382,10 +394,10 @@ public class EngineEntryPoint implements EntryPoint {
         for(int i=0;i<next.size();i++)if(!seenNew[i])initializeElement(next.get(i));
         app.elmList=next;
         EngineLinkedRelaySupport.resetContactPositions(next);
-        app.sim.maxTimeStep=app.sim.minTimeStep=app.sim.timeStep=timeStep;
+        configureTimeStep(timeStep, minTimeStep, timeStep != loadedTimeStep || minTimeStep != loadedMinTimeStep);
         if(timeStep!=loadedTimeStep)for(CircuitElm elm:next)if(elm instanceof TransLineElm)elm.reset();
         app.sim.analyzeCircuit();app.sim.preStampAndStampCircuit();
-        loadedText=text;loadedTimeStep=timeStep;checkStopped();
+        loadedText=text;loadedTimeStep=timeStep;loadedMinTimeStep=minTimeStep;checkStopped();
     }
     private static void initializeElement(CircuitElm element) {
         EngineSourceSupport.initialize(element);
@@ -402,12 +414,12 @@ public class EngineEntryPoint implements EntryPoint {
     void reset() {
         if (loadedText == null)
             throw new IllegalStateException("Load a circuit first");
-        load(loadedText, loadedTimeStep);
+        load(loadedText, loadedTimeStep, loadedMinTimeStep);
     }
 
-    void resetKeepingMemory(String text, double timeStep) {
+    void resetKeepingMemory(String text, double timeStep, double minTimeStep) {
         Vector<CircuitElm> previous=app.elmList;
-        load(text,timeStep);
+        load(text,timeStep,minTimeStep);
         EngineLogicMemorySupport.restoreRam(previous,app.elmList);
     }
 
@@ -590,6 +602,27 @@ public class EngineEntryPoint implements EntryPoint {
         }
         var read = targets.map(function(target) {
             values.push([]);
+            if (target.measurement !== undefined) {
+                var measured = element(target.measurement), measurement = target.value;
+                if (measurement !== 2 && measurement !== 7 && measurement !== 8)
+                    throw new Error("Invalid scope measurement");
+                if (measured.@com.lushprojects.circuitjs1.client.CircuitElm::isWireEquivalent()())
+                    delayWireCurrents = false;
+                return function() {
+                    return measured.@com.lushprojects.circuitjs1.client.CircuitElm::getScopeValue(I)(measurement);
+                };
+            }
+            if (target.currents !== undefined) {
+                var branches = target.currents.map(element), polarity = target.sign;
+                if (polarity !== 1 && polarity !== -1) throw new Error("Invalid sample current sign");
+                if (branches.length) delayWireCurrents = false;
+                return function() {
+                    var current = 0;
+                    for (var i = 0; i < branches.length; i++)
+                        current += branches[i].@com.lushprojects.circuitjs1.client.CircuitElm::getCurrent()();
+                    return polarity * current;
+                };
+            }
             if (target.current !== undefined) {
                 var elm = element(target.current), sign = target.sign;
                 if (sign !== 1 && sign !== -1) throw new Error("Invalid sample current sign");
@@ -607,7 +640,7 @@ public class EngineEntryPoint implements EntryPoint {
             if (read.length) times.push(Math.max(0, t - dt));
             for (var j = 0; j < read.length; j++) {
                 var value = read[j]();
-                if (!isFinite(value)) throw new Error("Invalid scope sample voltage");
+                if (!isFinite(value)) throw new Error("Invalid scope sample");
                 values[j].push(value);
             }
         }
@@ -618,6 +651,12 @@ public class EngineEntryPoint implements EntryPoint {
 
     private native void publish() /*-{
         var that = this;
+        function minimumTimestep(min, max) {
+            if (min === undefined) return 0;
+            if (!Number.isFinite(min) || min <= 0 || min > max)
+                throw new Error('Minimum timestep must be positive and no greater than the maximum timestep');
+            return min;
+        }
         $wnd.CircuitEngine = {
             readCapture: $entry(function(id){if(!Number.isInteger(id))throw new Error('Expected integer recorder ID');return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::readCapture(I)(id);}),
             setVariableVoltage: $entry(function(id,voltage){if(!Number.isInteger(id)||typeof voltage!=='number'||!isFinite(voltage))throw new Error('Invalid variable source update');that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::setVariableVoltage(ID)(id,voltage);return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();}),
@@ -631,8 +670,8 @@ public class EngineEntryPoint implements EntryPoint {
                     throw new Error('Invalid source frequency update');
                 return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::setSourceFrequency(ID)(id, frequency);
             }),
-            load: $entry(function(text, dt) {
-                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::load(Ljava/lang/String;D)(text, dt);
+            load: $entry(function(text, dt, min) {
+                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::load(Ljava/lang/String;DD)(text, dt, minimumTimestep(min, dt));
                 return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();
             }),
             step: $entry(function(count) {
@@ -647,15 +686,15 @@ public class EngineEntryPoint implements EntryPoint {
                 return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::stepSampled(ILcom/google/gwt/core/client/JavaScriptObject;Lcom/google/gwt/core/client/JavaScriptObject;)(count, targets, ramp || null);
             }),
             supportsVoltageRamp: true,
-            resetKeepingMemory: $entry(function(text, dt) {
-                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::resetKeepingMemory(Ljava/lang/String;D)(text, dt);
+            resetKeepingMemory: $entry(function(text, dt, min) {
+                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::resetKeepingMemory(Ljava/lang/String;DD)(text, dt, minimumTimestep(min, dt));
             }),
             reset: $entry(function() {
                 that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::reset()();
                 return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();
             }),
-            updateCircuit: $entry(function(text,dt,retained) {
-                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::updateCircuit(Ljava/lang/String;DLcom/google/gwt/core/client/JavaScriptObject;)(text,dt,retained);
+            updateCircuit: $entry(function(text,dt,retained,min) {
+                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::updateCircuit(Ljava/lang/String;DLcom/google/gwt/core/client/JavaScriptObject;D)(text,dt,retained,minimumTimestep(min, dt));
                 return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();
             }),
             setContact: $entry(function(id, position) {

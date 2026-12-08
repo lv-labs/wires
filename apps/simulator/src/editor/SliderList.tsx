@@ -5,11 +5,9 @@ import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
 import {
   logarithmicSliderValue,
-  sliderField,
   sliderPosition,
   sliderVoltage,
 } from "./componentSliders"
-import type { SliderAdjustment } from "./componentSliders"
 import type { Component } from "./core"
 import type { PropertySlider } from "./PropertySliders"
 
@@ -46,7 +44,7 @@ export function SliderList({
   onPlot,
 }: {
   items: SliderItem[]
-  adjustment: SliderAdjustment | null
+  adjustment: { id: string; value: number } | null
   onPreview: (item: SliderItem, value: number) => void
   onCommit: (id: string, value: number) => void
   onReorder: (id: string, index: number) => void
@@ -166,8 +164,6 @@ export function SliderList({
         {items.map((item, index) => {
           const {
             id,
-            component,
-            field,
             min,
             max,
             step,
@@ -178,11 +174,10 @@ export function SliderList({
           const value =
             thumb?.id === id
               ? thumb.value
-              : adjustment?.id === component.id &&
-                  sliderField(adjustment) === field
+              : adjustment?.id === id
                 ? adjustment.value
                 : item.value
-          const logarithmic = config?.logarithmic === true && min > 0
+          const logarithmic = !config?.linked && config?.logarithmic === true && min > 0
           const valueAt = (position: number) =>
             logarithmic
               ? logarithmicSliderValue(position, min, max, step)
@@ -264,6 +259,7 @@ export function SliderList({
                   <GripVerticalIcon aria-hidden="true" />
                 </Button>
                 <span className="min-w-0 flex-1 truncate">{label}</span>
+                {!!config?.linked?.targets.length && <span className="text-xs text-muted-foreground">{config.linked.targets.length + 1} properties</span>}
                 <output className="shrink-0 tabular-nums">
                   {displayValue(value)}
                 </output>
@@ -279,7 +275,7 @@ export function SliderList({
                 </Button>
                 {config && (
                   <>
-                    <Button
+                    {!config.linked && <Button
                       type="button"
                       size="icon-xs"
                       variant="ghost"
@@ -287,7 +283,7 @@ export function SliderList({
                       onClick={() => onEdit(config)}
                     >
                       <PencilIcon aria-hidden="true" />
-                    </Button>
+                    </Button>}
                     <Button
                       type="button"
                       size="icon-xs"
@@ -314,9 +310,7 @@ export function SliderList({
                 }
                 disabled={
                   !!drop ||
-                  (!!adjustment &&
-                    (adjustment.id !== component.id ||
-                      sliderField(adjustment) !== field))
+                  (!!adjustment && adjustment.id !== id)
                 }
                 onKeyDownCapture={(event) => {
                   if (
@@ -341,7 +335,7 @@ export function SliderList({
                     Math.min(max, value + direction * step)
                   )
                   onPreview(item, next)
-                  onCommit(component.id, next)
+                  onCommit(id, next)
                 }}
                 getAriaLabel={() => label}
                 getAriaValueText={(_, value) => displayValue(valueAt(value))}
@@ -354,7 +348,7 @@ export function SliderList({
                 onValueCommitted={(next) => {
                   setThumb(null)
                   if (typeof next === "number")
-                    onCommit(component.id, valueAt(next))
+                    onCommit(id, valueAt(next))
                 }}
                 className="py-1"
               />

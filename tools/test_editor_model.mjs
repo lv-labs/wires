@@ -18,7 +18,7 @@ const camera={x:80,y:-45,scale:.7},cursor={x:344,y:270},changed=M.zoom(camera,cu
 for(const axis of ['x','y'])assert.ok(Math.abs((cursor[axis]-camera[axis])/camera.scale-(cursor[axis]-changed[axis])/changed.scale)<1e-9);
 assert.equal(M.zoom(camera,cursor,100).scale,1.28);assert.equal(M.zoom(camera,cursor,.001).scale,.064);
 // Placement and quarter-turn/reflection pin geometry use the current authored catalog.
-for(const [kind,definition] of Object.entries(M.definitions))for(const rotation of [0,90,180,270])for(const mirror of [false,true]){
+for(const kind of Object.keys(M.definitions).filter(kind=>Object.hasOwn(M.placementDefinitions,kind)))for(const rotation of [0,90,180,270])for(const mirror of [false,true]){
  const editor=M.create(M.empty()),id=editor.addComponent(kind,500,500,rotation,mirror),d=editor.document;
  const pose=d.layout.components[id],angle=rotation*Math.PI/180;
  for(const [pinId,[x,y]] of Object.entries(catalog.componentPins(d.electrical.components[0]))){

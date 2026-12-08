@@ -4,10 +4,9 @@ import type { CircuitDocument, Command, Run, RunState } from "./core"
 import { defaultSimulationSpeed, simulationPacing } from "./simulationSpeed"
 import { simulationWorkerFactory } from "./simulationWorker"
 import { splitLegacyProbes } from "./voltageProbes"
+import { circuitEditingOptions } from "./circuitImport"
 
 import { startWorkspace, rememberDraft, writeEntry } from "./circuitWorkspace"
-
-const editingOptions = { wireSections: true, componentReferences: false }
 
 export function useCircuitSession(
   initialDocument = core.document.empty(),
@@ -26,18 +25,18 @@ export function useCircuitSession(
       return core.editing.create(
         splitLegacyProbes(core.document.validate(workspace.document)),
         () => {},
-        editingOptions
+        circuitEditingOptions
       ).document
     } catch {
       return core.editing.create(
         splitLegacyProbes(initialDocument),
         () => {},
-        editingOptions
+        circuitEditingOptions
       ).document
     }
   })
   const [session] = useState(() =>
-    core.editing.create(document, setDocument, editingOptions)
+    core.editing.create(document, setDocument, circuitEditingOptions)
   )
   const [simulation, setSimulation] = useState<RunState>({ status: "loading" })
   const [simulationSpeed, setSimulationSpeed] = useState(defaultSimulationSpeed)
@@ -50,6 +49,7 @@ export function useCircuitSession(
     scope.window(0.002, { typed: true })
   )
   const scopeSpan = useRef(0.2)
+  const [unresolvedTraces, setUnresolvedTraces] = useState<string[]>([])
   const [error, setError] = useState("")
   const [savedLocally, setSavedLocally] = useState<boolean | null>(null)
   const run = useRef<Run | null>(null)
@@ -123,19 +123,17 @@ export function useCircuitSession(
   }, [scope, simulationSpeed])
   useEffect(() => {
     let current = true
-    const channels = core.geometry.scopeChannels(document).channels.slice(0, 32)
-    scope.setChannels(channels)
-    setScopeData(scope.window(scopeSpan.current, { typed: true }))
     const coordinator = run.current
-    coordinator?.setSampleChannels(
-      channels.map(({ id, kind, componentId, positive, negative, polarity }) =>
-        kind === "current"
-          ? { id, kind, componentId, ...(polarity !== undefined ? { polarity } : {}) }
-          : { id, positive, negative }
-      )
-    )
     void coordinator
-      ?.setDocument(document)
+      ?.setDocument(document, {
+        sampleChannelsFor: (compiled) => {
+          const { channels, unresolved } = core.geometry.scopeChannels(document, compiled ?? undefined)
+          setUnresolvedTraces(unresolved)
+          const descriptors = scope.setChannels(channels.slice(0, 32), { preserveHistory: true })
+          setScopeData(scope.window(scopeSpan.current, { typed: true }))
+          return descriptors
+        },
+      })
       .then((result) => {
         if (
           current &&
@@ -208,6 +206,7 @@ export function useCircuitSession(
     error,
     savedLocally,
     scopeData,
+    unresolvedTraces,
     setScopeTime,
     clearScope,
   }

@@ -13,17 +13,20 @@ import { Button } from "@/components/ui/button"
 import { core } from "./core"
 import type { TracePatch } from "./ScopeContextMenu"
 import { ScopeScaleMenu } from "./ScopeScaleMenu"
-import { timeDivisions, valueDivisions } from "./scopeScales"
+import { ScopeSpectrumPlot } from "./ScopeSpectrumPlot"
+import { minimumValueDivision, timeDivisions, valueDivisions } from "./scopeScales"
 import { minimumScopeHeight } from "./scopeDock"
 import {
   formatScope,
   scopeMeasurements,
+  scopeReadouts,
   traceDisplay,
   scopeSampleIndex,
   scopeColumnPath,
   scopePath,
   scopePathScale,
   scopeTimeRuler,
+  scopeUnit,
   updateAutoRange,
 } from "./scopeDisplay"
 import type { ScopeRendering } from "./scopeDisplay"
@@ -46,6 +49,8 @@ export function ScopePane({
   start,
   end,
   timeDivision,
+  spectrum,
+  display,
   trigger,
   triggered,
   onTrigger,
@@ -72,6 +77,8 @@ export function ScopePane({
   triggered?: boolean
   onTrigger: (trigger: NonNullable<ScopePaneLayout["trigger"]>) => void
   timeDivision: number
+  spectrum?: ScopePaneLayout["spectrum"]
+  display?: ScopePaneLayout["display"]
   cursor: number | null
   liveFraction?: number
   onHold: (fraction: number | null) => void
@@ -107,6 +114,7 @@ export function ScopePane({
     bottom = height - (hideUi ? 4 : 28)
   const plotWidth = Math.max(1, right - left),
     plotHeight = bottom - top
+  const divisions = display?.divisions ?? 8
   const visible = channels
   const rawMappings = useMemo(
     () => new Map(channels.map((trace) => [trace.id, traceDisplay(trace)])),
@@ -128,7 +136,7 @@ export function ScopePane({
     for (const trace of channels) {
       if (!trace.showRms) continue
       const { rms } = scopeMeasurements(trace.values, visibleCount)
-      const unit = trace.kind === "current" ? "A" : "V"
+      const unit = scopeUnit(trace.kind)
       readings.set(trace.id, formatScope(rms, unit))
     }
     return readings
@@ -139,12 +147,12 @@ export function ScopePane({
     const ranges = new Map<string, ReturnType<typeof updateAutoRange>>()
     let scaleChanged = false
     for (const trace of channels) {
-      const display = rawMappings.get(trace.id)!
+      const mapping = rawMappings.get(trace.id)!
       if (sampleTime === undefined || !trace.values.length) continue
-      if (Number.isFinite(trace.scale) && trace.scale! > 0) continue
+      if (display?.fitRange || Number.isFinite(trace.scale) && trace.scale! > 0) continue
       const range = updateAutoRange(
         previous.get(trace.id),
-        display,
+        mapping,
         trace.coupling,
         sampleTime,
         now
@@ -157,16 +165,19 @@ export function ScopePane({
       setAutoScales(
         new Map([...ranges].map(([id, range]) => [id, range.scale]))
       )
-  }, [channels, rawMappings, sampleTime])
+  }, [channels, rawMappings, sampleTime, display?.fitRange])
   const mappings = useMemo(
     () =>
-      new Map(
-        [...rawMappings].map(([id, mapping]) => [
-          id,
-          { ...mapping, scale: autoScales.get(id) ?? mapping.scale },
-        ])
-      ),
-    [autoScales, rawMappings]
+      new Map(channels.map((trace) => {
+        const mapping = rawMappings.get(trace.id)!
+        const { min, max } = trace
+        if (display?.fitRange && !trace.scale && min !== null && max !== null && max > min) {
+          const scale = Math.max(minimumValueDivision, (max - min) * 1.1 / divisions)
+          return [trace.id, { ...mapping, mean: (max + min) / 2, scale }]
+        }
+        return [trace.id, { ...mapping, scale: autoScales.get(trace.id) ?? mapping.scale }]
+      })),
+    [autoScales, rawMappings, channels, display?.fitRange, divisions]
   )
   useLayoutEffect(() => {
     onDisplayScales(
@@ -179,10 +190,18 @@ export function ScopePane({
   const axisLabel = (division: number) =>
     axisMapping
       ? formatScope(
-          (division - axisMapping.offset) * axisMapping.scale,
+          (division - axisMapping.offset) * axisMapping.scale +
+            (display?.fitRange && !axis.scale && axis.max !== axis.min ? axisMapping.mean : 0),
           axisMapping.unit
         )
       : ""
+  const readings = useMemo(() => {
+    if (!display || hideUi || !axis || !axisMapping) return []
+    const rows = scopeReadouts(display, times, axis.values, visibleCount, axisMapping.unit)
+    if (display.source) rows.unshift(axis.label)
+    if (display.scales) rows.push(`${formatScope(timeDivision, "s")}/div · ${formatScope(axisMapping.scale, axisMapping.unit)}/div`)
+    return rows
+  }, [axis, axisMapping, display, hideUi, timeDivision, times, visibleCount])
   const x = useCallback(
     (time: number) =>
       left + ((time - start) / Math.max(end - start, 1e-12)) * plotWidth,
@@ -192,9 +211,9 @@ export function ScopePane({
     (value: number) =>
       Math.max(
         top - 2,
-        Math.min(bottom + 2, top + plotHeight / 2 - (value / 8) * plotHeight)
+        Math.min(bottom + 2, top + plotHeight / 2 - (value / divisions) * plotHeight)
       ),
-    [top, bottom, plotHeight]
+    [top, bottom, plotHeight, divisions]
   )
   const cursorIndex = cursor === null ? -1 : scopeSampleIndex(times, cursor)
   const changeTimePreset = useCallback(
@@ -247,7 +266,7 @@ export function ScopePane({
           columns
         )
         const pointY = (value: number) => y(displayValue(value))
-        const last = points.at(-1)
+        const last = Number.isFinite(points.at(-1)?.[1]) ? points.at(-1) : undefined
         return {
           channel,
           endX: last && x(last[0]),
@@ -379,10 +398,7 @@ export function ScopePane({
                             })
                         }}
                       />{" "}
-                      {channels.find((c) => c.id === trigger?.source)?.kind ===
-                      "current"
-                        ? "A"
-                        : "V"}
+                      {scopeUnit(channels.find((c) => c.id === trigger?.source)?.kind)}
                     </label>
                   </div>
                 </details>
@@ -497,17 +513,17 @@ export function ScopePane({
                   </g>
                 )
               })}
-              {Array.from({ length: 9 }, (_, i) => {
-                const gy = top + (plotHeight * i) / 8
+              {Array.from({ length: divisions + 1 }, (_, i) => {
+                const gy = top + (plotHeight * i) / divisions
                 return (
                   <g key={`y-${i}`}>
                     <path
                       d={`M${left} ${gy}H${right}`}
                       stroke={
-                        i === 4 ? "var(--muted-foreground)" : "var(--border)"
+                        i === divisions / 2 ? "var(--muted-foreground)" : "var(--border)"
                       }
                     />
-                    {i % 2 === 0 && (
+                    {i % Math.max(1, Math.ceil(divisions / 5)) === 0 && (
                       <text
                         x={left - 8}
                         y={gy + 4}
@@ -515,7 +531,7 @@ export function ScopePane({
                         textAnchor="end"
                         fontSize={10}
                       >
-                        {axisLabel(4 - i)}
+                        {axisLabel(divisions / 2 - i)}
                       </text>
                     )}
                   </g>
@@ -540,6 +556,17 @@ export function ScopePane({
             )}
           </defs>
           <g clipPath={`url(#${plotId}-clip)`}>
+            {(spectrum?.enabled || spectrum?.phase) && (
+              <ScopeSpectrumPlot times={times} channels={channels} settings={spectrum}
+                left={left} top={top} width={plotWidth} height={plotHeight} hideUi={hideUi} />
+            )}
+            {readings.map((reading, index) => (
+              <text key={index} x={left + 5} y={top + (cursorIndex >= 0 ? 32 : 16) + 12 * index}
+                fill="var(--foreground)" stroke="var(--background)" strokeWidth={3}
+                paintOrder="stroke" fontSize={10} pointerEvents="none">
+                {reading}
+              </text>
+            ))}
             {paths.map(({ channel, endX, endY, d }, index) => (
               <g key={channel.id}>
                 {d && (

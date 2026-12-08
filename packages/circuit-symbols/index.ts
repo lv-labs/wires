@@ -5,6 +5,7 @@ export { Symbol as text } from "./src/text";
 export { Symbol as box } from "./src/box";
 export { Symbol as line } from "./src/line";
 export { Symbol as labeledNode } from "./src/labeledNode";
+export { Symbol as subcircuit } from "./src/subcircuit";
 export { Symbol as voltmeter } from "./src/voltmeter";
 export { Symbol as ohmmeter } from "./src/ohmmeter";
 export { Symbol as ammeter } from "./src/ammeter";

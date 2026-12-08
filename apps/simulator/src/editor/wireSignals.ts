@@ -15,6 +15,7 @@ export function wireSignals(document: CircuitDocument, frame?: Frame | null) {
       injection: number
       known: boolean
       voltage?: number
+      bus?: number[]
     }
   >()
   const edges = new Map<string, { from: string; to: string }>()
@@ -39,6 +40,7 @@ export function wireSignals(document: CircuitDocument, frame?: Frame | null) {
           ref.kind === "pin"
             ? frame?.pinVoltages[ref.componentId]?.[ref.pinId]
             : undefined,
+        bus: ref.kind === "pin" ? frame?.busVoltages?.[ref.componentId]?.[ref.pinId] : undefined,
       })
     }
     return nodes.get(id)!
@@ -49,19 +51,22 @@ export function wireSignals(document: CircuitDocument, frame?: Frame | null) {
     node(wire.to).edges.add(wire.id)
   }
   const voltages: Record<string, number> = {},
-    currents: Record<string, number> = {}
+    currents: Record<string, number> = {},
+    buses: Record<string, number[]> = {}
   const visited = new Set<string>()
   for (const start of nodes.keys()) {
     if (visited.has(start)) continue
     const queue = [start],
       wires = new Set<string>()
     let voltage: number | undefined
+    let bus: number[] | undefined
     for (let i = 0; i < queue.length; i++) {
       const id = queue[i]
       if (visited.has(id)) continue
       visited.add(id)
       const n = nodes.get(id)!
       if (Number.isFinite(n.voltage)) voltage = n.voltage
+      if (n.bus?.every(Number.isFinite)) bus = n.bus
       for (const edge of n.edges) {
         wires.add(edge)
         const e = edges.get(edge)!
@@ -70,6 +75,7 @@ export function wireSignals(document: CircuitDocument, frame?: Frame | null) {
     }
     if (voltage !== undefined)
       for (const wire of wires) voltages[wire] = voltage
+    if (bus) for (const wire of wires) buses[wire] = bus
   }
   const queue = [...nodes.keys()].filter(
     (id) => nodes.get(id)!.edges.size === 1 && nodes.get(id)!.known
@@ -89,7 +95,7 @@ export function wireSignals(document: CircuitDocument, frame?: Frame | null) {
     other.injection += n.injection
     if (other.edges.size === 1 && other.known) queue.push(otherId)
   }
-  return { voltages, currents }
+  return { voltages, currents, buses }
 }
 
 export function voltageColour(voltage: number) {

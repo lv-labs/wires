@@ -13,14 +13,7 @@ type AnalysisRun = {
 }
 
 export function sampleChannel(probe: ScopeChannel): SampleChannel {
-  return probe.kind === "current"
-    ? {
-        id: probe.id,
-        kind: "current",
-        componentId: probe.componentId,
-        polarity: probe.polarity ?? 1,
-      }
-    : { id: probe.id, positive: probe.positive, negative: probe.negative }
+  return core.signals.descriptors([probe])[0]
 }
 
 export async function withAnalysisRun(

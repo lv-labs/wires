@@ -28,3 +28,6 @@ portable recorded reference instead.
 The invalid-counter-flags case uses flag 16 in place of flag 4 now that flag 4
 enables the up/down input. The expected error and subsequent snapshot are the
 same as in the original transcript.
+
+The invalid D, JK, and T flip-flop flag cases use unsupported flags after the
+addition of asynchronous pins. Their expected errors and snapshots are unchanged.

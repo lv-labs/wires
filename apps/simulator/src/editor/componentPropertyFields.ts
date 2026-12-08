@@ -1,4 +1,4 @@
-import { core } from "./core"
+import { core } from "./core.ts"
 import type { Component } from "./core"
 
 export function spdtPositionLabels(

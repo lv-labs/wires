@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { adapter, editing, falstad, geometry } from '../packages/circuit-core/index.mjs';
+import { adapter, document, editing, falstad, geometry, signals } from '../packages/circuit-core/index.mjs';
 import { createEngine } from './engine_node_runtime.mjs';
 
 function parse(text) {
@@ -34,9 +34,16 @@ assert.deepEqual(first.pinVoltages[splitter.id], {B0:0,B1:3.3,B2:0,B3:3.3});
 assert.equal(first.sampleBatch.values.bit1.at(-1), 3.3);
 assert.equal(first.componentMeasurements[display.id].text, 'ten');
 assert.ok(geometry.busConnections(split).widths.size > 3, 'Named connections carry width across disconnected wire routes');
+const label = split.electrical.components.filter(component=>component.kind==='labeledNode')[1];
+const labelWire = split.electrical.wires.find(wire=>wire.from.componentId===label.id);
+assert.equal(geometry.busWireTerminal(split,labelWire.id).componentId,label.id);
+const alias = {id:'aliased-bit',positive:{...geometry.busWireTerminal(split,labelWire.id),bit:1},negative:null};
+assert.equal(session.step(3,[alias]).sampleBatch.values['aliased-bit'].at(-1),3.3);
 split.electrical.components.find(component => component.id === input.id).parameters.value = 5;
 session.updateProjection(JSON.parse(adapter.compile(split).canonical), split.id);
-assert.equal(session.step(1).componentMeasurements[display.id].text, 'five');
+const changed = session.step(1,[alias]);
+assert.equal(changed.componentMeasurements[display.id].text, 'five');
+assert.equal(changed.sampleBatch.values['aliased-bit'].at(-1), 0);
 
 for (const invalid of [
   '<cir><bli x="0 0 -32 0" bw="4"/><bs x="0 0 96 0" bi="5"/></cir>',
@@ -52,6 +59,12 @@ const placedInput = editor.addComponent('busInput', 0, 0);
 const placedSplitter = editor.addComponent('busSplitter', 500, 0);
 const placedResistor = editor.addComponent('resistor', 1000, 0);
 const pin = (componentId,pinId) => ({kind:'pin',componentId,pinId});
+const bitProbe = (wireId,bit,id=`bit-${bit}`) => ({id,kind:'voltage',busBit:{wireId,bit}});
+const channelsFor = circuit => {
+  const {channels,unresolved}=geometry.scopeChannels(circuit,adapter.compile(circuit));
+  assert.deepEqual(unresolved,[]);
+  return signals.descriptors(channels);
+};
 editor.connect(pin(placedInput,'bus'),pin(placedSplitter,'bus'));
 const valid = structuredClone(editor.document);
 assert.throws(()=>editor.connect(pin(placedSplitter,'bus'),pin(placedResistor,'a')), /bus widths/i);
@@ -69,8 +82,15 @@ const counter = parse(`<cir>
   <g x="96 64 128 64"/>
 </cir>`);
 const counterId = counter.electrical.components[0].id;
+const counterWire = counter.electrical.wires.find(wire => wire.from.componentId===counterId&&wire.from.pinId==='Q');
+counter.probes.push(bitProbe(counterWire.id,0),bitProbe(counterWire.id,3));
 install(counter);
-assert.deepEqual(session.step(10).busVoltages[counterId], {Q:[5,5,0,0],I:[5,5,0,0]});
+const counterFrame = session.step(10,channelsFor(counter));
+assert.deepEqual(counterFrame.busVoltages[counterId], {Q:[5,5,0,0],I:[5,5,0,0]});
+assert.ok(counterFrame.sampleBatch.values['bit-0'].every(value=>value===5));
+assert.ok(counterFrame.sampleBatch.values['bit-3'].every(value=>value===0));
+assert.throws(()=>session.step(1,[{id:'group',positive:{componentId:counterId,pinId:'Q'},negative:null}]),/needs a bit number/);
+assert.throws(()=>session.step(1,[{id:'outside',positive:{componentId:counterId,pinId:'Q',bit:4},negative:null}]),/unavailable/);
 
 const arithmetic = parse(`<cir>
   <mux x="0 0 64 0" se="1" im="2"/>
@@ -120,7 +140,44 @@ const bits = session.step(1).busVoltages[wide.electrical.components[0].id].bus;
 assert.deepEqual(bits, [5,...Array(30).fill(0),5], 'Bit 31 is preserved in an unsigned bus word');
 
 const alu = parse(readFileSync(new URL('../engine/upstream/src/com/lushprojects/circuitjs1/public/circuits/alu74181.txt', import.meta.url),'utf8'));
-install(alu);
 const aluDisplay = alu.electrical.components.find(component => component.kind === 'instructionDisplay');
-assert.equal(session.step(100).componentMeasurements[aluDisplay.id].text, 'F = A + B');
-console.log('Falstad buses passed: named and split connections, width errors, scalar scope samples, live values, load counter, mux and adder, ROM, 32-bit input, and 74181 ALU.');
+const aluWire = alu.electrical.wires.find(wire=>wire.from.componentId===aluDisplay.id&&wire.from.pinId==='bus');
+alu.probes.push(...Array.from({length:5},(_,bit)=>bitProbe(aluWire.id,bit,`alu-${bit}`)));
+const reopenedAlu = document.validate(JSON.parse(JSON.stringify(alu)));
+install(reopenedAlu);
+const aluFrame = session.step(100,channelsFor(reopenedAlu));
+assert.equal(aluFrame.componentMeasurements[aluDisplay.id].text, 'F = A + B');
+assert.deepEqual(aluFrame.busVoltages[aluDisplay.id].bus,[5,0,0,5,0]);
+assert.deepEqual(Array.from({length:5},(_,bit)=>aluFrame.sampleBatch.values[`alu-${bit}`].at(-1)),[5,0,0,5,0]);
+
+const bitEditor = editing.create(editing.empty(),()=>{},{wireSections:true});
+const bus = bitEditor.addComponent('busInput',0,0);
+bitEditor.execute({type:'setParameters',componentId:bus,parameters:{bits:32,value:2147483649}});
+bitEditor.execute({type:'connect',from:pin(bus,'bus'),to:{kind:'point',point:{x:400,y:0}}});
+const wireId = bitEditor.document.electrical.wires[0].id;
+bitEditor.transaction('Plot bus bits', draft=>{draft.probes.push(bitProbe(wireId,0),bitProbe(wireId,31));});
+const fullWidth = bitEditor.document;
+install(fullWidth);
+const highBit = session.step(10,channelsFor(fullWidth));
+assert.ok(highBit.sampleBatch.values['bit-31'].every(value=>value===5));
+bitEditor.execute({type:'setParameters',componentId:bus,parameters:{bits:2,value:1}});
+const narrow = bitEditor.document;
+const narrowScope = geometry.scopeChannels(narrow,adapter.compile(narrow));
+assert.deepEqual(narrow.probes,fullWidth.probes,'The unavailable bit is kept in the saved circuit');
+assert.deepEqual(narrowScope.unresolved,['bit-31']);
+assert.deepEqual(narrowScope.channels.map(({id})=>id),['bit-0']);
+install(document.validate(JSON.parse(JSON.stringify(narrow))));
+assert.equal(session.step(3,signals.descriptors(narrowScope.channels)).sampleBatch.values['bit-0'].at(-1),5);
+bitEditor.undo();
+assert.deepEqual(channelsFor(bitEditor.document),channelsFor(fullWidth));
+bitEditor.execute({type:'remove',selection:[{kind:'wire',id:wireId}]});
+assert.deepEqual(geometry.scopeChannels(bitEditor.document).unresolved,['bit-0','bit-31']);
+bitEditor.undo();
+
+const fragment = editing.copySelection(bitEditor.document,new Set([geometry.token('component',bus),geometry.token('wire',wireId)]));
+const destination = editing.empty();
+editing.pasteSelection(destination,fragment);
+assert.notEqual(destination.probes[0].busBit.wireId,wireId);
+assert.equal(destination.probes[0].busBit.wireId,destination.electrical.wires[0].id);
+assert.equal(channelsFor(destination).length,2);
+console.log('Falstad buses passed: grouped measurements, direct bus-bit scopes, counter/ALU order, 32-bit traces, save/reopen, width changes, undo and clipboard.');

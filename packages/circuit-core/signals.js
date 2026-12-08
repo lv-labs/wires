@@ -3,7 +3,13 @@
 (() => {
   const registry=globalThis.CircuitCoreModules ||= {};
   const Adapter=typeof module==='object'&&module.exports?require('./adapter.js'):registry.adapter;
-  const descriptors=channels=>Adapter.normalizeSampleChannels(channels.map(c=>c.kind==='current'?{id:c.id,kind:'current',componentId:c.componentId,...(c.polarity!==undefined?{polarity:c.polarity}:{})}:{id:c.id,positive:c.positive,negative:c.negative}));
+  const descriptors=channels=>Adapter.normalizeSampleChannels(channels.map(c=>{
+    if(['power','resistance','charge'].includes(c.kind))return {id:c.id,kind:c.kind,componentId:c.componentId};
+    if(c.kind==='current')return {id:c.id,kind:c.kind,
+      ...(c.terminals?{terminals:c.terminals}:{componentId:c.componentId,...(c.pinId?{pinId:c.pinId}:{})}),
+      ...(c.polarity!==undefined?{polarity:c.polarity}:{})};
+    return {id:c.id,positive:c.positive,negative:c.negative};
+  }));
   const key=channels=>JSON.stringify(descriptors(channels));
   function color(id){let hash=2166136261;for(const c of id)hash=Math.imul(hash^c.charCodeAt(0),16777619);return `hsl(${(hash>>>0)%360} 72% 72%)`;}
   function create({capacity=20000,historySpan}={}) {
@@ -26,11 +32,20 @@
     }
     function clear(){start=0;length=0;}
     function reset(){clear();identity=null;sequence=0;revision=0;lastTime=-Infinity;timeOffset=0;lastStep=0;preserveNext=false;}
-    function setChannels(next){
-      const signatureNext=key(next),labels=new Map(next.map(c=>[c.id,c.label]));
-      channels=descriptors(next).map(c=>({...c,...next.find(n=>n.id===c.id),label:labels.get(c.id)||c.id,color:next.find(n=>n.id===c.id)?.color||color(c.id)}));
-      if(signature!==signatureNext){signature=signatureNext;values=channels.map(()=>new Float64Array(capacity));reset();}
-      return descriptors(channels);
+    function setChannels(next,{preserveHistory=false}={}){
+      const nextDescriptors=descriptors(next),signatureNext=JSON.stringify(nextDescriptors);
+      if(signature!==signatureNext){
+        const previous=new Map(JSON.parse(signature).map((channel,index)=>[JSON.stringify(channel),values[index]]));
+        values=nextDescriptors.map(channel=>{
+          const retained=preserveHistory&&previous.get(JSON.stringify(channel));
+          return retained||new Float64Array(capacity).fill(NaN);
+        });
+        if(!preserveHistory||!nextDescriptors.length)reset();
+        signature=signatureNext;
+      }
+      const settings=new Map(next.map(channel=>[channel.id,channel]));
+      channels=nextDescriptors.map(c=>({...c,...settings.get(c.id),label:settings.get(c.id).label||c.id,color:settings.get(c.id).color||color(c.id)}));
+      return nextDescriptors;
     }
     function suspend(){expected=null;preserveNext=false;}
     function expect(next,{preserveHistory=false}={}){
@@ -102,10 +117,11 @@
         for(let i=0;i<count;i++){
           const value=history[i<split?offset+i:i-split];
           ys[i]=value;
+          if(!Number.isFinite(value))continue;
           min=Math.min(min,value);
           max=Math.max(max,value);
         }
-        return {...c,values:ys,min:ys.length?min:null,max:ys.length?max:null,last:ys.at(-1)};
+        return {...c,values:ys,min:Number.isFinite(min)?min:null,max:Number.isFinite(max)?max:null,last:ys.at(-1)};
       })};
     }
     return {setChannels,setHistorySpan,expect,suspend,followState,append,clear,reset,window,get count(){return length;},get signature(){return signature;}};
@@ -114,7 +130,7 @@
   function envelope(times,values,start,end,width){
     if(times.length<=width*2)return Array.from(times,(t,i)=>[t,values[i]]);
     const output=[];
-    let first=0,min=0,max=0,bucket=Math.floor((times[0]-start)/(end-start)*width);
+    let first=-1,min=0,max=0,bucket;
     function append(index){output.push([times[index],values[index]]);}
     function flush(last){
       append(first);
@@ -123,10 +139,14 @@
       if(later>earlier&&later<last)append(later);
       if(last>first)append(last);
     }
-    for(let i=1;i<times.length;i++){
+    for(let i=0;i<times.length;i++){
+      if(!Number.isFinite(values[i])){
+        if(first!==-1){flush(i-1);append(i);first=-1;}
+        continue;
+      }
       const next=Math.floor((times[i]-start)/(end-start)*width);
-      if(next!==bucket){
-        flush(i-1);
+      if(first===-1||next!==bucket){
+        if(first!==-1)flush(i-1);
         first=min=max=i;
         bucket=next;
       }else{
@@ -134,7 +154,7 @@
         if(values[i]>values[max])max=i;
       }
     }
-    flush(times.length-1);
+    if(first!==-1)flush(times.length-1);
     return output;
   }
   function autoScale(channels){let max=.001;for(const c of channels)if(c.min!==null){max=Math.max(max,Math.abs(c.min),Math.abs(c.max));}

@@ -1,4 +1,4 @@
-import { memo, useState } from "react"
+import { memo, useMemo, useState } from "react"
 import * as symbols from "../../../../packages/circuit-symbols/index.ts"
 import type { SymbolProps } from "../../../../packages/circuit-symbols/svg"
 import type { CircuitDocument, Component, Frame } from "./core"
@@ -37,7 +37,7 @@ export function SymbolBody({
     core.catalog.counterKind(component.kind) ||
     core.catalog.displayChipKind(component.kind) ||
     core.catalog.discreteChipKind(component.kind) ||
-    ["opampReal", "comparator"].includes(component.kind) ||
+    ["opampReal", "comparator", "subcircuit", "dFlipFlop", "jkFlipFlop", "tFlipFlop"].includes(component.kind) ||
     core.catalog.gateKind(component.kind)
     ? Object.fromEntries(
         Object.entries(core.catalog.componentPins(component)).map(
@@ -122,10 +122,19 @@ export const SymbolLayer = memo(function SymbolLayer({
   highlighted?: ReadonlySet<string>
   frame?: Frame | null
   ledGlow?: boolean | number
-  sliderPreview?: SliderAdjustment | null
+  sliderPreview?: SliderAdjustment[] | null
   running?: boolean
 }) {
   const [hoveredLed, setHoveredLed] = useState<string | null>(null)
+  const previewsByComponent = useMemo(() => {
+    const previews = new Map<string, SliderAdjustment[]>()
+    for (const change of sliderPreview ?? []) {
+      const entries = previews.get(change.id) ?? []
+      entries.push(change)
+      previews.set(change.id, entries)
+    }
+    return previews
+  }, [sliderPreview])
   return (
     <g
       fill="none"
@@ -145,17 +154,10 @@ export const SymbolLayer = memo(function SymbolLayer({
           voltage: pinVoltages?.in ?? NaN,
           controlVoltage: pinVoltages?.control ?? null,
         }
-        const displayComponent =
-          sliderPreview?.id === component.id &&
-          sliderPreview.kind === component.kind
-            ? structuredClone(component)
-            : component
-        if (displayComponent !== component && sliderPreview)
-          setProperty(
-            displayComponent.parameters,
-            sliderField(sliderPreview),
-            sliderPreview.value
-          )
+        const previews = previewsByComponent.get(component.id)?.filter(({ kind }) => kind === component.kind)
+        const displayComponent = previews?.length ? structuredClone(component) : component
+        for (const preview of previews ?? [])
+          setProperty(displayComponent.parameters, sliderField(preview), preview.value)
         const value = sheetValue(displayComponent, {
           pinVoltages,
           measurement: measured,

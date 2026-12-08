@@ -27,13 +27,15 @@ for(const [kinds,fixture] of [[outputFamilyKinds,outputFamilyCircuit],[passiveMe
 {
  const session=A.createSession(createEngine());session.loadDocument(rc);const f=session.step(100),d=structuredClone(rc);d.electrical.components.find(c=>c.id==='r1').parameters.resistance=2000;
  const c=rc.electrical.components.find(c=>c.kind==='capacitor'),pin=Object.keys(M.definitions[c.kind].pins)[0],v=f.pinVoltages[c.id][pin];
- const ack=update(session,d);near(ack.appliedAtTime,f.time);const next=session.step(1);near(next.time,f.time+rc.simulation.timeStep);near(next.pinVoltages[c.id][pin],(v*.1+5/2000)/(.1+1/2000+1/10000),1e-10);
+ const conductance=c.parameters.capacitance/rc.simulation.timeStep;
+ const ack=update(session,d);near(ack.appliedAtTime,f.time);const next=session.step(1);near(next.time,f.time+rc.simulation.timeStep);near(next.pinVoltages[c.id][pin],(v*conductance+5/2000)/(conductance+1/2000+1/10000),1e-10);
  // Invalid edits are rejected before touching the running solver.
  const before=session.snapshot(),bad=structuredClone(d);bad.electrical.components.find(c=>c.id==='r1').parameters.resistance=0;assert.throws(()=>update(session,bad));assert.deepEqual(session.snapshot(),before);
 }
 // Named-node rewiring preserves charge; disconnecting/reconnecting changes only its next physical evolution.
 {
  const d=outputFamilyCircuit('labeledNode');
+ d.simulation.timeStep=1e-5;
  d.electrical.components.push({id:'alias',kind:'labeledNode',reference:'N2',modelVersion:1,parameters:{name:'NET'}},{id:'load',kind:'resistor',reference:'R',modelVersion:1,parameters:{resistance:1000}},{id:'cap',kind:'capacitor',reference:'C',modelVersion:1,parameters:{capacitance:1e-6,initialVoltage:0,integration:'backwardEuler'}});
  d.electrical.wires.push({id:'al',from:{kind:'pin',componentId:'alias',pinId:'in'},to:{kind:'pin',componentId:'load',pinId:'a'}},{id:'lg',from:{kind:'pin',componentId:'load',pinId:'b'},to:{kind:'pin',componentId:'g',pinId:'g'}},{id:'ac',from:{kind:'pin',componentId:'alias',pinId:'in'},to:{kind:'pin',componentId:'cap',pinId:'a'}},{id:'cg',from:{kind:'pin',componentId:'cap',pinId:'b'},to:{kind:'pin',componentId:'g',pinId:'g'}});
  // Add series resistance to avoid an ideal source/capacitor loop in the initial circuit.
@@ -47,6 +49,7 @@ for(const [kinds,fixture] of [[outputFamilyKinds,outputFamilyCircuit],[passiveMe
 // Editing capacitance/inductance updates the existing dynamic model; timestep edits retain time.
 {
  const d=outputFamilyCircuit('variableVoltage');d.electrical.components.push({id:'cap',kind:'capacitor',reference:'C',modelVersion:1,parameters:{capacitance:1e-6,initialVoltage:0,integration:'backwardEuler'}});
+ d.simulation.timeStep=1e-5;
  d.electrical.wires=d.electrical.wires.filter(w=>!(w.from.componentId==='load'&&w.from.pinId==='b'));d.electrical.wires.push({id:'lc',from:{kind:'pin',componentId:'load',pinId:'b'},to:{kind:'pin',componentId:'cap',pinId:'a'}},{id:'cg',from:{kind:'pin',componentId:'cap',pinId:'b'},to:{kind:'pin',componentId:'g',pinId:'g'}});
  const session=A.createSession(createEngine());session.loadDocument(d);let f=session.step(100),v=f.pinVoltages.cap.a,t=f.time;d.electrical.components.find(c=>c.id==='cap').parameters.capacitance=2e-6;update(session,d);f=session.step(1);near(f.pinVoltages.cap.a,(v+.005*d.electrical.components[0].parameters.voltage)/1.005,1e-10);near(f.time,t+d.simulation.timeStep);
  v=f.pinVoltages.cap.a;t=f.time;d.simulation.timeStep=2e-5;update(session,d);f=session.step(1);near(f.time,t+2e-5);near(f.pinVoltages.cap.a,(v+.01*d.electrical.components[0].parameters.voltage)/1.01,1e-10);

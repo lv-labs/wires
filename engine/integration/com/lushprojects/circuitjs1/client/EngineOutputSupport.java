@@ -59,7 +59,7 @@ final class EngineOutputSupport {
             int bits=f.length==9?integer(f,8,1,16):4;
             return new EngineInstructionDisplay(x,y,x2,y2,threshold,lookup,bits,type.equals("ins"));
         }
-        if(type.equals("210")){integer(f,6,1,100000);return new DataRecorderElm(x,y,x2,y2,0,st);}
+        if(type.equals("210")){integer(f,6,1,100000);return new EngineDataRecorder(x,y,x2,y2,st);}
         if(type.equals("211")){
             double duration=number(f,6);int rate=integer(f,7,8000,48000);
             require((rate==8000||rate==11025||rate==16000||rate==22050||rate==44100||rate==48000)&&duration>=.001&&duration<=10&&Math.floor(rate*duration)>=1&&rate*duration<=1000000&&dt<=1.0/rate&&f[8].equals("1"),"Invalid audio capture duration/rate/timestep");
@@ -73,6 +73,23 @@ final class EngineOutputSupport {
         double det=number(f,8)*number(f,9)-number(f,10)*number(f,10);require(finite(det)&&det>0&&finite(1/det),"Invalid motor inductance matrix");
         return new ThreePhaseMotorElm(x,y,x2,y2,0,st);
     }
+    // Keep the native recorder's cadence and retain the actual sample times.
+    static final class EngineDataRecorder extends DataRecorderElm {
+        double[] times;
+        boolean variableTiming;
+
+        EngineDataRecorder(int x,int y,int x2,int y2,StringTokenizer st){super(x,y,x2,y2,0,st);}
+        @Override void setDataCount(int count){super.setDataCount(count);times=new double[count];variableTiming=false;}
+        @Override void reset(){super.reset();variableTiming=false;}
+        @Override void stepFinished(){
+            if(lastTimeStepCount!=sim.timeStepCount){
+                times[dataPtr]=Math.max(0,sim.t-sim.timeStep);
+                variableTiming|=sim.adjustTimeStep;
+            }
+            super.stepFinished();
+        }
+    }
+
     // Only the post geometry changes: the original display's lookup/evaluation is reused.
     static final class EngineInstructionDisplay extends InstructionDisplayElm {
         final boolean grouped;
@@ -139,7 +156,15 @@ final class EngineOutputSupport {
         else if(elm instanceof AudioOutputElm){AudioOutputElm e=(AudioOutputElm)elm;data=e.data;ptr=e.dataFull?e.dataPtr:0;count=e.dataFull?e.dataCount:e.dataPtr;step=e.sampleStep;start=e.dataFull?e.nextDataSample-count*step:e.dataStart+step;}
         else throw new IllegalArgumentException("Expected data/audio recorder");
         double[] values=new double[count];for(int i=0;i<count;i++)values[i]=data[(ptr+i)%data.length];
-        JavaScriptObject result=object();array(result,"values",values);put(result,"timeStep",step);put(result,"startTime",start);return result;
+        JavaScriptObject result=object();
+        if(elm instanceof EngineDataRecorder&&((EngineDataRecorder)elm).variableTiming&&count>0){
+            EngineDataRecorder recorder=(EngineDataRecorder)elm;
+            double[] times=new double[count];
+            for(int i=0;i<count;i++)times[i]=recorder.times[(ptr+i)%data.length];
+            array(result,"times",times);
+            start=times[0];
+        }
+        array(result,"values",values);put(result,"timeStep",step);put(result,"startTime",start);return result;
     }
     static native JavaScriptObject object() /*-{return {};}-*/;
     static native void put(JavaScriptObject obj,String key,double value) /*-{obj[key]=isFinite(value)?value:null;}-*/;

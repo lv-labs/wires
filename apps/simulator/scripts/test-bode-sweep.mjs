@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { createServer } from "vite"
-import { adapter, protocol } from "../../../packages/circuit-core/index.mjs"
+import { adapter, editing, falstad, protocol } from "../../../packages/circuit-core/index.mjs"
 import { createEngine } from "../../../tools/engine_node_runtime.mjs"
 
 const engineSite = resolve(process.argv[2] ?? "dist", "engine")
@@ -221,8 +221,45 @@ try {
     assert.ok(Math.abs(duration - 0.05) < 1e-12)
     assert.ok(samples.length > 0)
   }
+  const { componentSliderItems } = await server.ssrLoadModule("/src/editor/componentSliderItems.ts")
+  const { applySliderSetting, sliderChanges } = await server.ssrLoadModule("/src/editor/componentSliders.ts")
+  const input = readFileSync(new URL("../../../tools/fixtures/falstad-import/shared-slider.xml", import.meta.url), "utf8")
+  const linked = falstad.importText(input).document
+  const items = document => componentSliderItems(document.electrical.components, document.layout.propertySliders)
+  const [shared] = items(linked)
+  assert.equal(items(linked).length, 1)
+  assert.equal(shared.value, .5)
+  assert.deepEqual(sliderChanges(linked, shared, .53).map(({ value }) => value), [600, 1100, 110])
+  const editor = editing.create(linked)
+  editor.transaction("Adjust shared properties", draft => applySliderSetting(draft, shared, .53))
+  const reopened = JSON.parse(JSON.stringify(editor.document))
+  assert.equal(items(reopened)[0].value, .53, "A stepped leader must retain the saved shared position")
+  assert.deepEqual(reopened.electrical.components.filter(({ kind }) => kind === "resistor").map(({ parameters }) => parameters.resistance), [600, 1100])
+  editor.undo()
+  assert.deepEqual(editor.document, linked, "One undo restores every linked value and the position")
+  const sharedResults = []
+  await runSliderResponse({
+    document: reopened,
+    slider: items(reopened)[0],
+    settings: [0, .53, 1],
+    output: responseProbes(reopened)[0],
+    measurement: "final",
+    settle: 0,
+    window: .001,
+    workerFactory,
+    signal,
+    onResult: (point) => sharedResults.push(point.value),
+  })
+  for (const [index, expected] of [10*2200/2300, 110*1100/1700, 1000*200/1300].entries())
+    assert.ok(Math.abs(sharedResults[index] - expected) < 1e-8)
+  const continuous = falstad.importText(input.replace('stp="100"', '')).document
+  const values = sliderChanges(continuous, items(continuous)[0], .53).map(({ value }) => value)
+  assert.ok(Math.abs(values[0] - 630) < 1e-9)
+  assert.ok(Math.abs(values[1] - 1140) < 1e-9, "A follower uses the leader's continuous mapping")
+  const descending = falstad.importText(input.replace('mn="100" mx="1100"', 'mn="1100" mx="100"')).document
+  assert.deepEqual([0, 1].map(position => sliderChanges(descending, items(descending)[0], position)[0].value), [1100, 100])
   console.log(
-    "Bode sweep: RC gain and phase, fast timestep, worker reuse, overlays, and waveform acquisition passed."
+    "Bode sweep and slider response passed, including shared controls, worker readings, save/reopen, and undo."
   )
 } finally {
   await server.close()

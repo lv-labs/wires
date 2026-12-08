@@ -14,6 +14,7 @@ import {
 import type { BodePoint } from "./bodeSweep"
 import { responseProbes, responseSettings } from "./sliderResponse"
 import { traceColor } from "./traceColor"
+import { scopeUnit } from "./scopeDisplay"
 import type { SliderItem } from "./SliderList"
 import { format } from "./componentValue"
 import { formatNumberInput, parseNumber } from "./parseNumber"
@@ -303,7 +304,7 @@ export function BodePanel({
               )}
               {probes.map(({ id, label, kind }) => (
                 <NativeSelectOption key={id} value={id}>
-                  {label} ({kind === "current" ? "A" : "V"})
+                  {label} ({scopeUnit(kind)})
                 </NativeSelectOption>
               ))}
             </NativeSelect>

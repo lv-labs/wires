@@ -51,9 +51,16 @@ export function inspectionFrame(
     flatId: sheet.componentId(id),
     kind,
   }))
+  const ports = sheet.document.electrical.components.flatMap((part) =>
+    part.kind === "subcircuit" ? Object.keys(core.catalog.componentPins(part)).map(pin => ({
+      id: core.geometry.subcircuitPortId(part.id, pin),
+      flatId: core.geometry.subcircuitPortId(sheet.componentId(part.id), pin),
+      kind: "subcircuitPort",
+    })) : []
+  )
   const local = <T,>(values?: Record<string, T>, omitNetAliases = false) =>
     Object.fromEntries(
-      ids.flatMap(({ id, flatId, kind }) =>
+      [...ids, ...ports].flatMap(({ id, flatId, kind }) =>
         values &&
         Object.hasOwn(values, flatId) &&
         !(
@@ -170,7 +177,7 @@ function InspectionSchematic({
   return (
     <div className="relative min-h-64 min-w-0 flex-1 bg-muted/25">
       <svg
-        aria-label="Live subcircuit schematic"
+        aria-label="Live sheet schematic"
         className="absolute inset-0 size-full touch-none select-none"
         viewBox={`${x} ${y} ${width} ${height}`}
         onPointerDown={(event) => {
@@ -406,7 +413,7 @@ export function SubcircuitInspector({
 
   return (
     <section
-      aria-label="Live subcircuit inspection"
+      aria-label="Live sheet inspection"
       className="flex min-h-[450px] min-w-0 flex-1 flex-col"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-3 py-2 text-xs">

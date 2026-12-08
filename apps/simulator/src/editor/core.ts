@@ -146,6 +146,7 @@ export type SubcircuitModel = { id: string; parameters: Component["parameters"] 
   ports: (SubcircuitPinPlacement & { label: string; width: number })[]
   circuit: CircuitDocument
 } }
+export type SheetSnapshot = Pick<SubcircuitModel["parameters"], "columns" | "rows" | "ports" | "circuit" | "showName"> & { highVoltage?: number }
 export type CircuitDocument = {
   schemaVersion: number
   id: string
@@ -193,6 +194,8 @@ export type Command =
   | { type: "createSubcircuitFromSelection"; name: string; selection: Entity[] }
   | { type: "editSubcircuitModel"; modelId: string; circuit: CircuitDocument }
   | { type: "editSubcircuitPinLayout"; modelId: string; layout: SubcircuitPinLayout }
+  | { type: "setSheetLayout"; componentId: string; layout: SubcircuitPinLayout; offset?: Point }
+  | { type: "renameSheet"; componentId: string; name: string }
   | { type: "editSubcircuitInstance"; componentId: string; circuit: CircuitDocument }
   | { type: "setSubcircuitLogicVoltage"; componentId: string; highVoltage?: number }
   | { type: "switchSubcircuitModel"; componentId: string; modelId: string }
@@ -406,13 +409,16 @@ export const core = implementation as {
       instances: Component[]
       componentId(id: string): string
     } | null
-    scopeChannels(d: CircuitDocument, compiled?: CompiledCircuit): {
+    subcircuitPortId(componentId: string, pinId: string): string
+    scopeChannels(d: CircuitDocument, compiled?: CompiledCircuit, ownerPath?: string[]): {
       channels: ScopeChannel[]
       unresolved: string[]
     }
     wireCurrentTarget(d: CircuitDocument, wireId: string): { terminals: SampleTerminal[]; polarity?: 1 | -1 } | null
   }
   editing: {
+    sheetFromDocument(document: CircuitDocument): SheetSnapshot
+    setSheetLayout(document: CircuitDocument, componentId: string, layout: SubcircuitPinLayout, offset?: Point): void
     toggleSwitches(document: CircuitDocument, id: string): void
     replaceParameters(
       document: CircuitDocument,
@@ -607,6 +613,6 @@ export const core = implementation as {
     subcircuitLink(model: SubcircuitModel): Component["parameters"]
     subcircuitParameters(document: CircuitDocument, component: Component): SubcircuitModel["parameters"]
     empty(): CircuitDocument
-    validate(d: CircuitDocument): CircuitDocument
+    validate(d: CircuitDocument, depth?: number): CircuitDocument
   }
 }

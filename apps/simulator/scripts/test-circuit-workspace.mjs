@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import { createServer } from 'vite'
+import { inspectionFixture } from '../../../tools/subcircuit_inspection_fixtures.mjs'
 
 class Storage {
   data = new Map()
@@ -60,6 +61,47 @@ try {
   const {readFalstadCircuitLink}=await server.ssrLoadModule('/src/editor/falstadLink.ts')
   const {prepareFalstadImport,commitFalstadImport,circuitEditingOptions}=await server.ssrLoadModule('/src/editor/circuitImport.ts')
   const {core}=await server.ssrLoadModule('/src/editor/core.ts')
+  const sheets = await server.ssrLoadModule('/src/editor/sheetLibrary.ts')
+  const {root: sheetSource, high, nested, device} = inspectionFixture('analog')
+  const pin = (componentId, pinId) => ({ kind: 'pin', componentId, pinId })
+  const external = sheetSource.addComponent('hierarchicalLabel', 1600, 0)
+  sheetSource.execute({ type: 'setParameters', componentId: external, parameters: { name: 'DATA' } })
+  const bus = sheetSource.addComponent('busInput', 1200, 0)
+  sheetSource.execute({ type: 'setParameters', componentId: bus, parameters: { bits: 4 } })
+  sheetSource.connect(pin(external, 'in'), pin(bus, 'bus'))
+  const local = sheetSource.addComponent('localLabel', 1600, 300)
+  sheetSource.execute({ type: 'setParameters', componentId: local, parameters: { name: 'KEEP_LOCAL' } })
+  const sheetDocument = sheetSource.document
+  const importedSheet = await sheets.sheetFromFile(new File([JSON.stringify(sheetDocument)], 'sheet.json'))
+  assert.deepEqual(await sheets.sheetFromLink(await w.circuitLink(sheetDocument)), importedSheet)
+  assert.deepEqual(importedSheet.circuit, sheetDocument)
+  assert.deepEqual(importedSheet.ports.map(({ label, width }) => [label, width]), [['DATA', 4]])
+  assert.ok(core.geometry.subcircuitSheet(importedSheet.circuit, [high, nested]).document.electrical.components.some(({ id }) => id === device))
+  await assert.rejects(sheets.sheetFromFile(new File(['bad'], 'bad.json')), /Wires JSON/)
+  await assert.rejects(sheets.sheetFromLink('https://wires.example/editor'), /full Wires link/)
+  assert.throws(() => sheets.validateSheet(importedSheet, 16), /nesting exceeds/)
+
+  const arranged = { ...importedSheet, ports: importedSheet.ports.map(port => ({ ...port, side: 1, position: 2 })) }
+  const libraryId = sheets.saveLibrarySheet(arranged, 'Bus module')
+  const entry = sheets.listLibrarySheets().find(({ id }) => id === libraryId)
+  assert.equal(entry.snapshot.circuit.title, 'Bus module')
+  assert.deepEqual(entry.snapshot.ports, arranged.ports, 'The library retains an arranged symbol interface')
+  const host = core.editing.create(core.document.empty(), () => {}, circuitEditingOptions)
+  const place = (snapshot, x) => host.execute({ type: 'addComponent', kind: 'subcircuit', x, y: 0, rotation: 0, subcircuit: sheets.validateSheet(snapshot) })
+  const firstSheet = place(importedSheet, 0)
+  const secondSheet = place(entry.snapshot, 500)
+  const firstCopy = core.geometry.subcircuitSheet(host.document, [firstSheet]).document
+  host.execute({ type: 'editSubcircuitInstance', componentId: firstSheet, circuit: { ...firstCopy, title: 'Edited copy' } })
+  assert.equal(core.geometry.subcircuitSheet(host.document, [secondSheet]).document.title, 'Bus module')
+  assert.equal(sheets.listLibrarySheets()[0].snapshot.circuit.title, 'Bus module')
+  assert.equal(sheetSource.document.title, sheetDocument.title)
+  host.undo()
+  assert.equal(core.geometry.subcircuitSheet(host.document, [firstSheet]).document.title, sheetDocument.title)
+  host.undo()
+  assert.equal(host.document.electrical.components.length, 1, 'Placing a sheet is one undoable edit')
+  sheets.removeLibrarySheet(libraryId)
+  assert.deepEqual(sheets.listLibrarySheets(), [])
+  assert.equal(host.document.electrical.components.length, 1, 'Removing a library entry preserves placed copies')
   const source='<cir><r x="0 0 96 0" r="1000"/><x x="0 40 100 40" te="Δ Bias + 2 µV"/></cir>'
   const lz=runInNewContext(readFileSync(new URL('../../../engine/upstream/war/lz-string.min.js',import.meta.url),'utf8')+'\nLZString')
   const rawLink=new URL(`https://offline.invalid/?cct=${encodeURIComponent(source)}`)
@@ -113,7 +155,7 @@ try {
   assert.ok(prepareFalstadImport('<cir><x x="0 40 100 40" te="Annotation only"/></cir>').document)
   localStorage.setItem('wires.workspace.v1.circuit.broken', '{bad')
   assert.equal(w.listEntries('circuit').length, 1, 'A damaged entry does not hide other circuits')
-  console.log('Circuit workspace: blank tabs, recovery, refresh, duplication, migration, discard, and share links passed')
+  console.log('Circuit workspace: recovery, share links, sheet import, and local sheet library passed')
 } finally {
   await server.close()
 }

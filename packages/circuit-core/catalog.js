@@ -5899,7 +5899,7 @@
   const placementDefinitions = {
     ...definitions,
     ...Object.fromEntries([['local','Local label'],['hierarchical','Hierarchical label'],['global','Global label']].map(([scope,name])=>[
-      scope+'Label',{...definitions.labeledNode,kind:'labeledNode',name,parameters:{...definitions.labeledNode.parameters,scope}}
+      scope+'Label',{...definitions.labeledNode,kind:'labeledNode',name,parameters:{name:definitions.labeledNode.parameters.name,scope}}
     ])),
     subcircuit:{...definitions.subcircuit,parameters:createSubcircuitParameters()},
     ...Object.fromEntries(Object.entries(placementPresets).map(([key,preset])=>[key,{

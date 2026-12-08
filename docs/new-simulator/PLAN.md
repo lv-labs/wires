@@ -112,24 +112,17 @@ pins. The 74181 ALU passes startup and its instruction display decodes the
 initial selection.
 
 Nested XML subcircuits preserve scalar and grouped terminals. Double-click an
-instance to edit its internal circuit, then apply the edits to that instance.
+instance to open and edit its child sheet while the parent simulation runs.
 The nested Full Adder, Full Rectifier, Brent–Kung Adder and all five TD4 examples
 pass worker startup. Focused tests check the nested adder sum, saved edits, bus
 bit order through two instances, and TD4 Counter register changes. D and T
 flip-flops support asynchronous set and reset. JK supports asynchronous reset.
 Phase Comparator Internals now passes worker startup.
 
-Add → Subcircuits → Subcircuit Instance creates a circuit with named scalar
-terminals or places a copy of a subcircuit already on the sheet.
-It can also save a named shared model without placing an instance. Saved models
-appear by name in the Subcircuits menu and live in the circuit JSON. Editing a
-shared model updates its linked instances in one undoable edit. An instance can
-keep its edits as an independent circuit.
-
-File → Create Subcircuit saves a shared model from the selection or the whole
-sheet. Labeled nodes define the external terminals and their placement suggests
-the pin layout. Internal-node labels stay inside the model. Extraction preserves
-the selected wiring, grouped terminals, and nested model dependencies.
+Use **Add → New Hierarchical Sheet** to draw a child sheet. Hierarchical labels
+inside the child define its external pins. Existing saved models live in the
+circuit JSON. Editing a shared sheet updates its linked instances in one
+undoable edit.
 
 ## Remaining work
 
@@ -142,7 +135,7 @@ covered by focused tests.
 | Pinned Falstad workflow | Remaining work in Wires |
 | --- | --- |
 | Create a named model from the whole sheet or a selection, using labeled nodes as terminals | Extraction, internal labels, side and bus inference, and nested dependencies are covered. Custom pin layout editing is implemented. |
-| Save a model for this circuit, this session, or across sessions | Circuit-local models have stable IDs and appear in Add before any instances exist. Session and persistent libraries and safe deletion remain open. |
+| Save a model for this circuit, this session, or across sessions | Circuit-local models have stable IDs. Session and persistent libraries and safe deletion remain open. |
 | Place an instance of a named model, change its model, edit the model for all instances, or save a copy | Placement, shared editing, independent copies, clipboard, undo and save/reopen are covered. Model switching preserves wired terminals with matching labels and widths. |
 | Edit a symbol's pin layout, show its name, and annotate clock or active-low pins | Shared models support all four sides, slot changes, show-name control, and clock, inversion and overbar markings, including the label conventions. Moving an existing scalar or grouped pin preserves electrical identity. Editing bus widths remains open. |
 | Inspect an instance's live internals, terminal values, and grouped wire bits | Implemented. The read-only schematic follows the parent simulation through nested instances, reports voltages and component terminal currents, and adds instance-specific internal and bus-bit signals to the parent scope. Tests cover save/reopen and removed targets. |

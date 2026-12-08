@@ -19,7 +19,7 @@
     const base=clone(initial), chosen=new Set(selection), nodes=new Map(), edges=[];
     const drawingOnly=chosen.size>0&&[...chosen].every(item=>JSON.parse(item)[0]==='drawing');
     const offset={x:0,y:0}, protectedEnds=new Set(), probeNodes=new Set();
-    let cancelled=false, serial=0;
+    let cancelled=false, serial=0, cleanedPreview;
     const finished=new Map();
     const point=n=>({x:n.x,y:n.y}), equal=(a,b)=>distance(a,b)<.001;
     const selected=ref=>chosen.has(token(ref.kind==='pin'?'component':'junction',ref.componentId||ref.junctionId));
@@ -84,6 +84,23 @@
     // reversals remerge temporary bends incrementally in applyDelta().
     const originState=saveState();
     const initialPositions=new Map([...nodes.values()].map(n=>[n,point(n)]));
+
+    function hasTurnaround(){
+      const directions=new Map();
+      for(const e of edges){
+        if(equal(e.a,e.b))continue;
+        const coordinate=axis(e);
+        const moved=[e.a,e.b].some(n=>!initialPositions.has(n)||!equal(n,initialPositions.get(n)));
+        for(const [node,other] of [[e.a,e.b],[e.b,e.a]]){
+          const side=coordinate+(other[coordinate]>node[coordinate]?'+':'-');
+          if(!directions.has(node))directions.set(node,new Map());
+          const arms=directions.get(node);
+          if(arms.has(side)&&(moved||arms.get(side)))return true;
+          arms.set(side,moved);
+        }
+      }
+      return false;
+    }
 
     function collapseTemporary(){
       let again=true;
@@ -196,16 +213,27 @@
       for(const e of edges)if(!used.has(e)){e.a.exportAnchor=true;emit(e.a,e);}
       d.electrical.wires=newWires;d.layout.wires=layout;return d;
     }
+    function snapshot(){
+      if(cleanedPreview)return clone(cleanedPreview);
+      const draft=serialize();
+      // Clean up the rendered snapshot only. The live graph needs the old
+      // corner and its direction to extend the wire again on reversal.
+      if((offset.x||offset.y)&&!drawingOnly&&hasTurnaround()){
+        normalizeWires(draft);
+        cleanedPreview=clone(draft);
+      }
+      return draft;
+    }
     return {
       update(x,y){
         if(cancelled)throw new Error('Drag session was cancelled');
         x=snap(x);y=snap(y);if(constrainedAxis==='x')y=0;if(constrainedAxis==='y')x=0;
-        if(x!==offset.x||y!==offset.y)finished.clear();
+        if(x!==offset.x||y!==offset.y){finished.clear();cleanedPreview=undefined;}
         applyDelta('x',x-offset.x);applyDelta('y',y-offset.y);
         if(!x&&!y){restore(originState);offset.x=offset.y=0;}
-        return serialize();
+        return snapshot();
       },
-      get document(){return serialize();},
+      get document(){return snapshot();},
       finish({normalize=true,contacts=false,rotation=0,orientations=[]}={}){
         if(cancelled)throw new Error('Drag session was cancelled');
         const cacheKey=JSON.stringify({normalize,contacts,rotation,orientations});
@@ -242,7 +270,7 @@
         }
         validate(d);finished.set(cacheKey,clone(d));return d;
       },
-      cancel(){cancelled=true;restore(originState);offset.x=offset.y=0;finished.clear();return clone(base);}
+      cancel(){cancelled=true;restore(originState);offset.x=offset.y=0;finished.clear();cleanedPreview=undefined;return clone(base);}
     };
   }
     return {createDragSession};

@@ -12,7 +12,6 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar"
 import { core } from "./core"
-import type { SubcircuitModel } from "./core"
 import "./menu/legacy-component-menu.js"
 import "./menu/component-menu.js"
 
@@ -31,9 +30,10 @@ function cleanLabels(items: MenuEntry[]): MenuEntry[] {
   return items
     .filter(
       (item) =>
+        item.label !== "Subcircuits" &&
         !(
           "tool" in item &&
-          ["pushSwitch", "text", "box", "line"].includes(item.tool ?? "")
+          ["pushSwitch", "text", "box", "line", "labeledNode", "subcircuit"].includes(item.tool ?? "")
         )
     )
     .map((item) => ({
@@ -95,7 +95,7 @@ function ComponentEntries({
         </MenubarSub>
       )
     const { tool } = entry
-    const shortcut = tool === "wire" ? "W" : tool === "select" ? "1" : undefined
+    const shortcut = tool === "wire" ? "W" : tool === "select" ? "1" : tool === "localLabel" ? "L" : undefined
     return (
       <MenubarItem
         key={entry.legacyClass}
@@ -121,34 +121,15 @@ export function ComponentMenu({
   position,
   onOpenChange,
   onChoose,
-  subcircuitModels = [],
 }: {
   open: boolean
   position: { x: number; y: number } | null
   onOpenChange: (open: boolean) => void
   onChoose: (tool: string) => void
-  subcircuitModels?: SubcircuitModel[]
 }) {
   const [search, setSearch] = useState("")
   const [searchFocused, setSearchFocused] = useState(false)
   const term = search.trim().toLowerCase()
-  const available = entries.map((entry) =>
-    entry.label === "Subcircuits" && "children" in entry
-      ? {
-          ...entry,
-          children: [
-            { label: "New Hierarchical Sheet…", legacyClass: "hierarchicalSheet", tool: "hierarchicalSheet", reason: "" },
-            ...entry.children,
-            ...subcircuitModels.map(({ id, parameters }) => ({
-              label: parameters.circuit.title,
-              legacyClass: `subcircuit-model:${id}`,
-              tool: `subcircuit-model:${id}`,
-              reason: "",
-            })),
-          ],
-        }
-      : entry
-  )
   const labels = {
     label: "Labels",
     children: [
@@ -157,7 +138,8 @@ export function ComponentMenu({
       { label: "Global Label", legacyClass: "globalLabel", tool: "globalLabel", reason: "" },
     ],
   }
-  const matching = matchingEntries([labels, ...available], term)
+  const sheet = { label: "New Hierarchical Sheet", legacyClass: "hierarchicalSheet", tool: "hierarchicalSheet", reason: "" }
+  const matching = matchingEntries([sheet, labels, ...entries], term)
   const showProbe = !term || fuzzyMatch("voltage probe", term)
   const firstMatch = term
     ? matching.find((entry) => "tool" in entry && entry.tool)

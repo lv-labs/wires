@@ -6,9 +6,10 @@ import { commitFalstadImport, importDiagnosticText, prepareFalstadImport } from 
 import type { ImportDiagnostic } from "./circuitImport"
 import { FalstadImportDialog } from "./FalstadImportDialog"
 import { SimulationSettings } from "./SimulationSettings"
-import { SubcircuitPinLayoutDialog } from "./SubcircuitPinLayoutDialog"
-import { SubcircuitModelSwitchDialog } from "./SubcircuitModelSwitchDialog"
-import { inspectionComponentNames, SubcircuitInspector } from "./SubcircuitInspector"
+import { SheetProperties } from "./SheetProperties"
+import { ImportSheetDialog, SheetLibraryDialog } from "./SheetLibraryDialog"
+import { saveLibrarySheet, validateSheet } from "./sheetLibrary"
+import { inspectionComponentNames, inspectionFrame, SubcircuitInspector } from "./SubcircuitInspector"
 import { defaultScopeLayout } from "./scopeLayout"
 import { createScopeViewport } from "./scopeViewport"
 import { DrawingProperties } from "./DrawingProperties"
@@ -21,11 +22,11 @@ import { scopeWindow } from "./scopeDisplay"
 import type { ScopeRendering } from "./scopeDisplay"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { core } from "./core"
-import type { CircuitDocument, Component, Entity, InspectionTarget, ScopeMeasurement, SubcircuitModel, SubcircuitPinLayout, Target } from "./core"
-import { useCircuitSession } from "./useCircuitSession"
+import type { CircuitDocument, Command, Component, Entity, InspectionTarget, ScopeMeasurement, SheetSnapshot, Target } from "./core"
+import { scopeView, useCircuitSession } from "./useCircuitSession"
+import { liveSheetSession, replaceLiveSheet } from "./liveSheetSession"
 import {
   defaultSimulationSpeed,
   maxSimulationSpeed,
@@ -106,35 +107,70 @@ type CircuitEditorProps = {
 
 export function CircuitEditor(props: CircuitEditorProps) {
   const [clipboard, setClipboard] = useState<CircuitDocument | null>(null)
-  return <CircuitEditorSession {...props} clipboard={clipboard} onCopy={setClipboard} />
+  return <OwnedCircuitEditor {...props} clipboard={clipboard} onCopy={setClipboard} />
 }
 
-function CircuitEditorSession({
-  initialDocument,
-  autosave = true,
-  clipboard,
-  onCopy,
-  subcircuit,
-}: CircuitEditorProps & {
+type EditorViewProps = {
+  autosave?: boolean
   clipboard: CircuitDocument | null
   onCopy: (fragment: CircuitDocument) => void
   subcircuit?: {
-    path: string[]
-    apply: (document: CircuitDocument) => void
-    label: string
-    alternate?: { label: string; apply: (document: CircuitDocument) => void }
-    pinLayout?: { model: SubcircuitModel; apply: (layout: SubcircuitPinLayout) => void }
-    switchModel?: { models: SubcircuitModel[]; modelId?: string; apply: (modelId: string) => void }
-    logicVoltage?: { value?: number; apply: (value: number | undefined) => void }
-    close: () => void
+    ancestors: { title: string; open: () => void }[]
   }
-}) {
-  const editor = useCircuitSession(initialDocument, autosave)
+}
+
+type RootEditor = ReturnType<typeof useCircuitSession>
+
+function OwnedCircuitEditor({ initialDocument, autosave = true, ...view }: CircuitEditorProps & EditorViewProps) {
+  const root = useCircuitSession(initialDocument, autosave)
+  return <CircuitEditorSession {...view} root={root} autosave={autosave} />
+}
+
+function CircuitEditorSession({
+  root,
+  sheetPathKey = "[]",
+  autosave = false,
+  clipboard,
+  onCopy,
+  subcircuit,
+}: EditorViewProps & { root: RootEditor; sheetPathKey?: string }) {
+  const sheetPath = useMemo(() => JSON.parse(sheetPathKey) as string[], [sheetPathKey])
+  const live = sheetPath.length > 0
+  const sheet = useMemo(() => core.geometry.subcircuitSheet(root.document, sheetPath), [root.document, sheetPath])
+  const session = useMemo(() => live ? liveSheetSession(root.session, sheetPath) : root.session, [root.session, live, sheetPath])
+  const [sheetError, setSheetError] = useState("")
+  const setActiveSheetPath = root.setActiveSheetPath
+  useEffect(() => {
+    if (!live) return
+    setActiveSheetPath(sheetPath)
+    return () => setActiveSheetPath(current => sheetPath.every((id, index) => current[index] === id)
+      ? sheetPath.slice(0, -1) : current)
+  }, [live, sheetPath, setActiveSheetPath])
+  const editor = {
+    ...root,
+    document: sheet?.document ?? root.document,
+    session,
+    execute: live ? (command: Command) => {
+      try {
+        const result = session.execute(command)
+        setSheetError("")
+        return result
+      } catch (cause) {
+        setSheetError(String(cause))
+      }
+    } : root.execute,
+    openDocument: live ? (document: CircuitDocument) => session.replace(document) : root.openDocument,
+    error: live ? sheetError : root.error,
+    scopeData: { ...root.scopeData, channels: scopeView(root.scopeData.channels, sheetPath) },
+    unresolvedTraces: scopeView(root.unresolvedTraces.map(id => ({ id })), sheetPath).map(({ id }) => id),
+  }
+  function simulationDocument(next: CircuitDocument) {
+    return live ? replaceLiveSheet(root.session.document, sheetPath, next) : next
+  }
   const [recoveryOpen, setRecoveryOpen] = useState(false)
-  const [pinLayoutOpen, setPinLayoutOpen] = useState(false)
-  const [switchModelOpen, setSwitchModelOpen] = useState(false)
-  const [logicVoltageOpen, setLogicVoltageOpen] = useState(false)
   const [openLink, setOpenLink] = useState(false)
+  const [sheetDialog, setSheetDialog] = useState<"import" | "library" | "save" | null>(null)
+  const [sheetPlacement, setSheetPlacement] = useState<SheetSnapshot | null>(null)
   const [projectError, setProjectError] = useState("")
   const [shareLink, setShareLink] = useState("")
   const linkLoaded = useRef(false)
@@ -164,16 +200,16 @@ function CircuitEditorSession({
   const [inspectionPath, setInspectionPath] = useState<string[]>([])
   const inspection = useMemo(() => {
     if (!inspectionPath.length) return null
-    const sheet = core.geometry.subcircuitSheet(editor.document, inspectionPath)
+    const sheet = core.geometry.subcircuitSheet(root.document, [...sheetPath, ...inspectionPath])
     if (!sheet) return null
     let parent = editor.document
-    const crumbs = sheet.instances.map(instance => {
+    const crumbs = sheet.instances.slice(sheetPath.length).map(instance => {
       const label = inspectionComponentNames(parent).get(instance.id) ?? instance.id
       parent = core.document.subcircuitParameters(parent, instance).circuit
       return label
     })
     return { sheet, crumbs }
-  }, [editor.document, inspectionPath])
+  }, [editor.document, inspectionPath, root.document, sheetPath])
   const selectedInstance = !inspection && selection.length === 1 && selection[0].kind === "component"
     ? editor.document.electrical.components.find(({ id, kind }) => id === selection[0].id && kind === "subcircuit")
     : undefined
@@ -182,7 +218,7 @@ function CircuitEditorSession({
   const [busWireId, setBusWireId] = useState<string | null>(null)
   const selectedWireId = !inspection && selection.length === 1 && selection[0].kind === "wire" ? selection[0].id : null
   const [tool, setTool] = useState("select")
-  const [importFalstad, setImportFalstad] = useState<"circuit" | "models" | null>(null)
+  const [importFalstad, setImportFalstad] = useState(false)
   const [importWarnings, setImportWarnings] = useState<ImportDiagnostic[]>([])
   const [simulationSettingsOpen, setSimulationSettingsOpen] = useState(false)
   const [gridMode, setGridMode] = useState<"dots" | "lines" | "off">("dots")
@@ -244,10 +280,7 @@ function CircuitEditorSession({
   const [editing, setEditing] = useState<
     Entity | { kind: "trace"; id: string } | null
   >(null)
-  const [subcircuitTarget, setSubcircuitTarget] = useState<{
-    kind: "instance" | "model"
-    id: string
-  } | null>(null)
+  const [childSheetId, setChildSheetId] = useState<string | null>(null)
   const [editingPropertySlider, setEditingPropertySlider] = useState<
     PropertySlider | undefined
   >(undefined)
@@ -354,7 +387,8 @@ function CircuitEditorSession({
   const [, setNotice] = useState("Ready")
   const fileInput = useRef<HTMLInputElement>(null)
   const documentRequest = useRef(0)
-  const frame = core.simulation.presentationFrame(editor.simulation)
+  const rootFrame = core.simulation.presentationFrame(editor.simulation)
+  const frame = live && sheet ? inspectionFrame(sheet, rootFrame) : rootFrame
   const busWires = useMemo(() => {
     const document = editor.document
     if (!selectedWireId && !busWireId) return null
@@ -436,22 +470,23 @@ function CircuitEditorSession({
 
   function beginEdit(entity: Entity) {
     cancelSliderAdjustment()
-    if (entity.kind === "component" && editor.document.electrical.components.some(
-      ({ id, kind }) => id === entity.id && kind === "subcircuit"
-    )) {
-      void editor.run.current?.pause()
-      setSubcircuitTarget({ kind: "instance", id: entity.id })
-      return
-    }
     setEditing(entity)
     setSelection([entity])
+  }
+  function openSheet(id: string) {
+    cancelSliderAdjustment()
+    setChildSheetId(id)
+  }
+  function leaveSheet(open: () => void) {
+    cancelSliderAdjustment()
+    open()
   }
   function inspectInstance(id: string) {
     setInspectionPath([id])
   }
   function plotInternalSignal(kind: "voltage" | "current", target: InspectionTarget, label: string) {
     if (!inspection) return
-    if (editor.scopeData.channels.length >= 32) {
+    if (root.scopeData.channels.length >= 32) {
       setProjectError("The oscilloscope supports 32 live traces. Remove a trace before adding another.")
       return
     }
@@ -512,7 +547,7 @@ function CircuitEditorSession({
   function pressComponent(id: string) {
     const pressed = core.editing.momentaryDocument(editor.document, id)
     void editor.run.current
-      ?.setDocument(pressed)
+      ?.setDocument(simulationDocument(pressed))
       .catch((cause) => setNotice(String(cause)))
   }
   function releaseComponent(id: string) {
@@ -531,7 +566,7 @@ function CircuitEditorSession({
         }
       })
     void editor.run.current
-      ?.setDocument(editor.session.document)
+      ?.setDocument(root.session.document)
       .catch((cause) => setNotice(String(cause)))
   }
   function clearSliderAdjustment() {
@@ -547,7 +582,7 @@ function CircuitEditorSession({
     if (pendingSlider.current) {
       clearSliderAdjustment()
       void editor.run.current
-        ?.setDocument(editor.session.document)
+        ?.setDocument(root.session.document)
         .catch((cause) => setNotice(String(cause)))
     }
   }
@@ -606,7 +641,7 @@ function CircuitEditorSession({
       applySliderChanges(preview, latest.changes)
       sliderPreviewInFlight.current = true
       void coordinator
-        .setDocument(preview, { preview: true })
+        .setDocument(simulationDocument(preview), { preview: true })
         .catch((cause) => setNotice(String(cause)))
         .finally(() => {
           sliderPreviewInFlight.current = false
@@ -635,7 +670,7 @@ function CircuitEditorSession({
       setNotice(String(cause))
     }
     void editor.run.current
-      ?.setDocument(editor.session.document)
+      ?.setDocument(root.session.document)
       .catch((cause) => setNotice(String(cause)))
   }
   function addProbe(target: Target) {
@@ -692,7 +727,7 @@ function CircuitEditorSession({
   }
   function plotBusBit(wireId: string, bit: number) {
     const { width } = busReading(wireId)
-    if (width <= 1 || bit >= width || editor.scopeData.channels.length >= 32) return
+    if (width <= 1 || bit >= width || root.scopeData.channels.length >= 32) return
     editor.session.transaction("Add bus bit to scope", (draft) => {
       if (draft.probes.some(probe => probe.busBit?.wireId === wireId && probe.busBit.bit === bit)) return
       draft.probes.push({
@@ -774,6 +809,21 @@ function CircuitEditorSession({
     download(data, `${name}.json`, "application/json")
     setNotice("Circuit saved")
   }
+  function prepareSheetPlacement(snapshot: SheetSnapshot) {
+    setSheetPlacement(validateSheet(snapshot, sheetPath.length))
+    setSheetDialog(null)
+  }
+  function saveOpenSheet(name: string) {
+    const current = editor.session.document
+    const parentPath = sheetPath.slice(0, -1)
+    const parent = live ? core.geometry.subcircuitSheet(root.session.document, parentPath)?.document : undefined
+    const instance = parent?.electrical.components.find(({ id }) => id === sheetPath.at(-1))
+    const snapshot = parent && instance
+      ? { ...core.document.subcircuitParameters(parent, instance), highVoltage: instance.parameters.highVoltage as number | undefined }
+      : core.editing.sheetFromDocument(current)
+    saveLibrarySheet(snapshot, name)
+    setSheetDialog("library")
+  }
   function download(data: BlobPart, name: string, type: string) {
     const url = URL.createObjectURL(new Blob([data], { type }))
     const anchor = window.document.createElement("a")
@@ -783,13 +833,13 @@ function CircuitEditorSession({
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   async function downloadVoltageCapture(id: string, name: string) {
-    const capture = await editor.run.current?.readCapture(id)
+    const capture = await editor.run.current?.readCapture(sheet?.componentId(id) ?? id)
     if (!capture)
       throw new Error("Run the circuit to capture voltage data first")
     download(captureCsv(capture), `${name}.csv`, "text/csv")
   }
   async function downloadAudioCapture(id: string, name: string) {
-    const capture = await editor.run.current?.readCapture(id)
+    const capture = await editor.run.current?.readCapture(sheet?.componentId(id) ?? id)
     if (!capture) throw new Error("Run the circuit to capture audio first")
     download(captureWav(capture), `${name}.wav`, "audio/wav")
   }
@@ -797,7 +847,7 @@ function CircuitEditorSession({
     const audio = new AudioContext()
     try {
       await audio.resume()
-      const capture = await editor.run.current?.readCapture(id)
+      const capture = await editor.run.current?.readCapture(sheet?.componentId(id) ?? id)
       if (!capture?.values.length)
         throw new Error("Run the circuit to capture audio first")
       const buffer = audio.createBuffer(
@@ -894,6 +944,8 @@ function CircuitEditorSession({
     setInspectionPath([])
     setAnalysis(null)
     setRecoveryOpen(false)
+    setSheetDialog(null)
+    setSheetPlacement(null)
     setSelection([])
     closeProperties()
     if (pendingSlider.current) cancelSliderAdjustment()
@@ -935,67 +987,25 @@ function CircuitEditorSession({
   }
   const title = editor.document.title
   const error = editor.simulation.error?.message || editor.error
-  const instance = subcircuitTarget?.kind === "instance"
-    ? editor.document.electrical.components.find(({ id }) => id === subcircuitTarget.id)
-    : undefined
-  const modelId = subcircuitTarget?.kind === "model" ? subcircuitTarget.id : instance?.parameters.modelId
-  const model = editor.document.subcircuitModels?.find(({ id }) => id === modelId)
-  const parameters = model?.parameters ?? (instance && core.document.subcircuitParameters(editor.document, instance))
-  if (subcircuitTarget && parameters) {
-    const close = () => setSubcircuitTarget(null)
-    function editInstance(circuit: CircuitDocument) {
-      if (!instance) throw new Error("Subcircuit no longer exists")
-      editor.session.execute({ type: "editSubcircuitInstance", componentId: instance.id, circuit })
-      close()
+  const instance = childSheetId && editor.document.electrical.components.find(
+    ({ id, kind }) => id === childSheetId && kind === "subcircuit"
+  )
+  if (instance) {
+    const view: EditorViewProps = {
+      autosave: false,
+      clipboard,
+      onCopy,
+      subcircuit: {
+        ancestors: [
+          ...(subcircuit?.ancestors.map((ancestor) => ({
+            title: ancestor.title,
+            open: () => leaveSheet(ancestor.open),
+          })) ?? []),
+          { title, open: () => setChildSheetId(null) },
+        ],
+      },
     }
-    return (
-      <CircuitEditorSession
-        key={`${subcircuitTarget.kind}:${subcircuitTarget.id}`}
-        initialDocument={parameters.circuit}
-        autosave={false}
-        clipboard={clipboard}
-        onCopy={onCopy}
-        subcircuit={{
-          path: [...(subcircuit?.path ?? [title]), parameters.circuit.title],
-          label: model ? "Save shared model" : "Apply subcircuit edits",
-          apply: model ? (circuit) => {
-            editor.session.execute({ type: "editSubcircuitModel", modelId: model.id, circuit })
-            close()
-          } : editInstance,
-          alternate: instance && (model ? {
-            label: "Apply to this instance only",
-            apply: editInstance,
-          } : {
-            label: "Save as shared model",
-            apply: (circuit) => {
-              editor.session.execute({ type: "defineSubcircuit", parameters: { ...parameters, circuit }, componentId: instance.id })
-              close()
-            },
-          }),
-          pinLayout: model && {
-            model,
-            apply: (layout) => {
-              editor.session.execute({ type: "editSubcircuitPinLayout", modelId: model.id, layout })
-            },
-          },
-          switchModel: instance && (editor.document.subcircuitModels?.length ?? 0) > 0 ? {
-            models: editor.document.subcircuitModels ?? [],
-            modelId: typeof instance.parameters.modelId === "string" ? instance.parameters.modelId : undefined,
-            apply: (nextModelId) => {
-              editor.session.execute({ type: "switchSubcircuitModel", componentId: instance.id, modelId: nextModelId })
-              close()
-            },
-          } : undefined,
-          logicVoltage: instance && {
-            value: typeof instance.parameters.highVoltage === "number" ? instance.parameters.highVoltage : undefined,
-            apply: (value) => {
-              editor.session.execute({ type: "setSubcircuitLogicVoltage", componentId: instance.id, highVoltage: value })
-            },
-          },
-          close,
-        }}
-      />
-    )
+    return <CircuitEditorSession key={instance.id} root={root} sheetPathKey={JSON.stringify([...sheetPath, instance.id])} {...view} />
   }
 
   return (
@@ -1003,43 +1013,15 @@ function CircuitEditorSession({
       className="flex min-h-0 flex-1 flex-col"
       aria-label="Circuit editor"
     >
-      {pinLayoutOpen && subcircuit?.pinLayout && (
-        <SubcircuitPinLayoutDialog
-          model={subcircuit.pinLayout.model}
-          onApply={subcircuit.pinLayout.apply}
-          onClose={() => setPinLayoutOpen(false)}
-        />
+      {sheetDialog === "import" && (
+        <ImportSheetDialog onPlace={prepareSheetPlacement} onClose={() => setSheetDialog(null)} />
       )}
-      {switchModelOpen && subcircuit?.switchModel && (
-        <SubcircuitModelSwitchDialog
-          models={subcircuit.switchModel.models}
-          currentModelId={subcircuit.switchModel.modelId}
-          onSwitch={subcircuit.switchModel.apply}
-          onClose={() => setSwitchModelOpen(false)}
-        />
+      {sheetDialog === "library" && (
+        <SheetLibraryDialog onPlace={prepareSheetPlacement} onClose={() => setSheetDialog(null)} />
       )}
-      {logicVoltageOpen && subcircuit?.logicVoltage && (
-        <EditorDialog title="Instance logic voltage" onClose={() => setLogicVoltageOpen(false)}>
-          <form className="grid gap-3" onSubmit={(event) => {
-            event.preventDefault()
-            const raw = new FormData(event.currentTarget).get("voltage")
-            const value = raw ? Number(raw) : undefined
-            if (value !== undefined && (!Number.isFinite(value) || value <= 0)) {
-              event.currentTarget.querySelector<HTMLInputElement>("input")?.setCustomValidity("Enter a positive voltage or leave this field blank.")
-              event.currentTarget.reportValidity()
-              return
-            }
-            subcircuit.logicVoltage?.apply(value)
-            setLogicVoltageOpen(false)
-          }}>
-            <label className="grid gap-1 text-sm">
-              High logic voltage · V
-              <Input type="number" step="any" name="voltage" defaultValue={subcircuit.logicVoltage.value}
-                placeholder="Use model values" onInput={(event) => event.currentTarget.setCustomValidity("")} data-primary />
-            </label>
-            <Button type="submit" className="justify-self-end">Apply</Button>
-          </form>
-        </EditorDialog>
+      {sheetDialog === "save" && (
+        <SheetProperties title="Save Sheet to Library" name={title.slice(0, 80)} submitLabel="Save"
+          onApply={saveOpenSheet} onClose={() => setSheetDialog(null)} />
       )}
       {recoveryOpen && (
         <RecoveryDialog
@@ -1105,7 +1087,7 @@ function CircuitEditorSession({
           key={busWireId}
           {...busReading(busWireId)}
           plotted={new Set(editor.document.probes.flatMap(({ busBit }) => busBit?.wireId === busWireId ? [busBit.bit] : []))}
-          canPlot={editor.scopeData.channels.length < 32}
+          canPlot={root.scopeData.channels.length < 32}
           onClose={() => setBusWireId(null)}
           onPlot={bit => plotBusBit(busWireId, bit)}
         />
@@ -1157,7 +1139,18 @@ function CircuitEditorSession({
           }}
         />
       )}
-      {editingComponent && (
+      {editingComponent?.kind === "subcircuit" && (
+        <SheetProperties
+          key={editingComponent.id}
+          name={core.document.subcircuitParameters(editor.document, editingComponent).circuit.title}
+          onClose={closeProperties}
+          onApply={(name) => {
+            editor.session.execute({ type: "renameSheet", componentId: editingComponent.id, name })
+            closeProperties()
+          }}
+        />
+      )}
+      {editingComponent && editingComponent.kind !== "subcircuit" && (
         <ComponentProperties
           key={editingComponent.id}
           component={editingComponent}
@@ -1225,10 +1218,10 @@ function CircuitEditorSession({
       )}
       {simulationSettingsOpen && (
         <SimulationSettings
-          settings={editor.document.simulation}
+          settings={root.document.simulation}
           onClose={() => setSimulationSettingsOpen(false)}
           onApply={(settings) => {
-            editor.session.transaction("Simulation settings", (draft) => {
+            root.session.transaction("Simulation settings", (draft) => {
               draft.simulation = settings
             })
           }}
@@ -1240,35 +1233,23 @@ function CircuitEditorSession({
         onMouseDown={(event) => event.stopPropagation()}
       >
         {subcircuit && (
-          <>
-            <Button variant="outline" size="sm" onClick={subcircuit.close}>Back to parent sheet</Button>
-            <span className="text-sm text-muted-foreground" aria-label="Sheet path">{subcircuit.path.join(" / ")}</span>
-            {subcircuit.pinLayout && (
-              <Button variant="outline" size="sm" onClick={() => setPinLayoutOpen(true)}>Edit pin layout…</Button>
-            )}
-            {subcircuit.switchModel?.models.some(({ id }) => id !== subcircuit.switchModel?.modelId) && (
-              <Button variant="outline" size="sm" onClick={() => setSwitchModelOpen(true)}>Switch model…</Button>
-            )}
-            {subcircuit.logicVoltage && (
-              <Button variant="outline" size="sm" onClick={() => setLogicVoltageOpen(true)}>Instance logic voltage…</Button>
-            )}
-            <Button size="sm" onClick={() => {
-              try {
-                subcircuit.apply(editor.session.document)
-              } catch (cause) {
-                setProjectError(cause instanceof Error ? cause.message : String(cause))
-              }
-            }}>{subcircuit.label}</Button>
-            {subcircuit.alternate && (
-              <Button variant="outline" size="sm" onClick={() => {
-                try {
-                  subcircuit.alternate?.apply(editor.session.document)
-                } catch (cause) {
-                  setProjectError(cause instanceof Error ? cause.message : String(cause))
-                }
-              }}>{subcircuit.alternate.label}</Button>
-            )}
-          </>
+          <nav aria-label="Sheet path" className="flex min-w-0 flex-1 basis-56 flex-wrap items-center gap-2 text-sm">
+            {subcircuit.ancestors.map((ancestor, index) => (
+              <div key={index} className="flex min-w-0 items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="min-w-0 shrink"
+                  onClick={() => leaveSheet(ancestor.open)}
+                  title={ancestor.title}
+                >
+                  <span className="truncate">{ancestor.title}</span>
+                </Button>
+                <span aria-hidden="true" className="shrink-0 text-muted-foreground">›</span>
+              </div>
+            ))}
+            <span aria-current="location" className="truncate font-medium" title={title}>{title}</span>
+          </nav>
         )}
         <input
           ref={fileInput}
@@ -1280,39 +1261,41 @@ function CircuitEditorSession({
             event.currentTarget.value = ""
           }}
         />
-        <input
-          key={`${editor.draftId}:${title}`}
-          aria-label="Circuit title"
-          type="text"
-          className="min-w-0 flex-1 bg-transparent font-medium underline-offset-4 outline-none not-focus:truncate focus-visible:underline"
-          defaultValue={title}
-          placeholder="Untitled circuit"
-          onBlur={(event) => {
-            const input = event.currentTarget
-            input.value = input.value.trim() || title
-            renameCircuit(input.value)
-          }}
-          onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing) return
-            const input = event.currentTarget
-            if (event.key === "Escape") {
-              event.preventDefault()
-              input.value = title
-              input.blur()
-            } else if (event.key === "Enter") {
-              event.preventDefault()
-              input.blur()
-            } else if (
-              (event.metaKey || event.ctrlKey) &&
-              event.key.toLowerCase() === "s"
-            ) {
-              event.preventDefault()
-              if (event.repeat) return
-              input.blur()
-              saveDocument()
-            }
-          }}
-        />
+        {!subcircuit && (
+          <input
+            key={`${editor.draftId}:${title}`}
+            aria-label="Circuit title"
+            type="text"
+            className="min-w-0 flex-1 bg-transparent font-medium underline-offset-4 outline-none not-focus:truncate focus-visible:underline"
+            defaultValue={title}
+            placeholder="Untitled circuit"
+            onBlur={(event) => {
+              const input = event.currentTarget
+              input.value = input.value.trim() || title
+              renameCircuit(input.value)
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return
+              const input = event.currentTarget
+              if (event.key === "Escape") {
+                event.preventDefault()
+                input.value = title
+                input.blur()
+              } else if (event.key === "Enter") {
+                event.preventDefault()
+                input.blur()
+              } else if (
+                (event.metaKey || event.ctrlKey) &&
+                event.key.toLowerCase() === "s"
+              ) {
+                event.preventDefault()
+                if (event.repeat) return
+                input.blur()
+                saveDocument()
+              }
+            }}
+          />
+        )}
         {autosave && editor.savedLocally !== null && (
           <span className="text-xs text-muted-foreground">
             {editor.savedLocally
@@ -1402,26 +1385,11 @@ function CircuitEditorSession({
 
       {importFalstad && (
         <FalstadImportDialog
-          definitionsOnly={importFalstad === "models"}
-          onClose={() => setImportFalstad(null)}
+          onClose={() => setImportFalstad(false)}
           onImport={(document) => {
-            if (importFalstad === "models") {
-              editor.session.transaction("Import subcircuit models", (draft) => {
-                const models = (draft.subcircuitModels ??= [])
-                const existing = new Set(models.map(({ parameters }) => JSON.stringify(parameters)))
-                for (const model of document.subcircuitModels ?? []) {
-                  const key = JSON.stringify(model.parameters)
-                  if (existing.has(key)) continue
-                  models.push({ ...model, id: crypto.randomUUID() })
-                  existing.add(key)
-                }
-              })
-              setImportFalstad(null)
-              return
-            }
             documentRequest.current++
             replaceDocument(document, "Imported Falstad circuit")
-            setImportFalstad(null)
+            setImportFalstad(false)
           }}
         />
       )}
@@ -1474,15 +1442,8 @@ function CircuitEditorSession({
               })
             }
             onEdit={beginEdit}
+            onOpenSheet={openSheet}
             onInspectSubcircuit={inspectInstance}
-            onEditSubcircuitModel={(id) => {
-              cancelSliderAdjustment()
-              void editor.run.current?.pause()
-              setSubcircuitTarget({ kind: "model", id })
-            }}
-            onCreateSubcircuit={(name, selection) => {
-              editor.session.execute({ type: "createSubcircuitFromSelection", name, selection })
-            }}
             onOpenBode={() => {
               cancelSliderAdjustment()
               setAnalysis({ kind: "bode", documentId: editor.document.id })
@@ -1507,7 +1468,12 @@ function CircuitEditorSession({
               download(blob, `${name}.${extension}`, blob.type)
             }}
             onOpenDocument={() => fileInput.current?.click()}
-            onImportFalstad={(modelsOnly) => setImportFalstad(modelsOnly ? "models" : "circuit")}
+            onImportSheet={() => setSheetDialog("import")}
+            onOpenSheetLibrary={() => setSheetDialog("library")}
+            onSaveSheetToLibrary={() => setSheetDialog("save")}
+            sheetPlacement={sheetPlacement}
+            onSheetPlacementStarted={() => setSheetPlacement(null)}
+            onImportFalstad={() => setImportFalstad(true)}
             onNewDocument={newDocument}
             onLoadExample={loadExample}
             onLoadFalstadExample={loadFalstadExample}
@@ -1537,7 +1503,7 @@ function CircuitEditorSession({
                 rootTitle={title}
                 sheet={inspection.sheet}
                 crumbs={inspection.crumbs}
-                frame={frame}
+                frame={rootFrame}
                 running={!!editor.simulation.runRequested}
                 onNavigate={depth => setInspectionPath(current => current.slice(0, depth))}
                 onOpen={id => setInspectionPath(current => [...current, id])}

@@ -22,6 +22,8 @@ try {
   const {sheetScopeDisplay}=await server.ssrLoadModule('/src/editor/scopeViewport.ts')
   const {snapSheetScopeSize}=await server.ssrLoadModule('/src/editor/scopeSnapping.ts')
   const {core}=await server.ssrLoadModule('/src/editor/core.ts')
+  const {liveSheetSession, replaceLiveSheet}=await server.ssrLoadModule('/src/editor/liveSheetSession.ts')
+  const {drawnSheet, sheetLayoutChange}=await server.ssrLoadModule('/src/editor/SheetLayoutHandles.tsx')
   const {simulationPacing,snapSimulationSpeed}=await server.ssrLoadModule('/src/editor/simulationSpeed.ts')
   const {nearestScopeSample, scopeBounds, scopeColumnPath, scopePath, scopeReadouts, scopeTimeRuler, scopeWindow, traceDisplay, updateAutoRange} = await server.ssrLoadModule('/src/editor/scopeDisplay.ts')
   const {adjacentPositions, adjacentValueDivisions} = await server.ssrLoadModule('/src/editor/scopeScales.ts')
@@ -30,6 +32,55 @@ try {
   const {formatProbeVoltage, splitLegacyProbes} = await server.ssrLoadModule('/src/editor/voltageProbes.ts')
   const initialDocument=JSON.parse(readFileSync(new URL('../../../docs/new-simulator/examples/voltage-divider.json',import.meta.url),'utf8'))
   const html=renderToString(React.createElement(CircuitEditor,{initialDocument,autosave:false}))
+
+  const sheetRect = drawnSheet({ x: 350, y: 300 }, { x: 50, y: 100 })
+  assert.deepEqual(sheetRect, { x: 50, y: 100, columns: 3, rows: 2, width: 300, height: 200, origin: { x: 200, y: 150 } })
+  const hierarchy = core.editing.create(core.document.empty(), () => {}, { wireSections: true })
+  const child = { ...core.document.empty(), title: 'Sheet' }
+  const sheetId = hierarchy.execute({ type: 'addComponent', kind: 'subcircuit', ...sheetRect.origin, rotation: 0,
+    subcircuit: { columns: sheetRect.columns, rows: sheetRect.rows, ports: [], circuit: child },
+  })
+  const openChild = core.editing.create(child, () => {}, { wireSections: true })
+  const firstLabel = openChild.addComponent('hierarchicalLabel', 0, 0)
+  const secondLabel = openChild.addComponent('hierarchicalLabel', 0, 200)
+  openChild.execute({ type: 'setParameters', componentId: firstLabel, parameters: { name: 'In' } })
+  openChild.execute({ type: 'setParameters', componentId: secondLabel, parameters: { name: 'Out' } })
+  hierarchy.execute({ type: 'editSubcircuitInstance', componentId: sheetId, circuit: openChild.document })
+  const sheet = () => hierarchy.document.electrical.components.find(({ id }) => id === sheetId)
+  assert.deepEqual(sheet().parameters.ports.map(({ terminal }) => terminal), [firstLabel, secondLabel])
+  const firstPin = { kind: 'pin', componentId: sheetId, pinId: 'p0' }
+  const oldPin = core.geometry.pin(hierarchy.document, firstPin)
+  hierarchy.execute({ type: 'connect', from: firstPin, to: { kind: 'point', point: { x: oldPin.x + 600, y: oldPin.y } } })
+  hierarchy.addProbe(firstPin, 'Sheet input')
+  const pose = () => hierarchy.document.layout.components[sheetId]
+  const portPositions = () => sheet().parameters.ports.map(({ side, position }) => [side, position])
+  const initialPositions = portPositions()
+  const move = sheetLayoutChange(sheet(), pose(), { terminal: firstLabel }, { x: 0, y: 100 })
+  hierarchy.execute({ type: 'setSheetLayout', componentId: sheetId, ...move })
+  assert.deepEqual(portPositions(), initialPositions.toReversed(), 'dropping on an occupied slot swaps pin positions')
+  assert.ok(hierarchy.document.electrical.wires.some(({ from, to }) => [from, to].some(ref => ref.componentId === sheetId && ref.pinId === 'p0')))
+  assert.deepEqual(hierarchy.document.probes[0].positive, firstPin)
+  hierarchy.undo()
+  assert.deepEqual(portPositions(), initialPositions)
+  hierarchy.redo()
+  const beforeResize = core.geometry.pin(hierarchy.document, firstPin)
+  const resize = sheetLayoutChange(sheet(), pose(), { x: -1, y: -1 }, { x: -200, y: -100 })
+  hierarchy.execute({ type: 'setSheetLayout', componentId: sheetId, ...resize })
+  assert.equal(sheet().parameters.columns, 5)
+  assert.equal(sheet().parameters.rows, 3)
+  assert.deepEqual(core.geometry.pin(hierarchy.document, firstPin), beforeResize, 'resizing the opposite edge keeps this wired pin in place')
+  const moveToTop = sheetLayoutChange(sheet(), pose(), { terminal: firstLabel }, { x: -250, y: -250 })
+  hierarchy.execute({ type: 'setSheetLayout', componentId: sheetId, ...moveToTop })
+  assert.deepEqual(portPositions()[0], [0, 2], 'a pin can move to another edge')
+  assert.deepEqual(hierarchy.document.probes[0].positive, firstPin)
+  const beforeRename = core.adapter.compile(hierarchy.document).canonical
+  hierarchy.execute({ type: 'renameSheet', componentId: sheetId, name: '  Input stage  ' })
+  assert.equal(sheet().parameters.circuit.title, 'Input stage')
+  assert.equal(core.adapter.compile(hierarchy.document).canonical, beforeRename)
+  assert.throws(() => hierarchy.execute({ type: 'renameSheet', componentId: sheetId, name: '  ' }), /Enter a sheet name/)
+  hierarchy.undo()
+  assert.equal(sheet().parameters.circuit.title, 'Sheet')
+  assert.deepEqual(core.document.validate(JSON.parse(JSON.stringify(hierarchy.document))), hierarchy.document)
   const axis = values => ({values, scale: 1, offset: 0, mean: 0})
   const plain = {colors: [undefined, undefined, undefined]}
   assert.deepEqual(phasePaths(axis([0, 1, 0]), axis([0, 0, 1]), [0, 1, 2], plain), [
@@ -100,6 +151,53 @@ try {
   assert.match(subcircuitSymbol, /M -100 50\s+L -75 50/)
 
   const engine = core.adapter.createSession(createEngine(fileURLToPath(new URL('../dist/engine/',import.meta.url))))
+  {
+    const {root, high, low, nested, device, outputPin, modelId} = inspectionFixture('analog')
+    const originalProjection = core.adapter.compile(root.document).canonical
+    root.execute({ type: 'renameSheet', componentId: high, name: 'Signal module' })
+    assert.equal(root.document.subcircuitModels.find(({id}) => id === modelId).parameters.circuit.title, 'Signal module')
+    for (const id of [high, low]) {
+      assert.equal(root.document.electrical.components.find(part => part.id === id).parameters.name, 'Signal module')
+    }
+    assert.equal(core.adapter.compile(root.document).canonical, originalProjection)
+    const path = [high, nested]
+    const local = liveSheetSession(root, path)
+    const out = { kind: 'pin', componentId: device, pinId: outputPin }
+    const trace = local.addScopeVoltage(out, 'Child output')
+    const initial = root.document
+    const compiled = core.adapter.compile(initial)
+    const rootChannels = core.geometry.scopeChannels(initial, compiled).channels
+    const childChannels = core.geometry.scopeChannels(initial, compiled, path).channels
+    const siblingChannels = core.geometry.scopeChannels(initial, compiled, [low, nested]).channels
+    assert.equal(childChannels[0].id, trace)
+    assert.notEqual(childChannels[0].positive.componentId, siblingChannels[0].positive.componentId)
+    const descriptors = channels => core.signals.descriptors(channels)
+    engine.installProjection(JSON.parse(compiled.canonical), initial.id)
+    const parent = engine.step(30, descriptors(rootChannels))
+    const entered = engine.step(10, descriptors([...rootChannels, ...childChannels]))
+    assert.ok(entered.time > parent.time)
+    assert.equal(entered.sampleBatch.values[trace].at(-1), 3)
+    const preview = local.document
+    preview.electrical.components.find(({id}) => id === device).parameters.resistance = 3000
+    assert.equal(local.document.electrical.components.find(({id}) => id === device).parameters.resistance, 1000)
+    const previewCompiled = core.adapter.compile(replaceLiveSheet(root.document, path, preview))
+    assert.equal(previewCompiled.canonical, core.adapter.compile(replaceLiveSheet(initial, path, preview)).canonical)
+    local.execute({ type: 'setParameters', componentId: device, parameters: { resistance: 3000 } })
+    const changed = root.document
+    assert.equal(core.geometry.subcircuitSheet(changed, [low, nested]).document.electrical.components.find(({id}) => id === device).parameters.resistance, 3000)
+    const updated = core.adapter.compile(changed)
+    assert.equal(updated.canonical, previewCompiled.canonical)
+    assert.equal(engine.updateProjection(JSON.parse(updated.canonical), changed.id).appliedAtTime, entered.time)
+    const child = engine.step(10, descriptors([...rootChannels, ...childChannels]))
+    assert.ok(child.time > entered.time)
+    assert.ok(Math.abs(child.sampleBatch.values[trace].at(-1) - 4.5) < 1e-9)
+    assert.ok(Math.abs(inspectionFrame(core.geometry.subcircuitSheet(changed, path), child).pinVoltages[device][outputPin] - 4.5) < 1e-9)
+    const returned = engine.step(10, descriptors(rootChannels))
+    assert.ok(returned.time > child.time)
+    assert.equal(returned.sampleBatch.values.parent.at(-1), 6)
+    local.undo()
+    assert.equal(core.adapter.compile(root.document).canonical, compiled.canonical)
+  }
   for (const kind of ['analog','digital']) {
     const {root, high, low, nested, device, outputPin} = inspectionFixture(kind)
     const document = root.document
@@ -233,7 +331,7 @@ try {
   const netLabels = netHtml.match(/<text\b[^>]*>POWER_SENSE<\/text>/g) ?? []
   assert.equal(netLabels.length, 1)
   assert.match(netLabels[0], /text-anchor="middle"/)
-  assert.match(netLabels[0], /dominant-baseline="central"/)
+  assert.match(netLabels[0], /dominant-baseline="alphabetic"/)
 
   const netCanonical = core.adapter.compile(netDocument).canonical
   for (const boxStyle of [undefined, 'solid', 'dashed', 'none']) {
@@ -249,8 +347,17 @@ try {
     }))
     assert.match(symbol, />POWER_SENSE<\/text>/)
     assert.match(symbol, /M -48 0\s+L -24 0/)
-    assert.equal(symbol.includes('<rect'), boxStyle === 'solid' || boxStyle === 'dashed')
-    assert.equal(symbol.includes('stroke-dasharray="5 4"'), boxStyle === 'dashed')
+    assert.match(symbol, /data-label-type="local"/)
+    assert.doesNotMatch(symbol, /<rect|stroke-dasharray|M 0 0 L 5 -5|M 0 0 L 9 -10/)
+  }
+  for (const [scope, outline] of [['hierarchical', 'M 0 0 L 5 -5 H 10 V 5 H 5 Z'], ['global', 'M 0 0 L 9 -10']]) {
+    const component = { kind: 'labeledNode', parameters: { name: 'I2C1_SDA', scope } }
+    const symbol = renderToStaticMarkup(React.createElement(SymbolBody, {
+      component, pose: { rotation: 180, mirror: false },
+    }))
+    assert.match(symbol, new RegExp(`data-label-type="${scope}"`))
+    assert.ok(symbol.includes(outline))
+    assert.match(symbol, /scale\(-1 -1\)[^>]*dominant-baseline="central"[^>]*>I2C1_SDA<\/text>/)
   }
 
   const legacy=structuredClone(initialDocument)

@@ -32,7 +32,7 @@ junction dots, rather than a direct import of KiCad's C++ object hierarchy.
 | Reuse and remerge dynamically created lines | Temporary edges survive updates; zero-length connectors collapse and straightened temporary corners remerge. Returning to the gesture origin restores the original document exactly. |
 | Move a selected section without pulling fixed pins/branches | Boundary endpoints split once into moving endpoints and retained fixed contacts. Loose endpoints travel with an isolated wire. |
 | Keep attached markers connected | Probes retain pin/junction references; original junction nodes carry their updated coordinates into every snapshot. |
-| Clean up after committing | Finalization normalizes overlaps and removes newly dangling tails while retaining original loose ends, physical pins, probe anchors, and explicitly moved endpoints. |
+| Trim backtracking as wires move | When two connected sections fold back over one another, the preview normalizes its snapshot. The gesture graph keeps the original directions so the wire can extend again when the drag reverses. Finalization also handles contacts and normalizes the committed layout. |
 | One undoable operation | Only the finalized snapshot enters a model transaction. Cancellation discards the session. |
 
 Supported schematic geometry is orthogonal wiring on the editor's 50-unit grid.

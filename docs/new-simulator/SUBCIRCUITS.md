@@ -1,50 +1,68 @@
-# Hierarchical sheets and subcircuits in Wires
+# Hierarchical sheets in Wires
 
-Subcircuits let you package part of a circuit behind named terminals, reuse it,
-and edit the circuit inside an instance.
+Hierarchical sheets let you organize a circuit into child sheets with named
+pins. You can edit each sheet while the circuit runs.
 
 ## Choose a label
 
 Open **Add → Labels** to place a **Local Label**, **Hierarchical Label**, or
-**Global Label**. Double-click the label to set its net name or change its type.
+**Global Label**. Press **L** to place a local label. Double-click the label to
+set its net name or change its type.
 
-- **Local labels** connect matching names within the current sheet instance.
+- **Local labels** appear as plain text and connect matching names within the
+  current sheet instance.
 - **Hierarchical labels** also expose pins on the parent sheet symbol. Add or
-  rename the label inside the child, then save the child to update the symbol.
+  rename the label with the small pointed marker inside the child to update
+  the parent symbol. Click the
+  parent sheet's name in the breadcrumb to see the updated pins.
   Disconnect a wired or probed parent pin before removing its label.
-- **Global labels** connect to other global labels with the same name anywhere
-  in the design. On each sheet, labels with the same name share a net even
+- **Global labels** have a pointed outline around their text and connect to
+  other global labels with the same name anywhere in the design. On each
+  sheet, labels with the same name share a net even
   when their types differ.
 
-The nested editor shows the sheet path and a **Back to parent sheet** button.
+The sheet breadcrumb shows each ancestor followed by the current sheet.
+Click an ancestor's name to open it.
 
-## Add an empty subcircuit
+## Draw a hierarchical sheet
 
-Choose **Add → Subcircuits → New Hierarchical Sheet…**, name it, and place
-the sheet symbol. Double-click it to open the child sheet. You can start with
-no pins and add hierarchical labels as you draw.
+Choose **Add → New Hierarchical Sheet** and drag a rectangle on the schematic.
+Double-click the blank sheet to open it. Add hierarchical labels inside it to
+expose pins when you return to the parent. To rename a sheet, select its symbol
+and press **E**, or right-click it and choose **Edit**. Enter the new name in
+**Sheet properties**. Renaming a shared sheet updates its linked instances.
 
-Choose **Add → Subcircuits → Subcircuit Instance**. Enter a name and the
-terminals on the left and right, separated by commas, then choose **Place**.
-To make it reusable without placing it yet, choose **Save model**. Saved models
-appear by name under **Add → Subcircuits** and are stored with the circuit.
+Select the sheet on the parent schematic to show its handles. Drag a square
+corner handle to resize it. Drag a round pin handle to move it along an edge
+or to a different edge. Dropping onto another pin's slot swaps the two
+positions. Parent wires and probes stay attached to their original pins.
+For instances of a shared model, direct layout edits update all of them.
 
-## Create a subcircuit from existing parts
-
-Select the parts and wiring to include, then choose **File → Create
-Subcircuit…**. With nothing selected, the whole sheet is used. Give the model a
-name. Hierarchical labels become sheet pins. Their orientation suggests which
-side of the symbol they use. For older circuits with no hierarchical labels,
-legacy labeled nodes can still define pins unless **Internal node** is enabled.
-Grouped connections and nested sheets are carried into the new model.
+## Open existing sheets
 
 When opening a supported Falstad text or XML circuit, external subcircuit
 terminals become hierarchical labels inside the child sheet. XML also carries
 grouped terminals and instance logic voltage. Double-click the imported symbol
 to open its child sheet.
 
-The original circuit stays on the sheet. The new model is added to its
-Subcircuits menu for placement.
+Find bundled examples under **Circuits → Hierarchical Sheets**. The LM317 and
+TL431 are available under **Add → Active Building Blocks**.
+
+## Import a sheet
+
+Choose **File → Import Sheet…** and select a Wires JSON file or paste the full
+URL from **Save to link…**. Click the schematic to place an editable copy.
+The imported circuit becomes the child sheet, including its nested sheets.
+Its hierarchical labels become pins on the symbol. The copy travels with
+the destination circuit when you save or share it.
+
+## Keep a local sheet library
+
+Open the sheet you want to reuse and choose **File → Save Sheet to Library…**.
+Sheets saved from an existing instance retain its pin layout. Use **File →
+Sheet Library…** to place another editable copy or remove a saved entry.
+The library belongs to this browser profile. Edits and removals in the library
+leave placed copies intact.
 
 ## Inspect an instance while the parent runs
 
@@ -67,43 +85,18 @@ traces from the scope.
 
 ## Edit an instance or shared model
 
-Double-click an instance or choose **Edit subcircuit…** to open its editable
-child sheet with a separate simulation. Edit the child sheet,
-then choose **Apply subcircuit edits** to save the changes to that instance.
-For a shared model, **Save shared model** updates every linked instance in one
-undoable change. Choose **Apply to this instance only** to make that instance
-independent before applying your edits.
+Double-click an instance to open its child sheet. The editor shows live
+readings from that instance. The parent
+simulation keeps running as you navigate and edit, and its scope continues
+collecting samples. Start, Stop, Reset and simulation settings control the
+whole circuit from any sheet.
 
-Copy and paste work between the parent and editable child sheets in the same
-editor tab. Apply the child sheet edits to save anything you pasted there.
-
-When editing a shared instance, choose **Switch model…** to use another saved
-model. Wires and probes stay connected when a terminal has the same name and
-bit width in both models. If a connected terminal has no matching name and
-width, Wires reports the mismatch and leaves the instance unchanged. Unwired
-terminals do not need a match.
-
-## Arrange the symbol pins
-
-While editing a shared model, choose **Edit pin layout…**. Set the body rows and
-columns, then choose a side and position for each terminal. Positions start at
-1 on each side, with two grid units between adjacent positions. Pin order and
-electrical connections are preserved when pins move. Use the marking menu for
-a clock edge, inversion bubble or overbar, or
-leave it to infer markings from labels such as `CLK:`, `INV:` and `/RESET`.
-Clear **Show model name inside symbol** to hide its caption.
+Edits are saved to the design immediately and use the same undo history as the
+parent. Editing a shared sheet updates every linked instance. Copy and paste
+work between the parent and child sheets in the same editor tab.
 
 ## Save and reuse
 
 The model library is part of the circuit document. Saving and reopening the
 circuit retains the models and their instances. Copying instances also copies
-their model dependencies; undo restores model edits and switching.
-
-**Instance logic voltage…** changes the
-high level used by supported gates and logic chips in that instance and its
-descendants during the parent simulation. Clear the field to use the model's
-values.
-
-**File → Import subcircuit models…** reads reusable definitions from Falstad
-text or XML into the current circuit library. Imported models appear under
-**Add → Subcircuits** along with the built-in LM317 and TL431 regulators.
+their model dependencies.

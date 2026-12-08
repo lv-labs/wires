@@ -57,6 +57,28 @@ for(const kind of ['corner','branch','pin','contact','probed']){
  for(const [x,y] of [[200,100],[200,-100],[0,0],[0,200]]){const d=drag.update(x,y);valid(d,canonical);assert.deepEqual(d.layout.components,base.layout.components);assert.deepEqual(d.layout.junctions.corner,base.layout.junctions.corner);}
  valid(drag.finish(),canonical);
 }
+// Pulling a vertical section past its upper corner folds the horizontal lead
+// over itself. The preview trims it, including after reversing over the corner.
+{
+ const base=fixture('corner'),canonical=A.compile(base).canonical;
+ const drag=M.createDragSession(base,new Set(),{wireId:'vertical'});
+ const topRight=document=>Math.max(...document.electrical.wires.flatMap(wire=>{
+  const points=M.route(document,wire);
+  return points.length===2&&points.every(({y})=>y===0)?points.map(({x})=>x):[];
+ }));
+ for(const dx of [-100,-200,50,-50]){
+  const preview=drag.update(dx,0);
+  assert.equal(topRight(preview),400+dx,'The horizontal lead ends at the moving section');
+  assert.equal(topRight(drag.finish()),topRight(preview),'Preview and drop trim the same tail');
+  assert.deepEqual(drag.update(dx,0),preview,'Stable IDs at the same snapped offset');
+  valid(preview,canonical);
+ }
+ assert.deepEqual(drag.update(0,0),base);
+ const probed=fixture('probed');
+ const anchored=M.createDragSession(probed,new Set(),{wireId:'vertical'}).update(-100,0);
+ assert.equal(topRight(anchored),400,'A probe keeps the original corner reachable');
+ assert.deepEqual(M.pin(anchored,anchored.probes[0].positive),{x:400,y:0});
+}
 // Multiple attached wires share one gesture and use distinct bend offsets.
 {
  const base=fixture('pin');base.electrical.wires.push({id:'second',from:{kind:'pin',componentId:'moving',pinId:'a'},to:{kind:'pin',componentId:'fixed',pinId:'b'}});base.layout.wires.second={bends:[]};

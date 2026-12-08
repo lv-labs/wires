@@ -133,10 +133,10 @@ const waveformRmsToPeak: Record<string, number> = {
   sawtooth: Math.sqrt(3),
 }
 
-const labeledNodeBoxStyles = {
-  solid: "Solid box",
-  dashed: "Dashed box",
-  none: "No box",
+const labelScopeNames = {
+  local: "Local label",
+  hierarchical: "Hierarchical label",
+  global: "Global label",
 }
 
 function choices(component: Component, key: string): string[] | undefined {
@@ -148,10 +148,8 @@ function choices(component: Component, key: string): string[] | undefined {
     return ["Logic (L/H)", "Numeric (0/1)", "Ternary (0/1/2)"]
   if (key === "state" && component.kind === "logicInput")
     return ["Low / 0", "High / 1", "Ternary 2"]
-  if (key === "boxStyle" && component.kind === "labeledNode")
-    return Object.values(labeledNodeBoxStyles)
   if (key === "scope" && component.kind === "labeledNode")
-    return ["Legacy labeled node", "Local label", "Hierarchical label", "Global label"]
+    return Object.values(labelScopeNames)
   if (key === "diodeModel" && component.kind === "optocoupler")
     return ["Optocoupler LED", "Default diode"]
   if (component.kind === "relay") {
@@ -175,10 +173,8 @@ function optionValue(component: Component, key: string, index: number) {
   }
   if (key === "mode" && ["logicInput", "logicOutput"].includes(component.kind))
     return ["logic", "numeric", "ternary"][index]
-  if (key === "boxStyle" && component.kind === "labeledNode")
-    return Object.keys(labeledNodeBoxStyles)[index]
   if (key === "scope" && component.kind === "labeledNode")
-    return ["legacy", "local", "hierarchical", "global"][index]
+    return Object.keys(labelScopeNames)[index]
   if (key === "diodeModel" && component.kind === "optocoupler")
     return ["default-optocoupler-led", "default"][index]
   return String(index)
@@ -314,6 +310,8 @@ export function ComponentProperties({
                         }
                       : component.parameters))
   const flipFlop = ["dFlipFlop", "jkFlipFlop", "tFlipFlop"].includes(component.kind)
+  const label = component.kind === "labeledNode"
+  const legacyLabel = label && (!component.parameters.scope || component.parameters.scope === "legacy")
   const fields = Object.entries<unknown>({
     ...(["capacitor", "polarizedCapacitor"].includes(component.kind)
       ? { seriesResistance: 0 }
@@ -340,6 +338,7 @@ export function ComponentProperties({
         (!mosfet || mosfetPropertyVisible(key, mosfetOptions)) &&
         key !== "waveform" &&
         !((diode || transistor) && key === "model") &&
+        !(label && (key === "boxStyle" || key === "internal")) &&
         !(component.kind === "led" && ["red", "green", "blue"].includes(key))
     )
     .map(([key, value]) => ({
@@ -347,7 +346,7 @@ export function ComponentProperties({
       value:
         typeof value === "number"
           ? propertyNumber(component, key, value)
-          : value,
+          : key === "scope" && legacyLabel ? "local" : value,
       caption:
         propertyCaption(component, key) ??
         (component.kind === "dFlipFlop" && key === "invertReset" ? "Active-low set/reset" : undefined) ??
@@ -422,6 +421,8 @@ export function ComponentProperties({
       for (const { key, caption, value } of fields) {
         if (component.kind === "threePhaseMotor" && key === "mutualInductance")
           continue // Coupling uses the final values of both inductances below.
+        // Older labels can still supply terminals when extracting a saved legacy circuit.
+        if (key === "scope" && legacyLabel && data.get(key) === "local") continue
         if (key === "integration")
           parameters[key] = data.has(key) ? "trapezoidal" : "backwardEuler"
         else if (

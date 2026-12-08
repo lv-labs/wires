@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { core } from "./core"
 import type { CircuitDocument, Command, Run, RunState } from "./core"
 import { defaultSimulationSpeed, simulationPacing } from "./simulationSpeed"
@@ -7,6 +7,15 @@ import { splitLegacyProbes } from "./voltageProbes"
 import { circuitEditingOptions } from "./circuitImport"
 
 import { startWorkspace, rememberDraft, writeEntry } from "./circuitWorkspace"
+
+const sheetScopePrefix = "\0sheet-scope:"
+const scopePrefix = (path: string[]) => `${sheetScopePrefix}${JSON.stringify(path)}:`
+
+export function scopeView<T extends { id: string }>(items: T[], path: string[]): T[] {
+  if (!path.length) return items.filter(({ id }) => !id.startsWith(sheetScopePrefix))
+  const prefix = scopePrefix(path)
+  return items.filter(({ id }) => id.startsWith(prefix)).map(item => ({ ...item, id: item.id.slice(prefix.length) }))
+}
 
 export function useCircuitSession(
   initialDocument = core.document.empty(),
@@ -38,6 +47,7 @@ export function useCircuitSession(
   const [session] = useState(() =>
     core.editing.create(document, setDocument, circuitEditingOptions)
   )
+  const [activeSheetPath, setActiveSheetPath] = useState<string[]>([])
   const [simulation, setSimulation] = useState<RunState>({ status: "loading" })
   const [simulationSpeed, setSimulationSpeed] = useState(defaultSimulationSpeed)
   const [scope] = useState(() =>
@@ -53,6 +63,27 @@ export function useCircuitSession(
   const [error, setError] = useState("")
   const [savedLocally, setSavedLocally] = useState<boolean | null>(null)
   const run = useRef<Run | null>(null)
+  const scopeDocument = useRef<CircuitDocument | null>(null)
+  const scopeProjection = useRef<ReturnType<typeof core.adapter.compile> | null>(null)
+  const scopePath = useRef<string[] | null>(null)
+  const configureScope = useEffectEvent((document: CircuitDocument, compiled: typeof scopeProjection.current) => {
+    const channels = []
+    const unresolved = []
+    for (let depth = 0; depth <= activeSheetPath.length; depth++) {
+      const path = activeSheetPath.slice(0, depth)
+      const sheet = core.geometry.scopeChannels(document, compiled ?? undefined, path)
+      const qualify = (id: string) => depth ? `${scopePrefix(path)}${id}` : id
+      channels.push(...sheet.channels.map(channel => ({ ...channel, id: qualify(channel.id) })))
+      unresolved.push(...sheet.unresolved.map(qualify))
+    }
+    scopeDocument.current = document
+    scopeProjection.current = compiled
+    scopePath.current = activeSheetPath
+    setUnresolvedTraces(unresolved)
+    const descriptors = scope.setChannels(channels.slice(0, 32), { preserveHistory: true })
+    setScopeData(scope.window(scopeSpan.current, { typed: true }))
+    return descriptors
+  })
   useEffect(() => {
     let active = true
     let displayFrame: number | null = null
@@ -126,13 +157,7 @@ export function useCircuitSession(
     const coordinator = run.current
     void coordinator
       ?.setDocument(document, {
-        sampleChannelsFor: (compiled) => {
-          const { channels, unresolved } = core.geometry.scopeChannels(document, compiled ?? undefined)
-          setUnresolvedTraces(unresolved)
-          const descriptors = scope.setChannels(channels.slice(0, 32), { preserveHistory: true })
-          setScopeData(scope.window(scopeSpan.current, { typed: true }))
-          return descriptors
-        },
+        sampleChannelsFor: (compiled) => configureScope(document, compiled),
       })
       .then((result) => {
         if (
@@ -149,6 +174,13 @@ export function useCircuitSession(
       current = false
     }
   }, [document, scope])
+  useEffect(() => {
+    // Navigation only changes which additional traces the worker samples.
+    const saved = scopeDocument.current
+    if (saved && scopePath.current !== activeSheetPath) {
+      run.current?.setSampleChannels(configureScope(saved, scopeProjection.current))
+    }
+  }, [activeSheetPath])
   useEffect(() => {
     if (!autosave) return
     try {
@@ -195,6 +227,7 @@ export function useCircuitSession(
   }
   return {
     openDocument,
+    setActiveSheetPath,
     draftId: workspace.id,
     document,
     session,

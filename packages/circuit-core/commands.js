@@ -140,7 +140,7 @@
     const sides=[[],[],[],[]],external=new Set();
     for(const label of candidates){
       const ref=terminal(label.id),key=referenceKey(ref),node=root(key);
-      if(grounded.has(node))throw new Error(`Terminal ${label.parameters.name} is grounded. Mark its label as internal.`);
+      if(grounded.has(node))throw new Error(`Terminal ${label.parameters.name} is grounded. Change its label type to Local label.`);
       if(external.has(node))continue;
       external.add(node);
       const pose=circuit.layout.components[label.id],post=pin(circuit,ref);
@@ -181,9 +181,16 @@
     for(const {id,parameters:{name,scope}} of labels.values()){
       if(scope!=='hierarchical'||exposedNames.has(name))continue;
       const pose=circuit.layout.components[id],post=pin(circuit,{kind:'pin',componentId:id,pinId:'in'});
-      const side=pose.y===post.y?pose.x<post.x?2:3:pose.y<post.y?0:1;
+      const preferred=pose.y===post.y?pose.x<post.x?2:3:pose.y<post.y?0:1;
+      let side=preferred;
       let position=0;
       while(slots.has(`${side}:${position}`))position++;
+      for(let step=1;position>=32&&step<4;step++){
+        side=(preferred+step)%4;
+        position=0;
+        while(slots.has(`${side}:${position}`))position++;
+      }
+      if(position>=32)throw new Error('A sheet can have up to 128 pins');
       slots.add(`${side}:${position}`);
       if(side<2)columns=Math.max(columns,position+1);
       else rows=Math.max(rows,position+1);
@@ -191,6 +198,11 @@
       exposedNames.add(name);
     }
     return {...previous,rows,columns,ports,circuit:clone(circuit)};
+  }
+
+  function sheetFromDocument(circuit){
+    validate(circuit);
+    return updateSheetInterface({columns:3,rows:2,ports:[],circuit},circuit);
   }
 
   function updateSheetInstance(document,component,previous,next,parameters){
@@ -213,6 +225,48 @@
     }
     const highVoltage=component.parameters.highVoltage;
     component.parameters=clone({...parameters,...(highVoltage===undefined?{}:{highVoltage})});
+  }
+  function withSheetLayout(previous,layout) {
+    const placements=new Map(layout.ports.map(port=>[port.terminal,port]));
+    if(layout.ports.length!==previous.ports.length||previous.ports.some(port=>!placements.has(port.terminal)))
+      throw new Error('The sheet pins changed');
+    // Keep the port array in electrical pin order, regardless of visual position.
+    const ports=previous.ports.map(port=>{
+      const {side,position,marking}=placements.get(port.terminal);
+      const moved={...port,side,position};
+      if(marking===undefined)delete moved.marking;
+      else moved.marking=marking;
+      return moved;
+    });
+    const next={...previous,columns:layout.columns,rows:layout.rows,ports};
+    if(layout.showName===undefined)delete next.showName;
+    else next.showName=layout.showName;
+    return next;
+  }
+  function offsetSheetPose(pose,{x,y}) {
+    const [dx,dy]=Geometry.rotateOffset(x*(pose.mirror?-1:1),y,pose.rotation);
+    pose.x+=dx;
+    pose.y+=dy;
+  }
+  function sheetGrowthOffset(previous,next) {
+    const pitch=grid*definitions.subcircuit.drawingScale;
+    const delta=(axis)=>pitch*(Math.floor((next[axis]-1)/2)-Math.floor((previous[axis]-1)/2));
+    return {x:delta('columns'),y:delta('rows')};
+  }
+  function setSheetLayout(document,componentId,layout,offset={x:0,y:0}) {
+    const instance=document.electrical.components.find(c=>c.id===componentId&&c.kind==='subcircuit');
+    if(!instance)throw new Error('Sheet no longer exists');
+    const modelId=instance.parameters.modelId;
+    const model=document.subcircuitModels?.find(item=>item.id===modelId);
+    const next=withSheetLayout(subcircuitParameters(document,instance),layout);
+    const instances=model?document.electrical.components.filter(c=>c.kind==='subcircuit'&&c.parameters.modelId===modelId):[instance];
+    reshape(document,new Set(instances.map(({id})=>id)),()=>{
+      if(model)model.parameters=next;
+      for(const component of instances){
+        offsetSheetPose(document.layout.components[component.id],offset);
+        component.parameters=model?subcircuitLink(model,component.parameters.highVoltage):next;
+      }
+    },false);
   }
   function pasteSelection(d, fragment, {componentReferences=true}={}) {
     validate(fragment);
@@ -829,28 +883,15 @@
           const model=d.subcircuitModels?.find(item=>item.id===modelId);
           if(!model)throw new Error('Subcircuit model no longer exists');
           const previous=model.parameters;
-          if(layout){
-            const placements=new Map(layout.ports.map(port=>[port.terminal,port]));
-            const {ports}=model.parameters;
-            if(layout.ports.length!==ports.length||ports.some(port=>!placements.has(port.terminal)))throw new Error('The model terminals changed');
-            model.parameters.columns=layout.columns;
-            model.parameters.rows=layout.rows;
-            if(layout.showName===undefined)delete model.parameters.showName;
-            else model.parameters.showName=layout.showName;
-            // The port array defines the existing electrical pin IDs. Move the
-            // symbol positions without changing that order.
-            model.parameters.ports=ports.map(port=>{
-              const {side,position,marking}=placements.get(port.terminal);
-              const moved={...port,side,position};
-              if(marking===undefined)delete moved.marking;
-              else moved.marking=marking;
-              return moved;
-            });
-          }else model.parameters=updateSheetInterface(previous,circuit);
-          for(const component of d.electrical.components){
-            if(component.kind==='subcircuit'&&component.parameters.modelId===modelId)
-              updateSheetInstance(d,component,previous,model.parameters,subcircuitLink(model));
-          }
+          const next=layout?withSheetLayout(previous,layout):updateSheetInterface(previous,circuit);
+          const instances=d.electrical.components.filter(c=>c.kind==='subcircuit'&&c.parameters.modelId===modelId);
+          reshape(d,new Set(instances.map(({id})=>id)),()=>{
+            model.parameters=next;
+            for(const component of instances){
+              if(!layout)offsetSheetPose(d.layout.components[component.id],sheetGrowthOffset(previous,next));
+              updateSheetInstance(d,component,previous,next,subcircuitLink(model));
+            }
+          },false);
         });
       },
       editSubcircuitInstance(componentId,circuit) {
@@ -859,7 +900,10 @@
           if(!instance)throw new Error('Subcircuit no longer exists');
           const previous=subcircuitParameters(d,instance);
           const next=updateSheetInterface(previous,circuit);
-          updateSheetInstance(d,instance,previous,next,next);
+          reshape(d,new Set([componentId]),()=>{
+            offsetSheetPose(d.layout.components[componentId],sheetGrowthOffset(previous,next));
+            updateSheetInstance(d,instance,previous,next,next);
+          },false);
         });
       },
       setSubcircuitLogicVoltage(componentId,highVoltage) {
@@ -1018,6 +1062,18 @@
       case 'createSubcircuitFromSelection':return model.defineSubcircuit(subcircuitFromSelection(model.document,selection(),command.name));
       case 'editSubcircuitModel':return model.editSubcircuitModel(command.modelId,command.circuit);
       case 'editSubcircuitPinLayout':return model.editSubcircuitModel(command.modelId,undefined,command.layout);
+      case 'setSheetLayout':return model.transaction('Edit sheet layout',d=>setSheetLayout(d,command.componentId,command.layout,command.offset));
+      case 'renameSheet':return model.transaction('Rename sheet',d=>{
+        const name=typeof command.name==='string'?command.name.trim():'';
+        if(!name||name.length>80)throw new Error('Enter a sheet name of up to 80 characters.');
+        const instance=d.electrical.components.find(c=>c.id===command.componentId&&c.kind==='subcircuit');
+        if(!instance)throw new Error('Sheet no longer exists.');
+        subcircuitParameters(d,instance).circuit.title=name;
+        const modelId=instance.parameters.modelId;
+        if(modelId)for(const component of d.electrical.components){
+          if(component.kind==='subcircuit'&&component.parameters.modelId===modelId)component.parameters.name=name;
+        }
+      });
       case 'editSubcircuitInstance':return model.editSubcircuitInstance(command.componentId,command.circuit);
       case 'setSubcircuitLogicVoltage':return model.setSubcircuitLogicVoltage(command.componentId,command.highVoltage);
       case 'switchSubcircuitModel':return model.switchSubcircuitModel(command.componentId,command.modelId);
@@ -1049,7 +1105,7 @@
     return document;
   }
   const {createDragSession}=Drag.createTools({normalizeWires,connectContacts,transformSelection,connectWireContacts});
-  const api=Object.freeze({ toggleSwitches, replaceParameters, retargetProbe, applyCommand, createDragSession, normalizeWires, outputSpecs, graphic, graphicSize, momentaryDocument, boxSelection, copySelection, pasteSelection, looseEndpoint, reconnectTarget, reconnect, definitions, placementDefinitions, waveformNames, validWaveform, grid, snap, token, pin, route, closest, bounds, hit, move, detach, transformSelection, moveSegment, validate, empty, create, zoom, placementPose, flipPose, probePoint, probeVoltage, scopeChannels, alignGrid, insertInline, connectContacts, junctionDots, reshape, referenceKey });
+  const api=Object.freeze({ toggleSwitches, replaceParameters, retargetProbe, applyCommand, setSheetLayout, sheetFromDocument, createDragSession, normalizeWires, outputSpecs, graphic, graphicSize, momentaryDocument, boxSelection, copySelection, pasteSelection, looseEndpoint, reconnectTarget, reconnect, definitions, placementDefinitions, waveformNames, validWaveform, grid, snap, token, pin, route, closest, bounds, hit, move, detach, transformSelection, moveSegment, validate, empty, create, zoom, placementPose, flipPose, probePoint, probeVoltage, scopeChannels, alignGrid, insertInline, connectContacts, junctionDots, reshape, referenceKey });
 
   registry.commands=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

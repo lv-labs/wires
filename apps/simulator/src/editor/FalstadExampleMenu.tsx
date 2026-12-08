@@ -28,7 +28,7 @@ function ExampleItems({
     if ("children" in entry) {
       return (
         <MenubarSub key={entry.title}>
-          <MenubarSubTrigger>{entry.title}</MenubarSubTrigger>
+          <MenubarSubTrigger>{entry.title === "Subcircuits" ? "Hierarchical Sheets" : entry.title}</MenubarSubTrigger>
           <MenubarSubContent>
             <ExampleItems entries={entry.children} onOpen={onOpen} />
           </MenubarSubContent>

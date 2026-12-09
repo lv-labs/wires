@@ -43,10 +43,10 @@
   const pinCenteredSources = new Set(['antennaSource','amSource','fmSource','noiseSource']);
   const bitDisplays = new Set(['decimalDisplay','instructionDisplay']);
   function busConnections({electrical}) {
-    const widths = new Map(), conflicts = [];
+    const widths = new Map(), conflicts = [], nets = new Map();
     const busPorts = electrical.components.flatMap(component => Object.entries(Catalog.busPins(component))
       .filter(([,width])=>width>1).map(([pinId])=>referenceKey({kind:'pin',componentId:component.id,pinId})));
-    if (!busPorts.length) return { widths, conflicts };
+    if (!busPorts.length) return { widths, conflicts, nets };
 
     const adjacency = new Map(), pinWidths = new Map(), labels = new Map();
     function link(a,b) {
@@ -71,6 +71,7 @@
       const width=pinWidths.get(key), queue=[key];
       widths.set(key,width);
       for (const terminal of queue) {
+        nets.set(terminal,queue);
         if (pinWidths.has(terminal)&&pinWidths.get(terminal)!==width) conflicts.push(terminal);
         for (const neighbor of adjacency.get(terminal)??[]) {
           if (widths.has(neighbor)) continue;
@@ -79,7 +80,7 @@
         }
       }
     }
-    return { widths, conflicts };
+    return { widths, conflicts, nets };
   }
   function pin(document, ref) {
     if (ref.kind === 'junction') return document.layout.junctions[ref.junctionId];

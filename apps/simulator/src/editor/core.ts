@@ -569,7 +569,10 @@ export const core = implementation as {
     }): Run
     presentationFrame(s: RunState): Frame | null
   }
-  adapter: { compile(document: CircuitDocument): CompiledCircuit }
+  adapter: {
+    compile(document: CircuitDocument): CompiledCircuit
+    validateBusWidths(document: CircuitDocument): void
+  }
   browserTransport: {
     factory(options: { url: URL }): SimulationWorkerFactory
   }

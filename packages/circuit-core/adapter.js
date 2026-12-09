@@ -307,6 +307,13 @@
     return {components,junctions,wires};
   }
 
+  function validateBusWidths(document) {
+    const electrical=document.electrical.components.some(c=>c.kind==='subcircuit')
+      ? expandSubcircuits(document):document.electrical;
+    check(!Geometry.busConnections({electrical}).conflicts.length,
+      'Incompatible bus widths across sheets. Disconnect the incompatible global bus before changing the width.');
+  }
+
   function compile(document) {
     check(record(document) && document.schemaVersion === 1 && id(document.id), 'Expected version 1 document and ID');
     exactFields(document.electrical, ['components', 'junctions', 'wires'], 'electrical graph');
@@ -1163,7 +1170,7 @@
       }
     };
   }
-  const api=Object.freeze({outputSpecs, graphic, compile, fromProjection, createSession, normalizeSampleChannels});
+  const api=Object.freeze({outputSpecs, graphic, compile, validateBusWidths, fromProjection, createSession, normalizeSampleChannels});
   registry.adapter=api;
   if(typeof module==='object'&&module.exports)module.exports=api;
 })();

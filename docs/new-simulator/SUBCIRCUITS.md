@@ -38,6 +38,18 @@ or to a different edge. Dropping onto another pin's slot swaps the two
 positions. Parent wires and probes stay attached to their original pins.
 For instances of a shared model, direct layout edits update all of them.
 
+## Change a sheet bus width
+
+Open the child sheet and edit **Bus width** on the **Bus Input** or **Bus
+Splitter** connected to the hierarchical label. The sheet pin and connected
+Bus Inputs and Bus Splitters resize together, including in linked instances.
+The existing low bits keep their order and connections.
+
+Before shrinking a bus, disconnect wires and remove scope traces that use bits
+you are removing. A connected Bus Input value must fit the new width. Wires
+reports the connection or trace blocking the change. Other devices must support
+the new width or be disconnected before editing.
+
 ## Open existing sheets
 
 When opening a supported Falstad text or XML circuit, external subcircuit

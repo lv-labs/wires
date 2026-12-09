@@ -44,7 +44,14 @@ export function liveSheetSession(root: Session, path: string[]): Session {
     )
     const result = change(local)
     if (changed) {
-      const next = replaceLiveSheet(before, path, local.document)
+      const updated = local.document
+      const next = replaceLiveSheet(before, path, updated)
+      const widths = new Map(current.electrical.components
+        .filter(({ kind }) => kind === "busInput" || kind === "busSplitter")
+        .map(({ id, parameters }) => [id, parameters.bits]))
+      if (updated.electrical.components.some(({ id, parameters }) =>
+        widths.has(id) && widths.get(id) !== parameters.bits
+      )) core.adapter.validateBusWidths(next)
       root.transaction(label, (draft) => Object.assign(draft, next))
     }
     return result

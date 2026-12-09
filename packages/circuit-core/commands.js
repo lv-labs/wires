@@ -205,6 +205,92 @@
     return updateSheetInterface({columns:3,rows:2,ports:[],circuit},circuit);
   }
 
+  const resizableBus = component => component.kind==='busInput'||component.kind==='busSplitter';
+  const pinRef = (componentId,pinId) => ({kind:'pin',componentId,pinId});
+
+  function checkSplitterPins(document,component,width){
+    if(component.kind!=='busSplitter'||width>=component.parameters.bits)return;
+    const removed=pinId=>/^B\d+$/.test(pinId)&&Number(pinId.slice(1))>=width;
+    const check=pinId=>{
+      if(removed(pinId))throw new Error(`Bus splitter bit ${pinId.slice(1)} is in use. Disconnect its wire or remove its probe before shrinking the bus.`);
+    };
+    const checkRef=ref=>{if(ref?.kind==='pin'&&ref.componentId===component.id)check(ref.pinId);};
+    for(const wire of document.electrical.wires){checkRef(wire.from);checkRef(wire.to);}
+    for(const probe of document.probes){
+      checkRef(probe.positive);checkRef(probe.negative);
+      if(probe.componentId===component.id&&probe.pinId)check(probe.pinId);
+    }
+  }
+
+  function resizeBusNets(document,graph,changes){
+    const requested=new Map(changes.map(change=>[change.key,change]));
+    const resized=new Set();
+    const components=new Map(document.electrical.components.map(part=>[part.id,part]));
+    for(const {key,width,label} of changes){
+      const net=graph.nets.get(key);
+      if(!net||resized.has(net))continue;
+      resized.add(net);
+      const oldWidth=graph.widths.get(key);
+      for(const probe of document.probes){
+        const bit=probe.busBit;
+        if(!bit||bit.bit>=oldWidth||width>1&&bit.bit<width)continue;
+        const wire=document.electrical.wires.find(({id})=>id===bit.wireId);
+        if(wire&&graph.nets.get(referenceKey(wire.from))===net)
+          throw new Error(`Scope trace ${probe.label||`bit ${bit.bit}`} uses bit ${bit.bit} of ${label}. Remove the trace before shrinking the bus.`);
+      }
+      for(const terminal of net){
+        const [kind,id,pinId]=JSON.parse(terminal);
+        if(kind!=='pin')continue;
+        const part=components.get(id);
+        if(part.kind==='labeledNode')continue;
+        const widthChange=requested.get(terminal);
+        if(widthChange?.width===width)continue;
+        if(width>=2&&pinId==='bus'&&resizableBus(part)&&!widthChange){
+          checkSplitterPins(document,part,width);
+          if(part.kind==='busInput'&&part.parameters.value>=2**width)
+            throw new Error(`The connected Bus Input value does not fit in ${width} bits. Lower its value before shrinking ${label}.`);
+          part.parameters.bits=width;
+          continue;
+        }
+        if(!widthChange&&Catalog.pinWidth(part,pinId)===width)continue;
+        throw new Error(`${label} cannot change to ${width} bits while connected to ${part.reference||definitions[part.kind].name} (${pinId}). Disconnect the incompatible pin first.`);
+      }
+    }
+  }
+
+  function resizeParentBuses(document,instances,previous,next){
+    const ports=new Map(next.ports.map(port=>[port.terminal,port]));
+    const changes=instances.flatMap(part=>previous.ports.flatMap((port,index)=>{
+      const updated=ports.get(port.terminal);
+      return port.width>1&&updated&&updated.width!==port.width
+        ? [{key:referenceKey(pinRef(part.id,`p${index}`)),width:updated.width,label:`Sheet pin ${port.label}`}]
+        : [];
+    }));
+    if(changes.length)resizeBusNets(document,Geometry.busConnections(document),changes);
+  }
+
+  function checkScopedSplitterPins(document){
+    const traces=document.probes.flatMap(probe=>{
+      const hierarchy=probe.hierarchy;
+      if(hierarchy?.target.kind!=='pin'||!/^B\d+$/.test(hierarchy.target.pinId))return [];
+      const {path,sheetId,target}=hierarchy;
+      const sheet=Geometry.subcircuitSheet(document,path)?.document;
+      const part=sheet?.electrical.components.find(({id})=>id===target.componentId);
+      const bit=Number(target.pinId.slice(1));
+      return sheet?.id===sheetId&&part?.kind==='busSplitter'&&bit<part.parameters.bits
+        ? [{path,sheetId,componentId:part.id,bit,label:probe.label||`bit ${bit}`}]
+        : [];
+    });
+    return ()=>{
+      for(const {path,sheetId,componentId,bit,label} of traces){
+        const sheet=Geometry.subcircuitSheet(document,path)?.document;
+        const part=sheet?.electrical.components.find(({id})=>id===componentId);
+        if(sheet?.id===sheetId&&part?.kind==='busSplitter'&&bit>=part.parameters.bits)
+          throw new Error(`Scope trace ${label} uses bus splitter bit ${bit}. Remove the trace before shrinking the bus.`);
+      }
+    };
+  }
+
   function updateSheetInstance(document,component,previous,next,parameters){
     const nextIndices=new Map(next.ports.map((port,index)=>[port.terminal,index]));
     function remap(owner,key){
@@ -487,6 +573,21 @@
   function replaceParameters(document,componentId,parameters) {
     const c=document.electrical.components.find(c=>c.id===componentId);
     if(!c)throw new Error('Unknown component');
+    if(resizableBus(c)&&parameters.bits!==c.parameters.bits){
+      const graph=Geometry.busConnections(document), key=referenceKey(pinRef(componentId,'bus'));
+      const net=graph.nets.get(key);
+      const label=document.electrical.components.find(part=>part.kind==='labeledNode'&&
+        part.parameters.scope==='hierarchical'&&graph.nets.get(referenceKey(pinRef(part.id,'in')))===net);
+      if(label){
+        const width=Catalog.pinWidth({...c,parameters},'bus');
+        reshape(document,new Set([componentId]),()=>{
+          checkSplitterPins(document,c,width);
+          resizeBusNets(document,graph,[{key,width,label:`Sheet pin ${label.parameters.name}`}]);
+          c.parameters=clone(parameters);
+        },false);
+        return;
+      }
+    }
     if(c.kind==='variableVoltage'&&(parameters.minVoltage!==c.parameters.minVoltage||parameters.maxVoltage!==c.parameters.maxVoltage))parameters={...parameters,voltage:parameters.minVoltage};
     const previousPins=Catalog.componentPins(c),nextPins=Catalog.componentPins({...c,parameters});
     const terminalSwap=(Catalog.transistorKind(c.kind)||Catalog.mosfetKind(c.kind))&&!!c.parameters.swapTerminals!==!!parameters.swapTerminals;
@@ -885,13 +986,16 @@
           const previous=model.parameters;
           const next=layout?withSheetLayout(previous,layout):updateSheetInterface(previous,circuit);
           const instances=d.electrical.components.filter(c=>c.kind==='subcircuit'&&c.parameters.modelId===modelId);
+          const checkTraces=layout?null:checkScopedSplitterPins(d);
           reshape(d,new Set(instances.map(({id})=>id)),()=>{
+            if(!layout)resizeParentBuses(d,instances,previous,next);
             model.parameters=next;
             for(const component of instances){
               if(!layout)offsetSheetPose(d.layout.components[component.id],sheetGrowthOffset(previous,next));
               updateSheetInstance(d,component,previous,next,subcircuitLink(model));
             }
           },false);
+          checkTraces?.();
         });
       },
       editSubcircuitInstance(componentId,circuit) {
@@ -900,10 +1004,13 @@
           if(!instance)throw new Error('Subcircuit no longer exists');
           const previous=subcircuitParameters(d,instance);
           const next=updateSheetInterface(previous,circuit);
+          const checkTraces=checkScopedSplitterPins(d);
           reshape(d,new Set([componentId]),()=>{
+            resizeParentBuses(d,[instance],previous,next);
             offsetSheetPose(d.layout.components[componentId],sheetGrowthOffset(previous,next));
             updateSheetInstance(d,instance,previous,next,next);
           },false);
+          checkTraces();
         });
       },
       setSubcircuitLogicVoltage(componentId,highVoltage) {

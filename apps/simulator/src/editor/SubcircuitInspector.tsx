@@ -121,6 +121,7 @@ function InspectionSchematic({
   document,
   frame,
   running,
+  showSymbolVoltage,
   selected,
   onSelect,
   onOpen,
@@ -128,6 +129,7 @@ function InspectionSchematic({
   document: CircuitDocument
   frame: Frame | null
   running: boolean
+  showSymbolVoltage: boolean
   selected: Selection | null
   onSelect: (selection: Selection) => void
   onOpen: (id: string) => void
@@ -237,6 +239,7 @@ function InspectionSchematic({
         <SymbolLayer
           document={document}
           frame={frame}
+          showVoltage={showSymbolVoltage}
           selected={
             selected?.kind === "component" ? [selected.componentId] : []
           }
@@ -371,6 +374,7 @@ export function SubcircuitInspector({
   crumbs,
   frame,
   running,
+  showSymbolVoltage = false,
   onNavigate,
   onOpen,
   onProbe,
@@ -380,6 +384,7 @@ export function SubcircuitInspector({
   crumbs: string[]
   frame?: Frame | null
   running: boolean
+  showSymbolVoltage?: boolean
   onNavigate: (depth: number) => void
   onOpen: (id: string) => void
   onProbe: (kind: ProbeKind, target: InspectionTarget, label: string) => void
@@ -459,6 +464,7 @@ export function SubcircuitInspector({
           document={document}
           frame={local}
           running={running}
+          showSymbolVoltage={showSymbolVoltage}
           selected={selected}
           onSelect={setSelected}
           onOpen={onOpen}

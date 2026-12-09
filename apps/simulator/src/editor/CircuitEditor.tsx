@@ -61,6 +61,7 @@ const examples = new Map(
 )
 const exampleNames = [...examples.keys()].sort((a, b) => a.localeCompare(b))
 const scopeRenderingKey = "circuit-editor.scope-rendering.v1"
+const symbolVoltageKey = "circuit-editor.symbol-voltage-colours.v1"
 const emptyPropertySliders: PropertySlider[] = []
 let falstadExamples: Record<string, CircuitDocument> | undefined
 
@@ -222,6 +223,20 @@ function CircuitEditorSession({
   const [importWarnings, setImportWarnings] = useState<ImportDiagnostic[]>([])
   const [simulationSettingsOpen, setSimulationSettingsOpen] = useState(false)
   const [gridMode, setGridMode] = useState<"dots" | "lines" | "off">("dots")
+  const [showSymbolVoltage, setShowSymbolVoltage] = useState(() => {
+    try {
+      return localStorage.getItem(symbolVoltageKey) === "true"
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem(symbolVoltageKey, String(showSymbolVoltage))
+    } catch {
+      // Keep the preference for this session if storage is unavailable.
+    }
+  }, [showSymbolVoltage])
   const [scopeViewport] = useState(createScopeViewport)
   const [scopeRendering, setScopeRendering] = useState<ScopeRendering>(() => {
     try {
@@ -1483,6 +1498,8 @@ function CircuitEditorSession({
             gridMode={gridMode}
             simulationRunning={!inspection && !!editor.simulation.runRequested}
             onGridModeChange={setGridMode}
+            showSymbolVoltage={showSymbolVoltage}
+            onShowSymbolVoltageChange={setShowSymbolVoltage}
             scopeRendering={scopeRendering}
             onScopeRenderingChange={setScopeRendering}
             hoveredTrace={hoveredTrace}
@@ -1505,6 +1522,7 @@ function CircuitEditorSession({
                 crumbs={inspection.crumbs}
                 frame={rootFrame}
                 running={!!editor.simulation.runRequested}
+                showSymbolVoltage={showSymbolVoltage}
                 onNavigate={depth => setInspectionPath(current => current.slice(0, depth))}
                 onOpen={id => setInspectionPath(current => [...current, id])}
                 onProbe={plotInternalSignal}

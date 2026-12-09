@@ -513,7 +513,7 @@
           check(Number.isFinite(amplitude) && (waveform.kind !== 'sine' || amplitude >= 0) && Number.isFinite(frequency) && frequency > 0 &&
             Number.isFinite(2*Math.PI*frequency) && Number.isFinite(offset) && Number.isFinite(offset+amplitude) &&
             Number.isFinite(offset-amplitude), component.id + ': invalid ' + waveform.kind + ' amplitude, frequency or offset');
-          if(duty)check(Number.isFinite(waveform.dutyCycle)&&waveform.dutyCycle>0&&waveform.dutyCycle<1,component.id+': duty cycle must be between 0 and 1');
+          if(duty)check(Catalog.validDutyCycle(waveform.dutyCycle),component.id+': duty cycle must be between 0 and 1');
           parameters = {waveform: {kind: waveform.kind, amplitude, frequency, offset, ...(duty?{dutyCycle:waveform.dutyCycle}:{}),...(Object.hasOwn(waveform,'phase')&&waveform.phase!==0?{phase:waveform.phase}:{})}};
         } else fail('UNSUPPORTED_MODEL', 'Unsupported voltage-source waveform');
       } else {

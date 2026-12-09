@@ -206,6 +206,8 @@ export const CircuitSheet = memo(function CircuitSheet({
   gridMode,
   simulationRunning = false,
   onGridModeChange,
+  showSymbolVoltage,
+  onShowSymbolVoltageChange,
   scopeRendering,
   onScopeRenderingChange,
   hoveredTrace = null,
@@ -268,6 +270,8 @@ export const CircuitSheet = memo(function CircuitSheet({
   simulationRunning?: boolean
   gridMode: "dots" | "lines" | "off"
   onGridModeChange: (mode: "dots" | "lines" | "off") => void
+  showSymbolVoltage: boolean
+  onShowSymbolVoltageChange: (show: boolean) => void
   scopeRendering: ScopeRendering
   onScopeRenderingChange: (rendering: ScopeRendering) => void
   hoveredTrace?: string | null
@@ -2098,7 +2102,13 @@ export const CircuitSheet = memo(function CircuitSheet({
                 checked={showWireVoltage}
                 onCheckedChange={setShowWireVoltage}
               >
-                Show voltage colours
+                Show wire voltage colours
+              </MenubarCheckboxItem>
+              <MenubarCheckboxItem
+                checked={showSymbolVoltage}
+                onCheckedChange={onShowSymbolVoltageChange}
+              >
+                Show symbol voltage colours
               </MenubarCheckboxItem>
               <MenubarCheckboxItem
                 checked={showWireCurrent}
@@ -2718,6 +2728,7 @@ export const CircuitSheet = memo(function CircuitSheet({
           />
           <SymbolLayer
             ledGlow={ledGlow}
+            showVoltage={showSymbolVoltage}
             running={simulationRunning}
             document={shown}
             frame={frame}

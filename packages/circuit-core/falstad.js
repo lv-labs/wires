@@ -159,13 +159,12 @@
         const scale=property.factor??(property.percent ? .01 : 1);
         const originalMin=Number(a.mn??1)*scale,originalMax=Number(a.mx??1000)*scale;
         const step=Number(a.stp??0)*scale;
-        // Wires' periodic waveform models require a nonzero high and low interval.
-        const dutyEnd=value=>value===0?Number.EPSILON:value===1?1-Number.EPSILON:value;
-        const min=property.percent?dutyEnd(originalMin):originalMin;
-        const max=property.percent?dutyEnd(originalMax):originalMax;
+        // Logarithmic duty controls need a positive lower bound.
+        const min=property.percent&&log&&originalMin===0?Number.EPSILON:originalMin;
+        const max=property.percent&&log&&originalMax===0?Number.EPSILON:originalMax;
         const low=Math.min(min,max),high=Math.max(min,max);
         if(!Number.isFinite(max-min)||min===max||!Number.isFinite(step)||step<0||
-           ((property.positive||log)&&low<=0)||property.nonnegative&&low<0||property.percent&&(low<=0||high>=1)||
+           ((property.positive||log)&&low<=0)||property.nonnegative&&low<0||property.percent&&(!Catalog.validDutyCycle(low)||!Catalog.validDutyCycle(high))||
            shared===-1&&(!a.st?.trim()||a.st.length>200)||index>=1000)
           throw new Error('Slider bounds or label could not be restored');
         const componentId=target.component.id,field=property.field;

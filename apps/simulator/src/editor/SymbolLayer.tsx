@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from "react"
+import { memo, useId, useMemo, useState } from "react"
 import * as symbols from "../../../../packages/circuit-symbols/index.ts"
 import type { SymbolProps } from "../../../../packages/circuit-symbols/svg"
 import type { CircuitDocument, Component, Frame } from "./core"
@@ -7,6 +7,7 @@ import { sliderField, setProperty } from "./componentSliders"
 import type { SliderAdjustment } from "./componentSliders"
 import { format, sheetValue } from "./componentValue"
 import { SheetLabel } from "./SheetLabel"
+import { voltageColour } from "./wireSignals"
 
 export function SymbolBody({
   component,
@@ -17,6 +18,7 @@ export function SymbolBody({
   running = false,
   highlighted = false,
   ledGlow = 1,
+  pinVoltages,
 }: {
   component: Component
   pose: NonNullable<SymbolProps["pose"]>
@@ -26,13 +28,50 @@ export function SymbolBody({
   highlighted?: boolean
   measured?: SymbolProps["measured"]
   running?: boolean
+  pinVoltages?: Frame["pinVoltages"][string]
 }) {
+  const gradientId = useId()
   if (!Object.hasOwn(symbols, component.kind))
     throw new Error(`Unsupported React symbol: ${component.kind}`)
   const View = symbols[component.kind as keyof typeof symbols]
   const drawingScale =
     core.catalog.definitions[component.kind].drawingScale ?? 1
   const isGraphic = core.catalog.graphic(component.kind)
+  const pins = pinVoltages && !isGraphic
+    ? Object.entries(core.catalog.componentPins(component))
+    : []
+  let stroke: string | undefined
+  let gradient: React.ReactNode
+  // A single gradient represents the voltage along a two-terminal symbol.
+  if (pins.length === 1 || pins.length === 2) {
+    const [[firstPin, [x1, y1]], [lastPin, [x2, y2]] = pins[0]] = pins
+    const firstVoltage = pinVoltages?.[firstPin] ?? NaN
+    const lastVoltage = pinVoltages?.[lastPin] ?? NaN
+    if (Number.isFinite(firstVoltage) && Number.isFinite(lastVoltage)) {
+      const firstColour = voltageColour(firstVoltage)
+      const lastColour = voltageColour(lastVoltage)
+      if (firstColour === lastColour) {
+        stroke = firstColour
+      } else if (x1 !== x2 || y1 !== y2) {
+        stroke = `url(#${gradientId})`
+        gradient = (
+          <defs>
+            <linearGradient
+              id={gradientId}
+              gradientUnits="userSpaceOnUse"
+              x1={x1 / drawingScale}
+              y1={y1 / drawingScale}
+              x2={x2 / drawingScale}
+              y2={y2 / drawingScale}
+            >
+              <stop offset="0" stopColor={firstColour} />
+              <stop offset="1" stopColor={lastColour} />
+            </linearGradient>
+          </defs>
+        )
+      }
+    }
+  }
   const pinPositions =
     core.catalog.counterKind(component.kind) ||
     core.catalog.displayChipKind(component.kind) ||
@@ -48,6 +87,7 @@ export function SymbolBody({
   return (
     <g
       transform={`scale(${drawingScale})`}
+      stroke={stroke}
       style={
         {
           strokeWidth: `calc(var(--symbol-stroke, 6.25px) / ${drawingScale})`,
@@ -55,6 +95,7 @@ export function SymbolBody({
         } as React.CSSProperties
       }
     >
+      {gradient}
       <View
         pinPositions={pinPositions}
         parameters={component.parameters}
@@ -114,6 +155,7 @@ export const SymbolLayer = memo(function SymbolLayer({
   highlighted,
   frame,
   sliderPreview,
+  showVoltage = false,
   running = false,
   ledGlow = 1,
 }: {
@@ -123,6 +165,7 @@ export const SymbolLayer = memo(function SymbolLayer({
   frame?: Frame | null
   ledGlow?: boolean | number
   sliderPreview?: SliderAdjustment[] | null
+  showVoltage?: boolean
   running?: boolean
 }) {
   const [hoveredLed, setHoveredLed] = useState<string | null>(null)
@@ -209,6 +252,9 @@ export const SymbolLayer = memo(function SymbolLayer({
                 running={running}
                 highlighted={isSelected || hoveredLed === component.id}
                 ledGlow={ledGlow}
+                pinVoltages={
+                  showVoltage && !isSelected && !scopeHighlighted ? pinVoltages : undefined
+                }
               />
             </g>
             {/* Sheet labels are positioned outside the symbol's pose transform. */}

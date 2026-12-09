@@ -72,6 +72,28 @@ const adjusted = structuredClone(xml.reopened);
 adjusted.electrical.components.find(({id})=>id===phase.componentId).parameters.waveform.phase = phase.max;
 assert.ok(Math.abs(sample(adjusted).sampleBatch.values[voltage.id][0]-1.5)<1e-10);
 
+const fullDuty = roundTrip('xml-full-duty-rail.xml');
+const [inputRail] = fullDuty.reopened.electrical.components;
+assert.deepEqual(inputRail.parameters.waveform,{
+  kind:'square',frequency:700000,amplitude:1.65,offset:1.65,phase:0,dutyCycle:1,
+});
+assert.ok(fullDuty.diagnostics.every(({severity,code})=>severity==='warning'&&code==='RESET_STATE'));
+assert.equal(fullDuty.reopened.probes.length,3);
+const [inputTrace] = fullDuty.reopened.probes;
+assert.ok(fullDuty.frame.sampleBatch.values[inputTrace.id].every(value=>Math.abs(value-3.3)<1e-12));
+
+const pnpOpamp = roundTrip('xml-pnp-opamp.xml');
+assert.equal(pnpOpamp.reopened.electrical.components.filter(({kind})=>kind==='pnp').length,2);
+assert.deepEqual(pnpOpamp.diagnostics.map(({severity,line,code})=>[severity,line,code]),
+  [5,17,27,36,37,41].map(line=>['warning',line,'RESET_STATE']));
+assert.deepEqual(pnpOpamp.reopened.probes.map(({kind})=>kind),['voltage','current','voltage']);
+const squareInput=pnpOpamp.frame.sampleBatch.values[pnpOpamp.reopened.probes[2].id];
+assert.deepEqual(new Set(squareInput),new Set([-1,1]));
+const transistorXml=readFileSync(new URL('xml-pnp-opamp.xml',fixtures),'utf8');
+const lowercase=falstad.importText(transistorXml.replaceAll('vBE=','vbe=').replaceAll('vBC=','vbc='));
+assert.deepEqual(lowercase.diagnostics,pnpOpamp.diagnostics);
+assert.equal(adapter.compile(lowercase.document).canonical,adapter.compile(pnpOpamp.reopened).canonical);
+
 roundTrip('voltdivide.txt',upstream);
 const varicap = roundTrip('cs-varicap.txt',upstream);
 assert.equal(varicap.reopened.layout.propertySliders[0].label,'Capacitance');

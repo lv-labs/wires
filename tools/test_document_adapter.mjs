@@ -114,7 +114,7 @@ for(const kind of ['square','triangle','sawtooth','pulse']){
  const compiled=compile(d),tokens=compiled.text.split('\n')[compiled.mapping.find(m=>m.id==='vin').index].split(' ');
  assert.equal(tokens[6],String({square:2,triangle:3,sawtooth:4,pulse:5}[kind]));assert.equal(tokens[5],kind==='pulse'?'4':'0');
  assert.equal(CircuitDocumentAdapter.fromProjection(JSON.parse(compiled.canonical),d.id).canonical,compiled.canonical);
- if(['square','pulse'].includes(kind))for(const duty of [0,1,-.1,NaN,Infinity]){const bad=structuredClone(d);bad.electrical.components.find(c=>c.id==='vin').parameters.waveform.dutyCycle=duty;assert.throws(()=>compile(bad),/duty/);}
+ if(['square','pulse'].includes(kind))for(const duty of [-.1,1.1,NaN,Infinity]){const bad=structuredClone(d);bad.electrical.components.find(c=>c.id==='vin').parameters.waveform.dutyCycle=duty;assert.throws(()=>compile(bad),/duty/);}
 }
 const loneRail={schemaVersion:1,id:'rail-only',electrical:{components:[{id:'v',kind:'voltageRail',modelVersion:1,parameters:{waveform:{kind:'dc',voltage:5}}}],junctions:[],wires:[]},simulation:{timeStep:1e-5}};
 compile(loneRail);assert.equal(CircuitDocumentAdapter.fromProjection(JSON.parse(compile(loneRail).canonical),loneRail.id).canonical,compile(loneRail).canonical,'Implicit reference survives worker revalidation without ground symbol');

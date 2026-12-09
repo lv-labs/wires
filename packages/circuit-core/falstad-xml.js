@@ -9,6 +9,7 @@
   // the XML. The upstream reader reverses both passes for attributes only.
   const decodeExportedAttribute=value=>value.replace(/&(amp|lt|gt|quot|apos);/g,(_,name)=>namedEntities[name]);
   const gateTypes={And:'150',Nand:'151',Or:'152',Nor:'153',Xor:'154',Xnor:'431'};
+  const transistorStateAliases=new Map([['vBE','vbe'],['vBC','vbc']]);
   const transistorModelDefaults={is:undefined,ikf:0,ise:0,ne:undefined,ikr:0,isc:0,nc:undefined,nf:undefined,nr:undefined,vaf:0,var:0,br:undefined,
     cje:0,vje:.75,mje:.33,cjc:0,vjc:.75,mjc:.33,tf:0,tr:0};
   function read(text) {
@@ -47,8 +48,10 @@
         if(!whitespace)fail('Expected whitespace before XML attribute');
         const attribute=/^([A-Za-z_][\w.-]*)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/.exec(text.slice(cursor));
         if(!attribute)fail('Malformed XML attribute');
-        if(Object.hasOwn(node.attrs,attribute[1]))fail(`Duplicate XML attribute ${attribute[1]}`);
-        node.attrs[attribute[1]]=decodeExportedAttribute(decode(attribute[2]??attribute[3]));cursor+=attribute[0].length;
+        // Falstad exports use both spellings for saved transistor junction voltages.
+        const name=node.name==='t'?(transistorStateAliases.get(attribute[1])??attribute[1]):attribute[1];
+        if(Object.hasOwn(node.attrs,name))fail(`Duplicate XML attribute ${attribute[1]}`);
+        node.attrs[name]=decodeExportedAttribute(decode(attribute[2]??attribute[3]));cursor+=attribute[0].length;
       }
       if(stack.length)stack.at(-1).children.push(node);else {if(root)fail('Multiple XML roots');root=node;}
       if(!selfClosing){if(stack.length>=64)fail('XML nesting exceeds 64 levels');stack.push(node);}

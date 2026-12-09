@@ -130,6 +130,23 @@ try {
   assert.doesNotMatch(html,/>R[12]<\/text>/)
   assert.ok(!html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').includes('NaN'))
 
+  const voltageSymbols = core.document.empty()
+  const symbolEditor = core.editing.create(voltageSymbols, () => {})
+  const resistor = symbolEditor.addComponent('resistor', 0, 0)
+  const rail = symbolEditor.addComponent('voltageRail', 300, 0)
+  const renderVoltageSymbols = ({showVoltage, selected = [], highlighted, pinVoltages} = {}) =>
+    renderToStaticMarkup(React.createElement('svg', null, React.createElement(SymbolLayer, {
+      document: symbolEditor.document, selected, highlighted, showVoltage,
+      frame: {pinVoltages: pinVoltages ?? {[resistor]: {a: 5, b: -5}, [rail]: {p: 0}}},
+    })))
+  assert.doesNotMatch(renderVoltageSymbols(), /linearGradient|stroke="rgb\(/)
+  const colouredSymbols = renderVoltageSymbols({showVoltage: true})
+  assert.match(colouredSymbols, /stroke="url\(#([^"]+)\)"[^>]*><defs><linearGradient id="\1" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="-100" y2="0"/)
+  assert.match(colouredSymbols, /stop-color="rgb\(75 200 120\)".*stop-color="rgb\(225 95 85\)"/)
+  assert.match(colouredSymbols, /stroke="rgb\(145 145 145\)"/)
+  assert.doesNotMatch(renderVoltageSymbols({showVoltage: true, selected: [resistor], highlighted: new Set([rail])}), /linearGradient|stroke="rgb\(/)
+  assert.doesNotMatch(renderVoltageSymbols({showVoltage: true, pinVoltages: {[resistor]: {a: 5}}}), /linearGradient|stroke="rgb\(/)
+
   const busBits = [1.8,...Array(30).fill(0),1.8]
   const fmtBus = renderToStaticMarkup(React.createElement(BusBitReadings,{
     width:32,voltages:busBits,threshold:.9,plotted:new Set([31]),canPlot:true,onPlot(){},

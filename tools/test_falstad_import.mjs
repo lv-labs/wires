@@ -473,7 +473,7 @@ for(const [name,fields] of [
   const sliders=imported.layout.propertySliders;
   for(const slider of sliders){
     assert.ok(slider.min<slider.max&&slider.step>0,name);
-    if(slider.field==='waveform.dutyCycle')assert.ok(slider.min>0&&slider.max<1&&Math.abs(slider.step-.01)<1e-12,name);
+    if(slider.field==='waveform.dutyCycle')assert.ok(slider.min===0&&slider.max===1&&Math.abs(slider.step-.01)<1e-12,name);
   }
   assert.deepEqual(JSON.parse(JSON.stringify(imported)).layout.propertySliders,sliders,name);
 }
@@ -1159,6 +1159,13 @@ const xmlPhase=parse(`<cir><R x='0 0 0 96' wf='1' f='2' phaseShift='0.25'/></cir
 assert.equal(xmlPhase.electrical.components[0].parameters.waveform.phase,.25);
 const xmlPulse=parse(`<cir><R x='0 0 0 96' wf='5'/></cir>`);
 assert.equal(xmlPulse.electrical.components[0].parameters.waveform.dutyCycle,.5,'XML pulse default differs from old text');
+for(const [code,duty,expected] of [[2,0,1],[2,1,5],[5,0,3],[5,1,5]]){
+  const endpoint=parse(`R 0 0 0 96 4 ${code} 1000 2 3 0.25 ${duty}\nr 0 0 96 0 0 1000\ng 96 0 96 32 0`);
+  const [rail]=endpoint.electrical.components;
+  assert.equal(rail.parameters.waveform.dutyCycle,duty);
+  session.loadDocument(endpoint);
+  assert.ok(Math.abs(session.step(10).pinVoltages[rail.id].p-expected)<1e-12);
+}
 const xmlWarnings=falstad.importText(`<cir>\n<r x='0 0 96 0'/>\n<o en='99'><p v='0' sc='5'/></o>\n</cir>`);
 assert.ok(xmlWarnings.document);assert.equal(xmlWarnings.diagnostics[0].line,3);
 const manualScope=parse(`<cir>

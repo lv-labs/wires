@@ -241,7 +241,7 @@ public class EngineEntryPoint implements EntryPoint {
                 if (voltage && !(fields[6].equals("0") || fields[6].equals("1") || fields[6].equals("2") ||
                     fields[6].equals("3") || fields[6].equals("4") || fields[6].equals("5")))
                     throw new IllegalArgumentException("Unsupported voltage waveform");
-                if (voltage && (Double.parseDouble(fields[11]) <= 0 || Double.parseDouble(fields[11]) >= 1 ||
+                if (voltage && (Double.parseDouble(fields[11]) < 0 || Double.parseDouble(fields[11]) > 1 ||
                     (fields[6].equals("5") && flags != 4)))
                     throw new IllegalArgumentException("Expected duty cycle between 0 and 1; pulse requires duty flag");
                 if (voltage && Double.parseDouble(fields[7]) < 0)

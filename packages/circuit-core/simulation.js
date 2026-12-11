@@ -33,11 +33,15 @@
       runRequested = false;
       cancelTick();
     }
-    function automaticBatchCount(record) {
+    function automaticBatchCount(record, preview = false) {
       const requested = batchSteps || 1;
-      return autoBatchBudgetMs
-        ? Math.min(requested, Math.max(1, Math.floor(autoBatchBudgetMs / (record.msPerStep ?? .5))))
-        : requested;
+      if (!autoBatchBudgetMs) return requested;
+      const steadyCost = record.msPerStep ?? .5;
+      // A control change can make convergence more expensive than steady running.
+      // Keep the reply short enough to pick up another input or show scope samples.
+      const budget = preview ? autoBatchBudgetMs / 2 : autoBatchBudgetMs;
+      const cost = preview ? Math.max(steadyCost, record.previewMsPerStep ?? 1) : steadyCost;
+      return Math.min(requested, Math.max(1, Math.floor(budget / cost)));
     }
     function schedule(prompt = false, elapsedMs = 0) {
       // Apply a waiting slider value at the batch boundary, before starting another solve.
@@ -139,7 +143,9 @@
           record.canUpdate=liveChanges.includes('updateCircuit');
           record.canSetSourceFrequency=liveChanges.includes('setSourceFrequency');
           record.canSetPotPosition=liveChanges.includes('setPotPosition');
+          record.canSetVariableVoltage=liveChanges.includes('setVariableVoltage');
           record.canLiveStep=(ready.capabilities?.liveStep??ready.liveStep)===true;
+          record.canBudgetSolve=(ready.capabilities?.solveBudget??ready.solveBudget)===true;
           const installed = await record.worker.request('installCircuit', {
             target: {documentId: record.documentId, circuitRevision: record.circuitRevision, runEpoch: record.runEpoch},
             payload: {circuit: JSON.parse(compiled.canonical)}
@@ -227,8 +233,11 @@
             Object.hasOwn(change,'voltage') ? 'setVariableVoltage' :
             Object.hasOwn(change,'position') ? 'setPotPosition' :
             Object.hasOwn(change,'field') ? 'setContact' : 'setSwitch';
+          const rampsVoltage = operation === 'setVariableVoltage' && change.immediate !== true;
+          const budgetMs = record.canBudgetSolve && !rampsVoltage
+            ? autoBatchBudgetMs / 2 : 0;
           const liveStep = preview && record.canLiveStep && runRequested && batchSteps
-            ? {count: automaticBatchCount(record), channels: copy(sampleChannels)}
+            ? {count: automaticBatchCount(record, true), channels: copy(sampleChannels), ...(budgetMs ? {budgetMs} : {})}
             : null;
           pending.sampling = !!liveStep;
           const started = liveStep ? performance.now() : 0;
@@ -247,6 +256,12 @@
             if (!isCurrentFrame(ack.frame, identity(record), lastFrame?.frameSequence || 0))
               throw failure('INVALID_REPLY', 'Live step frame identity mismatch');
             liveStepElapsed = performance.now() - started;
+            if (autoBatchBudgetMs) {
+              const measured = Math.max(.001, liveStepElapsed / (ack.frame.stepsCompleted || liveStep.count));
+              const previousCost = record.previewMsPerStep ?? measured;
+              // Cut the next batch immediately when a new value is harder to solve.
+              record.previewMsPerStep = Math.max(measured, (previousCost + measured) / 2);
+            }
             if (current(record)) {
               // Acquisition needs the new revision before seeing its samples.
               publish();
@@ -280,7 +295,7 @@
       publish();
       return pending.promise;
     }
-    function setDocument(document, {preview = false, sampleChannelsFor} = {}) {
+    function setDocument(document, {preview = false, immediateVoltage = false, sampleChannelsFor} = {}) {
       assertOpen();
       const saved = copy(document);
       if(desiredDocumentId!==(typeof saved?.id==='string'?saved.id:null))acquisitionEpoch++;
@@ -299,8 +314,10 @@
       const sameElectrical = desiredDocumentId === compiled.documentId && desiredCanonical === compiled.canonical;
       const change = !sameElectrical && singleLiveChange(compiled);
       if (change && active && !active.dead && status !== 'error' &&
-          !(replacement?.token === generation) && (current() || livePending?.token === generation))
+          !(replacement?.token === generation) && (current() || livePending?.token === generation)) {
+        if (immediateVoltage && Object.hasOwn(change, 'voltage')) change.immediate = true;
         return commitLiveChange(saved, compiled, change, preview);
+      }
       if(!sameElectrical&&active?.canUpdate&&!active.dead&&active.documentId===compiled.documentId&&
           !(replacement?.token===generation))
         return commitLiveChange(saved,compiled,{circuit:JSON.parse(compiled.canonical)},preview);
@@ -310,6 +327,30 @@
       if (sameElectrical && livePending?.token === generation) {publish(); return livePending.promise;}
       if (sameElectrical && current() && status !== 'error') {publish(); return Promise.resolve({reused: true, ...identity(active)});}
       return replace(compiled);
+    }
+    function previewVariableVoltage(documentId, componentId, voltage) {
+      assertOpen();
+      if (!current() || !active.canSetVariableVoltage || desiredDocumentId !== documentId ||
+          !['paused', 'running'].includes(status) || !Number.isFinite(voltage)) return null;
+      const components = desiredDocument.electrical.components;
+      const index = components.findIndex(item => item.id === componentId && item.kind === 'variableVoltage');
+      if (index < 0) return null;
+      const projection = JSON.parse(desiredCanonical);
+      const source = projection.devices.find(item => item.id === componentId && item.kind === 'variableVoltage');
+      if (!source) return null;
+      const {minVoltage, maxVoltage, voltage: previous} = source.parameters;
+      if (voltage < Math.min(minVoltage, maxVoltage) || voltage > Math.max(minVoltage, maxVoltage)) return null;
+      if (voltage === previous) return Promise.resolve({reused: true, ...identity(active)});
+
+      // The voltage is the only change to an already validated circuit and projection.
+      const savedComponents = components.slice();
+      const component = components[index];
+      savedComponents[index] = {...component, parameters: {...component.parameters, voltage}};
+      const saved = {...desiredDocument, electrical: {...desiredDocument.electrical, components: savedComponents}};
+      source.parameters.voltage = voltage;
+      documentRevision++;
+      return commitLiveChange(saved, {documentId, canonical: JSON.stringify(projection)},
+        {componentId, voltage, immediate: true}, true);
     }
     function step(count, automatic = false, preview = false) {
       assertOpen();
@@ -329,10 +370,13 @@
       if (!preview) previewNeedsBatch = false;
       pending.promise = (async () => {
         try {
-          const frame = await Promise.resolve().then(() => record.worker.request('step', {payload: {count, ...(channels.length?{channels}:{})}}));
+          const budgetMs = automatic && record.canBudgetSolve ? autoBatchBudgetMs : 0;
+          const frame = await Promise.resolve().then(() => record.worker.request('step', {
+            payload: {count, ...(channels.length ? {channels} : {}), ...(budgetMs ? {budgetMs} : {})}
+          }));
           if (timed) {
             elapsed = performance.now() - started;
-            const measured = Math.max(.001, elapsed / count);
+            const measured = Math.max(.001, elapsed / (frame.stepsCompleted || count));
             record.msPerStep = (record.msPerStep ?? measured) * .5 + measured * .5;
           }
           if (disposed || active !== record || !current(record) || stepGeneration !== generation ||
@@ -366,7 +410,7 @@
       if(result.componentId!==componentId)throw failure('INVALID_REPLY','Recorder reply target mismatch');
       return copy(result);
     }
-    return {setDocument, readCapture, setRunPacing, setSampleChannels: channels=>{assertOpen();sampleChannels=Adapter.normalizeSampleChannels(channels);}, step: count => step(count), getState: state,
+    return {setDocument, previewVariableVoltage, readCapture, setRunPacing, setSampleChannels: channels=>{assertOpen();sampleChannels=Adapter.normalizeSampleChannels(channels);}, step: count => step(count), getState: state,
       requestPreview: preview => {queuedPreview = disposed ? null : preview; if(queuedPreview)schedule();},
       run: () => {
         assertOpen();

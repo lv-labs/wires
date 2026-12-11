@@ -48,6 +48,7 @@ import {
   applySliderSetting,
   hasSlider,
   sliderChanges,
+  sliderField,
 } from "./componentSliders"
 import type { SliderAdjustment } from "./componentSliders"
 import { captureCsv, captureWav, normalizedAudio } from "./capture"
@@ -676,20 +677,27 @@ function CircuitEditorSession({
     coordinator.requestPreview(() => {
       const latest = pendingSlider.current
       if (!latest || latest.document !== pending.document) return
-      const targets = new Set(latest.changes.map(({ id }) => id))
-      const preview = {
-        ...latest.document,
-        electrical: {
-          ...latest.document.electrical,
-          components: latest.document.electrical.components.map(component => targets.has(component.id)
-            ? { ...component, parameters: structuredClone(component.parameters) }
-            : component),
-        },
-      }
-      applySliderChanges(preview, latest.changes)
+      const [change] = latest.changes
       sliderPreviewInFlight.current = true
-      void coordinator
-        .setDocument(simulationDocument(preview), { preview: true })
+      let task = !live && !latest.item.config?.linked && latest.changes.length === 1 &&
+        change.kind === "variableVoltage" && sliderField(change) === "voltage"
+        ? coordinator.previewVariableVoltage(latest.document.id, change.id, change.value)
+        : null
+      if (!task) {
+        const targets = new Set(latest.changes.map(({ id }) => id))
+        const preview = {
+          ...latest.document,
+          electrical: {
+            ...latest.document.electrical,
+            components: latest.document.electrical.components.map(component => targets.has(component.id)
+              ? { ...component, parameters: structuredClone(component.parameters) }
+              : component),
+          },
+        }
+        applySliderChanges(preview, latest.changes)
+        task = coordinator.setDocument(simulationDocument(preview), { preview: true, immediateVoltage: true })
+      }
+      void task
         .catch((cause) => setNotice(String(cause)))
         .finally(() => {
           sliderPreviewInFlight.current = false

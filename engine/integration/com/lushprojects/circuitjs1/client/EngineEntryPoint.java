@@ -487,6 +487,10 @@ public class EngineEntryPoint implements EntryPoint {
         checkStopped();elm.frequency=voltage;
     }
 
+    private double simulationTime() {
+        return app.sim.t;
+    }
+
     double setPotPosition(int id, double position) {
         CircuitElm element = sampleElement(id);
         if (!(element instanceof PotElm) || !(position >= 0 && position <= 1))
@@ -546,8 +550,8 @@ public class EngineEntryPoint implements EntryPoint {
         return app.elmList.get(index);
     }
 
-    private void advanceSampled(int count, boolean delayWireCurrents, JavaScriptObject sample,
-            int rampIndex, double fromVoltage) {
+    private int advanceSampled(int count, boolean delayWireCurrents, JavaScriptObject sample,
+            int rampIndex, double fromVoltage, double budgetMs) {
         if (loadedText == null)
             throw new IllegalStateException("Load a circuit first");
         checkStopped();
@@ -555,12 +559,15 @@ public class EngineEntryPoint implements EntryPoint {
         final VarRailElm rail = rampIndex == -1 ? null : (VarRailElm) sampleElement(rampIndex);
         final double targetVoltage = rail == null ? 0 : rail.frequency;
         final int[] completed = {0};
+        final double deadline = budgetMs > 0 ? monotonicTime() + budgetMs : 0;
         if (rail != null) setVariableVoltage(rampIndex, rampVoltage(fromVoltage, targetVoltage, 1, count));
         try {
             app.sim.stepSampled(count, delayWireCurrents, (time, timeStep) -> {
-                emitSample(sample, time, timeStep);
+                ++completed[0];
+                if (sample != null) emitSample(sample, time, timeStep);
                 if (hasTrigger && EngineOutputSupport.stopRequested(app.elmList)) return false;
-                if (rail != null && ++completed[0] < count)
+                if (deadline > 0 && monotonicTime() >= deadline) return false;
+                if (rail != null && completed[0] < count)
                     rail.frequency = rampVoltage(fromVoltage, targetVoltage, completed[0] + 1, count);
                 return true;
             });
@@ -568,7 +575,12 @@ public class EngineEntryPoint implements EntryPoint {
             if (rail != null) rail.frequency = targetVoltage;
         }
         checkStopped();
+        return completed[0];
     }
+
+    private static native double monotonicTime() /*-{
+        return performance.now();
+    }-*/;
 
     private static double rampVoltage(double from, double target, int step, int count) {
         if (step == count) return target;
@@ -580,10 +592,11 @@ public class EngineEntryPoint implements EntryPoint {
         sample(time, timeStep);
     }-*/;
 
-    private native JavaScriptObject stepSampled(int count, JavaScriptObject targets, JavaScriptObject ramp) /*-{
-        var that = this, times = [], values = [], delayWireCurrents = true;
-        if (!Array.isArray(targets) || targets.length > 32 || (!targets.length && !ramp))
+    private native JavaScriptObject stepSampled(int count, JavaScriptObject targets, JavaScriptObject ramp, double budgetMs) /*-{
+        var that = this, times = [], values = [];
+        if (!Array.isArray(targets) || targets.length > 32 || (!targets.length && !ramp && !budgetMs))
             throw new Error("Invalid sample target count");
+        var delayWireCurrents = targets.length > 0 || !!ramp;
         if (ramp && (!Number.isInteger(ramp.index) || ramp.index < 0 || !Number.isFinite(ramp.fromVoltage)))
             throw new Error("Invalid variable source ramp");
         function element(index) {
@@ -644,9 +657,9 @@ public class EngineEntryPoint implements EntryPoint {
                 values[j].push(value);
             }
         }
-        this.@com.lushprojects.circuitjs1.client.EngineEntryPoint::advanceSampled(IZLcom/google/gwt/core/client/JavaScriptObject;ID)(
-            count, delayWireCurrents, sample, ramp ? ramp.index : -1, ramp ? ramp.fromVoltage : 0);
-        return {raw: this.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()(), times: times, values: values};
+        var completed = this.@com.lushprojects.circuitjs1.client.EngineEntryPoint::advanceSampled(IZLcom/google/gwt/core/client/JavaScriptObject;IDD)(
+            count, delayWireCurrents, read.length ? sample : null, ramp ? ramp.index : -1, ramp ? ramp.fromVoltage : 0, budgetMs);
+        return {raw: this.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()(), times: times, values: values, stepsCompleted: completed};
     }-*/;
 
     private native void publish() /*-{
@@ -659,7 +672,12 @@ public class EngineEntryPoint implements EntryPoint {
         }
         $wnd.CircuitEngine = {
             readCapture: $entry(function(id){if(!Number.isInteger(id))throw new Error('Expected integer recorder ID');return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::readCapture(I)(id);}),
-            setVariableVoltage: $entry(function(id,voltage){if(!Number.isInteger(id)||typeof voltage!=='number'||!isFinite(voltage))throw new Error('Invalid variable source update');that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::setVariableVoltage(ID)(id,voltage);return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();}),
+            setVariableVoltage: $entry(function(id, voltage, timeOnly) {
+                if (!Number.isInteger(id) || !Number.isFinite(voltage)) throw new Error("Invalid variable source update");
+                that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::setVariableVoltage(ID)(id, voltage);
+                if (timeOnly) return {time: that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::simulationTime()()};
+                return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();
+            }),
             setPotPosition: $entry(function(id, position) {
                 if (!Number.isInteger(id) || typeof position !== 'number')
                     throw new Error("Invalid potentiometer position update");
@@ -680,11 +698,14 @@ public class EngineEntryPoint implements EntryPoint {
                 that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::step(I)(count);
                 return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::snapshot()();
             }),
-            stepSampled: $entry(function(count, targets, ramp) {
+            stepSampled: $entry(function(count, targets, ramp, budgetMs) {
                 if (!Number.isInteger(count) || count < 1 || count > 10000)
                     throw new Error("Step count must be an integer between 1 and 10000");
-                return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::stepSampled(ILcom/google/gwt/core/client/JavaScriptObject;Lcom/google/gwt/core/client/JavaScriptObject;)(count, targets, ramp || null);
+                if (budgetMs !== undefined && (!Number.isFinite(budgetMs) || budgetMs <= 0 || ramp))
+                    throw new Error("Invalid solve time budget");
+                return that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::stepSampled(ILcom/google/gwt/core/client/JavaScriptObject;Lcom/google/gwt/core/client/JavaScriptObject;D)(count, targets, ramp || null, budgetMs || 0);
             }),
+            supportsSolveBudget: true,
             supportsVoltageRamp: true,
             resetKeepingMemory: $entry(function(text, dt, min) {
                 that.@com.lushprojects.circuitjs1.client.EngineEntryPoint::resetKeepingMemory(Ljava/lang/String;DD)(text, dt, minimumTimestep(min, dt));

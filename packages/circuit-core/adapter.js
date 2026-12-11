@@ -947,6 +947,7 @@
   }
   function createSession(engine) {
     let compiled = null, faulted = false, hasFrame = false, sequence = 0;
+    const supportsSolveBudget = engine.supportsSolveBudget === true && typeof engine.stepSampled === 'function';
     function active() {
       if (faulted) fail('ENGINE_FAILURE', 'Engine session faulted; load a valid document to recover');
       if (!compiled) fail('NO_DOCUMENT', 'Load a document first');
@@ -1044,7 +1045,7 @@
         const voltageRamp=smooth&&engine.supportsVoltageRamp===true&&p.voltage!==voltage
           ? {index:entry.index,fromVoltage:p.voltage}
           : null;
-        const raw=invoke(()=>engine.setVariableVoltage(entry.index,voltage));
+        const raw=invoke(()=>engine.setVariableVoltage(entry.index,voltage,true));
         p.voltage=voltage;compiled={...compiled,canonical:JSON.stringify(projection),text:null};hasFrame=false;
         return {appliedAtTime:raw.time,frameAvailable:false,...(voltageRamp?{voltageRamp}:{})};
       },
@@ -1096,9 +1097,12 @@
         compiled = next; hasFrame = false;
         return {appliedAtTime: raw.time, frameAvailable: false};
       },
-      step: (count, channels, voltageRamp) => {
+      supportsSolveBudget,
+      step: (count, channels, voltageRamp, budgetMs) => {
         active();
         check(Number.isInteger(count) && count >= 1 && count <= 10000, 'Step count must be 1–10000');
+        check(budgetMs === undefined || (supportsSolveBudget && !voltageRamp && Number.isFinite(budgetMs) && budgetMs > 0),
+          'Invalid solve time budget');
         const normalized=normalizeSampleChannels(channels);
         const locate=ref=>{
           if(ref===null)return null;
@@ -1137,11 +1141,14 @@
           return {positive:locate(channel.positive),negative:locate(channel.negative)};
         });
         return invoke(() => {
-          if(!normalized.length&&!voltageRamp){const raw=engine.step(count);sequence++;hasFrame=true;return frame(raw);}
-          let raw,times,values;
+          if(!normalized.length&&!voltageRamp&&!budgetMs){const raw=engine.step(count);sequence++;hasFrame=true;return frame(raw);}
+          let raw,times,values,stepsCompleted;
           if(typeof engine.stepSampled==='function') {
-            ({raw,times,values}=engine.stepSampled(count,targets,voltageRamp));
-            if(!normalized.length){sequence++;hasFrame=true;return frame(raw);}
+            ({raw,times,values,stepsCompleted}=engine.stepSampled(count,targets,voltageRamp,budgetMs));
+            if(!normalized.length){
+              sequence++;hasFrame=true;
+              return {...frame(raw), ...(budgetMs ? {stepsCompleted} : {})};
+            }
             times=Array.from(times);values=Array.from(values,samples=>Array.from(samples));
           } else {
             times=[];values=normalized.map(()=>[]);
@@ -1159,7 +1166,8 @@
             }
           }
           sequence++;hasFrame=true;
-          return {...frame(raw),sampleBatch:{channels:normalized,times,values:Object.fromEntries(normalized.map((channel,i)=>[channel.id,values[i]]))}};
+          return {...frame(raw), ...(budgetMs ? {stepsCompleted} : {}),
+            sampleBatch:{channels:normalized,times,values:Object.fromEntries(normalized.map((channel,i)=>[channel.id,values[i]]))}};
         });
       },
       snapshot: () => { active(); if (!hasFrame) fail('NO_FRAME', 'Advance simulation before reading results');

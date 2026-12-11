@@ -1,6 +1,7 @@
 import {editing as CircuitEditorModel, geometry, signals, adapter as CircuitDocumentAdapter, protocol as CircuitRevisionProtocol, simulation as CircuitSimulation} from '../packages/circuit-core/index.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {mock} from 'node:test';
 import {createEngine} from './engine_node_runtime.mjs';
 import {outputFamilyCircuit} from './output_family_fixtures.mjs';
 const doc=JSON.parse(await readFile(new URL('../docs/new-simulator/examples/voltage-divider.json',import.meta.url))),A=CircuitDocumentAdapter;
@@ -148,6 +149,21 @@ coordinator.setSampleChannels([]);assert.ok(!('sampleBatch' in await coordinator
   assert.deepEqual(operations,['initialize','installCircuit',...Array(4).fill('setVariableVoltage')]);
   assert.deepEqual(accepted,Array.from({length:4},()=>[true,true,24]));
   assert.equal(acquisition.count,96);
+
+  const originalRun = run.getState().accepted;
+  const direct = await run.previewVariableVoltage(source.id, rail.id, 3);
+  assert.deepEqual(direct.frame.sampleBatch.values.rail, Array(24).fill(3),
+    'Every completed step sees the new slider voltage immediately');
+  assert.equal(run.getState().accepted.runEpoch,originalRun.runEpoch);
+  assert.equal(run.previewVariableVoltage(source.id,rail.id,Infinity),null);
+  assert.equal(run.previewVariableVoltage('different-document',rail.id,4),null);
+  rail.parameters.voltage = 3;
+  assert.equal((await run.setDocument(source)).reused,true,'Committing the preview reuses the installed circuit');
+  const restored = structuredClone(source);
+  restored.electrical.components.find(component=>component.id==='part').parameters.voltage = 5;
+  await run.setDocument(restored);
+  assert.deepEqual(operations.slice(-2),['setVariableVoltage','setVariableVoltage'],
+    'The preview and restoration both use the existing worker');
   run.dispose();
 
   const session = A.createSession(createEngine());
@@ -158,5 +174,25 @@ coordinator.setSampleChannels([]);assert.ok(!('sampleBatch' in await coordinator
   assert.ok(!withoutScopes.sampleBatch);
   session.setVariableVoltage('part', 3);
   assert.equal(session.step(1,[trace]).sampleBatch.values.rail[0],3);
+}
+{
+  const session = A.createSession(createEngine());
+  session.loadDocument(doc);
+  assert.equal(session.supportsSolveBudget,true);
+  let wallTime = 0;
+  const now = mock.method(performance,'now',()=>wallTime += 10);
+  try {
+    const bounded = session.step(100,channels,undefined,1);
+    assert.equal(bounded.stepsCompleted,1);
+    assert.equal(bounded.sampleBatch.times.length,bounded.stepsCompleted);
+    const withoutScopes = session.step(100,[],undefined,1);
+    assert.equal(withoutScopes.stepsCompleted,1);
+    assert.equal(withoutScopes.time,bounded.time+doc.simulation.timeStep);
+    const manual = session.step(100,channels);
+    assert.equal(manual.sampleBatch.times.length,100);
+    assert.equal(manual.stepsCompleted,undefined);
+  } finally {
+    now.mock.restore();
+  }
 }
 console.log('Scope sampling checks passed: per-step peaks/differentials, pre-mutation validation, unsampled compatibility, graph resolution and in-flight channel configuration.');

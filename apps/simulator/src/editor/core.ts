@@ -260,8 +260,10 @@ export type RunState = {
 export type Run = {
   setDocument(d: CircuitDocument, options?: {
     preview?: boolean
+    immediateVoltage?: boolean
     sampleChannelsFor?: (compiled: CompiledCircuit | null) => SampleChannel[]
   }): Promise<{ activated?: boolean }>
+  previewVariableVoltage(documentId: string, componentId: string, voltage: number): Promise<unknown> | null
   getState(): RunState
   run(): unknown
   pause(): Promise<unknown>

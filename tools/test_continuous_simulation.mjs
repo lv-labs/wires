@@ -1,6 +1,7 @@
 import {adapter as CircuitDocumentAdapter, simulation as CircuitSimulation} from '../packages/circuit-core/index.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {mock} from 'node:test';
 const circuit=JSON.parse(await readFile(new URL('../docs/new-simulator/examples/switched-rc.json',import.meta.url)));
 const compile=CircuitDocumentAdapter.compile;
 const compiled=compile(circuit),projection=JSON.parse(compiled.canonical);
@@ -176,4 +177,46 @@ stepGate.resolve();await tick();stepGate=null;
 assert.deepEqual(previewTimes,[26*1e-5],'Latest preview runs before the next automatic batch');
 assert.equal(timers.size,1);
 previewRun.dispose();
+
+// A slow preview must shrink the next interactive batch without changing steady pacing.
+let clock = 0;
+const now = mock.method(performance, 'now', () => clock);
+const liveCounts = [], steadyCounts = [];
+const dragRun = CircuitSimulation.create({
+  workerFactory: ({sessionId}) => {
+    let identity, sequence = 0;
+    return {
+      ready: Promise.resolve({liveStep: true}),
+      terminate() {},
+      async request(operation, {target, payload}) {
+        if (target) identity = {...target, sessionId};
+        if (operation === 'installCircuit') return identity;
+        const count = (payload.liveStep ?? payload).count;
+        const live = operation === 'setSwitch';
+        (live ? liveCounts : steadyCounts).push(count);
+        clock += count * (live ? 4 : .5);
+        const frame = {protocolVersion: 1, ...identity, frameSequence: ++sequence};
+        return live ? {...identity, frame} : frame;
+      },
+    };
+  },
+  scheduleTask, cancelTask, batchSteps: 64, autoBatchBudgetMs: 16,
+});
+try {
+  await dragRun.setDocument(circuit);
+  fire();
+  await tick();
+  await dragRun.setDocument(opened, {preview: true});
+  await dragRun.setDocument(circuit, {preview: true});
+  assert.deepEqual(liveCounts, [8, 2]);
+  fire();
+  await tick();
+  // The next control edit still uses the preview estimate after a regular batch.
+  await dragRun.setDocument(opened, {preview: true});
+  assert.deepEqual(liveCounts, [8, 2, 2]);
+  assert.deepEqual(steadyCounts, [32, 32]);
+} finally {
+  dragRun.dispose();
+  now.mock.restore();
+}
 console.log('Continuous/live checks passed: bounded run, pause, FIFO edits, switch revisions, replacement drainage, run pacing and disposal.');

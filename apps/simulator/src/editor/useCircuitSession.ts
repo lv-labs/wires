@@ -89,8 +89,6 @@ export function useCircuitSession(
     let displayFrame: number | null = null
     let latestState: RunState | null = null
     let scopeDirty = false
-    let previewReady = false
-    let lastPreviewDisplay = -Infinity
     function display() {
       if (scopeDirty) {
         scopeDirty = false
@@ -103,14 +101,9 @@ export function useCircuitSession(
     }
     function scheduleDisplay() {
       if (!active || displayFrame !== null) return
-      displayFrame = requestAnimationFrame((now) => {
+      displayFrame = requestAnimationFrame(() => {
         displayFrame = null
-        if (!active) return
-        // A preview has already presented the latest data for this display
-        // interval. Keep acquiring samples and coalesce the next regular paint.
-        if (latestState?.status === "running" && now - lastPreviewDisplay < 16)
-          scheduleDisplay()
-        else display()
+        if (active) display()
       })
     }
     const coordinator = core.simulation.create({
@@ -118,9 +111,8 @@ export function useCircuitSession(
       autoBatchBudgetMs: 16,
       retainSampleBatches: false,
       workerFactory: simulationWorkerFactory(),
-      onFrame: (frame, metadata) => {
+      onFrame: (frame) => {
         if (!active) return
-        if (metadata?.preview) previewReady = true
         if (scope.append(frame)) scopeDirty = true
       },
       onState: (state) => {
@@ -131,13 +123,7 @@ export function useCircuitSession(
         // An automatic batch leaves the Running UI unchanged until it produces a frame.
         if (state.status === "stepping" && state.runRequested) return
         latestState = state
-        if (previewReady) {
-          previewReady = false
-          if (displayFrame !== null) cancelAnimationFrame(displayFrame)
-          displayFrame = null
-          lastPreviewDisplay = performance.now()
-          display()
-        } else scheduleDisplay()
+        scheduleDisplay()
       },
     })
     run.current = coordinator

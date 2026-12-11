@@ -1,6 +1,6 @@
 import { RecoveryDialog, OpenLinkDialog } from "./RecoveryDialog"
 import { EditorDialog } from "./EditorDialog"
-import { circuitLink, readCircuitLink } from "./circuitWorkspace"
+import { circuitLink, readCircuitLink, shortenCircuitLink } from "./circuitWorkspace"
 import { readFalstadCircuitLink } from "./falstadLink"
 import { commitFalstadImport, importDiagnosticText, prepareFalstadImport } from "./circuitImport"
 import type { ImportDiagnostic } from "./circuitImport"
@@ -174,6 +174,17 @@ function CircuitEditorSession({
   const [sheetPlacement, setSheetPlacement] = useState<SheetSnapshot | null>(null)
   const [projectError, setProjectError] = useState("")
   const [shareLink, setShareLink] = useState("")
+  const [sharing, setSharing] = useState(false)
+  const [shareError, setShareError] = useState("")
+  const shareRequest = useRef<AbortController | null>(null)
+  useEffect(() => () => shareRequest.current?.abort(), [])
+  function closeShare() {
+    shareRequest.current?.abort()
+    shareRequest.current = null
+    setSharing(false)
+    setShareLink("")
+    setShareError("")
+  }
   const linkLoaded = useRef(false)
   useEffect(() => {
     if (linkLoaded.current || subcircuit) return
@@ -191,10 +202,32 @@ function CircuitEditorSession({
       )
   }, [])
   async function shareProject() {
+    if (shareRequest.current) return
+    const request = new AbortController()
+    shareRequest.current = request
+    setSharing(true)
+    setShareLink("")
+    setShareError("")
     try {
-      setShareLink(await circuitLink(editor.document))
+      const fullLink = await circuitLink(editor.document)
+      if (request.signal.aborted) return
+      try {
+        const shortLink = await shortenCircuitLink(fullLink, request.signal)
+        if (!request.signal.aborted) setShareLink(shortLink)
+      } catch {
+        if (!request.signal.aborted) {
+          setShareLink(fullLink)
+          setShareError("Could not create a short link. You can copy the full snapshot link below.")
+        }
+      }
     } catch (cause) {
-      setProjectError(`Could not create link: ${String(cause)}`)
+      if (!request.signal.aborted)
+        setProjectError(`Could not create link: ${String(cause)}`)
+    } finally {
+      if (shareRequest.current === request) {
+        shareRequest.current = null
+        setSharing(false)
+      }
     }
   }
   const [selection, setSelection] = useState<Entity[]>([])
@@ -1107,12 +1140,14 @@ function CircuitEditorSession({
           onPlot={bit => plotBusBit(busWireId, bit)}
         />
       )}
-      {shareLink && (
-        <EditorDialog title="Save to link" onClose={() => setShareLink("")}>
+      {(sharing || shareLink) && (
+        <EditorDialog title="Save to link" onClose={closeShare}>
           <p className="text-sm">
-            This link contains a snapshot. Later edits won’t change it. Anyone
+            This link opens a snapshot. Later edits won’t change it. Anyone
             with the link can open a copy.
           </p>
+          {sharing && <p role="status" className="text-sm">Creating short link…</p>}
+          {shareError && <p role="alert" className="text-sm">{shareError}</p>}
           {shareLink.length > 8000 && (
             <p className="text-sm">
               This is a long link; some messaging apps may truncate it. A
@@ -1121,6 +1156,7 @@ function CircuitEditorSession({
           )}
           <textarea
             aria-label="Circuit share link"
+            disabled={sharing}
             className="w-full rounded border p-2 text-xs"
             rows={4}
             readOnly
@@ -1128,6 +1164,7 @@ function CircuitEditorSession({
             onFocus={(event) => event.target.select()}
           />
           <Button
+            disabled={sharing || !shareLink}
             onClick={() => {
               void navigator.clipboard
                 .writeText(shareLink)

@@ -24,8 +24,12 @@ Falstad circuit files; **Save to file…** downloads a portable JSON snapshot.
 self-contained Falstad `cct` or `ctz` links. Falstad links decode locally. Saved
 scope probes can target internal signals in a particular subcircuit instance or
 individual bits of grouped wires.
-**Save to link…** creates a compressed snapshot URL; later edits do not change it.
-Hosted shortening is not yet connected.
+**Save to link…** creates a short `go.lv-labs.com` URL by default; later edits do
+not change its snapshot. If shortening fails, the dialog provides the full
+compressed snapshot link instead. Shortening uses the browser-facing
+`https://go.lv-labs.com/api/wires` endpoint without an admin token. The service
+accepts the production origin `https://wires.lv-labs.com`; localhost and preview
+origins fall back to full links.
 
 Edits automatically update a recovery draft in this browser profile. Refresh
 resumes that tab without creating another draft. **File → Recover a circuit…**

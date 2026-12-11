@@ -101,6 +101,26 @@ export async function circuitLink(document: CircuitDocument) {
   url.hash = `circuit=v1.${btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "")}`
   return url.href
 }
+/** Store the complete snapshot URL, including its fragment, in the shortener. */
+export async function shortenCircuitLink(url: string, signal?: AbortSignal) {
+  const response = await fetch("https://go.lv-labs.com/api/wires", {
+    method: "POST",
+    body: new URLSearchParams({ url }),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(10_000)])
+      : AbortSignal.timeout(10_000),
+  })
+  if (!response.ok) throw new Error("Could not shorten circuit link")
+  const value = (await response.text()).trim()
+  const short = new URL(value)
+  if (
+    short.origin !== "https://go.lv-labs.com" ||
+    short.username || short.password || short.search || short.hash ||
+    !/^\/[a-z0-9_-]+$/.test(short.pathname)
+  ) throw new Error("Invalid short link response")
+  return short.href
+}
+
 export async function readCircuitLink(
   hash: string
 ): Promise<CircuitDocument | null> {

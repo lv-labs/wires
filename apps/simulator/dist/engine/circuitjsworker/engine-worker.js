@@ -1,7 +1,7 @@
 (function(){
 var $wnd=self,$doc=undefined,$gwt={},$stats=null,$sessionId=null;
 var $moduleName='circuitjsworker',$moduleBase=new URL('.',self.location.href).href;
-var $gwt_version='2.8.2',$strongName='9C857AF4F75BC34F9FA88281A2F881D1';
+var $gwt_version='2.8.2',$strongName='A5DDF14ACBF02A19534013081469070C';
 var $intern_0 = {3:1, 13:1, 19:1}, $intern_1 = 4194303, $intern_2 = 1048575, $intern_3 = 524288, $intern_4 = 4194304, $intern_5 = 17592186044416, $intern_6 = 2147483647, $intern_7 = -17592186044416, $intern_8 = {29:1}, $intern_9 = {262:1, 29:1}, $intern_10 = {3:1, 8:1}, $intern_11 = {11:1, 3:1}, $intern_12 = 0.48, $intern_13 = {26:1, 3:1, 8:1}, $intern_14 = {4:1, 7:1}, $intern_15 = 65535, $intern_16 = {3:1}, $intern_17 = 8192, $intern_18 = {10:1, 4:1, 7:1}, $intern_19 = 6.283185307179586, $intern_20 = 10000000000, $intern_21 = {56:1, 4:1, 7:1}, $intern_22 = {14:1, 3:1}, $intern_23 = {4:1, 7:1, 38:1}, $intern_24 = 3.141592653589793, $intern_25 = 0.6366197723675814, $intern_26 = 1.5707963267948966, $intern_27 = {4:1, 7:1, 20:1}, $intern_28 = 0.001, $intern_29 = {4:1, 7:1, 34:1, 20:1}, $intern_30 = {4:1, 7:1, 23:1}, $intern_31 = 100000000, $intern_32 = 0.01, $intern_33 = {10:1, 4:1, 7:1, 33:1}, $intern_34 = 1.0E-6, $intern_35 = -1.0E-6, $intern_36 = {3:1, 8:1, 74:1}, $intern_37 = {4:1, 72:1, 7:1}, $intern_38 = 38.662284941040014, $intern_39 = 0.025865, $intern_40 = {4:1, 35:1, 7:1}, $intern_41 = 1000000000000, $intern_42 = 1.7143528192808883E-7, $intern_43 = 1.0E-8, $intern_44 = 16384, $intern_45 = 0.11764705882352941, $intern_46 = 100000, $intern_47 = 10000, $intern_48 = 1000, $intern_49 = 1000000000, $intern_50 = 1000000, $intern_51 = {4:1, 7:1, 68:1}, $intern_52 = {4:1, 7:1, 103:1}, $intern_53 = 1.0E-4, $intern_54 = {4:1, 7:1, 46:1}, $intern_55 = {4:1, 7:1, 21:1}, $intern_56 = 0.8297872340425532, $intern_57 = 3.7E-4, $intern_58 = 0.0047, $intern_59 = -20.192307692307693, $intern_60 = {4:1, 7:1, 38:1, 118:1}, $intern_61 = {3:1, 13:1, 12:1, 19:1}, $intern_62 = {66:1}, $intern_63 = 15525485;
 var _, prototypesByTypeId_0, initFnList_0, permutationId = -1;
 function setGwtProperty(propertyName, propertyValue){
@@ -9232,7 +9232,7 @@ function $parse(text_0, timeStep){
         throw toJs(new IllegalArgumentException_0('Invalid potentiometer geometry or parameters'));
       if (voltage && !($equals_0(fields[6], '0') || $equals_0(fields[6], '1') || $equals_0(fields[6], '2') || $equals_0(fields[6], '3') || $equals_0(fields[6], '4') || $equals_0(fields[6], '5')))
         throw toJs(new IllegalArgumentException_0('Unsupported voltage waveform'));
-      if (voltage && (__parseAndValidateDouble(fields[11]) <= 0 || __parseAndValidateDouble(fields[11]) >= 1 || $equals_0(fields[6], '5') && flags != 4))
+      if (voltage && (__parseAndValidateDouble(fields[11]) < 0 || __parseAndValidateDouble(fields[11]) > 1 || $equals_0(fields[6], '5') && flags != 4))
         throw toJs(new IllegalArgumentException_0('Expected duty cycle between 0 and 1; pulse requires duty flag'));
       if (voltage && __parseAndValidateDouble(fields[7]) < 0)
         throw toJs(new IllegalArgumentException_0('Frequency must be nonnegative'));

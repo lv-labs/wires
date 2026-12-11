@@ -5899,18 +5899,21 @@
   const placementDefinitions = {
     ...definitions,
     ...Object.fromEntries([['local','Local label'],['hierarchical','Hierarchical label'],['global','Global label']].map(([scope,name])=>[
-      scope+'Label',{...definitions.labeledNode,kind:'labeledNode',name,parameters:{...definitions.labeledNode.parameters,scope}}
+      scope+'Label',{...definitions.labeledNode,kind:'labeledNode',name,parameters:{name:definitions.labeledNode.parameters.name,scope}}
     ])),
     subcircuit:{...definitions.subcircuit,parameters:createSubcircuitParameters()},
     ...Object.fromEntries(Object.entries(placementPresets).map(([key,preset])=>[key,{
       ...definitions[preset.kind],...preset
     }]))
   };
+  function validDutyCycle(value) {
+    return Number.isFinite(value) && value >= 0 && value <= 1;
+  }
   function validWaveform(w) {
     return w?.kind === 'dc' ? Number.isFinite(w.voltage) : ['sine', 'square', 'triangle', 'sawtooth', 'pulse'].includes(w?.kind) &&
       Number.isFinite(w.amplitude) && (w.kind !== 'sine' || w.amplitude >= 0) && Number.isFinite(w.frequency) && w.frequency > 0 && Number.isFinite(2 * Math.PI * w.frequency) &&
       (!Object.hasOwn(w,'phase')||Number.isFinite(w.phase)) && Number.isFinite(w.offset) && Number.isFinite(w.offset + w.amplitude) && Number.isFinite(w.offset - w.amplitude) &&
-      (!['square', 'pulse'].includes(w.kind) || (Number.isFinite(w.dutyCycle) && w.dutyCycle > 0 && w.dutyCycle < 1));
+      (!['square', 'pulse'].includes(w.kind) || validDutyCycle(w.dutyCycle));
   }
   // Engine ordering is only specified where it differs from display pin order.
   const engineMetadata={
@@ -6141,7 +6144,7 @@
     if(!model)throw new Error('Missing subcircuit model '+parameters.modelId);
     return model.parameters;
   }
-  const api=Object.freeze({grid:50,relayPostOffsets,timerPostOffsets,conveyorPostOffsets,displayChipKind,displayChipLayout,discreteChipKind,discreteChipLayout,discreteChipAnchor,validateDiscreteChip,memoryChipKind,shiftChipKind,counterKind,counterLayout,validateCounterParameters,controlledSourcePosts,controlledSourceKind,currentControlled,controlledVoltageOutput,switchKind,switchDefaults,switchPositionCount,momentary,validateSwitchParameters,switchPairs,switchPostPoints,mosfetKind,mosfetOptions,activeBody,validateMosfetParameters,gateKind,gateOffsets,validateGateParameters,flipFlopKind,flipFlopLayout,flipFlopParameters,componentPins,componentModel,fullAdderBusPosts,busPins,pinWidth,transistorModels,transistorModelFields,transistorKind,resolveTransistorModel,validateTransistorParameters,validateSharedTransistorModels,diodeModels,diodeModelSpecs,diodeKind,resolveDiodeModel,validateDiodeParameters,diodeEditorParameters,validateSharedDiodeModels,definitions,placementDefinitions,createSubcircuitParameters,subcircuitParameters,outputSpecs,graphic,validateOutput,validWaveform,waveformNames,simulationModels});
+  const api=Object.freeze({grid:50,relayPostOffsets,timerPostOffsets,conveyorPostOffsets,displayChipKind,displayChipLayout,discreteChipKind,discreteChipLayout,discreteChipAnchor,validateDiscreteChip,memoryChipKind,shiftChipKind,counterKind,counterLayout,validateCounterParameters,controlledSourcePosts,controlledSourceKind,currentControlled,controlledVoltageOutput,switchKind,switchDefaults,switchPositionCount,momentary,validateSwitchParameters,switchPairs,switchPostPoints,mosfetKind,mosfetOptions,activeBody,validateMosfetParameters,gateKind,gateOffsets,validateGateParameters,flipFlopKind,flipFlopLayout,flipFlopParameters,componentPins,componentModel,fullAdderBusPosts,busPins,pinWidth,transistorModels,transistorModelFields,transistorKind,resolveTransistorModel,validateTransistorParameters,validateSharedTransistorModels,diodeModels,diodeModelSpecs,diodeKind,resolveDiodeModel,validateDiodeParameters,diodeEditorParameters,validateSharedDiodeModels,definitions,placementDefinitions,createSubcircuitParameters,subcircuitParameters,outputSpecs,graphic,validateOutput,validDutyCycle,validWaveform,waveformNames,simulationModels});
 
   registry.catalog=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

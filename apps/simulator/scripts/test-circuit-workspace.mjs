@@ -58,6 +58,33 @@ try {
   assert.equal(w.readEntry('draft', 'library-old-library'), null, 'Discarded migrated work is not reimported')
   const url = await w.circuitLink(original)
   assert.deepEqual(await w.readCircuitLink(new URL(url).hash), original, 'Compressed snapshot links preserve Unicode and data')
+  const originalFetch = globalThis.fetch
+  try {
+    globalThis.fetch = async (endpoint, options) => {
+      assert.equal(endpoint, 'https://go.lv-labs.com/api/wires')
+      assert.equal(options.method, 'POST')
+      assert.equal(options.body.get('url'), url, 'Shortener receives the entire snapshot fragment')
+      assert.ok(options.signal instanceof AbortSignal)
+      return new Response('https://go.lv-labs.com/abc123\n', { status: 201 })
+    }
+    assert.equal(await w.shortenCircuitLink(url), 'https://go.lv-labs.com/abc123')
+    globalThis.fetch = async () => new Response('Forbidden', { status: 403 })
+    await assert.rejects(w.shortenCircuitLink(url), /Could not shorten/)
+    for (const invalid of ['https://other.example/abc', 'javascript:alert(1)', '', 'https://go.lv-labs.com/', 'https://user@go.lv-labs.com/abc']) {
+      globalThis.fetch = async () => new Response(invalid)
+      await assert.rejects(w.shortenCircuitLink(url))
+    }
+    globalThis.fetch = async (_endpoint, { signal }) => {
+      signal.throwIfAborted()
+      throw new TypeError('Network unavailable')
+    }
+    await assert.rejects(w.shortenCircuitLink(url), /Network unavailable/)
+    const cancelled = new AbortController()
+    cancelled.abort()
+    await assert.rejects(w.shortenCircuitLink(url, cancelled.signal), { name: 'AbortError' })
+  } finally {
+    globalThis.fetch = originalFetch
+  }
   assert.equal(await w.readCircuitLink('#unrelated'), null)
   await assert.rejects(w.readCircuitLink('#circuit=v1.invalid'))
   const {readFalstadCircuitLink}=await server.ssrLoadModule('/src/editor/falstadLink.ts')
